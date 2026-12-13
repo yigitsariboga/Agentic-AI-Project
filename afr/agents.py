@@ -1,7 +1,7 @@
 """Scripted (non-LLM) agents used to test the lab and tools (Q10).
 
 * RoundRobinAgent: first a plain experiment, then raises the starting amount
-  of each species x5 in turn; always measures every species at 10 points.
+  of each species x5 in turn; always measures every measurable species at 10 points.
 * RandomAgent: picks everything at random. It is also the "random design"
   baseline of the evaluation.
 
@@ -32,12 +32,12 @@ class RoundRobinAgent:
                   "factor": self.factor}
         # Use 10 points if affordable, otherwise as many as the budget allows.
         lab = tools.lab
-        per_point = lab.cost_per_point * len(species)
+        per_point = lab.cost_per_point * len(lab.measurable)
         affordable = int((lab.remaining - lab.cost_per_experiment) // per_point)
         n = min(self.n_points, affordable)
         if n < self.min_points:
             return None
-        return {"intervention": iv, "measure": list(species), "n_points": n}
+        return {"intervention": iv, "measure": list(lab.measurable), "n_points": n}
 
 
 class RandomAgent:
@@ -60,8 +60,8 @@ class RandomAgent:
             if kind == "initial":
                 lo, hi = lab.factor_range
                 iv["factor"] = float(np.exp(rng.uniform(np.log(lo), np.log(hi))))
-            k = int(rng.integers(1, len(species) + 1))
-            measure = [str(s) for s in rng.choice(species, size=k, replace=False)]
+            k = int(rng.integers(1, len(lab.measurable) + 1))
+            measure = [str(s) for s in rng.choice(lab.measurable, size=k, replace=False)]
             n = int(rng.integers(2, lab.max_points + 1))
             exp = {"intervention": iv, "measure": measure, "n_points": n}
             if lab.cost(exp) <= lab.remaining:

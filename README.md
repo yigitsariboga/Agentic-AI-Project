@@ -68,10 +68,13 @@ with `source .venv/bin/activate`.
   starting amount of one species by 0.1–10, or (c) knock one species down (hold
   it at 10 % of its starting amount). It chooses which species to measure and
   how many evenly spaced time points (at most 20).
+* **Hidden species.** Like in a real lab, only commonly measured forms can be
+  measured (toy model: the protein; MAPK: the active form of each level,
+  MKKK_P, MKK_PP, MAPK_PP). Interventions may still target hidden species.
 * **Noise.** Proportional (log-normal), about 10 %.
 * **Cost.** 5 per experiment + 1 per measured value (species × time points).
-  Budget = the cost of 6 experiments that measure every species at 10 time
-  points (150 for the toy model, 510 for the MAPK model).
+  Budget = the cost of 6 experiments that measure every measurable species at
+  10 time points (90 for the toy model, 210 for the MAPK model).
 * **Fitting.** SciPy `least_squares` on log-parameters, 10 starts (one from the
   current estimate), bounds 1/100–100 × the starting guess.
 * **Identifiability.** During the run: Fisher-information uncertainty per

@@ -23,8 +23,11 @@ def perturb_parameters(true_params: np.ndarray, max_factor: float,
 class VirtualLab:
     def __init__(self, model: ODEModel, noise_sd: float, budget: float,
                  cost_per_experiment: float, cost_per_point: float,
-                 max_points: int, factor_range: tuple[float, float], seed: int):
+                 max_points: int, factor_range: tuple[float, float], seed: int,
+                 measurable: list[str] | None = None):
         self.model = model                     # hidden true model
+        # Species the lab can measure (decision Z1/Z2: some are hidden).
+        self.measurable = list(measurable) if measurable else list(model.species)
         self.true_params = model.default_params.copy()
         self.noise_sd = float(noise_sd)        # ~10% proportional noise (Q4)
         self.budget = float(budget)
@@ -48,6 +51,9 @@ class VirtualLab:
     def check(self, exp: dict) -> None:
         """Raise ValueError if the experiment is not allowed or not affordable."""
         self.model.validate(exp)
+        hidden = [s for s in exp["measure"] if s not in self.measurable]
+        if hidden:
+            raise ValueError(f"cannot measure {hidden}; measurable species: {self.measurable}")
         if exp["n_points"] > self.max_points:
             raise ValueError(f"at most {self.max_points} time points per experiment")
         iv = exp.get("intervention", {"type": "none"})

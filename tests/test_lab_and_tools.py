@@ -60,6 +60,7 @@ def test_fit_recovers_toy_parameters(toy):
 
 
 def test_tools_and_identifiability(cfg):
+    cfg["models"]["toy"]["measurable"] = None          # this test needs mRNA visible
     lab, tools = build_task(cfg["models"]["toy"], cfg, run_seed=5)
     assert "error" in tools.fit_parameters()                     # no data yet
     assert "error" in tools.run_experiment({**BASE, "measure": ["X"]})
@@ -73,3 +74,16 @@ def test_tools_and_identifiability(cfg):
     assert rep["after_candidate"]["d_p"] < rep["relative_uncertainty"]["d_p"]
     sim = tools.simulate(BASE)                                   # free
     assert len(sim["values"]) == 10 and lab.spent == 15
+
+
+def test_hidden_species_cannot_be_measured(toy):
+    lab = VirtualLab(toy, 0.1, 150, 5, 1, 20, (0.1, 10), 0, measurable=["P"])
+    try:
+        lab.run(BASE)                      # asks for M, which is hidden
+        assert False, "should refuse"
+    except ValueError as e:
+        assert "cannot measure" in str(e)
+    # Interventions on a hidden species are still allowed.
+    rec = lab.run({"intervention": {"type": "knockdown", "species": "M"},
+                   "measure": ["P"], "n_points": 5})
+    assert len(rec["values"]) == 5

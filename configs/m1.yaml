@@ -7,10 +7,12 @@ models:
   toy:
     file: models/toy_gene_expression.ant
     t_end: 50           # length of each experiment (model time units)
+    measurable: [P]     # Z3: only the protein is measured (like a fluorescent tag)
   mapk:
     file: models/BIOMD0000000010_mapk.xml   # Kholodenko 2000, BioModels BIOMD0000000010
     t_end: 4000         # seconds; about 2.5 oscillation cycles
     fixed_parameters: [J0_n]   # M1: Hill coefficients are not estimated
+    measurable: [MKKK_P, MKK_PP, MAPK_PP]   # Z2: active form of each level
 
 lab:
   perturbation_factor: 10        # Q3: agent's numbers start up to 10x wrong
