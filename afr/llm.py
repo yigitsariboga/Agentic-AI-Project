@@ -165,42 +165,56 @@ def tool_loop(client: LLMClient, meter: UsageMeter, role: str, system: str,
               execute: Callable[[str, dict], dict], max_calls: int,
               on_reply: Callable[[Reply], None] | None = None,
               max_tokens: int = 4000,
-              final_tools: list[dict] | None = None) -> tuple[Reply, list[dict]]:
+              final_tools: list[dict] | None = None,
+              grace_rounds: int = 2) -> tuple[Reply, list[dict]]:
     """Let the model call tools until it answers without a tool call.
 
     `execute(name, input)` runs one tool and returns a JSON-able dict; an
     `{"done": True}` key in a result ends the loop right after that tool.
-    After `max_calls` tool calls only `final_tools` stay available (default: none),
-    and the model is told to give its final answer; one more round is allowed.
+    After `max_calls` tool calls the model is told to finish: from then on only
+    `final_tools` are executed (others get an error result), for at most
+    `grace_rounds` more replies. The tools list sent to the API never changes
+    within one conversation: changing it invalidates the model's earlier
+    thinking blocks (HTTP 400 "Invalid signature in thinking block").
     Returns the last reply and the full message list.
     """
-    n_calls = 0
+    allowed_after = {t["name"] for t in final_tools or []}
+    n_calls, extra = 0, 0
     while True:
-        over = n_calls >= max_calls
-        reply = client.chat(system, messages, (final_tools or None) if over else (tools or None),
-                            max_tokens)
+        reply = client.chat(system, messages, tools or None, max_tokens)
         meter.add(role, client.model, reply.usage)
         if on_reply:
             on_reply(reply)
         messages.append({"role": "assistant", "content": reply.content})
         calls = reply.tool_calls
-        if not calls or n_calls > max_calls:
+        if not calls:
             return reply, messages
+        over = n_calls >= max_calls
         results, done = [], False
         for c in calls:
             n_calls += 1
-            try:
-                out = execute(c["name"], c.get("input") or {})
-            except Exception as e:  # a tool must never crash the run
-                out = {"error": f"{type(e).__name__}: {e}"}
+            if over and c["name"] not in allowed_after:
+                names = ", ".join(sorted(allowed_after)) or "no tools"
+                out = {"error": f"tool-call limit ({max_calls}) reached for this step; "
+                                f"only these tools may be used now: {names}"}
+            else:
+                try:
+                    out = execute(c["name"], c.get("input") or {})
+                except Exception as e:  # a tool must never crash the run
+                    out = {"error": f"{type(e).__name__}: {e}"}
             done = done or bool(out.get("done"))
             results.append({"type": "tool_result", "tool_use_id": c["id"],
                             "content": json.dumps(out), **({"is_error": True} if "error" in out else {})})
         messages.append({"role": "user", "content": results})
         if done:
             return reply, messages
+        if over:
+            extra += 1
+            if extra >= grace_rounds:
+                return reply, messages
         if n_calls >= max_calls:
-            names = ", ".join(t["name"] for t in final_tools or []) or "no tools"
-            messages.append({"role": "user", "content":
-                             f"You have used the maximum of {max_calls} tool calls for this step. "
-                             f"Give your final answer now (allowed: {names})."})
+            names = ", ".join(sorted(allowed_after)) or "no tools"
+            messages[-1]["content"].append(
+                {"type": "text",
+                 "text": f"You have used the maximum of {max_calls} tool calls for this step. "
+                         f"Give your final answer now (allowed: {names})."})

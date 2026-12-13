@@ -42,14 +42,36 @@ def test_tool_loop_runs_tools_then_stops():
     assert meter.by_role["executor"]["calls"] == 2
 
 
-def test_tool_loop_call_limit_removes_tools():
-    call = {"type": "tool_use", "id": "x", "name": "echo", "input": {}}
-    client = ScriptedClient([[call], [call], [{"type": "text", "text": "ok"}]])
-    reply, _ = tool_loop(client, UsageMeter(), "executor", "sys",
-                         [{"role": "user", "content": "go"}], [{"name": "echo"}],
-                         lambda n, i: {}, max_calls=2)
-    assert reply.text == "ok"
-    assert client.calls[-1]["tools"] is None      # tools taken away after the limit
+def test_tool_loop_limit_keeps_tools_list_constant():
+    """Regression: changing the tools list mid-conversation makes the API reject
+    the earlier thinking blocks (HTTP 400). The list must stay the same; after
+    the limit, only final tools run and others get an error result."""
+    think = {"type": "thinking", "thinking": "", "signature": "sig"}
+    echo = {"type": "tool_use", "id": "x", "name": "echo", "input": {}}
+    final = {"type": "tool_use", "id": "f", "name": "final", "input": {}}
+    client = ScriptedClient([[think, echo], [think, echo], [think, echo], [think, final]])
+    ran = []
+
+    def execute(name, inp):
+        ran.append(name)
+        return {"done": True} if name == "final" else {}
+
+    tools = [{"name": "echo"}, {"name": "final"}]
+    _, msgs = tool_loop(client, UsageMeter(), "executor", "sys",
+                        [{"role": "user", "content": "go"}], tools, execute,
+                        max_calls=2, final_tools=[{"name": "final"}])
+    assert all(c["tools"] == tools for c in client.calls)   # never changes
+    assert ran == ["echo", "echo", "final"]                  # 3rd echo refused
+    refused = msgs[6]["content"][0]
+    assert refused["is_error"] is True and "limit" in refused["content"]
+
+
+def test_tool_loop_stops_after_grace_rounds():
+    echo = {"type": "tool_use", "id": "x", "name": "echo", "input": {}}
+    client = ScriptedClient([[echo]] * 10)
+    tool_loop(client, UsageMeter(), "executor", "sys", [{"role": "user", "content": "go"}],
+              [{"name": "echo"}], lambda n, i: {}, max_calls=2, grace_rounds=2)
+    assert len(client.calls) == 4    # 2 allowed + 2 grace rounds, then stop
 
 
 def test_tool_error_is_reported_not_raised():
