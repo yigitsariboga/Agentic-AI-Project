@@ -24,11 +24,12 @@ def main():
     ap.add_argument("--agents", nargs="*", help="only these agents (default: all)")
     ap.add_argument("--runs", type=int, help="override number of runs")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--tag", help="save to results/<config>_<tag> (e.g. a small trial)")
     args = ap.parse_args()
 
     cfg_path = Path(args.config)
     cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
-    out_root = Path("results") / cfg_path.stem
+    out_root = Path("results") / (cfg_path.stem + (f"_{args.tag}" if args.tag else ""))
     models = args.models or list(cfg["models"])
     agents = args.agents or cfg["agents"]
     runs = args.runs or cfg["runs"]

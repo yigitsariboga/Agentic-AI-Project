@@ -63,8 +63,10 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
             lessons = json.loads(note.read_text(encoding="utf-8"))["lessons"]
             continue
         if not wanted(m):
-            raise RuntimeError(f"training model {m} has no strategy notes yet; "
-                               "run the training models first (they are learned in order)")
+            # Later models need this model's lessons: stop this learning chain here.
+            print(f"  (training model {m} not selected and not done yet: "
+                  f"stopping {agent_name} / {stopping} / run {run_idx} here)")
+            return rows
         run_dir = out_root / m / agent_name / stopping / f"run{run_idx}"
         steps = [json.loads(x) for x in (run_dir / "log.jsonl").read_text(encoding="utf-8")
                  .splitlines() if x.strip()]
