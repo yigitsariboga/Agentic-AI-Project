@@ -128,3 +128,28 @@ with `source .venv/bin/activate`.
 Each run writes `results/<config>/<model>/<agent>/<stopping>/run<k>/`:
 `log.jsonl` (one line per experiment: request, noisy data, fit) and
 `summary.json` (final metrics). `results/<config>/summary.json` collects all runs.
+LLM agents also save `agent_state.json` (plan, token use) and, in every
+`log.jsonl` line, `agent_log`: the chosen experiment's reason, the executor's
+whole conversation for that step (`conversation`: its text, every tool call and
+what the tool answered) and the tokens and dollars of each call (`calls`).
+The lessons are in `results/<config>/strategy/<stopping>/run<k>/after_<model>.json`.
+
+## Watching the agent (viewer)
+
+A live page (in Turkish) that reads the result files; it never changes them, so
+it can be opened while an experiment is running. In a **second** PowerShell
+window, in the code folder:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt      # once: adds streamlit
+streamlit run viewer.py
+```
+
+The page opens in the browser (<http://localhost:8501>). Tabs: **Genel**
+(progress, total cost, every run's result), **Tek deneme** (one run step by
+step: plan, experiments and reasons, the agent's tool use, error and parameter
+charts, measured data with the fitted curve, LLM calls and tokens) and
+**Dersler** (lesson scores after each training model, and what the reflector
+added, reworded or removed, with its reasons). It reloads every 15 minutes;
+"Yenile" reloads now. Stop it with Ctrl+C.
