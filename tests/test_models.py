@@ -1,0 +1,35 @@
+"""Every model in configs/m2.yaml loads, simulates and accepts its settings."""
+from pathlib import Path
+
+import numpy as np
+import pytest
+import yaml
+
+from afr.runner import build_task
+
+ROOT = Path(__file__).resolve().parents[1]
+CFG = yaml.safe_load((ROOT / "configs" / "m2.yaml").read_text(encoding="utf-8"))
+for _m in CFG["models"].values():
+    _m["file"] = str(ROOT / _m["file"])
+
+
+@pytest.mark.parametrize("name", list(CFG["models"]))
+def test_model_loads_and_runs(name):
+    mcfg = CFG["models"][name]
+    lab, tools = build_task(mcfg, CFG, run_seed=1)
+    model = lab.model
+    for p in mcfg.get("fixed_parameters", []):
+        assert p not in model.param_ids                     # fixed = not estimated
+    assert set(mcfg["measurable"]) <= set(model.species)
+    assert not set(mcfg.get("no_intervention", [])) & set(lab.intervenable)
+    rec = tools.run_experiment({"intervention": {"type": "none"},
+                                "measure": list(lab.measurable), "n_points": 10})
+    assert "error" not in rec
+    assert np.all(np.isfinite(rec["values"]))
+
+
+def test_no_intervention_is_refused():
+    lab, tools = build_task(CFG["models"]["m072"], CFG, run_seed=1)
+    rec = tools.run_experiment({"intervention": {"type": "knockdown", "species": "L"},
+                                "measure": ["RL"], "n_points": 5})
+    assert "cannot intervene" in rec["error"]

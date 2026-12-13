@@ -45,6 +45,7 @@ class AgentTools:
         return {
             "species": self.model.species,
             "measurable_species": self.lab.measurable,
+            "intervenable_species": self.lab.intervenable,
             "parameters_to_estimate": self.model.param_ids,
             "initial_guess": self.params_dict(self.initial_guess),
             "default_initial_amounts": {k: _round(v) for k, v in self.model.default_init.items()},

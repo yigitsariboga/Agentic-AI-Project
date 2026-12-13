@@ -40,7 +40,8 @@ def build_task(model_cfg: dict, cfg: dict, run_seed: int):
             + lab_cfg["cost_per_point"] * lab_cfg["budget_points"] * len(measurable))
     lab = VirtualLab(true_model, lab_cfg["noise_sd"], budget,
                      lab_cfg["cost_per_experiment"], lab_cfg["cost_per_point"],
-                     lab_cfg["max_points"], lab_cfg["initial_factor_range"], run_seed, measurable)
+                     lab_cfg["max_points"], lab_cfg["initial_factor_range"], run_seed, measurable,
+                     model_cfg.get("no_intervention"))
     rng = np.random.default_rng([run_seed, 999])
     guess = perturb_parameters(true_model.default_params, lab_cfg["perturbation_factor"], rng)
     tools = AgentTools(lab, agent_model, guess, cfg["fit"], run_seed)
@@ -48,13 +49,13 @@ def build_task(model_cfg: dict, cfg: dict, run_seed: int):
 
 
 def heldout_experiments(model: ODEModel, n: int, seed: int,
-                        measurable: list[str]) -> list[dict]:
+                        measurable: list[str], intervenable: list[str]) -> list[dict]:
     """Fixed experiments the agent never runs, used to test predictions."""
     rng = np.random.default_rng([seed, 4242])
     exps = []
     for _ in range(n):
         kind = str(rng.choice(["initial", "knockdown"]))
-        iv = {"type": kind, "species": str(rng.choice(model.species))}
+        iv = {"type": kind, "species": str(rng.choice(intervenable))}
         if kind == "initial":
             iv["factor"] = float(np.exp(rng.uniform(np.log(0.1), np.log(10))))
         # Predictions are checked on the species a lab could measure.
@@ -140,7 +141,8 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
 
     # ---- final evaluation -------------------------------------------------------
     true_model, model = lab.model, tools.model
-    hold = heldout_experiments(true_model, cfg["eval"]["n_heldout"], cfg["seed"], lab.measurable)
+    hold = heldout_experiments(true_model, cfg["eval"]["n_heldout"], cfg["seed"], lab.measurable,
+                               lab.intervenable)
     sens = sensitivity_report(model, tools.estimate, tools.records, lab.noise_sd) \
         if tools.records else {}
     summary = {

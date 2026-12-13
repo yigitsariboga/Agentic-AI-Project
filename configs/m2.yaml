@@ -1,0 +1,94 @@
+# Milestone 2: the 11 models (MAPK development model + 10 evaluation models).
+# Every number here was chosen by Yigit (questions 1-13 in the project thread).
+seed: 1                 # fixed random seed -> same results every time
+runs: 3                 # repeats per (model, agent, stopping rule)
+
+models:
+  # ---- development model: settings were tuned on it, reported separately ----
+  mapk:
+    file: models/BIOMD0000000010_mapk.xml   # Kholodenko 2000
+    t_end: 4000
+    fixed_parameters: [J0_n]
+    measurable: [MKKK_P, MKK_PP, MAPK_PP]
+
+  # ---- 10 evaluation models (settings: model_settings.md, approved by Yigit) ----
+  m084:   # Hornberg 2005, ERK cascade (settles)
+    file: models/BIOMD0000000084.xml
+    t_end: 70             # PENDING question 1
+    fixed_parameters: [v8_Inh, v8_Ki8]
+    measurable: [x1p, x2p, x3p]
+  m072:   # Yi 2003, G-protein cycle (settles)
+    file: models/BIOMD0000000072.xml
+    t_end: 2300           # PENDING question 1
+    measurable: [RL, Ga]
+    no_intervention: [L]  # ligand dose is part of the setup
+  m116:   # McClean 2007, crosstalk (starts at steady state)
+    file: models/BIOMD0000000116.xml
+    t_end: 20
+    fixed_parameters: [parameter_12, parameter_7, parameter_14]
+    measurable: [species_2, species_5]
+  m043:   # Borghans 1997, calcium oscillations, model 1
+    file: models/BIOMD0000000043.xml
+    t_end: 5              # period ~2
+    fixed_parameters: [beta, d]
+    measurable: [Z, Y]
+    no_intervention: [EC, Fraction_Inactive_Channels]   # bookkeeping variables
+  m039:   # Marhl 2000, calcium oscillations
+    file: models/BIOMD0000000039.xml
+    t_end: 30             # period ~11.5
+    measurable: [Ca_cyt, CaER, CaM]
+  m184:   # Lavrentovich 2008, calcium oscillations
+    file: models/BIOMD0000000184.xml
+    t_end: 460            # period ~184 s
+    fixed_parameters: [n, m]
+    measurable: [X, Y]
+  m036:   # Tyson 1999, circadian clock
+    file: models/BIOMD0000000036.xml
+    t_end: 60             # period ~24 h
+    fixed_parameters: [N_A]
+    measurable: [M, P]
+  m159:   # Geva-Zatorsky 2006, p53 model 1 (damped)
+    file: models/BIOMD0000000159.xml
+    t_end: 75             # PENDING question 1
+    fixed_parameters: [alpha_x, psi]
+    measurable: [x, y]
+  m098:   # Goldbeter 1990, calcium spiking
+    file: models/BIOMD0000000098.xml
+    t_end: 5              # period ~2
+    fixed_parameters: [n, m, p, beta]
+    measurable: [Z]
+  m157:   # Geva-Zatorsky 2006, p53 model 4 (oscillates)
+    file: models/BIOMD0000000157.xml
+    t_end: 17.5           # period ~7
+    fixed_parameters: [alpha_x, psi]
+    measurable: [x, y]
+
+lab:
+  perturbation_factor: 10        # Q3: agent's numbers start up to 10x wrong
+  noise_sd: 0.10                 # Q4: ~10 % proportional measurement noise
+  cost_per_experiment: 5         # Q6: fixed fee per experiment
+  cost_per_point: 1              # Q6: + 1 per measured value
+  # M2: budget grows with model size = cost of 6 experiments that measure
+  # every species at 10 time points (toy model: 6 x (5 + 2x10) = 150).
+  budget_full_experiments: 6
+  budget_points: 10
+  max_points: 20                 # Q5: at most 20 time points per experiment
+  initial_factor_range: [0.1, 10]  # Q5: allowed change of a starting amount
+  knockdown_level: 0.1           # Q5: knocked-down species held at 10 % of its start
+
+fit:                             # Q7
+  n_starts: 10
+  bound_factor: 100              # search 1/100 .. 100 x the initial guess
+  max_nfev: 200
+
+stopping:                        # Q9
+  modes: [stable, full_budget]   # run both to compare them
+  threshold: 0.10                # "stable" = no parameter changes > 10 % ...
+  consecutive: 2                 # ... in 2 experiments in a row
+
+eval:
+  n_heldout: 5                   # experiments the agent never runs (prediction test)
+  profile_at_end: true           # Q8: slow, reliable identifiability check once at the end
+  profile_grid: 5
+
+agents: [round_robin, random]    # Q10

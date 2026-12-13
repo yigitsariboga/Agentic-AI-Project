@@ -24,7 +24,7 @@ class RoundRobinAgent:
         self.min_points = min_points
 
     def next_experiment(self, tools: AgentTools, step: int) -> dict | None:
-        species = tools.model.species
+        species = tools.lab.intervenable
         if step == 0:
             iv = {"type": "none"}
         else:
@@ -47,7 +47,7 @@ class RandomAgent:
         self.seed = seed
 
     def next_experiment(self, tools: AgentTools, step: int) -> dict | None:
-        lab, species = tools.lab, tools.model.species
+        lab, species = tools.lab, tools.lab.intervenable
         rng = np.random.default_rng([self.seed, step])
         cheapest = lab.cost_per_experiment + lab.cost_per_point
         if lab.remaining < cheapest:
