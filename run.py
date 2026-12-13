@@ -43,7 +43,7 @@ def main():
     # LLM agents learn across models, so they go through the models in the
     # curriculum order (training models first, then frozen test models).
     for a in [a for a in agents if a.startswith("llm")]:
-        for mode in cfg["stopping"]["modes"]:
+        for mode in cfg.get("llm", {}).get("stopping_modes", cfg["stopping"]["modes"]):
             for k in range(runs):
                 for s in run_curriculum(cfg, a, mode, k, out_root,
                                         args.models, verbose=not args.quiet):

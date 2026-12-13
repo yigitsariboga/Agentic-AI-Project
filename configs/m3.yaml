@@ -123,6 +123,7 @@ llm:
     provider: anthropic
     model: claude-haiku-5-5      # decided by Yigit
   roles: {}                      # e.g. reflector: {model: claude-sonnet-5-5}
+  stopping_modes: [stable, full_budget]   # Q6-A (Yigit): both rules, own learning chain each
   max_usd: 2.0                   # TEMPORARY: stop a single run if it costs more
   max_tool_calls_per_step: 6     # TEMPORARY
   reflector_sees_truth: true     # Q3-A (Yigit): true score on training models only
