@@ -64,7 +64,7 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
         lessons, raw = reflect(client, meter, lessons, s, steps,
                                sees_truth=bool(llm.get("reflector_sees_truth", True)),
                                model_name=m,
-                               max_active=int(llm.get("max_lessons", 25)))
+                               max_active=int(llm.get("max_lessons", 15)))
         note.with_suffix(".md").write_text(render_strategy_file(lessons), encoding="utf-8")
         note.write_text(json.dumps({"lessons": lessons, "reflector_answer": raw,
                                     "usage": meter.to_dict()}, indent=1), encoding="utf-8")
