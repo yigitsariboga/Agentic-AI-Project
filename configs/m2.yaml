@@ -10,6 +10,7 @@ models:
     t_end: 4000
     fixed_parameters: [J0_n]
     measurable: [MKKK_P, MKK_PP, MAPK_PP]
+    identifiable: all   # Q5: every parameter is learnable
 
   # ---- 10 evaluation models (settings: model_settings.md, approved by Yigit) ----
   m084:   # Hornberg 2005, ERK cascade (settles)
@@ -17,52 +18,66 @@ models:
     t_end: 40             # 1.5 x settle time (~28), Yigit Q1
     fixed_parameters: [v8_Inh, v8_Ki8]
     measurable: [x1p, x2p, x3p]
+    identifiable: all   # Q5: every parameter is learnable
   m072:   # Yi 2003, G-protein cycle (settles)
     file: models/BIOMD0000000072.xml
     t_end: 1300           # 1.5 x settle time (~860 s), Yigit Q1
     measurable: [RL, Ga]
+    identifiable: [reaction_0_k1, reaction_0_k2, reaction_1_v, reaction_4_k1, reaction_5_k1, reaction_6_k1]   # Q5: scored parameters
     no_intervention: [L]  # ligand dose is part of the setup
   m116:   # McClean 2007, crosstalk (starts at steady state)
     file: models/BIOMD0000000116.xml
     t_end: 20
     fixed_parameters: [parameter_12, parameter_7, parameter_14]
     measurable: [species_2, species_5]
+    identifiable: [parameter_0, parameter_1, parameter_2, parameter_3, parameter_4, parameter_5, parameter_9, parameter_10, parameter_11, parameter_13, parameter_17, parameter_18, parameter_19]   # Q5: scored parameters
   m043:   # Borghans 1997, calcium oscillations, model 1
     file: models/BIOMD0000000043.xml
     t_end: 5              # period ~2
     fixed_parameters: [beta, d]
     measurable: [Z, Y]
+    identifiable: [a, v2_Vm2, v2_K2, v3_Vm3, v3_Ky, v4_Kf, v5_K, v6_Kd, v7_Kr]   # Q5: scored parameters
     no_intervention: [EC, Fraction_Inactive_Channels]   # bookkeeping variables
   m039:   # Marhl 2000, calcium oscillations
     file: models/BIOMD0000000039.xml
     t_end: 30             # period ~11.5
     measurable: [Ca_cyt, CaER, CaM]
+    identifiable: all   # Q5: every parameter is learnable
   m184:   # Lavrentovich 2008, calcium oscillations
     file: models/BIOMD0000000184.xml
     t_end: 460            # period ~184 s
     fixed_parameters: [n, m]
     measurable: [X, Y]
+    identifiable: [vin, kout, kip3, vM2, k2, kf, vp, kp, kdeg]   # Q5: scored parameters
   m036:   # Tyson 1999, circadian clock
     file: models/BIOMD0000000036.xml
     t_end: 60             # period ~24 h
     fixed_parameters: [N_A]
     measurable: [M, P]
+    identifiable: [TC_Vm, TC_Pcrit, TL_V, mRNAD_D, ProteinD_D, DBT_k1, DBT_k2, DBT_J, DBT_Keq]   # Q5: scored parameters
   m159:   # Geva-Zatorsky 2006, p53 model 1 (damped)
     file: models/BIOMD0000000159.xml
     t_end: 55             # 1.5 x settle time (~35), Yigit Q1
     fixed_parameters: [alpha_x, psi]
     measurable: [x, y]
+    identifiable: all   # Q5: every parameter is learnable
   m098:   # Goldbeter 1990, calcium spiking
     file: models/BIOMD0000000098.xml
     t_end: 5              # period ~2
     fixed_parameters: [n, m, p, beta]
     measurable: [Z]
+    identifiable: [Vm2, K2, Vm3, Kr, Ka, kf, k]   # Q5: scored parameters
   m157:   # Geva-Zatorsky 2006, p53 model 4 (oscillates)
     file: models/BIOMD0000000157.xml
     t_end: 17.5           # period ~7
     fixed_parameters: [alpha_x, psi]
     measurable: [x, y]
+    identifiable: all   # Q5: every parameter is learnable
 
+# Q5 (Yigit, option C): `identifiable` = parameters an ideal experiment set
+# could pin down (scripts/identifiable_lists.py). Parameter error is scored on
+# these only, the same for every agent; each run also reports how many
+# parameters its own data made identifiable.
 # Q4-A (Yigit): split balanced by model type. The reflector writes lessons on
 # the training models; the strategy file is frozen on the test models.
 # 036 (circadian clock) is a type the agent never sees in training.

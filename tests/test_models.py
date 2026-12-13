@@ -66,3 +66,15 @@ def test_split_covers_the_ten_models_once():
     ten = sp["train"] + sp["test"]
     assert len(ten) == len(set(ten)) == 10
     assert set(ten) | set(sp["development"]) == set(CFG["models"])
+
+
+@pytest.mark.parametrize("name", list(CFG["models"]))
+def test_identifiable_lists_match_the_ideal_design_check(name):
+    """Q5: the lists in m2.yaml are exactly what scripts/identifiable_lists.py finds."""
+    from afr.identifiability import identifiable_parameters
+    mcfg = CFG["models"][name]
+    lab, _ = build_task(mcfg, CFG, run_seed=0)
+    found = identifiable_parameters(lab.model, lab.intervenable, lab.measurable,
+                                    lab.noise_sd)["identifiable"]
+    listed = mcfg["identifiable"]
+    assert found == (lab.model.param_ids if listed == "all" else listed)

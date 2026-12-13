@@ -77,9 +77,24 @@ def prediction_error(true_model: ODEModel, agent_model: ODEModel, params, true_p
     return float(np.sqrt(np.mean(np.concatenate(errs) ** 2)))
 
 
-def param_error(est, true) -> float:
-    """Mean absolute log10 error: 0 = perfect, 1 = off by 10x on average."""
-    return float(np.mean(np.abs(np.log10(np.asarray(est) / np.asarray(true)))))
+def param_error(est, true, mask=None) -> float:
+    """Mean absolute log10 error: 0 = perfect, 1 = off by 10x on average.
+
+    `mask` (bool per parameter) limits the score to identifiable parameters (Q5).
+    """
+    err = np.abs(np.log10(np.asarray(est) / np.asarray(true)))
+    return float(np.mean(err if mask is None else err[np.asarray(mask)]))
+
+
+def identifiable_mask(model_cfg: dict, param_ids: list[str]) -> np.ndarray:
+    """Q5: which parameters are scored ('all' or a list in the config)."""
+    ids = model_cfg.get("identifiable", "all")
+    if ids == "all":
+        return np.ones(len(param_ids), dtype=bool)
+    unknown = set(ids) - set(param_ids)
+    if unknown:
+        raise ValueError(f"identifiable list has unknown parameters: {sorted(unknown)}")
+    return np.array([p in ids for p in param_ids])
 
 
 def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx: int,
@@ -94,6 +109,7 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
     run_seed = int(cfg["seed"]) * 1000 + run_idx
     lab, tools = build_task(cfg["models"][model_name], cfg, run_seed)
     agent = make_agent(agent_name, run_seed)
+    mask = identifiable_mask(cfg["models"][model_name], tools.model.param_ids)
     stop_cfg = cfg["stopping"]
 
     # ---- resume: replay what was already saved -----------------------------
@@ -130,7 +146,8 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
         else:
             stable = 0
         line = {"step": step, "record": rec, "fit": fit, "estimate": tools.estimate.tolist(),
-                "param_error": param_error(tools.estimate, lab.true_params),
+                "param_error": param_error(tools.estimate, lab.true_params, mask),
+                "param_error_all": param_error(tools.estimate, lab.true_params),
                 "stable_count": stable}
         with log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(line) + "\n")
@@ -155,13 +172,21 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
         "true_params": lab.true_params.tolist(),
         "initial_guess": tools.initial_guess.tolist(),
         "estimate": tools.estimate.tolist(),
-        "param_error_initial": param_error(tools.initial_guess, lab.true_params),
-        "param_error_final": param_error(tools.estimate, lab.true_params),
+        "scored_params": [p for p, m in zip(model.param_ids, mask) if m],
+        # Q5: main score = identifiable parameters only; "_all" kept for reference.
+        "param_error_initial": param_error(tools.initial_guess, lab.true_params, mask),
+        "param_error_final": param_error(tools.estimate, lab.true_params, mask),
+        "param_error_all_initial": param_error(tools.initial_guess, lab.true_params),
+        "param_error_all_final": param_error(tools.estimate, lab.true_params),
         "heldout_error_initial": prediction_error(true_model, model, tools.initial_guess,
                                                   lab.true_params, hold),
         "heldout_error_final": prediction_error(true_model, model, tools.estimate,
                                                 lab.true_params, hold),
         "not_identifiable_fim": sens.get("not_identifiable_yet", []),
+        # Q5-C: how many parameters this run's own data made identifiable.
+        "n_identifiable_learned": (len(model.param_ids)
+                                   - len(sens.get("not_identifiable_yet", model.param_ids))),
+        "n_params": len(model.param_ids),
         "llm_cost_usd": 0.0,  # no LLM in milestone 1
     }
     if cfg["eval"].get("profile_at_end") and tools.records:
