@@ -138,7 +138,7 @@ llm:
     roles:
       planner: {model: claude-sonnet-5-5}
       executor: {model: claude-sonnet-5-5}
-    max_usd: 2.0                 # TEMPORARY (Sonnet costs ~20x Haiku)
+    max_usd: 2.0                 # Q14-B (Yigit): Sonnet costs ~20x Haiku (expected ~$0.6)
   max_lessons: 15                # Q5-B (Yigit): 5 models x 3 new = 15, so only votes remove lessons
 
 aoptimal:                        # A-optimal baseline settings
