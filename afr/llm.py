@@ -1,0 +1,206 @@
+"""Thin connection layer to the language model, with token and dollar logging.
+
+Every LLM role (planner, executor, reflector) talks to a model only through
+`LLMClient.chat(...)`, so the model can be changed per role in the config file
+(e.g. Claude Haiku 5.5 for all roles, or Sonnet 5.5 for the reflector).
+
+* `AnthropicClient` calls Claude through the official `anthropic` Python SDK.
+  Sign-in: run `ant auth login` once (browser sign-in, no API key in any file);
+  the SDK finds the stored sign-in by itself. An ANTHROPIC_API_KEY environment
+  variable also works.
+* `ScriptedClient` returns pre-written answers. It is used by the tests, so the
+  test suite never spends money and never needs a network connection.
+* `UsageMeter` adds up tokens and dollars per role and stops the run if a
+  dollar limit from the config is passed.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from typing import Any, Callable
+
+# US dollars per million tokens (input, output), Anthropic API list prices,
+# checked 2026-12-13. Cache reads cost 0.1x and cache writes 1.25x the input price.
+PRICES_PER_MTOK: dict[str, tuple[float, float]] = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+}
+CACHE_READ_FACTOR = 0.1
+CACHE_WRITE_FACTOR = 1.25
+
+
+class BudgetExceeded(RuntimeError):
+    """Raised when the dollar limit for LLM calls (config `llm.max_usd`) is passed."""
+
+
+@dataclass
+class UsageMeter:
+    """Tokens and dollars spent, per role. Saved with every run."""
+    max_usd: float | None = None
+    by_role: dict[str, dict[str, float]] = field(default_factory=dict)
+
+    @staticmethod
+    def cost(model: str, usage: dict) -> float:
+        if model not in PRICES_PER_MTOK:
+            raise KeyError(f"no price known for model '{model}': add it to PRICES_PER_MTOK")
+        p_in, p_out = PRICES_PER_MTOK[model]
+        return (usage.get("input_tokens", 0) * p_in
+                + usage.get("cache_read_input_tokens", 0) * p_in * CACHE_READ_FACTOR
+                + usage.get("cache_creation_input_tokens", 0) * p_in * CACHE_WRITE_FACTOR
+                + usage.get("output_tokens", 0) * p_out) / 1e6
+
+    def add(self, role: str, model: str, usage: dict) -> None:
+        r = self.by_role.setdefault(role, {"calls": 0, "input_tokens": 0, "output_tokens": 0,
+                                           "cache_read_input_tokens": 0,
+                                           "cache_creation_input_tokens": 0, "usd": 0.0})
+        r["calls"] += 1
+        for k in ("input_tokens", "output_tokens", "cache_read_input_tokens",
+                  "cache_creation_input_tokens"):
+            r[k] += int(usage.get(k) or 0)
+        r["usd"] += self.cost(model, usage)
+        if self.max_usd is not None and self.total_usd > self.max_usd:
+            raise BudgetExceeded(f"LLM spending ${self.total_usd:.4f} passed the limit "
+                                 f"${self.max_usd:.2f} (config llm.max_usd)")
+
+    @property
+    def total_usd(self) -> float:
+        return sum(r["usd"] for r in self.by_role.values())
+
+    def to_dict(self) -> dict:
+        return {"total_usd": round(self.total_usd, 6),
+                "by_role": {k: {**v, "usd": round(v["usd"], 6)} for k, v in self.by_role.items()}}
+
+    def restore(self, d: dict | None) -> None:
+        if d:
+            self.by_role = {k: dict(v) for k, v in d.get("by_role", {}).items()}
+
+
+@dataclass
+class Reply:
+    """One model answer in plain Python form (easy to save as JSON)."""
+    content: list[dict]          # blocks: {"type": "text"|"tool_use"|"thinking", ...}
+    stop_reason: str
+    usage: dict
+
+    @property
+    def text(self) -> str:
+        return "\n".join(b["text"] for b in self.content if b.get("type") == "text")
+
+    @property
+    def tool_calls(self) -> list[dict]:
+        return [b for b in self.content if b.get("type") == "tool_use"]
+
+
+class LLMClient:
+    model: str = "?"
+
+    def chat(self, system: str, messages: list[dict], tools: list[dict] | None = None,
+             max_tokens: int = 4000) -> Reply:
+        raise NotImplementedError
+
+
+class AnthropicClient(LLMClient):
+    """Claude through the official SDK. `effort`: low | medium | high."""
+
+    def __init__(self, model: str = "claude-haiku-5-5", effort: str | None = None,
+                 max_retries: int = 4, timeout: float = 300.0):
+        import anthropic  # imported here so tests run without the package
+        self._anthropic = anthropic
+        self.client = anthropic.Anthropic(max_retries=max_retries, timeout=timeout)
+        self.model = model
+        self.effort = effort
+
+    def chat(self, system, messages, tools=None, max_tokens=4000) -> Reply:
+        kwargs: dict[str, Any] = dict(model=self.model, max_tokens=max_tokens, system=system,
+                                      messages=messages,
+                                      # cache the long, unchanging start of the conversation
+                                      cache_control={"type": "ephemeral"})
+        if tools:
+            kwargs["tools"] = tools
+        if self.effort:
+            kwargs["output_config"] = {"effort": self.effort}
+        try:
+            resp = self.client.messages.create(**kwargs)
+        except self._anthropic.AuthenticationError as e:
+            raise RuntimeError(
+                "Claude sign-in not found or expired. In PowerShell run:  ant auth login"
+            ) from e
+        content = [b.model_dump(exclude_none=True) for b in resp.content]
+        usage = resp.usage.model_dump(exclude_none=True) if resp.usage else {}
+        if resp.stop_reason == "refusal":
+            raise RuntimeError(f"model refused the request: {getattr(resp, 'stop_details', None)}")
+        return Reply(content, resp.stop_reason, usage)
+
+
+class ScriptedClient(LLMClient):
+    """Test double: returns the given replies in order (each a list of blocks)."""
+
+    def __init__(self, replies: list[list[dict]], model: str = "claude-haiku-5-5"):
+        self.replies = list(replies)
+        self.model = model
+        self.calls: list[dict] = []
+
+    def chat(self, system, messages, tools=None, max_tokens=4000) -> Reply:
+        self.calls.append({"system": system, "messages": json.loads(json.dumps(messages)),
+                           "tools": tools})
+        if not self.replies:
+            raise RuntimeError("ScriptedClient ran out of replies")
+        blocks = self.replies.pop(0)
+        stop = "tool_use" if any(b["type"] == "tool_use" for b in blocks) else "end_turn"
+        return Reply(blocks, stop, {"input_tokens": 1000, "output_tokens": 100})
+
+
+def make_client(role_cfg: dict) -> LLMClient:
+    """Build the client for one role from the config, e.g. {model: claude-haiku-5-5}."""
+    provider = role_cfg.get("provider", "anthropic")
+    if provider == "anthropic":
+        return AnthropicClient(role_cfg.get("model", "claude-haiku-5-5"), role_cfg.get("effort"))
+    raise ValueError(f"unknown LLM provider '{provider}'")
+
+
+def tool_loop(client: LLMClient, meter: UsageMeter, role: str, system: str,
+              messages: list[dict], tools: list[dict],
+              execute: Callable[[str, dict], dict], max_calls: int,
+              on_reply: Callable[[Reply], None] | None = None,
+              max_tokens: int = 4000,
+              final_tools: list[dict] | None = None) -> tuple[Reply, list[dict]]:
+    """Let the model call tools until it answers without a tool call.
+
+    `execute(name, input)` runs one tool and returns a JSON-able dict; an
+    `{"done": True}` key in a result ends the loop right after that tool.
+    After `max_calls` tool calls only `final_tools` stay available (default: none),
+    and the model is told to give its final answer; one more round is allowed.
+    Returns the last reply and the full message list.
+    """
+    n_calls = 0
+    while True:
+        over = n_calls >= max_calls
+        reply = client.chat(system, messages, (final_tools or None) if over else (tools or None),
+                            max_tokens)
+        meter.add(role, client.model, reply.usage)
+        if on_reply:
+            on_reply(reply)
+        messages.append({"role": "assistant", "content": reply.content})
+        calls = reply.tool_calls
+        if not calls or n_calls > max_calls:
+            return reply, messages
+        results, done = [], False
+        for c in calls:
+            n_calls += 1
+            try:
+                out = execute(c["name"], c.get("input") or {})
+            except Exception as e:  # a tool must never crash the run
+                out = {"error": f"{type(e).__name__}: {e}"}
+            done = done or bool(out.get("done"))
+            results.append({"type": "tool_result", "tool_use_id": c["id"],
+                            "content": json.dumps(out), **({"is_error": True} if "error" in out else {})})
+        messages.append({"role": "user", "content": results})
+        if done:
+            return reply, messages
+        if n_calls >= max_calls:
+            names = ", ".join(t["name"] for t in final_tools or []) or "no tools"
+            messages.append({"role": "user", "content":
+                             f"You have used the maximum of {max_calls} tool calls for this step. "
+                             f"Give your final answer now (allowed: {names})."})

@@ -1,0 +1,210 @@
+"""The LLM agent: planner, executor and reflector.
+
+* Planner   - reads the task and strategy.md once at the start of a model and
+              writes a short plan.                               (Q2: timing open)
+* Executor  - before every experiment it may call `sensitivity` and `simulate`
+              (free) as often as it likes, then calls `choose_experiment` or
+              `finish`. ReAct style: think, use a tool, look at the result, repeat.
+* Reflector - after each training model, reads what happened and rewrites
+              strategy.md (lessons for the next model). Frozen on test models.
+
+Decision Q1-B (Yigit): the executor only chooses experiments. Buying, fitting
+and the stopping rule are done by the runner, the same as for every baseline,
+so the comparison is fair. The executor may still stop early with `finish`.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+
+from . import llm_tools as T
+from .llm import LLMClient, UsageMeter, make_client, tool_loop
+from .tools import AgentTools
+
+
+def _short(x, nd=3):
+    """Round numbers inside nested lists/dicts to keep prompts small."""
+    if isinstance(x, float):
+        return float(f"{x:.{nd}g}")
+    if isinstance(x, list):
+        return [_short(v, nd) for v in x]
+    if isinstance(x, dict):
+        return {k: _short(v, nd) for k, v in x.items()}
+    return x
+
+
+# --------------------------------------------------------------------- prompts
+SYSTEM_COMMON = """You are a scientist calibrating a biological ODE model.
+A hidden "true" system follows the same equations as your model, but your
+parameter values start wrong (each up to 10x too high or too low). You can buy
+noisy experiments (about 10% measurement noise) with a limited budget. After
+every experiment, a program fits all parameters to all data bought so far.
+Goal: end with parameter values as close as possible to the true ones, using
+the budget wisely. Experiments that change the system (raise a starting amount,
+knock a species down) often reveal parameters that a plain run cannot.
+Only some species can be measured; interventions may still target hidden ones.
+"""
+
+PLANNER_SYSTEM = SYSTEM_COMMON + """
+Your role: PLANNER. Write a short experiment plan (at most 12 lines) for this
+model: which experiments to buy first and why, which species and time spacing
+to use, and how to split the budget. Use the lessons in the strategy notes if
+they apply. Do not call tools; answer with the plan only.
+"""
+
+EXECUTOR_SYSTEM = SYSTEM_COMMON + """
+Your role: EXECUTOR. At each step choose the next experiment. You may first
+call `sensitivity` (which parameters are still uncertain; give a `candidate`
+to see how much a planned experiment would help) and `simulate` (predict a
+planned experiment with the current estimate). Both are free. Then call
+`choose_experiment` with one experiment, or `finish` if no affordable
+experiment would still help. Keep your thinking short.
+"""
+
+
+def _task_text(tools: AgentTools) -> str:
+    return json.dumps(_short(tools.task_description()), indent=1)
+
+
+class LLMAgent:
+    """Implements the runner's agent interface: next_experiment(tools, step)."""
+
+    name = "llm"
+
+    def __init__(self, llm_cfg: dict, strategy: str = "", clients: dict | None = None,
+                 meter: UsageMeter | None = None):
+        self.cfg = llm_cfg
+        self.strategy = strategy.strip()
+        roles = llm_cfg.get("roles", {})
+        self.clients: dict[str, LLMClient] = clients or {
+            r: make_client(roles.get(r, llm_cfg.get("default", {})))
+            for r in ("planner", "executor")}
+        self.meter = meter or UsageMeter(llm_cfg.get("max_usd"))
+        self.max_tool_calls = int(llm_cfg.get("max_tool_calls_per_step", 6))
+        self.plan: str | None = None
+        self.history: list[dict] = []      # one entry per bought experiment
+        self.finished: str | None = None
+        self.last_step_log: dict = {}
+
+    # ---------------------------------------------------------------- state
+    def state(self) -> dict:
+        """Everything needed to resume (saved next to the run's log)."""
+        return {"plan": self.plan, "history": self.history, "finished": self.finished,
+                "usage": self.meter.to_dict()}
+
+    def restore(self, st: dict) -> None:
+        self.plan = st.get("plan")
+        self.history = st.get("history", [])
+        self.finished = st.get("finished")
+        self.meter.restore(st.get("usage"))
+
+    # -------------------------------------------------------------- planner
+    def _strategy_block(self) -> str:
+        return ("Strategy notes from earlier models:\n" + self.strategy) if self.strategy \
+            else "Strategy notes from earlier models: (none yet)"
+
+    def make_plan(self, tools: AgentTools) -> str:
+        client = self.clients["planner"]
+        msg = (f"{self._strategy_block()}\n\nTask:\n{_task_text(tools)}\n\n"
+               "Write the plan.")
+        reply, _ = tool_loop(client, self.meter, "planner", PLANNER_SYSTEM,
+                             [{"role": "user", "content": msg}], [], lambda n, i: {}, 0,
+                             max_tokens=2000)
+        self.plan = reply.text.strip()
+        return self.plan
+
+    # ------------------------------------------------------------- executor
+    def observe(self, rec: dict, fit: dict) -> None:
+        """Called by the runner after it bought the experiment and refitted."""
+        self.history[-1].update({
+            "cost": rec["cost"], "remaining_budget": rec["remaining_budget"],
+            "fit": {k: fit[k] for k in ("max_relative_change", "chi2_per_point",
+                                         "starts_agreeing") if k in fit},
+            "data": {"times": _short(rec["times"]), "values": _short(rec["values"])},
+        })
+
+    def _step_prompt(self, tools: AgentTools, step: int) -> str:
+        past = []
+        for i, h in enumerate(self.history):
+            entry = {"step": i, "experiment": h["experiment"], "reason": h.get("reason"),
+                     "cost": h.get("cost"), "fit_after": h.get("fit")}
+            if i == len(self.history) - 1:     # full data only for the latest one
+                entry["data"] = h.get("data")
+            past.append(entry)
+        return (f"{self._strategy_block()}\n\nTask:\n{_task_text(tools)}\n\n"
+                f"Plan:\n{self.plan}\n\n"
+                f"Experiments so far:\n{json.dumps(past, indent=1) if past else '(none)'}\n\n"
+                f"Current parameter estimate:\n{json.dumps(tools.params_dict())}\n\n"
+                f"Step {step}. Budget left: {tools.lab.remaining:g} of {tools.lab.budget:g}. "
+                "Choose the next experiment.")
+
+    def next_experiment(self, tools: AgentTools, step: int) -> dict | None:
+        if self.finished:
+            return None
+        if self.plan is None:
+            self.make_plan(tools)
+        lab = tools.lab
+        if lab.remaining < lab.cost_per_experiment + lab.cost_per_point:
+            self.finished = "budget"
+            return None
+        chosen: dict = {}
+
+        def execute(name: str, inp: dict) -> dict:
+            if name == "sensitivity":
+                return _short(tools.sensitivity(inp.get("candidate")))
+            if name == "simulate":
+                exp = {k: v for k, v in inp.items() if k != "reason"}
+                return _short(tools.simulate(exp))
+            if name == "choose_experiment":
+                exp = {k: v for k, v in inp.items() if k != "reason"}
+                try:
+                    lab.check(exp)
+                except (ValueError, KeyError, TypeError) as e:
+                    return {"error": str(e)}
+                chosen["exp"], chosen["reason"] = exp, inp.get("reason", "")
+                return {"done": True, "cost": lab.cost(exp)}
+            if name == "finish":
+                chosen["finish"] = inp.get("reason", "")
+                return {"done": True}
+            return {"error": f"unknown tool '{name}'"}
+
+        n_calls = []
+        before = self.meter.total_usd
+        reply, msgs = tool_loop(
+            self.clients["executor"], self.meter, "executor", EXECUTOR_SYSTEM,
+            [{"role": "user", "content": self._step_prompt(tools, step)}],
+            [T.SENSITIVITY, T.SIMULATE, T.CHOOSE_EXPERIMENT, T.FINISH], execute,
+            self.max_tool_calls, on_reply=lambda r: n_calls.append(len(r.tool_calls)),
+            final_tools=[T.CHOOSE_EXPERIMENT, T.FINISH])
+        self.last_step_log = {"tool_calls": [c["name"] for m in msgs if m["role"] == "assistant"
+                                             for c in m["content"] if c.get("type") == "tool_use"],
+                              "usd": self.meter.total_usd - before}
+        if "finish" in chosen:
+            self.finished = chosen["finish"] or "agent finished"
+            self.last_step_log["finish_reason"] = self.finished
+            return None
+        if "exp" not in chosen:
+            # The model ran out of tool calls without choosing: stop rather than guess.
+            self.finished = "no experiment chosen"
+            self.last_step_log["finish_reason"] = self.finished
+            return None
+        self.history.append({"experiment": chosen["exp"], "reason": chosen["reason"]})
+        self.last_step_log["reason"] = chosen["reason"]
+        return chosen["exp"]
+
+
+def load_strategy(path: str | Path) -> str:
+    if not path:
+        return ""
+    p = Path(path)
+    return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
+def numpy_free(x):
+    """json.dumps helper for numpy values."""
+    if isinstance(x, np.generic):
+        return x.item()
+    raise TypeError(type(x))
