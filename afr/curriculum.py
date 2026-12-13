@@ -7,8 +7,9 @@ For each run k (each run learns on its own, from empty notes):
      strategy.md, which is frozen (no more reflection).
 
 Files: results/<config>/strategy/<stopping>/run<k>/
-    after_<model>.md     strategy notes written after each training model
-    after_<model>.json   the reflector's token use and cost
+    after_<model>.json   lessons (with scores, votes, removed ones), the
+                         reflector's raw answer, its token use and cost
+    after_<model>.md     the same lessons, readable (strategy.md)
 Every step is saved, so the same command resumes where it stopped.
 """
 
@@ -18,7 +19,7 @@ import json
 from pathlib import Path
 
 from .llm import UsageMeter, make_client
-from .llm_agent import reflect
+from .llm_agent import reflect, render_strategy, render_strategy_file
 from .runner import run_one
 
 
@@ -34,7 +35,7 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
     learn = agent_name == "llm"            # ablation 'llm_nostrategy': never reflects
     strat_dir = out_root / "strategy" / stopping / f"run{run_idx}"
     strat_dir.mkdir(parents=True, exist_ok=True)
-    strategy = ""
+    lessons: list[dict] = []
     rows = []
 
     def wanted(m):
@@ -43,14 +44,14 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
     for m in split["train"]:
         if wanted(m):
             print(f"[{m} | {agent_name} | {stopping} | run {run_idx} | training]")
-            s = run_one(_with_strategy(cfg, strategy), m, agent_name, stopping, run_idx,
+            s = run_one(_with_strategy(cfg, render_strategy(lessons)), m, agent_name, stopping, run_idx,
                         out_root, verbose)
             rows.append(s)
         if not learn:
             continue
-        note = strat_dir / f"after_{m}.md"
+        note = strat_dir / f"after_{m}.json"
         if note.exists():
-            strategy = note.read_text(encoding="utf-8")
+            lessons = json.loads(note.read_text(encoding="utf-8"))["lessons"]
             continue
         if not wanted(m):
             raise RuntimeError(f"training model {m} has no strategy notes yet; "
@@ -60,12 +61,13 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
                  .splitlines() if x.strip()]
         meter = UsageMeter(llm.get("max_usd"))
         client = make_client(llm.get("roles", {}).get("reflector", llm.get("default", {})))
-        strategy = reflect(client, meter, strategy, s, steps,
-                           sees_truth=bool(llm.get("reflector_sees_truth", True)),
-                           max_lines=int(llm.get("strategy_max_lines", 25)))
-        note.write_text(strategy, encoding="utf-8")
-        note.with_suffix(".json").write_text(json.dumps(meter.to_dict(), indent=1),
-                                             encoding="utf-8")
+        lessons, raw = reflect(client, meter, lessons, s, steps,
+                               sees_truth=bool(llm.get("reflector_sees_truth", True)),
+                               model_name=m,
+                               max_active=int(llm.get("max_lessons", 25)))
+        note.with_suffix(".md").write_text(render_strategy_file(lessons), encoding="utf-8")
+        note.write_text(json.dumps({"lessons": lessons, "reflector_answer": raw,
+                                    "usage": meter.to_dict()}, indent=1), encoding="utf-8")
         if verbose:
             print(f"  reflector wrote {note} (${meter.total_usd:.4f})")
 
@@ -73,6 +75,6 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
     for m in split["test"] + split.get("development", []):
         if wanted(m):
             print(f"[{m} | {agent_name} | {stopping} | run {run_idx} | test, notes frozen]")
-            rows.append(run_one(_with_strategy(cfg, strategy), m, agent_name, stopping,
+            rows.append(run_one(_with_strategy(cfg, render_strategy(lessons)), m, agent_name, stopping,
                                 run_idx, out_root, verbose))
     return rows

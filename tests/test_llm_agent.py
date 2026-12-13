@@ -93,20 +93,20 @@ def test_curriculum_reflects_then_freezes(llm_cfg, tmp_path, monkeypatch):
         [_call(1, "choose_experiment", **EXP_NONE)],
         [_call(2, "finish", reason="enough")],
     ]
-    client = ScriptedClient(one_model + [[{"type": "text", "text": "- LESSON: perturb M"}]]
-                            + one_model)
+    update = {"votes": [], "new_lessons": ["LESSON: perturb M"]}
+    client = ScriptedClient(one_model + [[_call(9, "update_lessons", **update)]] + one_model)
     monkeypatch.setattr(la, "make_client", lambda role_cfg: client)
     import afr.curriculum as cur
     monkeypatch.setattr(cur, "make_client", lambda role_cfg: client)
     rows = run_curriculum(llm_cfg, "llm", "full_budget", 0, tmp_path, verbose=False)
     assert [r["model"] for r in rows] == ["toy", "toy_b"]
     note = tmp_path / "strategy" / "full_budget" / "run0" / "after_toy.md"
-    assert note.read_text().strip() == "- LESSON: perturb M"
+    assert "[id 1, score 1] LESSON: perturb M" in note.read_text()
     # reflector saw the true score (Q3 default) ...
     assert "parameter_error_end" in client.calls[3]["messages"][0]["content"]
     # ... and the test model's planner read the lesson
     assert "LESSON" in client.calls[4]["messages"][0]["content"]
-    assert rows[1]["strategy_used"].strip() == "- LESSON: perturb M"
+    assert rows[1]["strategy_used"].strip() == "- (score 1) LESSON: perturb M"
     # running again does nothing new (everything saved)
     assert len(run_curriculum(llm_cfg, "llm", "full_budget", 0, tmp_path, verbose=False)) == 2
 
@@ -119,3 +119,32 @@ def test_a_optimal_runs(cfg, tmp_path):
     lines = [json.loads(x) for x in
              (tmp_path / "toy" / "a_optimal" / "stable" / "run0" / "log.jsonl").read_text().splitlines()]
     assert lines[0]["agent_log"]["a_score_after"] < lines[0]["agent_log"]["a_score_now"]
+
+
+def test_scored_lessons_update():
+    from afr.llm_agent import apply_update, render_strategy, render_strategy_file
+    L = apply_update([], {"votes": [], "new_lessons": ["a", "b"]}, "m1", 25)
+    L = apply_update(L, {"votes": [{"id": 1, "vote": 1, "why": "ok"},
+                                   {"id": 2, "vote": -1, "why": "misled"}],
+                         "new_lessons": ["c"]}, "m2", 25)
+    assert render_strategy(L).splitlines() == ["- (score 2) a", "- (score 1) c"]
+    assert "removed after m2] b (why: misled)" in render_strategy_file(L)
+    # cap: only the best lesson stays active
+    L = apply_update(L, {"votes": [{"id": 1, "vote": 0, "why": ""},
+                                   {"id": 3, "vote": 0, "why": ""}], "new_lessons": []}, "m3", 1)
+    assert render_strategy(L) == "- (score 2) a"
+
+
+def test_reflector_must_vote_on_every_lesson():
+    from afr.llm import UsageMeter
+    from afr.llm_agent import reflect
+    lessons = [{"id": 1, "text": "x", "score": 1}]
+    client = ScriptedClient([
+        [_call(1, "update_lessons", votes=[], new_lessons=["y"])],               # rejected
+        [_call(2, "update_lessons", votes=[{"id": 1, "vote": 1, "why": "w"}], new_lessons=[])],
+    ])
+    summary = {"n_params": 4, "stop_reason": "stable", "budget_used": 50, "budget": 90,
+               "param_error_initial": .5, "param_error_final": .1,
+               "heldout_error_initial": .5, "heldout_error_final": .1}
+    new, raw = reflect(client, UsageMeter(), lessons, summary, [], True, "toy")
+    assert new[0]["score"] == 2 and raw["votes"][0]["id"] == 1

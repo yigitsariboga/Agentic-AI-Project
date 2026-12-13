@@ -126,7 +126,8 @@ llm:
   max_usd: 2.0                   # TEMPORARY: stop a single run if it costs more
   max_tool_calls_per_step: 6     # TEMPORARY
   reflector_sees_truth: true     # Q3-A (Yigit): true score on training models only
-  strategy_max_lines: 25         # TEMPORARY
+  # Q4-D (Yigit): scored lessons; score 0 -> removed (kept in the file, not shown)
+  max_lessons: 25                # TEMPORARY: most active lessons at a time
 
 aoptimal:                        # TEMPORARY: all A-optimal settings
   factors: [0.2, 5.0]

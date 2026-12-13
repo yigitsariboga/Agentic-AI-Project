@@ -211,17 +211,97 @@ def numpy_free(x):
 
 
 # ------------------------------------------------------------------ reflector
+# Q4-D (Yigit): scored lessons (in the style of ExpeL). Every lesson has a score
+# that starts at 1. After each training model the reflector, who sees the true
+# result, votes on every lesson: +1 helped, -1 misled, 0 did not apply. It may
+# reword or merge lessons and add new ones. A lesson whose score falls to 0 is
+# moved to "removed lessons" (kept for the paper, never shown to the agent).
+# The planner and executor read the active lessons, highest score first.
+
 REFLECTOR_SYSTEM = SYSTEM_COMMON + """
 Your role: REFLECTOR. A calibration task on one training model has just ended.
-Read what the agent did and how well it went, then rewrite the strategy notes
-that the planner and executor will read on the NEXT, different model.
-Write general lessons about experiment design (which kinds of experiments,
-species, time spacing and budget splits helped or did not), not facts about
-this particular model's parameter names or values, because the next model is
-different. Keep lessons that still look right, change or drop the ones this
-run contradicted, and add new ones. Answer with the complete new notes only,
-as a markdown bullet list of at most {max_lines} lines.
+You see what the agent did and how well it went (including the true score).
+Update the lesson list that the planner and executor will read on the NEXT,
+different model, by calling `update_lessons` once:
+- vote on EVERY current lesson: +1 if following it helped in this run, -1 if
+  it misled the agent or this run contradicts it, 0 if it did not apply;
+- optionally reword a lesson (keep its id) or merge two (vote -1 on the one
+  you fold into the other and reword the other);
+- add new lessons (at most 3) learned from this run.
+Lessons must be general advice on experiment design (which kinds of
+experiments, species, time spacing, budget splits), not facts about this
+model's parameter names or values: the next model is different.
 """
+
+UPDATE_LESSONS = {
+    "name": "update_lessons",
+    "description": "Vote on every current lesson, optionally reword some, add new ones.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "votes": {"type": "array", "items": {
+                "type": "object",
+                "properties": {"id": {"type": "integer"},
+                               "vote": {"type": "integer", "enum": [-1, 0, 1]},
+                               "why": {"type": "string"},
+                               "new_text": {"type": "string",
+                                            "description": "Optional rewording."}},
+                "required": ["id", "vote", "why"], "additionalProperties": False}},
+            "new_lessons": {"type": "array", "items": {"type": "string"}},
+        },
+        "required": ["votes", "new_lessons"], "additionalProperties": False},
+}
+
+
+def active_lessons(lessons: list[dict]) -> list[dict]:
+    act = [l for l in lessons if not l.get("removed")]
+    return sorted(act, key=lambda l: (-l["score"], l["id"]))
+
+
+def render_strategy(lessons: list[dict]) -> str:
+    """What the planner and executor read (removed lessons are left out)."""
+    return "\n".join(f"- (score {l['score']}) {l['text']}" for l in active_lessons(lessons))
+
+
+def render_strategy_file(lessons: list[dict]) -> str:
+    """strategy.md for people: active lessons, then the removed ones with reasons."""
+    out = ["# Lessons (read by the planner and executor, best first)", ""]
+    out += [f"- [id {l['id']}, score {l['score']}] {l['text']}" for l in active_lessons(lessons)]
+    gone = [l for l in lessons if l.get("removed")]
+    if gone:
+        out += ["", "# Removed lessons (not shown to the agent)", ""]
+        out += [f"- [id {l['id']}, removed after {l['removed']}] {l['text']} "
+                f"(why: {l.get('why', '')})" for l in gone]
+    return "\n".join(out) + "\n"
+
+
+def apply_update(lessons: list[dict], update: dict, model_name: str,
+                 max_active: int) -> list[dict]:
+    """Apply the reflector's votes; pure function, easy to test."""
+    lessons = [dict(l) for l in lessons]
+    by_id = {l["id"]: l for l in lessons if not l.get("removed")}
+    for v in update.get("votes", []):
+        l = by_id.get(v.get("id"))
+        if l is None:
+            continue
+        l["score"] += int(v.get("vote", 0))
+        if v.get("new_text"):
+            l["text"] = v["new_text"].strip()
+        l.setdefault("history", []).append({"after": model_name, "vote": v.get("vote"),
+                                            "why": v.get("why", "")})
+        if l["score"] <= 0:
+            l["removed"], l["why"] = model_name, v.get("why", "")
+    next_id = max([l["id"] for l in lessons], default=0) + 1
+    for text in update.get("new_lessons", [])[:3]:
+        if text.strip():
+            lessons.append({"id": next_id, "text": text.strip(), "score": 1,
+                            "added": model_name})
+            next_id += 1
+    # Line cap: drop the lowest-scored active lessons (oldest first on ties).
+    act = active_lessons(lessons)
+    for l in act[max_active:]:
+        l["removed"], l["why"] = model_name, "over the lesson limit (lowest score)"
+    return lessons
 
 
 def reflection_input(summary: dict, steps: list[dict], sees_truth: bool) -> dict:
@@ -253,16 +333,30 @@ def reflection_input(summary: dict, steps: list[dict], sees_truth: bool) -> dict
     return _short(out)
 
 
-def reflect(client: LLMClient, meter: UsageMeter, strategy: str, summary: dict,
-            steps: list[dict], sees_truth: bool, max_lines: int = 25) -> str:
-    """Return the new strategy.md text."""
-    msg = (f"Current strategy notes:\n{strategy.strip() or '(none yet)'}\n\n"
+def reflect(client: LLMClient, meter: UsageMeter, lessons: list[dict], summary: dict,
+            steps: list[dict], sees_truth: bool, model_name: str,
+            max_active: int = 25) -> tuple[list[dict], dict]:
+    """Return the updated lesson list and the reflector's raw update."""
+    current = [{"id": l["id"], "score": l["score"], "text": l["text"]}
+               for l in active_lessons(lessons)]
+    msg = (f"Current lessons:\n{json.dumps(current, indent=1) if current else '(none yet)'}\n\n"
            f"What happened on this training model:\n"
            f"{json.dumps(reflection_input(summary, steps, sees_truth), indent=1)}\n\n"
-           "Write the new strategy notes.")
-    reply, _ = tool_loop(client, meter, "reflector",
-                         REFLECTOR_SYSTEM.format(max_lines=max_lines),
-                         [{"role": "user", "content": msg}], [], lambda n, i: {}, 0,
-                         max_tokens=3000)
-    lines = [ln for ln in reply.text.strip().splitlines() if ln.strip()]
-    return "\n".join(lines[:max_lines]) + "\n"
+           "Call update_lessons.")
+    got: dict = {}
+
+    def execute(name, inp):
+        if name != "update_lessons":
+            return {"error": f"unknown tool '{name}'"}
+        missing = {l["id"] for l in current} - {v.get("id") for v in inp.get("votes", [])}
+        if missing:
+            return {"error": f"vote on every lesson; missing ids: {sorted(missing)}"}
+        got.update(inp)
+        return {"done": True}
+
+    tool_loop(client, meter, "reflector", REFLECTOR_SYSTEM,
+              [{"role": "user", "content": msg}], [UPDATE_LESSONS], execute, 3,
+              max_tokens=3000, final_tools=[UPDATE_LESSONS])
+    if not got:   # the model never gave a valid update: keep the lessons unchanged
+        return lessons, {"error": "no valid update"}
+    return apply_update(lessons, got, model_name, max_active), got
