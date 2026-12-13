@@ -207,3 +207,24 @@ def test_model_comparison_uses_learned_lessons(llm_cfg, tmp_path, monkeypatch):
     assert "HAIKU LESSON" in rows[0]["strategy_used"]
     assert "claude-sonnet-5-5" in seen_roles
     assert run_model_comparison(llm_cfg, 1, tmp_path, verbose=False) == []  # not trained yet
+
+
+def test_llm_agent_logs_conversation_and_calls(llm_cfg, tmp_path, monkeypatch):
+    """The viewer reads every tool call, tool answer and per-call token count."""
+    client = _script()
+    monkeypatch.setattr(la, "make_client", lambda role_cfg: client)
+    run_one(llm_cfg, "toy", "llm", "full_budget", 0, tmp_path, verbose=False)
+    d = tmp_path / "toy" / "llm" / "full_budget" / "run0"
+    lines = [json.loads(x) for x in (d / "log.jsonl").read_text().splitlines()]
+    log0 = lines[0]["agent_log"]
+    assert len(log0["calls"]) == 2 and log0["calls"][0]["input_tokens"] == 1000
+    assert abs(sum(c["usd"] for c in log0["calls"]) - log0["usd"]) < 1e-6
+    conv = log0["conversation"]
+    assert [m["role"] for m in conv] == ["assistant", "user", "assistant", "user"]
+    assert conv[0]["content"][0] == {"type": "tool_use", "name": "sensitivity", "id": "t1",
+                                     "input": {}}
+    assert conv[1]["content"][0]["type"] == "tool_result"
+    # the step that ended with `finish` and the planner call are kept in the state
+    st = json.loads((d / "agent_state.json").read_text())
+    assert st["finish_step_log"]["finish_reason"] == "enough"
+    assert len(st["plan_log"]["calls"]) == 1

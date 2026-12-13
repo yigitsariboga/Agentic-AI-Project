@@ -96,17 +96,25 @@ class LLMAgent:
         self.history: list[dict] = []      # one entry per bought experiment
         self.finished: str | None = None
         self.last_step_log: dict = {}
+        self.plan_log: dict | None = None
 
     # ---------------------------------------------------------------- state
     def state(self) -> dict:
         """Everything needed to resume (saved next to the run's log)."""
-        return {"plan": self.plan, "history": self.history, "finished": self.finished,
-                "usage": self.meter.to_dict()}
+        st = {"plan": self.plan, "history": self.history, "finished": self.finished,
+              "usage": self.meter.to_dict()}
+        if self.plan_log:
+            st["plan_log"] = self.plan_log
+        if self.finished and self.last_step_log.get("finish_reason"):
+            # the step that ended with `finish` buys nothing, so it has no log.jsonl line
+            st["finish_step_log"] = self.last_step_log
+        return st
 
     def restore(self, st: dict) -> None:
         self.plan = st.get("plan")
         self.history = st.get("history", [])
         self.finished = st.get("finished")
+        self.plan_log = st.get("plan_log")
         self.meter.restore(st.get("usage"))
 
     # -------------------------------------------------------------- planner
@@ -118,10 +126,13 @@ class LLMAgent:
         client = self.clients["planner"]
         msg = (f"{self._strategy_block()}\n\nTask:\n{_task_text(tools)}\n\n"
                "Write the plan.")
+        calls: list[dict] = []
         reply, _ = tool_loop(client, self.meter, "planner", PLANNER_SYSTEM,
                              [{"role": "user", "content": msg}], [], lambda n, i: {}, 0,
+                             on_reply=lambda r: calls.append(call_record(client.model, r)),
                              max_tokens=2000)
         self.plan = reply.text.strip()
+        self.plan_log = {"calls": calls}
         return self.plan
 
     # ------------------------------------------------------------- executor
@@ -179,19 +190,24 @@ class LLMAgent:
                 return {"done": True}
             return {"error": f"unknown tool '{name}'"}
 
-        n_calls = []
+        calls: list[dict] = []
+        client = self.clients["executor"]
         before = self.meter.total_usd
         reply, msgs = tool_loop(
-            self.clients["executor"], self.meter, "executor",
+            client, self.meter, "executor",
             EXECUTOR_SYSTEM if self.use_sensitivity else EXECUTOR_SYSTEM_NOSENS,
             [{"role": "user", "content": self._step_prompt(tools, step)}],
             ([T.SENSITIVITY] if self.use_sensitivity else [])
             + [T.SIMULATE, T.CHOOSE_EXPERIMENT, T.FINISH], execute,
-            self.max_tool_calls, on_reply=lambda r: n_calls.append(len(r.tool_calls)),
+            self.max_tool_calls, on_reply=lambda r: calls.append(call_record(client.model, r)),
             final_tools=[T.CHOOSE_EXPERIMENT, T.FINISH])
         self.last_step_log = {"tool_calls": [c["name"] for m in msgs if m["role"] == "assistant"
                                              for c in m["content"] if c.get("type") == "tool_use"],
-                              "usd": self.meter.total_usd - before}
+                              "usd": self.meter.total_usd - before,
+                              # everything after the step prompt: the model's text and
+                              # tool calls, and what each tool answered (for the viewer)
+                              "conversation": conversation_log(msgs[1:]),
+                              "calls": calls}
         if "finish" in chosen:
             self.finished = chosen["finish"] or "agent finished"
             self.last_step_log["finish_reason"] = self.finished
@@ -204,6 +220,42 @@ class LLMAgent:
         self.history.append({"experiment": chosen["exp"], "reason": chosen["reason"]})
         self.last_step_log["reason"] = chosen["reason"]
         return chosen["exp"]
+
+
+def call_record(model: str, reply) -> dict:
+    """Tokens and dollars of one LLM call."""
+    u = {k: int(reply.usage.get(k) or 0) for k in
+         ("input_tokens", "output_tokens", "cache_read_input_tokens",
+          "cache_creation_input_tokens")}
+    return {"model": model, **u, "usd": round(UsageMeter.cost(model, reply.usage), 7),
+            "stop_reason": reply.stop_reason}
+
+
+def conversation_log(msgs: list[dict]) -> list[dict]:
+    """Plain copy of the executor's messages: text, thinking, tool calls, tool results.
+    Encrypted thinking signatures are dropped (useless to read, large)."""
+    out = []
+    for m in msgs:
+        content = m["content"]
+        if isinstance(content, str):
+            out.append({"role": m["role"], "content": [{"type": "text", "text": content}]})
+            continue
+        blocks = []
+        for b in content:
+            t = b.get("type")
+            if t == "text":
+                blocks.append({"type": "text", "text": b.get("text", "")})
+            elif t == "thinking":
+                blocks.append({"type": "thinking", "text": b.get("thinking", "")})
+            elif t == "tool_use":
+                blocks.append({"type": "tool_use", "name": b.get("name"), "id": b.get("id"),
+                               "input": b.get("input")})
+            elif t == "tool_result":
+                blocks.append({"type": "tool_result", "id": b.get("tool_use_id"),
+                               "content": b.get("content"),
+                               **({"is_error": True} if b.get("is_error") else {})})
+        out.append({"role": m["role"], "content": blocks})
+    return out
 
 
 def load_strategy(path: str | Path) -> str:
