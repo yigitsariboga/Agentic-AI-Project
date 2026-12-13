@@ -1,0 +1,15 @@
+// Toy model: one gene -> mRNA (M) -> protein (P).
+// Used to test the virtual lab because the right answer is easy to reason about.
+//   k_tx : how fast the gene is read into mRNA (transcription)
+//   d_m  : how fast mRNA is broken down
+//   k_tl : how fast each mRNA makes protein (translation)
+//   d_p  : how fast protein is broken down
+model toy_gene_expression
+  J1: -> M; k_tx
+  J2: M -> ; d_m*M
+  J3: -> P; k_tl*M
+  J4: P -> ; d_p*P
+
+  M = 1; P = 5
+  k_tx = 1; d_m = 0.2; k_tl = 1; d_p = 0.05
+end

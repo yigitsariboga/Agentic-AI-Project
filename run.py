@@ -1,0 +1,53 @@
+"""One command to run (or resume) every experiment in a config file.
+
+    python run.py --config configs/m1.yaml
+
+Interrupted? Run the same command again: finished runs are skipped and an
+unfinished run continues from its last saved step.
+"""
+
+import argparse
+import json
+from pathlib import Path
+
+import yaml
+
+from afr.runner import run_one
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--models", nargs="*", help="only these models (default: all)")
+    ap.add_argument("--agents", nargs="*", help="only these agents (default: all)")
+    ap.add_argument("--runs", type=int, help="override number of runs")
+    ap.add_argument("--quiet", action="store_true")
+    args = ap.parse_args()
+
+    cfg_path = Path(args.config)
+    cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+    out_root = Path("results") / cfg_path.stem
+    models = args.models or list(cfg["models"])
+    agents = args.agents or cfg["agents"]
+    runs = args.runs or cfg["runs"]
+
+    rows = []
+    for m in models:
+        for a in agents:
+            for mode in cfg["stopping"]["modes"]:
+                for k in range(runs):
+                    print(f"[{m} | {a} | {mode} | run {k}]")
+                    s = run_one(cfg, m, a, mode, k, out_root, verbose=not args.quiet)
+                    rows.append(s)
+                    print(f"  -> {s['n_experiments']} experiments, budget {s['budget_used']:g}/{s['budget']:g}, "
+                          f"param error {s['param_error_initial']:.2f} -> {s['param_error_final']:.3f}, "
+                          f"held-out error {s['heldout_error_initial']:.2f} -> {s['heldout_error_final']:.3f}")
+
+    # Small summary table for all runs.
+    table = out_root / "summary.json"
+    table.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    print(f"\nSaved {len(rows)} run summaries to {table}")
+
+
+if __name__ == "__main__":
+    main()
