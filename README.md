@@ -6,8 +6,9 @@ A self-improving LLM agent for calibrating biological ODE models
 The agent buys noisy, budgeted experiments from a hidden "virtual lab" and
 uses them to correct its own copy of the model, whose parameters start wrong.
 
-**Status: milestone 1** — virtual lab and the four tools, tested with two
-scripted (non-LLM) agents. The LLM planner / executor / reflector come next.
+**Status: milestone 3 (in progress)** — virtual lab and tools, 11 models,
+scripted agents, the three-role LLM agent (planner / executor / reflector) and
+the A-optimal baseline.
 
 ## Quick start (Windows, PowerShell)
 
@@ -44,6 +45,32 @@ scripted (non-LLM) agents. The LLM planner / executor / reflector come next.
    ```
    This takes several hours. Try one model first, e.g. `--models m159 --runs 1`.
 
+7. Milestone 3, the LLM agent (Claude Haiku 5.5). This calls the Claude API and
+   costs a little money (every run's cost is saved in its `summary.json`).
+
+   **Sign in to Claude once (browser, no API key in any file):**
+   1. Download the `ant` command-line tool for Windows: open
+      <https://github.com/anthropics/anthropic-cli/releases>, take the newest
+      release, download the zip whose name contains `windows` and `amd64`, unzip it,
+      and move `ant.exe` into the project folder (or any folder on your PATH).
+   2. In PowerShell, in that folder: `.\ant.exe auth login`
+      A browser tab opens: sign in to your Claude Console account
+      (console.anthropic.com), pick the organization that has your credit, approve.
+      Paste nothing into any chat.
+   3. Check: `.\ant.exe auth status` should show an `(active)` Profile line.
+      The Python code finds this sign-in by itself. (Alternative: an API key from
+      the Console in the `ANTHROPIC_API_KEY` environment variable.)
+      If you also use Claude Code and it warns that its own login is expiring, run
+      `/login` there first, so Claude Code keeps its own billing.
+
+   **Run:**
+   ```powershell
+   python run.py --config configs/m3.yaml --agents llm --runs 1
+   ```
+   The LLM agent learns on the 5 training models in order (strategy notes in
+   `results/m3/strategy/`), then solves the test models with frozen notes.
+   Interrupted? Run the same command again.
+
 On macOS / Linux the steps are the same, except step 3 activates the environment
 with `source .venv/bin/activate`.
 
@@ -57,6 +84,12 @@ with `source .venv/bin/activate`.
 | `afr/sensitivity.py` | Tool `sensitivity`: local sensitivities + Fisher information; profile likelihood for the end-of-run check |
 | `afr/tools.py` | The four agent tools with JSON-style inputs/outputs: `run_experiment`, `fit_parameters`, `sensitivity`, `simulate` |
 | `afr/agents.py` | Scripted agents: `round_robin` (fixed rule) and `random` (also the random-design baseline) |
+| `afr/llm.py` | Connection to Claude (official `anthropic` SDK), token and dollar counting, dollar limit |
+| `afr/llm_tools.py` | Descriptions of the tools the LLM may call |
+| `afr/llm_agent.py` | The three LLM roles: planner (plan once per model), executor (chooses each experiment, may stop early), reflector (rewrites the strategy notes after each training model) |
+| `afr/curriculum.py` | Order for the LLM agent: training models with reflection, then test models with frozen notes |
+| `afr/aoptimal.py` | A-optimal design baseline (Fisher information, no LLM) |
+| `configs/m3.yaml` | Milestone 3 settings: models as m2, plus LLM and A-optimal settings |
 | `afr/runner.py` | Runs one agent on one model, saves every step, resumes, computes the metrics |
 | `run.py` | One command for all runs of a config file |
 | `configs/m1.yaml` | Every setting (noise, budget, costs, fitter, stopping rule, ...) |
