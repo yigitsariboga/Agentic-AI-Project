@@ -1,12 +1,11 @@
-"""Canlı izleme sayfası: ajan ne yapıyor, ne elde ediyor, dersler nasıl değişiyor.
+"""Live page to watch the agent: what it does, what it gets, how the lessons change.
 
     streamlit run viewer.py
 
-Sadece results/ altındaki dosyaları OKUR; çalışan deneye hiçbir şekilde
-dokunmaz. Deney sürerken de açılabilir: sayfa her 15 dakikada bir kendini
-yeniler, "Yenile" düğmesi hemen yeniler (Yiğit'in seçimi).
-
-Sekmeler (Yiğit'in seçimi): Genel / Tek deneme / Dersler.
+It only READS the files under results/ and never touches a running experiment,
+so it can be opened while one runs. It reloads every 15 minutes; "Yenile"
+(Refresh) reloads now. Turkish or English, chosen in the sidebar.
+Tabs (Yigit's choice): Genel / Tek deneme / Dersler (Overview / Single run / Lessons).
 """
 
 from __future__ import annotations
@@ -22,27 +21,48 @@ import streamlit as st
 import yaml
 
 ROOT = Path(__file__).resolve().parent
-REFRESH_EVERY = timedelta(minutes=15)       # Yiğit: her 15 dakikada bir
+REFRESH_EVERY = timedelta(minutes=15)       # Yigit: every 15 minutes
+DEFAULT_LANG = "tr"                         # language when the page opens
+LANG = DEFAULT_LANG                         # set from the sidebar on every run
 
-TOOL_TR = {
-    "sensitivity": "belirsizlik analizi",
-    "simulate": "deneme simülasyonu",
-    "choose_experiment": "deneyi seçti",
-    "finish": "bitirmeye karar verdi",
-}
-AGENT_TR = {
-    "llm": "LLM ajanı (dersleri kullanır)",
-    "llm_nostrategy": "LLM ajanı, derssiz",
-    "llm_nosens": "LLM ajanı, belirsizlik aracı yok",
-    "llm_sonnet": "LLM ajanı, Sonnet modeli",
-    "a_optimal": "A-optimal (matematiksel yöntem)",
-    "random": "Rastgele",
-    "round_robin": "Sırayla (sabit)",
-}
-STOP_TR = {"stable": "tahmin oturunca dur", "full_budget": "tüm bütçeyi harca"}
-REASON_TR = {"stable": "tahmin oturdu", "budget": "bütçe bitti",
-             "agent_finished": "ajan kendisi bitirdi"}
-ERROR_HELP = "Parametre hatası: 0 = mükemmel, 1 = ortalama 10 kat yanlış, 0,3 ≈ 2 kat yanlış."
+
+def L(tr: str, en: str) -> str:
+    """Pick the text for the chosen language."""
+    return en if LANG == "en" else tr
+
+
+def tool_name(n: str) -> str:
+    return {"sensitivity": L("belirsizlik analizi", "uncertainty analysis"),
+            "simulate": L("deneme simülasyonu", "trial simulation"),
+            "choose_experiment": L("deneyi seçti", "chose the experiment"),
+            "finish": L("bitirmeye karar verdi", "decided to finish")}.get(n, n)
+
+
+def agent_name(a: str) -> str:
+    return {"llm": L("LLM ajanı (dersleri kullanır)", "LLM agent (uses lessons)"),
+            "llm_nostrategy": L("LLM ajanı, derssiz", "LLM agent, no lessons"),
+            "llm_nosens": L("LLM ajanı, belirsizlik aracı yok",
+                            "LLM agent, no uncertainty tool"),
+            "llm_sonnet": L("LLM ajanı, Sonnet modeli", "LLM agent, Sonnet model"),
+            "a_optimal": L("A-optimal (matematiksel yöntem)", "A-optimal (mathematical design)"),
+            "random": L("Rastgele", "Random"),
+            "round_robin": L("Sırayla (sabit)", "Round robin (fixed)")}.get(a, a)
+
+
+def stop_name(s: str) -> str:
+    return {"stable": L("tahmin oturunca dur", "stop when estimate is stable"),
+            "full_budget": L("tüm bütçeyi harca", "spend the full budget")}.get(s, s)
+
+
+def reason_name(r: str) -> str:
+    return {"stable": L("tahmin oturdu", "estimate stable"),
+            "budget": L("bütçe bitti", "budget used up"),
+            "agent_finished": L("ajan kendisi bitirdi", "agent finished itself")}.get(r, r)
+
+
+def error_help() -> str:
+    return L("Parametre hatası: 0 = mükemmel, 1 = ortalama 10 kat yanlış, 0,3 ≈ 2 kat yanlış.",
+             "Parameter error: 0 = perfect, 1 = off by 10x on average, 0.3 ≈ off by 2x.")
 
 
 # ----------------------------------------------------------------- file reading
@@ -88,7 +108,7 @@ def load_config(res: Path) -> dict | None:
 
 
 def expected_jobs(cfg: dict, run_idx: int) -> list[tuple]:
-    """(model, agent, stopping, run) pairs the config will produce for one run index."""
+    """(model, agent, stopping, run) tuples the config will produce for one run index."""
     jobs = []
     models = list(cfg["models"])
     llm = cfg.get("llm", {})
@@ -108,11 +128,11 @@ def model_role(cfg: dict | None, m: str) -> str:
         return ""
     sp = cfg.get("split", {})
     if m in sp.get("train", []):
-        return "eğitim"
+        return L("eğitim", "training")
     if m in sp.get("test", []):
         return "test"
     if m in sp.get("development", []):
-        return "geliştirme"
+        return L("geliştirme", "development")
     return ""
 
 
@@ -132,7 +152,7 @@ def reflector_usd(res: Path) -> float:
 
 
 # ------------------------------------------------------------------- model (for curves)
-@st.cache_resource(show_spinner="Model yükleniyor...")
+@st.cache_resource(show_spinner=False)
 def load_task(res_name: str, model_name: str, run_idx: int):
     """Same hidden model and agent copy the run used (true values = model's own)."""
     from afr.runner import build_task, identifiable_mask
@@ -154,13 +174,18 @@ def initial_guess(cfg: dict, lab, run_idx: int) -> np.ndarray:
 def describe(exp: dict) -> str:
     iv = exp.get("intervention", {"type": "none"})
     if iv.get("type") == "initial":
-        what = f"{iv['species']} başlangıç miktarı ×{float(iv['factor']):g}"
+        what = L(f"{iv['species']} başlangıç miktarı ×{float(iv['factor']):g}",
+                 f"{iv['species']} starting amount ×{float(iv['factor']):g}")
     elif iv.get("type") == "knockdown":
-        what = f"{iv['species']} baskılandı (%10'da tutuldu)"
+        what = L(f"{iv['species']} baskılandı (%10'da tutuldu)",
+                 f"{iv['species']} knocked down (held at 10%)")
     else:
-        what = "Müdahale yok (sistem kendi hâlinde)"
-    spacing = "başta sık" if exp.get("spacing") == "early" else "eşit aralıklı"
-    return f"{what} · ölçülen: {', '.join(exp['measure'])} · {exp['n_points']} nokta, {spacing}"
+        what = L("Müdahale yok (sistem kendi hâlinde)", "No intervention (system left alone)")
+    early = exp.get("spacing") == "early"
+    spacing = L("başta sık", "dense early") if early else L("eşit aralıklı", "evenly spaced")
+    meas = ", ".join(exp["measure"])
+    return L(f"{what} · ölçülen: {meas} · {exp['n_points']} nokta, {spacing}",
+             f"{what} · measured: {meas} · {exp['n_points']} points, {spacing}")
 
 
 def short_reason(text: str | None, n: int = 90) -> str:
@@ -169,28 +194,35 @@ def short_reason(text: str | None, n: int = 90) -> str:
 
 
 # ===================================================================== page
-st.set_page_config(page_title="Ajan izleme", page_icon="🔬", layout="wide")
+st.set_page_config(page_title="Ajan izleme / Agent viewer", page_icon="🔬", layout="wide")
 
 with st.sidebar:
-    st.header("🔬 Ajan izleme")
+    LANG = "en" if st.radio("Dil / Language", ["Türkçe", "English"], horizontal=True,
+                            index=0 if DEFAULT_LANG == "tr" else 1,
+                            key="lang") == "English" else "tr"
+    st.header(L("🔬 Ajan izleme", "🔬 Agent viewer"))
     folders = sorted([p for p in (ROOT / "results").glob("*") if p.is_dir()],
                      key=lambda p: p.stat().st_mtime, reverse=True)
     if not folders:
-        st.error("results/ klasöründe sonuç yok. Önce run.py çalıştırılmalı.")
+        st.error(L("results/ klasöründe sonuç yok. Önce run.py çalıştırılmalı.",
+                   "No results in results/ yet. Run run.py first."))
         st.stop()
-    res = st.selectbox("Sonuç klasörü", folders, format_func=lambda p: p.name)
-    if st.button("🔄 Yenile", width="stretch"):
+    res = st.selectbox(L("Sonuç klasörü", "Results folder"), folders, format_func=lambda p: p.name)
+    if st.button(L("🔄 Yenile", "🔄 Refresh"), width="stretch"):
         st.rerun()
-    auto = st.toggle("Her 15 dakikada kendiliğinden yenile", value=True)
-    st.caption("Bu sayfa sadece dosyaları okur; çalışan deneyi etkilemez.")
+    auto = st.toggle(L("Her 15 dakikada kendiliğinden yenile", "Reload by itself every 15 minutes"),
+                     value=True)
+    st.caption(L("Bu sayfa sadece dosyaları okur; çalışan deneyi etkilemez.",
+                 "This page only reads files; it does not affect a running experiment."))
 
 
 @st.fragment(run_every=REFRESH_EVERY if auto else None)
 def body():
     cfg = load_config(res)
     runs = find_runs(res)
-    st.caption(f"Son okuma: {pd.Timestamp.now():%H:%M:%S}")
-    tab1, tab2, tab3 = st.tabs(["📊 Genel", "🔎 Tek deneme", "📚 Dersler"])
+    st.caption(L("Son okuma", "Last read") + f": {pd.Timestamp.now():%H:%M:%S}")
+    tab1, tab2, tab3 = st.tabs([L("📊 Genel", "📊 Overview"), L("🔎 Tek deneme", "🔎 Single run"),
+                                L("📚 Dersler", "📚 Lessons")])
     with tab1:
         overview(cfg, runs)
     with tab2:
@@ -199,10 +231,14 @@ def body():
         lessons_tab(cfg)
 
 
+def no_runs():
+    st.info(L("Henüz hiçbir deneme başlamamış.", "No run has started yet."))
+
+
 # ---------------------------------------------------------------------- Genel
 def overview(cfg, runs):
     if not runs:
-        st.info("Henüz hiçbir deneme başlamamış.")
+        no_runs()
         return
     llm_usd = sum(run_usd(r) for r in runs)
     refl = reflector_usd(res)
@@ -213,67 +249,75 @@ def overview(cfg, runs):
     running.sort(key=lambda r: r["mtime"], reverse=True)
 
     c = st.columns(4)
-    c[0].metric("Biten işler", f"{len(done)} / {len(expected) or '?'}",
-                help="Bir iş = bir model × bir ajan × bir durma kuralı × bir koşu.")
-    c[1].metric("Toplam yapay zekâ harcaması", f"${llm_usd + refl:.3f}",
-                help=f"Ajanlar: ${llm_usd:.4f}, ders yazan reflektör: ${refl:.4f}")
-    c[2].metric("Koşu sayısı (şimdiye kadar)", n_runs)
+    c[0].metric(L("Biten işler", "Finished jobs"), f"{len(done)} / {len(expected) or '?'}",
+                help=L("Bir iş = bir model × bir ajan × bir durma kuralı × bir koşu.",
+                       "One job = one model × one agent × one stopping rule × one run."))
+    c[1].metric(L("Toplam yapay zekâ harcaması", "Total LLM spending"), f"${llm_usd + refl:.3f}",
+                help=L(f"Ajanlar: ${llm_usd:.4f}, ders yazan reflektör: ${refl:.4f}",
+                       f"Agents: ${llm_usd:.4f}, lesson-writing reflector: ${refl:.4f}"))
+    c[2].metric(L("Koşu sayısı (şimdiye kadar)", "Runs (so far)"), n_runs)
+    now_label = L("Şu an çalışan", "Running now")
     if running:
         r = running[0]
-        c[3].metric("Şu an çalışan", f"{r['model']} · {r['agent']}",
-                    help=f"{STOP_TR.get(r['stopping'], r['stopping'])}, koşu {r['run']}")
+        c[3].metric(now_label, f"{r['model']} · {r['agent']}",
+                    help=f"{stop_name(r['stopping'])}, {L('koşu', 'run')} {r['run']}")
     else:
-        c[3].metric("Şu an çalışan", "—")
+        c[3].metric(now_label, "—")
 
     if expected:
-        st.subheader("İlerleme")
+        st.subheader(L("İlerleme", "Progress"))
         prog = {}
         for (m, a, s, k) in expected:
-            key = (AGENT_TR.get(a, a), STOP_TR.get(s, s), k)
+            key = (agent_name(a), stop_name(s), k)
             tot, ok = prog.get(key, (0, 0))
             prog[key] = (tot + 1, ok + ((m, a, s, k) in done))
-        rows = [{"Ajan": a, "Durma kuralı": s, "Koşu": k, "Biten model": ok,
-                 "Toplam model": tot, "İlerleme": ok / tot}
+        col_p = L("İlerleme", "Progress")
+        rows = [{L("Ajan", "Agent"): a, L("Durma kuralı", "Stopping rule"): s,
+                 L("Koşu", "Run"): k, L("Biten model", "Models done"): ok,
+                 L("Toplam model", "Models in total"): tot, col_p: ok / tot}
                 for (a, s, k), (tot, ok) in prog.items()]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
                      height=38 + 35 * len(rows),
-                     column_config={"İlerleme": st.column_config.ProgressColumn(
+                     column_config={col_p: st.column_config.ProgressColumn(
                          format="percent", min_value=0, max_value=1)})
 
-    st.subheader("Her denemenin sonucu")
-    st.caption(ERROR_HELP + " Tahmin hatası: ajanın hiç yapmadığı 5 yeni deneyi ne kadar "
-               "iyi öngördüğü (aynı ölçek).")
+    st.subheader(L("Her denemenin sonucu", "Result of every run"))
+    st.caption(error_help() + " " + L(
+        "Tahmin hatası: ajanın hiç yapmadığı 5 yeni deneyi ne kadar iyi öngördüğü (aynı ölçek).",
+        "Prediction error: how well it predicts 5 new experiments it never ran (same scale)."))
+    e0, e1 = L("Hata başta", "Error at start"), L("Hata şimdi/sonda", "Error now/at end")
+    p0, p1 = L("Tahmin hatası başta", "Prediction error at start"), \
+        L("Tahmin hatası sonda", "Prediction error at end")
     rows = []
     for r in sorted(runs, key=lambda r: (r["run"], r["agent"], r["stopping"], r["model"])):
         s = read_json(r["dir"] / "summary.json")
         steps = read_jsonl(r["dir"] / "log.jsonl")
         rows.append({
-            "Model": r["model"], "Tür": model_role(cfg, r["model"]),
-            "Ajan": AGENT_TR.get(r["agent"], r["agent"]),
-            "Durma kuralı": STOP_TR.get(r["stopping"], r["stopping"]), "Koşu": r["run"],
-            "Durum": "bitti" if s else "çalışıyor",
-            "Deney sayısı": len(steps),
-            "Bütçe": f"{s['budget_used']:g}/{s['budget']:g}" if s else
-                     (f"{steps[-1]['record']['remaining_budget']:g} kaldı" if steps else ""),
-            "Hata başta": s["param_error_initial"] if s else None,
-            "Hata şimdi/sonda": s["param_error_final"] if s else
-                                (steps[-1]["param_error"] if steps else None),
-            "Tahmin hatası başta": s["heldout_error_initial"] if s else None,
-            "Tahmin hatası sonda": s["heldout_error_final"] if s else None,
-            "Neden durdu": REASON_TR.get(s["stop_reason"], s["stop_reason"]) if s else "",
+            "Model": r["model"], L("Tür", "Kind"): model_role(cfg, r["model"]),
+            L("Ajan", "Agent"): agent_name(r["agent"]),
+            L("Durma kuralı", "Stopping rule"): stop_name(r["stopping"]), L("Koşu", "Run"): r["run"],
+            L("Durum", "Status"): L("bitti", "done") if s else L("çalışıyor", "running"),
+            L("Deney sayısı", "Experiments"): len(steps),
+            L("Bütçe", "Budget"): f"{s['budget_used']:g}/{s['budget']:g}" if s else
+                (L(f"{steps[-1]['record']['remaining_budget']:g} kaldı",
+                   f"{steps[-1]['record']['remaining_budget']:g} left") if steps else ""),
+            e0: s["param_error_initial"] if s else None,
+            e1: s["param_error_final"] if s else (steps[-1]["param_error"] if steps else None),
+            p0: s["heldout_error_initial"] if s else None,
+            p1: s["heldout_error_final"] if s else None,
+            L("Neden durdu", "Why it stopped"): reason_name(s["stop_reason"]) if s else "",
             "LLM $": run_usd(r),
         })
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
-                 column_config={k: st.column_config.NumberColumn(format="%.3f") for k in
-                                ("Hata başta", "Hata şimdi/sonda", "Tahmin hatası başta",
-                                 "Tahmin hatası sonda")}
+                 column_config={k: st.column_config.NumberColumn(format="%.3f")
+                                for k in (e0, e1, p0, p1)}
                  | {"LLM $": st.column_config.NumberColumn(format="$%.4f")})
 
 
 # ------------------------------------------------------------------ Tek deneme
 def single_run(cfg, runs):
     if not runs:
-        st.info("Henüz hiçbir deneme başlamamış.")
+        no_runs()
         return
     latest = max(runs, key=lambda r: r["mtime"])
     c = st.columns(4)
@@ -283,16 +327,16 @@ def single_run(cfg, runs):
         i = options.index(default) if default in options else 0
         return col.selectbox(label, options, index=i, format_func=fmt, key=key)
 
-    agent = pick(c[0], "Ajan", [r["agent"] for r in runs], latest["agent"],
-                 lambda a: AGENT_TR.get(a, a), "sr_agent")
+    agent = pick(c[0], L("Ajan", "Agent"), [r["agent"] for r in runs], latest["agent"],
+                 agent_name, f"sr_agent_{LANG}")
     r1 = [r for r in runs if r["agent"] == agent]
-    stop = pick(c[1], "Durma kuralı", [r["stopping"] for r in r1], latest["stopping"],
-                lambda s: STOP_TR.get(s, s), "sr_stop")
+    stop = pick(c[1], L("Durma kuralı", "Stopping rule"), [r["stopping"] for r in r1],
+                latest["stopping"], stop_name, f"sr_stop_{LANG}")
     r2 = [r for r in r1 if r["stopping"] == stop]
-    k = pick(c[2], "Koşu", [r["run"] for r in r2], latest["run"], key="sr_run")
+    k = pick(c[2], L("Koşu", "Run"), [r["run"] for r in r2], latest["run"], key=f"sr_run_{LANG}")
     r3 = [r for r in r2 if r["run"] == k]
     model = pick(c[3], "Model", [r["model"] for r in r3], latest["model"],
-                 lambda m: f"{m} ({model_role(cfg, m)})" if model_role(cfg, m) else m, "sr_model")
+                 lambda m: f"{m} ({model_role(cfg, m)})" if model_role(cfg, m) else m, f"sr_model_{LANG}")
     run = next(r for r in r3 if r["model"] == model)
 
     steps = read_jsonl(run["dir"] / "log.jsonl")
@@ -301,145 +345,182 @@ def single_run(cfg, runs):
     lab = model_obj = mask = None
     if cfg:
         try:
-            lab, model_obj, mask = load_task(str(res), model, k)
+            with st.spinner(L("Model yükleniyor...", "Loading the model...")):
+                lab, model_obj, mask = load_task(str(res), model, k)
         except Exception as e:               # model files missing etc.: show the rest anyway
-            st.warning(f"Model yüklenemedi, eğriler gösterilmeyecek: {e}")
+            st.warning(L(f"Model yüklenemedi, eğriler gösterilmeyecek: {e}",
+                         f"Could not load the model, curves will not be shown: {e}"))
 
     # ---- top numbers
     usage = (summary or {}).get("llm_usage") or state.get("usage") or {}
     by_role = usage.get("by_role", {})
     err0 = summary["param_error_initial"] if summary else None
-    err0_guess = np.array(summary["initial_guess"]) if summary else None
-    if lab is not None and err0_guess is None:
-        err0_guess = initial_guess(cfg, lab, k)
-    if err0 is None and err0_guess is not None:
+    guess0 = np.array(summary["initial_guess"]) if summary else None
+    if lab is not None and guess0 is None:
+        guess0 = initial_guess(cfg, lab, k)
+    if err0 is None and guess0 is not None:
         from afr.runner import param_error
-        err0 = param_error(err0_guess, lab.true_params, mask)
+        err0 = param_error(guess0, lab.true_params, mask)
     err_now = steps[-1]["param_error"] if steps else err0
     c = st.columns(5)
-    c[0].metric("Durum", ("bitti: " + REASON_TR.get(summary["stop_reason"], "")) if summary
-                else "çalışıyor")
-    c[1].metric("Deney sayısı", len(steps))
+    c[0].metric(L("Durum", "Status"),
+                (L("bitti: ", "done: ") + reason_name(summary["stop_reason"])) if summary
+                else L("çalışıyor", "running"))
+    c[1].metric(L("Deney sayısı", "Experiments"), len(steps))
     if steps:
         rec = steps[-1]["record"]
         budget = (summary or {}).get("budget") or (lab.budget if lab else None)
-        c[2].metric("Kalan bütçe", f"{rec['remaining_budget']:g}" +
+        c[2].metric(L("Kalan bütçe", "Budget left"), f"{rec['remaining_budget']:g}" +
                     (f" / {budget:g}" if budget else ""))
-    c[3].metric("Parametre hatası", f"{err_now:.3f}" if err_now is not None else "—",
+    c[3].metric(L("Parametre hatası", "Parameter error"),
+                f"{err_now:.3f}" if err_now is not None else "—",
                 delta=f"{err_now - err0:+.3f}" if (err0 is not None and err_now is not None)
-                else None, delta_color="inverse", help=ERROR_HELP + " Ok: başlangıca göre fark.")
+                else None, delta_color="inverse",
+                help=error_help() + " " + L("Ok: başlangıca göre fark.",
+                                            "Arrow: change since the start."))
     n_calls = sum(int(v.get("calls", 0)) for v in by_role.values())
-    c[4].metric("Yapay zekâ çağrısı", n_calls, help=f"Maliyet: ${usage.get('total_usd', 0):.4f}")
+    c[4].metric(L("Yapay zekâ çağrısı", "LLM calls"), n_calls,
+                help=L("Maliyet", "Cost") + f": ${usage.get('total_usd', 0):.4f}")
 
     if state.get("plan"):
-        with st.expander("📝 Planlayıcının başta yazdığı plan", expanded=False):
+        with st.expander(L("📝 Planlayıcının başta yazdığı plan",
+                           "📝 The plan the planner wrote at the start"), expanded=False):
             st.markdown(state["plan"])
 
     if by_role:
-        st.markdown("**Yapay zekâ çağrıları ve token sayıları (rol başına)**")
-        st.caption("Token = modelin okuduğu/yazdığı kelime parçası. 'Önbellekten okunan' "
-                   "tokenlar 10 kat ucuzdur.")
-        role_tr = {"planner": "Planlayıcı", "executor": "Yürütücü", "reflector": "Reflektör"}
+        st.markdown(L("**Yapay zekâ çağrıları ve token sayıları (rol başına)**",
+                      "**LLM calls and token counts (per role)**"))
+        st.caption(L("Token = modelin okuduğu/yazdığı kelime parçası. 'Önbellekten okunan' "
+                     "tokenlar 10 kat ucuzdur.",
+                     "Token = a piece of a word the model reads or writes. Tokens 'read from "
+                     "cache' cost 10x less."))
+        role_name = {"planner": L("Planlayıcı", "Planner"), "executor": L("Yürütücü", "Executor"),
+                     "reflector": L("Reflektör", "Reflector")}
         st.dataframe(pd.DataFrame([{
-            "Rol": role_tr.get(r, r), "Çağrı": v.get("calls", 0),
-            "Okunan token": v.get("input_tokens", 0),
-            "Önbellekten okunan": v.get("cache_read_input_tokens", 0),
-            "Önbelleğe yazılan": v.get("cache_creation_input_tokens", 0),
-            "Yazılan token": v.get("output_tokens", 0), "$": v.get("usd", 0)}
+            L("Rol", "Role"): role_name.get(r, r), L("Çağrı", "Calls"): v.get("calls", 0),
+            L("Okunan token", "Input tokens"): v.get("input_tokens", 0),
+            L("Önbellekten okunan", "Read from cache"): v.get("cache_read_input_tokens", 0),
+            L("Önbelleğe yazılan", "Written to cache"): v.get("cache_creation_input_tokens", 0),
+            L("Yazılan token", "Output tokens"): v.get("output_tokens", 0), "$": v.get("usd", 0)}
             for r, v in by_role.items()]), hide_index=True, width="stretch",
             column_config={"$": st.column_config.NumberColumn(format="$%.4f")})
 
     if not steps:
-        st.info("Bu deneme henüz ilk deneyini almadı.")
+        st.info(L("Bu deneme henüz ilk deneyini almadı.", "This run has not bought its first "
+                                                          "experiment yet."))
         return
 
-    # ---- summary table (Yiğit: table on top, cards below)
-    st.subheader("Adımlar")
+    # ---- summary table (Yigit: table on top, cards below)
+    st.subheader(L("Adımlar", "Steps"))
+    c_err, c_chg = L("Hata sonrası", "Error after"), L("En büyük değişim", "Largest change")
     rows = []
     for s in steps:
         log = s.get("agent_log") or {}
         rows.append({
-            "Adım": s["step"] + 1, "Deney": describe(s["record"]["experiment"]),
-            "Maliyet": s["record"]["cost"], "Kalan bütçe": s["record"]["remaining_budget"],
-            "Hata sonrası": s["param_error"],
-            "En büyük değişim": 100 * (s["fit"].get("max_relative_change") or 0),
-            "Araç çağrısı": len(log.get("tool_calls", [])) or None,
-            "LLM $": log.get("usd"), "Gerekçe": short_reason(log.get("reason")),
+            L("Adım", "Step"): s["step"] + 1,
+            L("Deney", "Experiment"): describe(s["record"]["experiment"]),
+            L("Maliyet", "Cost"): s["record"]["cost"],
+            L("Kalan bütçe", "Budget left"): s["record"]["remaining_budget"],
+            c_err: s["param_error"],
+            c_chg: 100 * (s["fit"].get("max_relative_change") or 0),
+            L("Araç çağrısı", "Tool calls"): len(log.get("tool_calls", [])) or None,
+            "LLM $": log.get("usd"), L("Gerekçe", "Reason"): short_reason(log.get("reason")),
         })
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
-                 column_config={"Hata sonrası": st.column_config.NumberColumn(format="%.3f"),
-                                "En büyük değişim": st.column_config.NumberColumn(
-                                    format="%.0f%%", help="Bu deneyden sonra en çok değişen "
-                                    "parametrenin yüzde değişimi."),
+                 column_config={c_err: st.column_config.NumberColumn(format="%.3f"),
+                                c_chg: st.column_config.NumberColumn(
+                                    format="%.0f%%", help=L(
+                                        "Bu deneyden sonra en çok değişen parametrenin yüzde "
+                                        "değişimi.", "Percent change of the parameter that "
+                                        "changed most after this experiment.")),
                                 "LLM $": st.column_config.NumberColumn(format="$%.4f")})
 
     # ---- charts
+    step_title = L("Adım (0 = başlangıç tahmini)", "Step (0 = starting guess)")
     g1, g2 = st.columns(2)
     with g1:
-        st.markdown("**Parametre hatası, adım adım**")
-        df = pd.DataFrame({"Adım": [0] + [s["step"] + 1 for s in steps],
-                           "Hata": [err0 if err0 is not None else np.nan]
+        st.markdown(L("**Parametre hatası, adım adım**", "**Parameter error, step by step**"))
+        cs, ce = L("Adım", "Step"), L("Hata", "Error")
+        df = pd.DataFrame({cs: [0] + [s["step"] + 1 for s in steps],
+                           ce: [err0 if err0 is not None else np.nan]
                            + [s["param_error"] for s in steps]})
         st.altair_chart(alt.Chart(df).mark_line(point=True).encode(
-            x=alt.X("Adım:Q", axis=alt.Axis(tickMinStep=1), title="Adım (0 = başlangıç tahmini)"),
-            y=alt.Y("Hata:Q", title="Parametre hatası", scale=alt.Scale(zero=True)),
-            tooltip=["Adım", alt.Tooltip("Hata", format=".3f")]), width="stretch")
-        st.caption(ERROR_HELP)
+            x=alt.X(f"{cs}:Q", axis=alt.Axis(tickMinStep=1), title=step_title),
+            y=alt.Y(f"{ce}:Q", title=L("Parametre hatası", "Parameter error"),
+                    scale=alt.Scale(zero=True)),
+            tooltip=[cs, alt.Tooltip(ce, format=".3f")]), width="stretch")
+        st.caption(error_help())
     with g2:
-        st.markdown("**Her parametre gerçeğinden kaç kat uzak?**")
+        st.markdown(L("**Her parametre gerçeğinden kaç kat uzak?**",
+                      "**How many times off is each parameter?**"))
         if lab is not None:
             ids = model_obj.param_ids
+            cs, cp, cr = L("Adım", "Step"), L("Parametre", "Parameter"), L("Oran", "Ratio")
             pts = []
-            if err0_guess is not None:
-                pts += [{"Adım": 0, "Parametre": p + ("" if mask[j] else " *"),
-                         "Oran": err0_guess[j] / lab.true_params[j]} for j, p in enumerate(ids)]
+            if guess0 is not None:
+                pts += [{cs: 0, cp: p + ("" if mask[j] else " *"),
+                         cr: guess0[j] / lab.true_params[j]} for j, p in enumerate(ids)]
             for s in steps:
                 for j, (p, v) in enumerate(zip(ids, s["estimate"])):
-                    pts.append({"Adım": s["step"] + 1, "Parametre": p + ("" if mask[j] else " *"),
-                                "Oran": v / lab.true_params[j]})
+                    pts.append({cs: s["step"] + 1, cp: p + ("" if mask[j] else " *"),
+                                cr: v / lab.true_params[j]})
             df = pd.DataFrame(pts)
             band = alt.Chart(pd.DataFrame({"y": [1.0]})).mark_rule(strokeDash=[4, 4]).encode(y="y")
             lines = alt.Chart(df).mark_line(point=True).encode(
-                x=alt.X("Adım:Q", axis=alt.Axis(tickMinStep=1), title="Adım (0 = başlangıç tahmini)"),
-                y=alt.Y("Oran:Q", scale=alt.Scale(type="log"), title="tahmin / gerçek"),
-                color=alt.Color("Parametre:N", legend=alt.Legend(columns=2)),
-                tooltip=["Parametre", "Adım", alt.Tooltip("Oran", format=".3g")])
+                x=alt.X(f"{cs}:Q", axis=alt.Axis(tickMinStep=1), title=step_title),
+                y=alt.Y(f"{cr}:Q", scale=alt.Scale(type="log"),
+                        title=L("tahmin / gerçek", "estimate / true")),
+                color=alt.Color(f"{cp}:N", legend=alt.Legend(columns=2)),
+                tooltip=[cp, cs, alt.Tooltip(cr, format=".3g")])
             st.altair_chart((lines + band).interactive(), width="stretch")
-            st.caption("1 = tam doğru (kesik çizgi). 10 = 10 kat fazla, 0,1 = 10 kat az. "
-                       "* = puanlanmayan (hiçbir deneyle bulunamayan) parametre. "
-                       "Grafiği fareyle yakınlaştırabilir, çizgilerin üstüne gelip "
-                       "değerleri görebilirsin.")
+            st.caption(L("1 = tam doğru (kesik çizgi). 10 = 10 kat fazla, 0,1 = 10 kat az. "
+                         "* = puanlanmayan (hiçbir deneyle bulunamayan) parametre. Grafiği "
+                         "fareyle yakınlaştırabilir, çizgilerin üstüne gelip değerleri "
+                         "görebilirsin.",
+                         "1 = exactly right (dashed line). 10 = 10x too high, 0.1 = 10x too "
+                         "low. * = not scored (no experiment can pin it down). Zoom with the "
+                         "mouse; hover over a line to see its values."))
 
     # ---- cards
-    st.subheader("Adım adım hikâye")
+    st.subheader(L("Adım adım hikâye", "Step-by-step story"))
     for s in steps:
         log = s.get("agent_log") or {}
         rec = s["record"]
-        title = (f"Adım {s['step'] + 1}: {describe(rec['experiment'])} — maliyet {rec['cost']:g}, "
-                 f"hata {s['param_error']:.3f}")
+        title = L(f"Adım {s['step'] + 1}: {describe(rec['experiment'])} — maliyet {rec['cost']:g}, "
+                  f"hata {s['param_error']:.3f}",
+                  f"Step {s['step'] + 1}: {describe(rec['experiment'])} — cost {rec['cost']:g}, "
+                  f"error {s['param_error']:.3f}")
         with st.expander(title):
             if log.get("reason"):
-                st.markdown(f"**Ajanın gerekçesi:** {log['reason']}")
+                st.markdown(L("**Ajanın gerekçesi:** ", "**The agent's reason:** ") + log["reason"])
             if "conversation" in log:
-                st.markdown("**Ajanın bu adımdaki ara düşünceleri ve araç kullanımı:**")
+                st.markdown(L("**Ajanın bu adımdaki ara düşünceleri ve araç kullanımı:**",
+                              "**The agent's thinking and tool use in this step:**"))
                 show_conversation(log["conversation"], log.get("calls", []))
             elif log.get("tool_calls"):
-                st.markdown("**Kullandığı araçlar:** " + " → ".join(
-                    TOOL_TR.get(t, t) for t in log["tool_calls"]))
-                st.caption("Bu koşuda ara düşünceler kaydedilmedi (sonraki koşularda olacak).")
+                st.markdown(L("**Kullandığı araçlar:** ", "**Tools it used:** ") + " → ".join(
+                    tool_name(t) for t in log["tool_calls"]))
+                st.caption(L("Bu koşuda ara düşünceler kaydedilmedi (sonraki koşularda olacak).",
+                             "The thinking steps were not recorded in this run (later runs "
+                             "have them)."))
             if "a_score_now" in log:
-                st.markdown(f"A-optimal puanı: {log['a_score_now']:.3g} → "
-                            f"{log['a_score_after']:.3g} (küçük = daha az belirsizlik)")
+                st.markdown(L("A-optimal puanı", "A-optimal score") +
+                            f": {log['a_score_now']:.3g} → {log['a_score_after']:.3g} " +
+                            L("(küçük = daha az belirsizlik)", "(smaller = less uncertainty)"))
             f = s["fit"]
-            st.markdown(f"**Uydurma sonucu:** en büyük değişim %{100 * f.get('max_relative_change', 0):.0f}, "
-                        f"uyum (chi²/nokta) {f.get('chi2_per_point', float('nan')):.2f}, "
-                        f"aynı sonuca varan başlangıç {f.get('starts_agreeing', '?')}")
+            chg, chi = 100 * f.get("max_relative_change", 0), f.get("chi2_per_point", float("nan"))
+            agree = f.get("starts_agreeing", "?")
+            st.markdown(L(f"**Uydurma sonucu:** en büyük değişim %{chg:.0f}, uyum (chi²/nokta) "
+                          f"{chi:.2f}, aynı sonuca varan başlangıç {agree}",
+                          f"**Fit result:** largest change {chg:.0f}%, fit (chi²/point) "
+                          f"{chi:.2f}, starts reaching the same answer {agree}"))
             if model_obj is not None:
                 measurement_chart(model_obj, rec, np.array(s["estimate"]))
     fin = state.get("finish_step_log")
     if fin or (summary and summary.get("stop_reason") == "agent_finished"):
-        with st.expander("🏁 Ajanın bitirme kararı"):
-            st.markdown(f"**Gerekçe:** {(fin or {}).get('finish_reason') or state.get('finished')}")
+        with st.expander(L("🏁 Ajanın bitirme kararı", "🏁 The agent's decision to finish")):
+            st.markdown(L("**Gerekçe:** ", "**Reason:** ") +
+                        str((fin or {}).get("finish_reason") or state.get("finished")))
             if fin and "conversation" in fin:
                 show_conversation(fin["conversation"], fin.get("calls", []))
 
@@ -451,8 +532,11 @@ def show_conversation(conv: list[dict], calls: list[dict]):
             c = calls[i_call] if i_call < len(calls) else None
             i_call += 1
             if c:
-                st.caption(f"Yapay zekâ çağrısı {i_call}: {c['input_tokens'] + c['cache_read_input_tokens'] + c['cache_creation_input_tokens']} "
-                           f"token okudu, {c['output_tokens']} yazdı, ${c['usd']:.5f}")
+                n_in = c["input_tokens"] + c["cache_read_input_tokens"] + c["cache_creation_input_tokens"]
+                st.caption(L(f"Yapay zekâ çağrısı {i_call}: {n_in} token okudu, "
+                             f"{c['output_tokens']} yazdı, ${c['usd']:.5f}",
+                             f"LLM call {i_call}: read {n_in} tokens, wrote "
+                             f"{c['output_tokens']}, ${c['usd']:.5f}"))
         for b in m["content"]:
             t = b.get("type")
             if t == "thinking" and b.get("text"):
@@ -460,7 +544,8 @@ def show_conversation(conv: list[dict], calls: list[dict]):
             elif t == "text" and b.get("text"):
                 st.markdown(("💬 " if m["role"] == "assistant" else "ℹ️ ") + b["text"])
             elif t == "tool_use":
-                st.markdown(f"🔧 **{TOOL_TR.get(b['name'], b['name'])}** (`{b['name']}`) çağrıldı:")
+                st.markdown(f"🔧 **{tool_name(b['name'])}** (`{b['name']}`) " +
+                            L("çağrıldı:", "called:"))
                 st.code(json.dumps(b.get("input"), indent=1, ensure_ascii=False), language="json",
                         wrap_lines=True)
             elif t == "tool_result":
@@ -469,7 +554,8 @@ def show_conversation(conv: list[dict], calls: list[dict]):
                     txt = json.dumps(json.loads(txt), indent=1, ensure_ascii=False)
                 except (TypeError, ValueError):
                     pass
-                st.markdown("↩️ Aracın cevabı" + (" (hata)" if b.get("is_error") else "") + ":")
+                st.markdown(L("↩️ Aracın cevabı", "↩️ The tool's answer") +
+                            (L(" (hata)", " (error)") if b.get("is_error") else "") + ":")
                 st.code(str(txt)[:4000], language="json", wrap_lines=True)
 
 
@@ -482,23 +568,27 @@ def measurement_chart(model_obj, rec: dict, estimate: np.ndarray):
         curve = model_obj.simulate({**exp, "_times": dense}, estimate)
     except Exception:
         curve = np.full((len(dense), len(exp["measure"])), np.nan)
-    pts = pd.DataFrame([{"Zaman": t, "Değer": v, "Tür": sp}
+    ct, cv, cs = L("Zaman", "Time"), L("Değer", "Value"), L("Tür", "Species")
+    pts = pd.DataFrame([{ct: t, cv: v, cs: sp}
                         for t, row in zip(rec["times"], rec["values"])
                         for sp, v in zip(exp["measure"], row)])
-    line = pd.DataFrame([{"Zaman": t, "Değer": v, "Tür": sp}
+    line = pd.DataFrame([{ct: t, cv: v, cs: sp}
                          for t, row in zip(dense, curve) for sp, v in zip(exp["measure"], row)])
     xs = alt.Scale(type="log") if early else alt.Scale()
     ch = (alt.Chart(line).mark_line().encode(
-              x=alt.X("Zaman:Q", scale=xs), y="Değer:Q", color="Tür:N")
+              x=alt.X(f"{ct}:Q", scale=xs), y=f"{cv}:Q", color=f"{cs}:N")
           + alt.Chart(pts).mark_point(filled=True, size=45).encode(
-              x=alt.X("Zaman:Q", scale=xs), y="Değer:Q", color="Tür:N",
-              tooltip=["Tür", alt.Tooltip("Zaman", format=".3g"),
-                       alt.Tooltip("Değer", format=".3g")]))
+              x=alt.X(f"{ct}:Q", scale=xs), y=f"{cv}:Q", color=f"{cs}:N",
+              tooltip=[cs, alt.Tooltip(ct, format=".3g"), alt.Tooltip(cv, format=".3g")]))
     st.altair_chart(ch.properties(height=260), width="stretch")
-    st.caption("Noktalar: bu deneyde ölçülen (gürültülü) değerler. Çizgi: ajanın bu deneyden "
-               "sonraki tahminiyle modelin çizdiği eğri. Çizgi noktalardan geçiyorsa model "
-               "veriye oturmuş demektir." + (" Zaman ekseni logaritmik (başta sık ölçüm)."
-                                              if early else ""))
+    st.caption(L("Noktalar: bu deneyde ölçülen (gürültülü) değerler. Çizgi: ajanın bu deneyden "
+                 "sonraki tahminiyle modelin çizdiği eğri. Çizgi noktalardan geçiyorsa model "
+                 "veriye oturmuş demektir.",
+                 "Dots: the (noisy) values measured in this experiment. Line: the curve the "
+                 "model draws with the agent's estimate after this experiment. If the line "
+                 "goes through the dots, the model fits the data.")
+               + (L(" Zaman ekseni logaritmik (başta sık ölçüm).",
+                    " The time axis is logarithmic (dense early measurements).") if early else ""))
 
 
 # --------------------------------------------------------------------- Dersler
@@ -506,14 +596,16 @@ def lessons_tab(cfg):
     base = res / "strategy"
     chains = sorted(base.glob("*/run*/train_order.json"))
     if not chains:
-        st.info("Henüz ders yazılmadı (ilk eğitim modeli bitince reflektör ilk dersleri yazar).")
+        st.info(L("Henüz ders yazılmadı (ilk eğitim modeli bitince reflektör ilk dersleri yazar).",
+                  "No lessons yet (the reflector writes the first ones when the first training "
+                  "model ends)."))
         return
     c = st.columns(2)
     stops = sorted({p.parts[-3] for p in chains})
-    stop = c[0].selectbox("Durma kuralı", stops, format_func=lambda s: STOP_TR.get(s, s),
-                          key="ls_stop")
+    stop = c[0].selectbox(L("Durma kuralı", "Stopping rule"), stops, format_func=stop_name,
+                          key=f"ls_stop_{LANG}")
     ks = sorted({int(p.parts[-2][3:]) for p in chains if p.parts[-3] == stop})
-    k = c[1].selectbox("Koşu", ks, key="ls_run")
+    k = c[1].selectbox(L("Koşu", "Run"), ks, key=f"ls_run_{LANG}")
     d = base / stop / f"run{k}"
     order = read_json(d / "train_order.json") or []
     snaps = []                                    # (model, after_<m>.json content)
@@ -522,71 +614,89 @@ def lessons_tab(cfg):
         if a is None:
             break
         snaps.append((m, a))
-    st.markdown("**Eğitim modellerinin sırası:** " + " → ".join(
-        f"**{m}**" if i < len(snaps) else f"{m} (bekliyor)" for i, m in enumerate(order)))
-    st.caption("Reflektör (ders yazan yapay zekâ) her eğitim modelinden sonra dersleri oylar: "
-               "+1 işe yaradı, −1 yanılttı, 0 bu modelde geçerli değildi. Puan 0'a inen ders "
-               "silinir. Test modellerinde dersler donar, değişmez.")
+    waiting = L("bekliyor", "waiting")
+    st.markdown(L("**Eğitim modellerinin sırası:** ", "**Order of the training models:** ") +
+                " → ".join(f"**{m}**" if i < len(snaps) else f"{m} ({waiting})"
+                           for i, m in enumerate(order)))
+    st.caption(L("Reflektör (ders yazan yapay zekâ) her eğitim modelinden sonra dersleri oylar: "
+                 "+1 işe yaradı, −1 yanılttı, 0 bu modelde geçerli değildi. Puan 0'a inen ders "
+                 "silinir. Test modellerinde dersler donar, değişmez.",
+                 "After each training model the reflector (the LLM that writes lessons) votes "
+                 "on every lesson: +1 helped, −1 misled, 0 did not apply. A lesson whose score "
+                 "falls to 0 is removed. On test models the lessons are frozen."))
     if not snaps:
-        st.info("İlk eğitim modeli henüz bitmedi.")
+        st.info(L("İlk eğitim modeli henüz bitmedi.", "The first training model has not "
+                                                      "finished yet."))
         return
     refl_usd = sum(float((a.get("usage") or {}).get("total_usd") or 0) for _, a in snaps)
-    st.metric("Reflektör harcaması (bu zincir)", f"${refl_usd:.4f}")
+    st.metric(L("Reflektör harcaması (bu zincir)", "Reflector spending (this chain)"),
+              f"${refl_usd:.4f}")
 
     # ---- score table
-    st.subheader("Puan tablosu")
+    st.subheader(L("Puan tablosu", "Score table"))
+    removed_word = L("silindi", "removed")
     all_ids = sorted({l["id"] for _, a in snaps for l in a["lessons"]})
     last = {l["id"]: l for l in snaps[-1][1]["lessons"]}
+    c_text = L("Ders (son hâli)", "Lesson (latest wording)")
     rows = []
     for i in all_ids:
-        row = {"No": i, "Ders (son hâli)": last[i]["text"] if i in last else ""}
+        row = {L("No", "No."): i, c_text: last[i]["text"] if i in last else ""}
         for m, a in snaps:
             l = next((x for x in a["lessons"] if x["id"] == i), None)
-            row[f"{m} sonrası"] = ("—" if l is None else
-                                   ("silindi" if l.get("removed") else str(l["score"])))
+            row[L(f"{m} sonrası", f"after {m}")] = (
+                "—" if l is None else (removed_word if l.get("removed") else str(l["score"])))
         rows.append(row)
     df = pd.DataFrame(rows)
 
     def color(v):
-        if v == "silindi":
+        if v == removed_word:
             return "background-color: #f8d7da"
         if v == "—":
             return "color: #999"
         return ""
     st.dataframe(df.style.map(color), hide_index=True, width="stretch",
-                 column_config={"Ders (son hâli)": st.column_config.TextColumn(width="large")})
-    st.caption("— : ders o noktada henüz yoktu.")
+                 column_config={c_text: st.column_config.TextColumn(width="large")})
+    st.caption(L("— : ders o noktada henüz yoktu.", "— : the lesson did not exist yet."))
 
     # ---- per-model changes
-    st.subheader("Model model değişiklikler")
+    st.subheader(L("Model model değişiklikler", "Changes, model by model"))
+    vote_word = L("Oy", "Vote")
     prev: dict[int, dict] = {}
     for m, a in snaps:
-        with st.expander(f"{m} sonrası", expanded=(m == snaps[-1][0])):
+        with st.expander(L(f"{m} sonrası", f"After {m}"), expanded=(m == snaps[-1][0])):
             for l in sorted(a["lessons"], key=lambda x: x["id"]):
                 votes = [h for h in l.get("history", []) if h.get("after") == m]
-                vote_txt = "".join(f"\n\n**Oy {int(h['vote']):+d}:** {h.get('why', '')}"
+                vote_txt = "".join(f"\n\n**{vote_word} {int(h['vote']):+d}:** {h.get('why', '')}"
                                    for h in votes)
                 was = prev.get(l["id"])
                 if l.get("added") == m:
-                    st.success(f"🆕 **Yeni ders {l['id']}:** {l['text']}")
+                    st.success(L(f"🆕 **Yeni ders {l['id']}:** ", f"🆕 **New lesson {l['id']}:** ")
+                               + l["text"])
                 elif l.get("removed") == m:
-                    st.error(f"🗑️ **Silindi, ders {l['id']}:** {l['text']}" + vote_txt +
-                             (f"\n\n*Neden:* {l['why']}" if l.get("why") and not votes else ""))
+                    st.error(L(f"🗑️ **Silindi, ders {l['id']}:** ",
+                               f"🗑️ **Removed, lesson {l['id']}:** ") + l["text"] + vote_txt +
+                             (L("\n\n*Neden:* ", "\n\n*Why:* ") + l["why"]
+                              if l.get("why") and not votes else ""))
                 elif l.get("removed"):
                     continue                      # removed earlier: shown there
                 elif was and was["text"] != l["text"]:
-                    st.warning(f"✏️ **Yeniden yazıldı, ders {l['id']}** (puan {l['score']})"
-                               f"\n\n*Eski:* {was['text']}\n\n*Yeni:* {l['text']}" + vote_txt)
+                    st.warning(L(f"✏️ **Yeniden yazıldı, ders {l['id']}** (puan {l['score']})"
+                                 f"\n\n*Eski:* {was['text']}\n\n*Yeni:* {l['text']}",
+                                 f"✏️ **Reworded, lesson {l['id']}** (score {l['score']})"
+                                 f"\n\n*Old:* {was['text']}\n\n*New:* {l['text']}") + vote_txt)
                 elif votes:
-                    st.info(f"**Ders {l['id']}** (puan {l['score']}): {l['text']}" + vote_txt)
+                    st.info(L(f"**Ders {l['id']}** (puan {l['score']}): ",
+                              f"**Lesson {l['id']}** (score {l['score']}): ") + l["text"] + vote_txt)
             if a.get("reflector_answer", {}).get("error"):
-                st.error("Reflektör bu modelde geçerli bir güncelleme veremedi; dersler aynı kaldı.")
+                st.error(L("Reflektör bu modelde geçerli bir güncelleme veremedi; dersler aynı kaldı.",
+                           "The reflector gave no valid update on this model; the lessons stayed "
+                           "the same."))
         prev = {l["id"]: l for l in a["lessons"]}
 
-    st.subheader("Ajanın şu an okuduğu ders listesi")
+    st.subheader(L("Ajanın şu an okuduğu ders listesi", "The lesson list the agent reads now"))
     act = sorted([l for l in snaps[-1][1]["lessons"] if not l.get("removed")],
                  key=lambda l: (-l["score"], l["id"]))
-    st.markdown("\n".join(f"- (puan {l['score']}) {l['text']}" for l in act))
+    st.markdown("\n".join(f"- ({L('puan', 'score')} {l['score']}) {l['text']}" for l in act))
 
 
 body()

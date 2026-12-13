@@ -136,7 +136,7 @@ The lessons are in `results/<config>/strategy/<stopping>/run<k>/after_<model>.js
 
 ## Watching the agent (viewer)
 
-A live page (in Turkish) that reads the result files; it never changes them, so
+A live page (Turkish or English, switch in the sidebar; opens in Turkish) that reads the result files; it never changes them, so
 it can be opened while an experiment is running. In a **second** PowerShell
 window, in the code folder:
 
