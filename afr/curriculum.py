@@ -1,7 +1,7 @@
 """Training and testing order for the self-improving LLM agent.
 
 For each run k (each run learns on its own, from empty notes):
-  1. training models, one after another: the agent solves the model with the
+  1. training models, one after another (own random order per run, Q11-B): the agent solves the model with the
      current strategy.md, then the reflector rewrites strategy.md;
   2. test models (and the development model): solved with the final
      strategy.md, which is frozen (no more reflection).
@@ -18,6 +18,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
+
 from .llm import UsageMeter, make_client
 from .llm_agent import reflect, render_strategy, render_strategy_file
 from .runner import run_one
@@ -32,16 +34,23 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
                    verbose: bool = True) -> list[dict]:
     llm = cfg["llm"]
     split = cfg["split"]
-    learn = agent_name == "llm"            # ablation 'llm_nostrategy': never reflects
+    learn = agent_name != "llm_nostrategy"   # ablation: never reflects, empty notes
     strat_dir = out_root / "strategy" / stopping / f"run{run_idx}"
     strat_dir.mkdir(parents=True, exist_ok=True)
     lessons: list[dict] = []
     rows = []
+    # Q11-B (Yigit): every run sees the training models in its own fixed,
+    # seeded random order, so results do not depend on one particular order.
+    train = list(split["train"])
+    if llm.get("shuffle_train_order", True):
+        rng = np.random.default_rng([int(cfg["seed"]), int(run_idx), 11])
+        train = [train[i] for i in rng.permutation(len(train))]
+    (strat_dir / "train_order.json").write_text(json.dumps(train), encoding="utf-8")
 
     def wanted(m):
         return models is None or m in models
 
-    for m in split["train"]:
+    for m in train:
         if wanted(m):
             print(f"[{m} | {agent_name} | {stopping} | run {run_idx} | training]")
             s = run_one(_with_strategy(cfg, render_strategy(lessons)), m, agent_name, stopping, run_idx,

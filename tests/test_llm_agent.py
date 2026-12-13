@@ -169,3 +169,16 @@ def test_a_optimal_shared_solve_matches_direct(cfg):
                                                 "n_points": n, "spacing": sp})
             sliced = S[np.searchsorted(union, g)][:, [1], :].reshape(-1, S.shape[2])
             assert np.allclose(direct, sliced, rtol=1e-4, atol=1e-6)
+
+
+def test_ablation_no_sensitivity_hides_tool(llm_cfg, tmp_path, monkeypatch):
+    client = ScriptedClient([
+        [{"type": "text", "text": "Plan."}],
+        [_call(1, "sensitivity")],                      # not offered -> error back
+        [_call(2, "finish", reason="done")],
+    ])
+    monkeypatch.setattr(la, "make_client", lambda role_cfg: client)
+    run_one(llm_cfg, "toy", "llm_nosens", "full_budget", 0, tmp_path, verbose=False)
+    names = [t["name"] for t in client.calls[1]["tools"]]
+    assert "sensitivity" not in names and "simulate" in names
+    assert client.calls[2]["messages"][-1]["content"][0]["is_error"] is True

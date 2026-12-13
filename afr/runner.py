@@ -99,9 +99,11 @@ def identifiable_mask(model_cfg: dict, param_ids: list[str]) -> np.ndarray:
 
 def make_run_agent(cfg: dict, agent_name: str, seed: int):
     """Scripted agents come from agents.py; 'llm' is the three-role LLM agent."""
-    if agent_name == "llm":
+    if agent_name in ("llm", "llm_nosens"):
         from .llm_agent import LLMAgent, load_strategy
         llm_cfg = cfg["llm"]
+        if agent_name == "llm_nosens":     # ablation: no sensitivity tool (still learns)
+            llm_cfg = {**llm_cfg, "use_sensitivity": False}
         text = llm_cfg.get("strategy_text")
         if text is None:
             text = load_strategy(llm_cfg.get("strategy_file", ""))

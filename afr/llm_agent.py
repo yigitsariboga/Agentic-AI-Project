@@ -55,6 +55,13 @@ to use, and how to split the budget. Use the lessons in the strategy notes if
 they apply. Do not call tools; answer with the plan only.
 """
 
+EXECUTOR_SYSTEM_NOSENS = SYSTEM_COMMON + """
+Your role: EXECUTOR. At each step choose the next experiment. You may first
+call `simulate` (predict a planned experiment with the current estimate; free).
+Then call `choose_experiment` with one experiment, or `finish` if no affordable
+experiment would still help. Keep your thinking short.
+"""
+
 EXECUTOR_SYSTEM = SYSTEM_COMMON + """
 Your role: EXECUTOR. At each step choose the next experiment. You may first
 call `sensitivity` (which parameters are still uncertain; give a `candidate`
@@ -84,6 +91,7 @@ class LLMAgent:
             for r in ("planner", "executor")}
         self.meter = meter or UsageMeter(llm_cfg.get("max_usd"))
         self.max_tool_calls = int(llm_cfg.get("max_tool_calls_per_step", 6))
+        self.use_sensitivity = bool(llm_cfg.get("use_sensitivity", True))  # ablation switch
         self.plan: str | None = None
         self.history: list[dict] = []      # one entry per bought experiment
         self.finished: str | None = None
@@ -153,7 +161,7 @@ class LLMAgent:
         chosen: dict = {}
 
         def execute(name: str, inp: dict) -> dict:
-            if name == "sensitivity":
+            if name == "sensitivity" and self.use_sensitivity:
                 return _short(tools.sensitivity(inp.get("candidate")))
             if name == "simulate":
                 exp = {k: v for k, v in inp.items() if k != "reason"}
@@ -174,9 +182,11 @@ class LLMAgent:
         n_calls = []
         before = self.meter.total_usd
         reply, msgs = tool_loop(
-            self.clients["executor"], self.meter, "executor", EXECUTOR_SYSTEM,
+            self.clients["executor"], self.meter, "executor",
+            EXECUTOR_SYSTEM if self.use_sensitivity else EXECUTOR_SYSTEM_NOSENS,
             [{"role": "user", "content": self._step_prompt(tools, step)}],
-            [T.SENSITIVITY, T.SIMULATE, T.CHOOSE_EXPERIMENT, T.FINISH], execute,
+            ([T.SENSITIVITY] if self.use_sensitivity else [])
+            + [T.SIMULATE, T.CHOOSE_EXPERIMENT, T.FINISH], execute,
             self.max_tool_calls, on_reply=lambda r: n_calls.append(len(r.tool_calls)),
             final_tools=[T.CHOOSE_EXPERIMENT, T.FINISH])
         self.last_step_log = {"tool_calls": [c["name"] for m in msgs if m["role"] == "assistant"
