@@ -125,13 +125,26 @@ class ODEModel:
             raise ValueError(f"'measure' must be a non-empty list from {self.species}")
         if len(set(measure)) != len(measure):
             raise ValueError("'measure' contains duplicates")
+        if exp.get("spacing", "even") not in ("even", "early"):
+            raise ValueError("'spacing' must be 'even' or 'early'")
         n = exp.get("n_points")
         if not isinstance(n, (int, np.integer)) or n < 1:
             raise ValueError("'n_points' must be a positive integer")
 
-    def times(self, n_points: int) -> np.ndarray:
-        """Evenly spaced measurement times in (0, t_end]."""
-        return self.t_end * np.arange(1, n_points + 1) / n_points
+    def times(self, n_points: int, spacing: str = "even") -> np.ndarray:
+        """Measurement times in (0, t_end].
+
+        "even":  evenly spaced, e.g. t_end/10, 2 t_end/10, ... t_end.
+        "early": dense at the start, sparse later (geometric from t_end/1000
+                 to t_end), to catch fast early peaks.
+        """
+        if spacing == "even":
+            return self.t_end * np.arange(1, n_points + 1) / n_points
+        if spacing == "early":
+            if n_points == 1:
+                return np.array([self.t_end])
+            return np.geomspace(self.t_end / 1000, self.t_end, n_points)
+        raise ValueError(f"unknown spacing '{spacing}'; use 'even' or 'early'")
 
     # --------------------------------------------------------------- simulate
     def simulate(self, exp: dict, params: np.ndarray | None = None) -> np.ndarray:
@@ -157,8 +170,9 @@ class ODEModel:
         for sid, val in init.items():
             rr[sid] = val
         n = int(exp["n_points"])
+        t = np.concatenate([[0.0], self.times(n, exp.get("spacing", "even"))])
         try:
-            out = rr.simulate(0.0, self.t_end, n + 1, list(exp["measure"]))
+            out = rr.simulate(times=t.tolist(), selections=list(exp["measure"]))
         except RuntimeError:
             return np.full((n, len(exp["measure"])), np.nan)
         return np.asarray(out)[1:, :]  # drop t = 0, it is not measured

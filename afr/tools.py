@@ -113,5 +113,5 @@ class AgentTools:
             return {"error": str(e)}
         pred = self.model.simulate(exp, self.estimate)
         return {"experiment": exp,
-                "times": self.model.times(int(exp["n_points"])).tolist(),
+                "times": self.model.times(int(exp["n_points"]), exp.get("spacing", "even")).tolist(),
                 "values": np.round(pred, 6).tolist()}

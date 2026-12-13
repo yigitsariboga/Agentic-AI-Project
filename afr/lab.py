@@ -96,7 +96,7 @@ class VirtualLab:
         self.n_experiments += 1
         return {
             "experiment": exp,
-            "times": self.model.times(int(exp["n_points"])).tolist(),
+            "times": self.model.times(int(exp["n_points"]), exp.get("spacing", "even")).tolist(),
             "values": noisy.tolist(),        # rows = time points, columns = measure
             "cost": c,
             "remaining_budget": self.remaining,
