@@ -14,12 +14,12 @@ models:
   # ---- 10 evaluation models (settings: model_settings.md, approved by Yigit) ----
   m084:   # Hornberg 2005, ERK cascade (settles)
     file: models/BIOMD0000000084.xml
-    t_end: 70             # PENDING question 1
+    t_end: 40             # 1.5 x settle time (~28), Yigit Q1
     fixed_parameters: [v8_Inh, v8_Ki8]
     measurable: [x1p, x2p, x3p]
   m072:   # Yi 2003, G-protein cycle (settles)
     file: models/BIOMD0000000072.xml
-    t_end: 2300           # PENDING question 1
+    t_end: 1300           # 1.5 x settle time (~860 s), Yigit Q1
     measurable: [RL, Ga]
     no_intervention: [L]  # ligand dose is part of the setup
   m116:   # McClean 2007, crosstalk (starts at steady state)
@@ -49,7 +49,7 @@ models:
     measurable: [M, P]
   m159:   # Geva-Zatorsky 2006, p53 model 1 (damped)
     file: models/BIOMD0000000159.xml
-    t_end: 75             # PENDING question 1
+    t_end: 55             # 1.5 x settle time (~35), Yigit Q1
     fixed_parameters: [alpha_x, psi]
     measurable: [x, y]
   m098:   # Goldbeter 1990, calcium spiking
