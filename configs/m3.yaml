@@ -131,6 +131,9 @@ llm:
   max_lessons: 15                # Q5-B (Yigit): 5 models x 3 new = 15, so only votes remove lessons
 
 aoptimal:                        # A-optimal baseline settings
-  factors: [0.2, 5.0]            # TEMPORARY
-  n_points: 10                   # TEMPORARY
+  # Q10-D (Yigit): interventions none / x0.2 / x5 / knockdown per species,
+  # x spacing x time points x measured species (all, or one alone).
+  factors: [0.2, 5.0]
+  n_points: [5, 10, 20]
+  spacings: [even, early]
   gain_per_cost: true            # Q9-A (Yigit): uncertainty reduction per unit cost

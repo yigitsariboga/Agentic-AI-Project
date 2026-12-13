@@ -169,8 +169,13 @@ class ODEModel:
             rr[pid] = float(val)
         for sid, val in init.items():
             rr[sid] = val
-        n = int(exp["n_points"])
-        t = np.concatenate([[0.0], self.times(n, exp.get("spacing", "even"))])
+        # "_times" (internal, never from the agent): simulate at given times,
+        # used by the A-optimal baseline to share one solve between designs.
+        tt = exp.get("_times")
+        tt = self.times(int(exp["n_points"]), exp.get("spacing", "even")) if tt is None \
+            else np.asarray(tt, float)
+        n = len(tt)
+        t = np.concatenate([[0.0], tt])
         try:
             out = rr.simulate(times=t.tolist(), selections=list(exp["measure"]))
         except RuntimeError:

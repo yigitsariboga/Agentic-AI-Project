@@ -148,3 +148,24 @@ def test_reflector_must_vote_on_every_lesson():
                "heldout_error_initial": .5, "heldout_error_final": .1}
     new, raw = reflect(client, UsageMeter(), lessons, summary, [], True, "toy")
     assert new[0]["score"] == 2 and raw["votes"][0]["id"] == 1
+
+
+def test_a_optimal_shared_solve_matches_direct(cfg):
+    """Slicing one union-grid sensitivity run gives the same rows as a direct run."""
+    import numpy as np
+    from afr.runner import build_task
+    from afr.sensitivity import log_sensitivities
+    _, tools = build_task(cfg["models"]["toy"], cfg, 1000)
+    m, est = tools.model, tools.estimate
+    iv = {"type": "initial", "species": "M", "factor": 5.0}
+    for sp in ("even", "early"):
+        grids = {n: m.times(n, sp) for n in (5, 10, 20)}
+        union = np.unique(np.concatenate(list(grids.values())))
+        S = log_sensitivities(m, est, {"intervention": iv, "measure": ["M", "P"],
+                                       "n_points": len(union), "spacing": sp,
+                                       "_times": union}).reshape(len(union), 2, -1)
+        for n, g in grids.items():
+            direct = log_sensitivities(m, est, {"intervention": iv, "measure": ["P"],
+                                                "n_points": n, "spacing": sp})
+            sliced = S[np.searchsorted(union, g)][:, [1], :].reshape(-1, S.shape[2])
+            assert np.allclose(direct, sliced, rtol=1e-4, atol=1e-6)
