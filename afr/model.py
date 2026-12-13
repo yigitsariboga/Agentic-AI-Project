@@ -10,9 +10,15 @@ An *experiment* is described by a plain dict (so an LLM can write it later):
       "n_points": 10             # evenly spaced time points in (0, t_end]
     }
 
-"initial": the starting amount of one species is multiplied by `factor`.
+"initial": the starting amount of one species is set to `factor` x its
+reference amount.
 "knockdown": one species is held fixed at a low level (a fraction of its
-default starting amount) for the whole experiment, like partly silencing a gene.
+reference amount) for the whole experiment, like partly silencing a gene.
+
+Reference amount (decision Q2-B): the default starting amount; for a species
+that starts at zero (it only appears later), the highest level it reaches in
+the default experiment of the original model. Without this, multiplying a zero
+start would do nothing and a knockdown would become a full knockout.
 """
 
 from __future__ import annotations
@@ -73,8 +79,26 @@ class ODEModel:
         self.param_ids = list(param_ids)
         self.default_params = np.array([float(self.rr[p]) for p in self.param_ids])
         self._knockdown_rr: dict[str, roadrunner.RoadRunner] = {}
+        self.reference = self._reference_amounts()
 
     # ------------------------------------------------------------------ helpers
+    def _reference_amounts(self) -> dict[str, float]:
+        """Starting amount, or the peak level for species that start at zero.
+
+        Uses the model's own (true) parameter values, so the hidden model and
+        the agent's copy always share the same reference amounts.
+        """
+        ref = dict(self.default_init)
+        zero = [s for s, v in ref.items() if v == 0]
+        if zero:
+            self.rr.reset()
+            out = np.asarray(self.rr.simulate(0.0, self.t_end, 401, zero))
+            self.rr.reset()
+            for i, sid in enumerate(zero):
+                peak = float(np.max(out[:, i]))
+                ref[sid] = peak if peak > 0 else 1.0  # never produced: use 1
+        return ref
+
     def _runner_for(self, intervention: dict) -> roadrunner.RoadRunner:
         """A knockdown needs a model copy where that species is held constant."""
         if intervention.get("type") != "knockdown":
@@ -101,13 +125,26 @@ class ODEModel:
             raise ValueError(f"'measure' must be a non-empty list from {self.species}")
         if len(set(measure)) != len(measure):
             raise ValueError("'measure' contains duplicates")
+        if exp.get("spacing", "even") not in ("even", "early"):
+            raise ValueError("'spacing' must be 'even' or 'early'")
         n = exp.get("n_points")
         if not isinstance(n, (int, np.integer)) or n < 1:
             raise ValueError("'n_points' must be a positive integer")
 
-    def times(self, n_points: int) -> np.ndarray:
-        """Evenly spaced measurement times in (0, t_end]."""
-        return self.t_end * np.arange(1, n_points + 1) / n_points
+    def times(self, n_points: int, spacing: str = "even") -> np.ndarray:
+        """Measurement times in (0, t_end].
+
+        "even":  evenly spaced, e.g. t_end/10, 2 t_end/10, ... t_end.
+        "early": dense at the start, sparse later (geometric from t_end/1000
+                 to t_end), to catch fast early peaks.
+        """
+        if spacing == "even":
+            return self.t_end * np.arange(1, n_points + 1) / n_points
+        if spacing == "early":
+            if n_points == 1:
+                return np.array([self.t_end])
+            return np.geomspace(self.t_end / 1000, self.t_end, n_points)
+        raise ValueError(f"unknown spacing '{spacing}'; use 'even' or 'early'")
 
     # --------------------------------------------------------------- simulate
     def simulate(self, exp: dict, params: np.ndarray | None = None) -> np.ndarray:
@@ -120,9 +157,9 @@ class ODEModel:
         # Starting amounts: defaults, with the intervention applied.
         init = dict(self.default_init)
         if iv.get("type") == "initial":
-            init[iv["species"]] *= float(iv["factor"])
+            init[iv["species"]] = self.reference[iv["species"]] * float(iv["factor"])
         elif iv.get("type") == "knockdown":
-            init[iv["species"]] *= self.knockdown_level
+            init[iv["species"]] = self.reference[iv["species"]] * self.knockdown_level
         # reset() puts time back to 0 and species back to the model's defaults;
         # then we write parameters and starting amounts directly. (Changing
         # "init(...)" values instead would be ~50x slower in libRoadRunner.)
@@ -133,8 +170,9 @@ class ODEModel:
         for sid, val in init.items():
             rr[sid] = val
         n = int(exp["n_points"])
+        t = np.concatenate([[0.0], self.times(n, exp.get("spacing", "even"))])
         try:
-            out = rr.simulate(0.0, self.t_end, n + 1, list(exp["measure"]))
+            out = rr.simulate(times=t.tolist(), selections=list(exp["measure"]))
         except RuntimeError:
             return np.full((n, len(exp["measure"])), np.nan)
         return np.asarray(out)[1:, :]  # drop t = 0, it is not measured

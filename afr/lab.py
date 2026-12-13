@@ -24,10 +24,17 @@ class VirtualLab:
     def __init__(self, model: ODEModel, noise_sd: float, budget: float,
                  cost_per_experiment: float, cost_per_point: float,
                  max_points: int, factor_range: tuple[float, float], seed: int,
-                 measurable: list[str] | None = None):
+                 measurable: list[str] | None = None,
+                 no_intervention: list[str] | None = None):
         self.model = model                     # hidden true model
         # Species the lab can measure (decision Z1/Z2: some are hidden).
         self.measurable = list(measurable) if measurable else list(model.species)
+        # Species that cannot be changed by an intervention (bookkeeping
+        # variables, or species fixed by the model's design; model_settings.md).
+        self.no_intervention = list(no_intervention or [])
+        bad = [s for s in self.measurable + self.no_intervention if s not in model.species]
+        if bad:
+            raise ValueError(f"unknown species in model settings: {bad}")
         self.true_params = model.default_params.copy()
         self.noise_sd = float(noise_sd)        # ~10% proportional noise (Q4)
         self.budget = float(budget)
@@ -40,6 +47,11 @@ class VirtualLab:
         self.n_experiments = 0
 
     # ------------------------------------------------------------------ cost
+    @property
+    def intervenable(self) -> list[str]:
+        """Species an experiment may change (initial amount or knockdown)."""
+        return [s for s in self.model.species if s not in self.no_intervention]
+
     def cost(self, exp: dict) -> float:
         """Q6: fixed fee per experiment + 1 per measured value (species x time points)."""
         return self.cost_per_experiment + self.cost_per_point * len(exp["measure"]) * int(exp["n_points"])
@@ -57,6 +69,9 @@ class VirtualLab:
         if exp["n_points"] > self.max_points:
             raise ValueError(f"at most {self.max_points} time points per experiment")
         iv = exp.get("intervention", {"type": "none"})
+        if iv.get("type", "none") != "none" and iv.get("species") not in self.intervenable:
+            raise ValueError(f"cannot intervene on '{iv.get('species')}'; "
+                             f"allowed species: {self.intervenable}")
         if iv.get("type") == "initial":
             lo, hi = self.factor_range
             f = float(iv.get("factor", 0))
@@ -81,7 +96,7 @@ class VirtualLab:
         self.n_experiments += 1
         return {
             "experiment": exp,
-            "times": self.model.times(int(exp["n_points"])).tolist(),
+            "times": self.model.times(int(exp["n_points"]), exp.get("spacing", "even")).tolist(),
             "values": noisy.tolist(),        # rows = time points, columns = measure
             "cost": c,
             "remaining_budget": self.remaining,

@@ -45,14 +45,22 @@ class AgentTools:
         return {
             "species": self.model.species,
             "measurable_species": self.lab.measurable,
+            "intervenable_species": self.lab.intervenable,
             "parameters_to_estimate": self.model.param_ids,
             "initial_guess": self.params_dict(self.initial_guess),
             "default_initial_amounts": {k: _round(v) for k, v in self.model.default_init.items()},
+            # Q2-B: interventions scale these (= start amount, or peak level
+            # for species that start at zero).
+            "reference_amounts": {k: _round(v) for k, v in self.model.reference.items()},
             "t_end": self.model.t_end,
             "budget": lab.budget,
             "cost_rule": f"{lab.cost_per_experiment:g} per experiment + "
                          f"{lab.cost_per_point:g} per measured value (species x time points)",
             "max_points": lab.max_points,
+            # Q3-C: each experiment chooses how its time points are spread.
+            "spacing_options": {
+                "even": "evenly spaced over the experiment (default)",
+                "early": "dense at the start, sparse later (catches fast early changes)"},
             "initial_factor_range": list(lab.factor_range),
             "knockdown_level": self.model.knockdown_level,
         }
@@ -109,5 +117,5 @@ class AgentTools:
             return {"error": str(e)}
         pred = self.model.simulate(exp, self.estimate)
         return {"experiment": exp,
-                "times": self.model.times(int(exp["n_points"])).tolist(),
+                "times": self.model.times(int(exp["n_points"]), exp.get("spacing", "even")).tolist(),
                 "values": np.round(pred, 6).tolist()}

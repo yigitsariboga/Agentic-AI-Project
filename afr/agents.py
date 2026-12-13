@@ -24,7 +24,7 @@ class RoundRobinAgent:
         self.min_points = min_points
 
     def next_experiment(self, tools: AgentTools, step: int) -> dict | None:
-        species = tools.model.species
+        species = tools.lab.intervenable
         if step == 0:
             iv = {"type": "none"}
         else:
@@ -47,7 +47,7 @@ class RandomAgent:
         self.seed = seed
 
     def next_experiment(self, tools: AgentTools, step: int) -> dict | None:
-        lab, species = tools.lab, tools.model.species
+        lab, species = tools.lab, tools.lab.intervenable
         rng = np.random.default_rng([self.seed, step])
         cheapest = lab.cost_per_experiment + lab.cost_per_point
         if lab.remaining < cheapest:
@@ -63,7 +63,8 @@ class RandomAgent:
             k = int(rng.integers(1, len(lab.measurable) + 1))
             measure = [str(s) for s in rng.choice(lab.measurable, size=k, replace=False)]
             n = int(rng.integers(2, lab.max_points + 1))
-            exp = {"intervention": iv, "measure": measure, "n_points": n}
+            spacing = str(rng.choice(["even", "early"]))   # Q3-C: agent picks
+            exp = {"intervention": iv, "measure": measure, "n_points": n, "spacing": spacing}
             if lab.cost(exp) <= lab.remaining:
                 return exp
         return None
