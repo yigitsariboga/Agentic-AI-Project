@@ -21,7 +21,8 @@ from .fitting import _species_floor, residuals
 from .model import ODEModel
 
 UNIDENTIFIABLE_THRESHOLD = 1.0  # 100 % relative uncertainty
-STEP = 0.01                       # 1 % change used for finite differences
+STEP = 1e-4  # 0.01 % change for finite differences (1 % was too coarse for
+             # oscillating models: it hid a structural non-identifiability)
 
 
 def log_sensitivities(model: ODEModel, params: np.ndarray, exp: dict,
