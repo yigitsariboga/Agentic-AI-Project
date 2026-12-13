@@ -89,3 +89,33 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
             rows.append(run_one(_with_strategy(cfg, render_strategy(lessons)), m, agent_name, stopping,
                                 run_idx, out_root, verbose))
     return rows
+
+
+def final_lessons(out_root: Path, stopping: str, run_idx: int) -> list[dict] | None:
+    """Lessons the main LLM agent ended its training with (None if not done yet)."""
+    d = out_root / "strategy" / stopping / f"run{run_idx}"
+    order = d / "train_order.json"
+    if not order.exists():
+        return None
+    last = d / f"after_{json.loads(order.read_text(encoding='utf-8'))[-1]}.json"
+    return json.loads(last.read_text(encoding="utf-8"))["lessons"] if last.exists() else None
+
+
+def run_model_comparison(cfg: dict, run_idx: int, out_root: Path,
+                         verbose: bool = True) -> list[dict]:
+    """Q13-B (Yigit): stronger model (Sonnet) as planner and executor, using the
+    lessons the Haiku agent learned in the same run; frozen, no reflection."""
+    comp = cfg["llm"]["model_comparison"]
+    lessons = final_lessons(out_root, comp["stopping"], run_idx)
+    if lessons is None:
+        print(f"  ({comp['agent']}: run {run_idx} of the main llm agent has not finished "
+              "training yet; skipping for now)")
+        return []
+    llm = {**cfg["llm"], "roles": {**cfg["llm"].get("roles", {}), **comp["roles"]},
+           "max_usd": comp.get("max_usd", cfg["llm"].get("max_usd"))}
+    sub = {**cfg, "llm": {**llm, "strategy_text": render_strategy(lessons)}}
+    rows = []
+    for m in comp["models"]:
+        print(f"[{m} | {comp['agent']} | {comp['stopping']} | run {run_idx} | Haiku's notes]")
+        rows.append(run_one(sub, m, comp["agent"], comp["stopping"], run_idx, out_root, verbose))
+    return rows

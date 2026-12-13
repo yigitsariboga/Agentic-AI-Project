@@ -182,3 +182,28 @@ def test_ablation_no_sensitivity_hides_tool(llm_cfg, tmp_path, monkeypatch):
     names = [t["name"] for t in client.calls[1]["tools"]]
     assert "sensitivity" not in names and "simulate" in names
     assert client.calls[2]["messages"][-1]["content"][0]["is_error"] is True
+
+
+def test_model_comparison_uses_learned_lessons(llm_cfg, tmp_path, monkeypatch):
+    from afr.curriculum import run_model_comparison
+    d = tmp_path / "strategy" / "stable" / "run0"
+    d.mkdir(parents=True)
+    (d / "train_order.json").write_text('["toy"]')
+    (d / "after_toy.json").write_text(json.dumps(
+        {"lessons": [{"id": 1, "text": "HAIKU LESSON", "score": 2}]}))
+    llm_cfg["llm"]["model_comparison"] = {
+        "agent": "llm_sonnet", "models": ["toy"], "stopping": "stable",
+        "roles": {"executor": {"model": "claude-sonnet-5-5"}}, "max_usd": 1.0}
+    seen_roles = []
+    client = ScriptedClient([[{"type": "text", "text": "Plan."}],
+                             [_call(1, "finish", reason="x")]], model="claude-sonnet-5-5")
+
+    def fake(role_cfg):
+        seen_roles.append(role_cfg.get("model"))
+        return client
+    monkeypatch.setattr(la, "make_client", fake)
+    rows = run_model_comparison(llm_cfg, 0, tmp_path, verbose=False)
+    assert rows[0]["agent"] == "llm_sonnet"
+    assert "HAIKU LESSON" in rows[0]["strategy_used"]
+    assert "claude-sonnet-5-5" in seen_roles
+    assert run_model_comparison(llm_cfg, 1, tmp_path, verbose=False) == []  # not trained yet

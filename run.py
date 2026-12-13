@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from afr.curriculum import run_curriculum
+from afr.curriculum import run_curriculum, run_model_comparison
 from afr.llm import BudgetExceeded
 from afr.runner import run_one
 
@@ -44,7 +44,7 @@ def main():
 
     # LLM agents learn across models, so they go through the models in the
     # curriculum order (training models first, then frozen test models).
-    for a in [a for a in agents if a.startswith("llm")]:
+    for a in [a for a in agents if a.startswith("llm") and a != "llm_sonnet"]:
         for mode in cfg.get("llm", {}).get("stopping_modes", cfg["stopping"]["modes"]):
             for k in range(runs):
                 try:
@@ -58,6 +58,15 @@ def main():
                 for s in done:
                     report(s)
                     rows.append(s)
+    # Q13-B: Sonnet on the development model with the lessons Haiku learned.
+    if "llm_sonnet" in agents:
+        for k in range(runs):
+            try:
+                for s in run_model_comparison(cfg, k, out_root, verbose=not args.quiet):
+                    report(s)
+                    rows.append(s)
+            except BudgetExceeded as e:
+                print(f"  !! {e}. Skipping llm_sonnet run {k}.")
     agents = [a for a in agents if not a.startswith("llm")]
 
     for m in models:

@@ -114,7 +114,7 @@ eval:
   profile_at_end: true           # Q8: slow, reliable identifiability check once at the end
   profile_grid: 5
 
-agents: [llm, llm_nostrategy, llm_nosens, a_optimal, random, round_robin]   # Q12-A (Yigit): both ablations, both stopping rules
+agents: [llm, llm_nostrategy, llm_nosens, llm_sonnet, a_optimal, random, round_robin]   # Q12-A (Yigit): both ablations, both stopping rules
 
 # ---- LLM agent (milestone 3) ------------------------------------------------
 # Lines marked TEMPORARY are placeholders that Yigit has not chosen yet.
@@ -129,6 +129,16 @@ llm:
   reflector_sees_truth: true     # Q3-A (Yigit): true score on training models only
   # Q4-D (Yigit): scored lessons; score 0 -> removed (kept in the file, not shown)
   shuffle_train_order: true      # Q11-B (Yigit): own seeded order of training models per run
+  # Q13-B (Yigit): Sonnet 5.5 as planner + executor on MAPK only, main rule,
+  # with the lessons Haiku learned in the same run (no reflection).
+  model_comparison:
+    agent: llm_sonnet
+    models: [mapk]
+    stopping: stable
+    roles:
+      planner: {model: claude-sonnet-5-5}
+      executor: {model: claude-sonnet-5-5}
+    max_usd: 2.0                 # TEMPORARY (Sonnet costs ~20x Haiku)
   max_lessons: 15                # Q5-B (Yigit): 5 models x 3 new = 15, so only votes remove lessons
 
 aoptimal:                        # A-optimal baseline settings
