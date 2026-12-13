@@ -1,0 +1,43 @@
+# Milestone 1: virtual lab + tools, tested with scripted (non-LLM) agents.
+# Every number here was chosen by Yigit (questions 1-13 in the project thread).
+seed: 1                 # fixed random seed -> same results every time
+runs: 3                 # repeats per (model, agent, stopping rule)
+
+models:
+  toy:
+    file: models/toy_gene_expression.ant
+    t_end: 50           # length of each experiment (model time units)
+  mapk:
+    file: models/BIOMD0000000010_mapk.xml   # Kholodenko 2000, BioModels BIOMD0000000010
+    t_end: 4000         # seconds; about 2.5 oscillation cycles
+    fixed_parameters: [J0_n]   # M1: Hill coefficients are not estimated
+
+lab:
+  perturbation_factor: 10        # Q3: agent's numbers start up to 10x wrong
+  noise_sd: 0.10                 # Q4: ~10 % proportional measurement noise
+  cost_per_experiment: 5         # Q6: fixed fee per experiment
+  cost_per_point: 1              # Q6: + 1 per measured value
+  # M2: budget grows with model size = cost of 6 experiments that measure
+  # every species at 10 time points (toy model: 6 x (5 + 2x10) = 150).
+  budget_full_experiments: 6
+  budget_points: 10
+  max_points: 20                 # Q5: at most 20 time points per experiment
+  initial_factor_range: [0.1, 10]  # Q5: allowed change of a starting amount
+  knockdown_level: 0.1           # Q5: knocked-down species held at 10 % of its start
+
+fit:                             # Q7
+  n_starts: 10
+  bound_factor: 100              # search 1/100 .. 100 x the initial guess
+  max_nfev: 200
+
+stopping:                        # Q9
+  modes: [stable, full_budget]   # run both to compare them
+  threshold: 0.10                # "stable" = no parameter changes > 10 % ...
+  consecutive: 2                 # ... in 2 experiments in a row
+
+eval:
+  n_heldout: 5                   # experiments the agent never runs (prediction test)
+  profile_at_end: true           # Q8: slow, reliable identifiability check once at the end
+  profile_grid: 5
+
+agents: [round_robin, random]    # Q10

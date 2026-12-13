@@ -1,0 +1,167 @@
+"""Runs one agent on one model and saves every step, so runs can be resumed.
+
+Folder per run: results/<config>/<model>/<agent>/<stopping>/run<k>/
+    log.jsonl     one line per experiment (data + fit), written immediately
+    summary.json  written at the end; if it exists the run is skipped
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+
+from .agents import make_agent
+from .lab import VirtualLab, perturb_parameters
+from .model import ODEModel, load_sbml
+from .sensitivity import profile_likelihood, sensitivity_report
+from .tools import AgentTools
+
+
+def build_task(model_cfg: dict, cfg: dict, run_seed: int):
+    """Create the hidden lab and the agent's tools for one run."""
+    sbml = load_sbml(model_cfg["file"])
+    lab_cfg = cfg["lab"]
+    true_model = ODEModel(sbml, model_cfg["t_end"], lab_cfg["knockdown_level"],
+                          model_cfg.get("parameters"))
+    # Parameters kept at their true value (e.g. Hill coefficients, decision M1).
+    fixed = set(model_cfg.get("fixed_parameters", []))
+    if fixed:
+        true_model = ODEModel(sbml, model_cfg["t_end"], lab_cfg["knockdown_level"],
+                              [p for p in true_model.param_ids if p not in fixed])
+    agent_model = ODEModel(sbml, model_cfg["t_end"], lab_cfg["knockdown_level"],
+                           true_model.param_ids)
+    budget = lab_cfg.get("budget")
+    if budget is None:  # M2: scale with the number of species
+        budget = lab_cfg["budget_full_experiments"] * (
+            lab_cfg["cost_per_experiment"]
+            + lab_cfg["cost_per_point"] * lab_cfg["budget_points"] * len(true_model.species))
+    lab = VirtualLab(true_model, lab_cfg["noise_sd"], budget,
+                     lab_cfg["cost_per_experiment"], lab_cfg["cost_per_point"],
+                     lab_cfg["max_points"], lab_cfg["initial_factor_range"], run_seed)
+    rng = np.random.default_rng([run_seed, 999])
+    guess = perturb_parameters(true_model.default_params, lab_cfg["perturbation_factor"], rng)
+    tools = AgentTools(lab, agent_model, guess, cfg["fit"], run_seed)
+    return lab, tools
+
+
+def heldout_experiments(model: ODEModel, n: int, seed: int) -> list[dict]:
+    """Fixed experiments the agent never runs, used to test predictions."""
+    rng = np.random.default_rng([seed, 4242])
+    exps = []
+    for _ in range(n):
+        kind = str(rng.choice(["initial", "knockdown"]))
+        iv = {"type": kind, "species": str(rng.choice(model.species))}
+        if kind == "initial":
+            iv["factor"] = float(np.exp(rng.uniform(np.log(0.1), np.log(10))))
+        exps.append({"intervention": iv, "measure": list(model.species), "n_points": 20})
+    return exps
+
+
+def prediction_error(true_model: ODEModel, agent_model: ODEModel, params, true_params,
+                     exps: list[dict]) -> float:
+    """RMSE of log10 predictions vs. the noise-free truth on held-out experiments."""
+    errs = []
+    for e in exps:
+        t = true_model.simulate(e, true_params)
+        p = agent_model.simulate(e, params)
+        floor = 1e-3 * np.nanmax(np.abs(t), axis=0) + 1e-12
+        with np.errstate(invalid="ignore", divide="ignore"):
+            d = np.log10(np.maximum(p, 0) + floor) - np.log10(np.maximum(t, 0) + floor)
+        errs.append(np.where(np.isfinite(d), d, 3.0).ravel())
+    return float(np.sqrt(np.mean(np.concatenate(errs) ** 2)))
+
+
+def param_error(est, true) -> float:
+    """Mean absolute log10 error: 0 = perfect, 1 = off by 10x on average."""
+    return float(np.mean(np.abs(np.log10(np.asarray(est) / np.asarray(true)))))
+
+
+def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx: int,
+            out_root: Path, verbose: bool = True) -> dict:
+    out = out_root / model_name / agent_name / stopping / f"run{run_idx}"
+    summary_path = out / "summary.json"
+    if summary_path.exists():
+        return json.loads(summary_path.read_text(encoding="utf-8"))
+    out.mkdir(parents=True, exist_ok=True)
+    log_path = out / "log.jsonl"
+
+    run_seed = int(cfg["seed"]) * 1000 + run_idx
+    lab, tools = build_task(cfg["models"][model_name], cfg, run_seed)
+    agent = make_agent(agent_name, run_seed)
+    stop_cfg = cfg["stopping"]
+
+    # ---- resume: replay what was already saved -----------------------------
+    steps, stable = [], 0
+    if log_path.exists():
+        with log_path.open(encoding="utf-8") as f:
+            steps = [json.loads(line) for line in f if line.strip()]
+    if steps:
+        tools.records = [s["record"] for s in steps]
+        lab.restore(tools.records)
+        tools.estimate = np.array(steps[-1]["estimate"])
+        tools.n_fits = len(steps)
+        stable = steps[-1]["stable_count"]
+        if verbose:
+            print(f"  resuming {out} from step {len(steps)}")
+
+    # ---- main loop ------------------------------------------------------------
+    reason = "budget"
+    step = len(steps)
+    while True:
+        if stopping == "stable" and stable >= stop_cfg["consecutive"]:
+            reason = "stable"
+            break
+        exp = agent.next_experiment(tools, step)
+        if exp is None:
+            break
+        rec = tools.run_experiment(exp)
+        if "error" in rec:
+            raise RuntimeError(f"agent asked for an invalid experiment: {rec['error']}")
+        fit = tools.fit_parameters()
+        # Q9: "stable" = no parameter changed by more than the threshold.
+        if step > 0 and fit["max_relative_change"] < stop_cfg["threshold"]:
+            stable += 1
+        else:
+            stable = 0
+        line = {"step": step, "record": rec, "fit": fit, "estimate": tools.estimate.tolist(),
+                "param_error": param_error(tools.estimate, lab.true_params),
+                "stable_count": stable}
+        with log_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(line) + "\n")
+        if verbose:
+            print(f"  step {step}: cost {rec['cost']:g}, left {lab.remaining:g}, "
+                  f"param error {line['param_error']:.3f}, change {fit['max_relative_change']:.2f}")
+        step += 1
+
+    # ---- final evaluation -------------------------------------------------------
+    true_model, model = lab.model, tools.model
+    hold = heldout_experiments(true_model, cfg["eval"]["n_heldout"], cfg["seed"])
+    sens = sensitivity_report(model, tools.estimate, tools.records, lab.noise_sd) \
+        if tools.records else {}
+    summary = {
+        "model": model_name, "agent": agent_name, "stopping": stopping, "run": run_idx,
+        "stop_reason": reason,
+        "n_experiments": len(tools.records),
+        "budget_used": lab.spent,
+        "budget": lab.budget,
+        "param_ids": model.param_ids,
+        "true_params": lab.true_params.tolist(),
+        "initial_guess": tools.initial_guess.tolist(),
+        "estimate": tools.estimate.tolist(),
+        "param_error_initial": param_error(tools.initial_guess, lab.true_params),
+        "param_error_final": param_error(tools.estimate, lab.true_params),
+        "heldout_error_initial": prediction_error(true_model, model, tools.initial_guess,
+                                                  lab.true_params, hold),
+        "heldout_error_final": prediction_error(true_model, model, tools.estimate,
+                                                lab.true_params, hold),
+        "not_identifiable_fim": sens.get("not_identifiable_yet", []),
+        "llm_cost_usd": 0.0,  # no LLM in milestone 1
+    }
+    if cfg["eval"].get("profile_at_end") and tools.records:
+        summary["profile_likelihood"] = profile_likelihood(
+            model, tools.estimate, tools.records, lab.noise_sd,
+            n_grid=cfg["eval"].get("profile_grid", 5))
+    summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    return summary
