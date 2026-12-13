@@ -38,6 +38,11 @@ scripted (non-LLM) agents. The LLM planner / executor / reflector come next.
    If it stops (closed window, power cut), **run the same command again**: finished
    runs are skipped and an unfinished run continues from its last saved step.
    Useful options: `--models toy`, `--agents random`, `--runs 1`, `--quiet`.
+6. Milestone 2, the 11 models (MAPK development model + 10 evaluation models):
+   ```powershell
+   python run.py --config configs/m2.yaml
+   ```
+   This takes several hours. Try one model first, e.g. `--models m159 --runs 1`.
 
 On macOS / Linux the steps are the same, except step 3 activates the environment
 with `source .venv/bin/activate`.
@@ -55,7 +60,8 @@ with `source .venv/bin/activate`.
 | `afr/runner.py` | Runs one agent on one model, saves every step, resumes, computes the metrics |
 | `run.py` | One command for all runs of a config file |
 | `configs/m1.yaml` | Every setting (noise, budget, costs, fitter, stopping rule, ...) |
-| `models/` | `toy_gene_expression.ant` (test model), `BIOMD0000000010_mapk.xml` (Kholodenko 2000, from BioModels) |
+| `configs/m2.yaml` | The 11 models: experiment length, measurable species, fixed parameters, species that cannot be changed, train/test split |
+| `models/` | `toy_gene_expression.ant` (test model), `BIOMD0000000010_mapk.xml` (Kholodenko 2000), and the 10 evaluation models `BIOMD0000000xxx.xml` (all from BioModels) |
 | `tests/` | Automatic checks (`python -m pytest -q`) |
 | `results/` | Output: one folder per model / agent / stopping rule / run |
 
