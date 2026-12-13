@@ -47,3 +47,15 @@ def test_zero_start_species_use_reference_amount():
     kd = m.simulate({"intervention": {"type": "knockdown", "species": "x"},
                      "measure": ["x"], "n_points": 5})
     assert np.allclose(kd, 0.1 * m.reference["x"])           # 10 % of reference, not 0
+
+
+def test_early_spacing_catches_fast_start():
+    """Q3-C: 'early' spacing puts the first points near t = 0."""
+    lab, tools = build_task(CFG["models"]["m072"], CFG, run_seed=1)
+    exp = {"intervention": {"type": "none"}, "measure": ["RL"], "n_points": 10}
+    even = tools.run_experiment({**exp, "spacing": "even"})
+    early = tools.run_experiment({**exp, "spacing": "early"})
+    assert even["times"][0] == 130 and early["times"][0] < 2
+    assert early["times"][-1] == even["times"][-1] == 1300
+    bad = tools.run_experiment({**exp, "spacing": "log"})
+    assert "spacing" in bad["error"]

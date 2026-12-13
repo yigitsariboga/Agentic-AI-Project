@@ -57,6 +57,10 @@ class AgentTools:
             "cost_rule": f"{lab.cost_per_experiment:g} per experiment + "
                          f"{lab.cost_per_point:g} per measured value (species x time points)",
             "max_points": lab.max_points,
+            # Q3-C: each experiment chooses how its time points are spread.
+            "spacing_options": {
+                "even": "evenly spaced over the experiment (default)",
+                "early": "dense at the start, sparse later (catches fast early changes)"},
             "initial_factor_range": list(lab.factor_range),
             "knockdown_level": self.model.knockdown_level,
         }

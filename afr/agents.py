@@ -63,7 +63,8 @@ class RandomAgent:
             k = int(rng.integers(1, len(lab.measurable) + 1))
             measure = [str(s) for s in rng.choice(lab.measurable, size=k, replace=False)]
             n = int(rng.integers(2, lab.max_points + 1))
-            exp = {"intervention": iv, "measure": measure, "n_points": n}
+            spacing = str(rng.choice(["even", "early"]))   # Q3-C: agent picks
+            exp = {"intervention": iv, "measure": measure, "n_points": n, "spacing": spacing}
             if lab.cost(exp) <= lab.remaining:
                 return exp
         return None
