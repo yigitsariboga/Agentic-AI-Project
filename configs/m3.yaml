@@ -114,7 +114,7 @@ eval:
   profile_at_end: true           # Q8: slow, reliable identifiability check once at the end
   profile_grid: 5
 
-agents: [llm, a_optimal, random, round_robin]   # M3; ablations: llm_nostrategy
+agents: [llm, llm_nostrategy, llm_nosens, a_optimal, random, round_robin]   # Q12-A (Yigit): both ablations, both stopping rules
 
 # ---- LLM agent (milestone 3) ------------------------------------------------
 # Lines marked TEMPORARY are placeholders that Yigit has not chosen yet.
