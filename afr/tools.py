@@ -49,6 +49,9 @@ class AgentTools:
             "parameters_to_estimate": self.model.param_ids,
             "initial_guess": self.params_dict(self.initial_guess),
             "default_initial_amounts": {k: _round(v) for k, v in self.model.default_init.items()},
+            # Q2-B: interventions scale these (= start amount, or peak level
+            # for species that start at zero).
+            "reference_amounts": {k: _round(v) for k, v in self.model.reference.items()},
             "t_end": self.model.t_end,
             "budget": lab.budget,
             "cost_rule": f"{lab.cost_per_experiment:g} per experiment + "

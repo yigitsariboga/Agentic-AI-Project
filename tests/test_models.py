@@ -33,3 +33,17 @@ def test_no_intervention_is_refused():
     rec = tools.run_experiment({"intervention": {"type": "knockdown", "species": "L"},
                                 "measure": ["RL"], "n_points": 5})
     assert "cannot intervene" in rec["error"]
+
+
+def test_zero_start_species_use_reference_amount():
+    """Q2-B: a species starting at 0 gets a reference = its peak level."""
+    lab, _ = build_task(CFG["models"]["m159"], CFG, run_seed=1)
+    m = lab.model
+    assert m.default_init["x"] == 0 and m.reference["x"] > 0
+    up = m.simulate({"intervention": {"type": "initial", "species": "x", "factor": 5},
+                     "measure": ["x"], "n_points": 5})
+    base = m.simulate({"intervention": {"type": "none"}, "measure": ["x"], "n_points": 5})
+    assert not np.allclose(up, base)                         # no longer a no-op
+    kd = m.simulate({"intervention": {"type": "knockdown", "species": "x"},
+                     "measure": ["x"], "n_points": 5})
+    assert np.allclose(kd, 0.1 * m.reference["x"])           # 10 % of reference, not 0
