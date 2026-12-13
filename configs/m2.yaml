@@ -63,6 +63,14 @@ models:
     fixed_parameters: [alpha_x, psi]
     measurable: [x, y]
 
+# Q4-A (Yigit): split balanced by model type. The reflector writes lessons on
+# the training models; the strategy file is frozen on the test models.
+# 036 (circadian clock) is a type the agent never sees in training.
+split:
+  development: [mapk]
+  train: [m043, m184, m084, m072, m159]
+  test: [m039, m098, m116, m157, m036]
+
 lab:
   perturbation_factor: 10        # Q3: agent's numbers start up to 10x wrong
   noise_sd: 0.10                 # Q4: ~10 % proportional measurement noise

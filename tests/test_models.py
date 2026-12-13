@@ -59,3 +59,10 @@ def test_early_spacing_catches_fast_start():
     assert early["times"][-1] == even["times"][-1] == 1300
     bad = tools.run_experiment({**exp, "spacing": "log"})
     assert "spacing" in bad["error"]
+
+
+def test_split_covers_the_ten_models_once():
+    sp = CFG["split"]
+    ten = sp["train"] + sp["test"]
+    assert len(ten) == len(set(ten)) == 10
+    assert set(ten) | set(sp["development"]) == set(CFG["models"])
