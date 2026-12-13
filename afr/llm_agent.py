@@ -208,3 +208,61 @@ def numpy_free(x):
     if isinstance(x, np.generic):
         return x.item()
     raise TypeError(type(x))
+
+
+# ------------------------------------------------------------------ reflector
+REFLECTOR_SYSTEM = SYSTEM_COMMON + """
+Your role: REFLECTOR. A calibration task on one training model has just ended.
+Read what the agent did and how well it went, then rewrite the strategy notes
+that the planner and executor will read on the NEXT, different model.
+Write general lessons about experiment design (which kinds of experiments,
+species, time spacing and budget splits helped or did not), not facts about
+this particular model's parameter names or values, because the next model is
+different. Keep lessons that still look right, change or drop the ones this
+run contradicted, and add new ones. Answer with the complete new notes only,
+as a markdown bullet list of at most {max_lines} lines.
+"""
+
+
+def reflection_input(summary: dict, steps: list[dict], sees_truth: bool) -> dict:
+    """What the reflector is shown about a finished training run."""
+    exps = [{"step": s["step"], "experiment": s["record"]["experiment"],
+             "reason": (s.get("agent_log") or {}).get("reason"), "cost": s["record"]["cost"],
+             "fit_after": {k: s["fit"].get(k) for k in ("max_relative_change", "chi2_per_point")}}
+            for s in steps]
+    out = {
+        "model_size": {"n_parameters": summary["n_params"]},
+        "plan": summary.get("plan"),
+        "experiments": exps,
+        "stop_reason": summary["stop_reason"],
+        "budget_used": f"{summary['budget_used']:g} of {summary['budget']:g}",
+        "still_uncertain_parameters_at_end": len(summary.get("not_identifiable_fim", [])),
+    }
+    if sees_truth:
+        # Q3: training models only - the true answer, like a practice exam's key.
+        out["score"] = {
+            "parameter_error_start": round(summary["param_error_initial"], 3),
+            "parameter_error_end": round(summary["param_error_final"], 3),
+            "meaning": "mean |log10(estimate/true)| over learnable parameters: "
+                       "0 = perfect, 1 = off by 10x on average",
+            "prediction_error_new_experiments_start": round(summary["heldout_error_initial"], 3),
+            "prediction_error_new_experiments_end": round(summary["heldout_error_final"], 3),
+        }
+        if steps:
+            out["parameter_error_after_each_step"] = [round(s["param_error"], 3) for s in steps]
+    return _short(out)
+
+
+def reflect(client: LLMClient, meter: UsageMeter, strategy: str, summary: dict,
+            steps: list[dict], sees_truth: bool, max_lines: int = 25) -> str:
+    """Return the new strategy.md text."""
+    msg = (f"Current strategy notes:\n{strategy.strip() or '(none yet)'}\n\n"
+           f"What happened on this training model:\n"
+           f"{json.dumps(reflection_input(summary, steps, sees_truth), indent=1)}\n\n"
+           "Write the new strategy notes.")
+    reply, _ = tool_loop(client, meter, "reflector",
+                         REFLECTOR_SYSTEM.format(max_lines=max_lines),
+                         [{"role": "user", "content": msg}], [], lambda n, i: {}, 0,
+                         max_tokens=3000)
+    lines = [ln for ln in reply.text.strip().splitlines() if ln.strip()]
+    return "\n".join(lines[:max_lines]) + "\n"

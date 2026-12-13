@@ -12,6 +12,7 @@ from pathlib import Path
 
 import yaml
 
+from afr.curriculum import run_curriculum
 from afr.runner import run_one
 
 
@@ -32,6 +33,24 @@ def main():
     runs = args.runs or cfg["runs"]
 
     rows = []
+
+    def report(s):
+        print(f"  -> {s['n_experiments']} experiments, budget {s['budget_used']:g}/{s['budget']:g}, "
+              f"param error {s['param_error_initial']:.2f} -> {s['param_error_final']:.3f}, "
+              f"held-out error {s['heldout_error_initial']:.2f} -> {s['heldout_error_final']:.3f}"
+              + (f", LLM ${s['llm_cost_usd']:.4f}" if s.get("llm_cost_usd") else ""))
+
+    # LLM agents learn across models, so they go through the models in the
+    # curriculum order (training models first, then frozen test models).
+    for a in [a for a in agents if a.startswith("llm")]:
+        for mode in cfg["stopping"]["modes"]:
+            for k in range(runs):
+                for s in run_curriculum(cfg, a, mode, k, out_root,
+                                        args.models, verbose=not args.quiet):
+                    report(s)
+                    rows.append(s)
+    agents = [a for a in agents if not a.startswith("llm")]
+
     for m in models:
         for a in agents:
             for mode in cfg["stopping"]["modes"]:
@@ -39,9 +58,7 @@ def main():
                     print(f"[{m} | {a} | {mode} | run {k}]")
                     s = run_one(cfg, m, a, mode, k, out_root, verbose=not args.quiet)
                     rows.append(s)
-                    print(f"  -> {s['n_experiments']} experiments, budget {s['budget_used']:g}/{s['budget']:g}, "
-                          f"param error {s['param_error_initial']:.2f} -> {s['param_error_final']:.3f}, "
-                          f"held-out error {s['heldout_error_initial']:.2f} -> {s['heldout_error_final']:.3f}")
+                    report(s)
 
     # Small summary table for all runs.
     table = out_root / "summary.json"

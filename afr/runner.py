@@ -102,7 +102,16 @@ def make_run_agent(cfg: dict, agent_name: str, seed: int):
     if agent_name == "llm":
         from .llm_agent import LLMAgent, load_strategy
         llm_cfg = cfg["llm"]
-        return LLMAgent(llm_cfg, load_strategy(llm_cfg.get("strategy_file", "")))
+        text = llm_cfg.get("strategy_text")
+        if text is None:
+            text = load_strategy(llm_cfg.get("strategy_file", ""))
+        return LLMAgent(llm_cfg, text)
+    if agent_name == "llm_nostrategy":     # ablation: never reads or writes notes
+        from .llm_agent import LLMAgent
+        return LLMAgent(cfg["llm"], "")
+    if agent_name == "a_optimal":
+        from .aoptimal import AOptimalAgent
+        return AOptimalAgent(cfg.get("aoptimal"))
     return make_agent(agent_name, seed)
 
 
@@ -166,7 +175,7 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
                 "param_error_all": param_error(tools.estimate, lab.true_params),
                 "stable_count": stable}
         if hasattr(agent, "last_step_log"):
-            line["llm"] = agent.last_step_log
+            line["agent_log"] = agent.last_step_log
         with log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(line) + "\n")
         if hasattr(agent, "state"):
@@ -211,6 +220,7 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
     }
     if hasattr(agent, "meter"):
         summary["llm_usage"] = agent.meter.to_dict()
+        summary["strategy_used"] = agent.strategy
         summary["plan"] = agent.plan
         state_path.write_text(json.dumps(agent.state(), indent=1), encoding="utf-8")
     if cfg["eval"].get("profile_at_end") and tools.records:

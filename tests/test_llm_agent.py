@@ -49,7 +49,7 @@ def test_llm_agent_end_to_end(llm_cfg, tmp_path, monkeypatch):
     assert set(s["llm_usage"]["by_role"]) == {"planner", "executor"}
     run_dir = tmp_path / "toy" / "llm" / "full_budget" / "run0"
     lines = [json.loads(x) for x in (run_dir / "log.jsonl").read_text().splitlines()]
-    assert lines[0]["llm"]["tool_calls"] == ["sensitivity", "choose_experiment"]
+    assert lines[0]["agent_log"]["tool_calls"] == ["sensitivity", "choose_experiment"]
     assert lines[1]["record"]["experiment"]["intervention"]["species"] == "M"
     # the error for the hidden species was sent back to the model, not raised
     err_turn = client.calls[4]["messages"][-1]["content"][0]
@@ -82,3 +82,40 @@ def test_llm_agent_resume(llm_cfg, tmp_path, monkeypatch):
     assert resumed["n_experiments"] == full["n_experiments"]
     assert json.dumps(resumed["estimate"]) == json.dumps(full["estimate"])
     assert client3.replies == []          # no plan was made again
+
+
+def test_curriculum_reflects_then_freezes(llm_cfg, tmp_path, monkeypatch):
+    from afr.curriculum import run_curriculum
+    llm_cfg["models"]["toy_b"] = dict(llm_cfg["models"]["toy"])
+    llm_cfg["split"] = {"train": ["toy"], "test": ["toy_b"]}
+    one_model = [
+        [{"type": "text", "text": "Plan."}],
+        [_call(1, "choose_experiment", **EXP_NONE)],
+        [_call(2, "finish", reason="enough")],
+    ]
+    client = ScriptedClient(one_model + [[{"type": "text", "text": "- LESSON: perturb M"}]]
+                            + one_model)
+    monkeypatch.setattr(la, "make_client", lambda role_cfg: client)
+    import afr.curriculum as cur
+    monkeypatch.setattr(cur, "make_client", lambda role_cfg: client)
+    rows = run_curriculum(llm_cfg, "llm", "full_budget", 0, tmp_path, verbose=False)
+    assert [r["model"] for r in rows] == ["toy", "toy_b"]
+    note = tmp_path / "strategy" / "full_budget" / "run0" / "after_toy.md"
+    assert note.read_text().strip() == "- LESSON: perturb M"
+    # reflector saw the true score (Q3 default) ...
+    assert "parameter_error_end" in client.calls[3]["messages"][0]["content"]
+    # ... and the test model's planner read the lesson
+    assert "LESSON" in client.calls[4]["messages"][0]["content"]
+    assert rows[1]["strategy_used"].strip() == "- LESSON: perturb M"
+    # running again does nothing new (everything saved)
+    assert len(run_curriculum(llm_cfg, "llm", "full_budget", 0, tmp_path, verbose=False)) == 2
+
+
+def test_a_optimal_runs(cfg, tmp_path):
+    cfg["fit"]["n_starts"] = 3
+    cfg["eval"]["profile_at_end"] = False
+    s = run_one(cfg, "toy", "a_optimal", "stable", 0, tmp_path, verbose=False)
+    assert s["n_experiments"] >= 2
+    lines = [json.loads(x) for x in
+             (tmp_path / "toy" / "a_optimal" / "stable" / "run0" / "log.jsonl").read_text().splitlines()]
+    assert lines[0]["agent_log"]["a_score_after"] < lines[0]["agent_log"]["a_score_now"]
