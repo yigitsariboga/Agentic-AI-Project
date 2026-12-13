@@ -12,6 +12,8 @@ from pathlib import Path
 
 import yaml
 
+from afr.curriculum import run_curriculum, run_model_comparison
+from afr.llm import BudgetExceeded
 from afr.runner import run_one
 
 
@@ -22,16 +24,51 @@ def main():
     ap.add_argument("--agents", nargs="*", help="only these agents (default: all)")
     ap.add_argument("--runs", type=int, help="override number of runs")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--tag", help="save to results/<config>_<tag> (e.g. a small trial)")
     args = ap.parse_args()
 
     cfg_path = Path(args.config)
     cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
-    out_root = Path("results") / cfg_path.stem
+    out_root = Path("results") / (cfg_path.stem + (f"_{args.tag}" if args.tag else ""))
     models = args.models or list(cfg["models"])
     agents = args.agents or cfg["agents"]
     runs = args.runs or cfg["runs"]
 
     rows = []
+
+    def report(s):
+        print(f"  -> {s['n_experiments']} experiments, budget {s['budget_used']:g}/{s['budget']:g}, "
+              f"param error {s['param_error_initial']:.2f} -> {s['param_error_final']:.3f}, "
+              f"held-out error {s['heldout_error_initial']:.2f} -> {s['heldout_error_final']:.3f}"
+              + (f", LLM ${s['llm_cost_usd']:.4f}" if s.get("llm_cost_usd") else ""))
+
+    # LLM agents learn across models, so they go through the models in the
+    # curriculum order (training models first, then frozen test models).
+    for a in [a for a in agents if a.startswith("llm") and a != "llm_sonnet"]:
+        for mode in cfg.get("llm", {}).get("stopping_modes", cfg["stopping"]["modes"]):
+            for k in range(runs):
+                try:
+                    done = run_curriculum(cfg, a, mode, k, out_root, args.models,
+                                          verbose=not args.quiet)
+                except BudgetExceeded as e:
+                    # Safety limit hit: stop this learning chain, keep everything saved.
+                    print(f"  !! {e}. Skipping the rest of {a} / {mode} / run {k}. "
+                          "Raise llm.max_usd in the config and run again to continue.")
+                    continue
+                for s in done:
+                    report(s)
+                    rows.append(s)
+    # Q13-B: Sonnet on the development model with the lessons Haiku learned.
+    if "llm_sonnet" in agents:
+        for k in range(runs):
+            try:
+                for s in run_model_comparison(cfg, k, out_root, verbose=not args.quiet):
+                    report(s)
+                    rows.append(s)
+            except BudgetExceeded as e:
+                print(f"  !! {e}. Skipping llm_sonnet run {k}.")
+    agents = [a for a in agents if not a.startswith("llm")]
+
     for m in models:
         for a in agents:
             for mode in cfg["stopping"]["modes"]:
@@ -39,9 +76,7 @@ def main():
                     print(f"[{m} | {a} | {mode} | run {k}]")
                     s = run_one(cfg, m, a, mode, k, out_root, verbose=not args.quiet)
                     rows.append(s)
-                    print(f"  -> {s['n_experiments']} experiments, budget {s['budget_used']:g}/{s['budget']:g}, "
-                          f"param error {s['param_error_initial']:.2f} -> {s['param_error_final']:.3f}, "
-                          f"held-out error {s['heldout_error_initial']:.2f} -> {s['heldout_error_final']:.3f}")
+                    report(s)
 
     # Small summary table for all runs.
     table = out_root / "summary.json"

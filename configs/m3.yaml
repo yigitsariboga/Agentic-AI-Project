@@ -1,0 +1,149 @@
+# Milestone 3: LLM agent + A-optimal baseline on the 11 models (models as in m2.yaml).
+# Every number here was chosen by Yigit (questions 1-13 in the project thread).
+seed: 1                 # fixed random seed -> same results every time
+runs: 3                 # repeats per (model, agent, stopping rule)
+
+models:
+  # ---- development model: settings were tuned on it, reported separately ----
+  mapk:
+    file: models/BIOMD0000000010_mapk.xml   # Kholodenko 2000
+    t_end: 4000
+    fixed_parameters: [J0_n]
+    measurable: [MKKK_P, MKK_PP, MAPK_PP]
+    identifiable: all   # Q5: every parameter is learnable
+
+  # ---- 10 evaluation models (settings: model_settings.md, approved by Yigit) ----
+  m084:   # Hornberg 2005, ERK cascade (settles)
+    file: models/BIOMD0000000084.xml
+    t_end: 40             # 1.5 x settle time (~28), Yigit Q1
+    fixed_parameters: [v8_Inh, v8_Ki8]
+    measurable: [x1p, x2p, x3p]
+    identifiable: all   # Q5: every parameter is learnable
+  m072:   # Yi 2003, G-protein cycle (settles)
+    file: models/BIOMD0000000072.xml
+    t_end: 1300           # 1.5 x settle time (~860 s), Yigit Q1
+    measurable: [RL, Ga]
+    identifiable: [reaction_0_k1, reaction_0_k2, reaction_1_v, reaction_4_k1, reaction_5_k1, reaction_6_k1]   # Q5: scored parameters
+    no_intervention: [L]  # ligand dose is part of the setup
+  m116:   # McClean 2007, crosstalk (starts at steady state)
+    file: models/BIOMD0000000116.xml
+    t_end: 20
+    fixed_parameters: [parameter_12, parameter_7, parameter_14]
+    measurable: [species_2, species_5]
+    identifiable: [parameter_0, parameter_1, parameter_2, parameter_3, parameter_4, parameter_5, parameter_9, parameter_10, parameter_11, parameter_13, parameter_17, parameter_18, parameter_19]   # Q5: scored parameters
+  m043:   # Borghans 1997, calcium oscillations, model 1
+    file: models/BIOMD0000000043.xml
+    t_end: 5              # period ~2
+    fixed_parameters: [beta, d]
+    measurable: [Z, Y]
+    identifiable: [a, v2_Vm2, v2_K2, v3_Vm3, v3_Ky, v4_Kf, v5_K, v6_Kd, v7_Kr]   # Q5: scored parameters
+    no_intervention: [EC, Fraction_Inactive_Channels]   # bookkeeping variables
+  m039:   # Marhl 2000, calcium oscillations
+    file: models/BIOMD0000000039.xml
+    t_end: 30             # period ~11.5
+    measurable: [Ca_cyt, CaER, CaM]
+    identifiable: all   # Q5: every parameter is learnable
+  m184:   # Lavrentovich 2008, calcium oscillations
+    file: models/BIOMD0000000184.xml
+    t_end: 460            # period ~184 s
+    fixed_parameters: [n, m]
+    measurable: [X, Y]
+    identifiable: [vin, kout, kip3, vM2, k2, kf, vp, kp, kdeg]   # Q5: scored parameters
+  m036:   # Tyson 1999, circadian clock
+    file: models/BIOMD0000000036.xml
+    t_end: 60             # period ~24 h
+    fixed_parameters: [N_A]
+    measurable: [M, P]
+    identifiable: [TC_Vm, TC_Pcrit, TL_V, mRNAD_D, ProteinD_D, DBT_k1, DBT_k2, DBT_J, DBT_Keq]   # Q5: scored parameters
+  m159:   # Geva-Zatorsky 2006, p53 model 1 (damped)
+    file: models/BIOMD0000000159.xml
+    t_end: 55             # 1.5 x settle time (~35), Yigit Q1
+    fixed_parameters: [alpha_x, psi]
+    measurable: [x, y]
+    identifiable: all   # Q5: every parameter is learnable
+  m098:   # Goldbeter 1990, calcium spiking
+    file: models/BIOMD0000000098.xml
+    t_end: 5              # period ~2
+    fixed_parameters: [n, m, p, beta]
+    measurable: [Z]
+    identifiable: [Vm2, K2, Vm3, Kr, Ka, kf, k]   # Q5: scored parameters
+  m157:   # Geva-Zatorsky 2006, p53 model 4 (oscillates)
+    file: models/BIOMD0000000157.xml
+    t_end: 17.5           # period ~7
+    fixed_parameters: [alpha_x, psi]
+    measurable: [x, y]
+    identifiable: all   # Q5: every parameter is learnable
+
+# Q5 (Yigit, option C): `identifiable` = parameters an ideal experiment set
+# could pin down (scripts/identifiable_lists.py). Parameter error is scored on
+# these only, the same for every agent; each run also reports how many
+# parameters its own data made identifiable.
+# Q4-A (Yigit): split balanced by model type. The reflector writes lessons on
+# the training models; the strategy file is frozen on the test models.
+# 036 (circadian clock) is a type the agent never sees in training.
+split:
+  development: [mapk]
+  train: [m043, m184, m084, m072, m159]
+  test: [m039, m098, m116, m157, m036]
+
+lab:
+  perturbation_factor: 10        # Q3: agent's numbers start up to 10x wrong
+  noise_sd: 0.10                 # Q4: ~10 % proportional measurement noise
+  cost_per_experiment: 5         # Q6: fixed fee per experiment
+  cost_per_point: 1              # Q6: + 1 per measured value
+  # M2: budget grows with model size = cost of 6 experiments that measure
+  # every species at 10 time points (toy model: 6 x (5 + 2x10) = 150).
+  budget_full_experiments: 6
+  budget_points: 10
+  max_points: 20                 # Q5: at most 20 time points per experiment
+  initial_factor_range: [0.1, 10]  # Q5: allowed change of a starting amount
+  knockdown_level: 0.1           # Q5: knocked-down species held at 10 % of its start
+
+fit:                             # Q7
+  n_starts: 10
+  bound_factor: 100              # search 1/100 .. 100 x the initial guess
+  max_nfev: 200
+
+stopping:                        # Q9
+  modes: [stable, full_budget]   # run both to compare them
+  threshold: 0.10                # "stable" = no parameter changes > 10 % ...
+  consecutive: 2                 # ... in 2 experiments in a row
+
+eval:
+  n_heldout: 5                   # experiments the agent never runs (prediction test)
+  profile_at_end: true           # Q8: slow, reliable identifiability check once at the end
+  profile_grid: 5
+
+agents: [llm, llm_nostrategy, llm_nosens, llm_sonnet, a_optimal, random, round_robin]   # Q12-A (Yigit): both ablations, both stopping rules
+
+# ---- LLM agent (milestone 3) ------------------------------------------------
+llm:
+  default:                       # used by every role unless set below
+    provider: anthropic
+    model: claude-haiku-5-5      # decided by Yigit
+  roles: {}                      # e.g. reflector: {model: claude-sonnet-5-5}
+  stopping_modes: [stable, full_budget]   # Q6-A (Yigit): both rules, own learning chain each
+  max_usd: 0.50                  # Q8-A (Yigit): safety limit per model run (expected ~$0.03)
+  max_tool_calls_per_step: 6     # Q7-B (Yigit)
+  reflector_sees_truth: true     # Q3-A (Yigit): true score on training models only
+  # Q4-D (Yigit): scored lessons; score 0 -> removed (kept in the file, not shown)
+  shuffle_train_order: true      # Q11-B (Yigit): own seeded order of training models per run
+  # Q13-B (Yigit): Sonnet 5.5 as planner + executor on MAPK only, main rule,
+  # with the lessons Haiku learned in the same run (no reflection).
+  model_comparison:
+    agent: llm_sonnet
+    models: [mapk]
+    stopping: stable
+    roles:
+      planner: {model: claude-sonnet-5-5}
+      executor: {model: claude-sonnet-5-5}
+    max_usd: 2.0                 # Q14-B (Yigit): Sonnet costs ~20x Haiku (expected ~$0.6)
+  max_lessons: 15                # Q5-B (Yigit): 5 models x 3 new = 15, so only votes remove lessons
+
+aoptimal:                        # A-optimal baseline settings
+  # Q10-D (Yigit): interventions none / x0.2 / x5 / knockdown per species,
+  # x spacing x time points x measured species (all, or one alone).
+  factors: [0.2, 5.0]
+  n_points: [5, 10, 20]
+  spacings: [even, early]
+  gain_per_cost: true            # Q9-A (Yigit): uncertainty reduction per unit cost

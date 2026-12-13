@@ -97,6 +97,26 @@ def identifiable_mask(model_cfg: dict, param_ids: list[str]) -> np.ndarray:
     return np.array([p in ids for p in param_ids])
 
 
+def make_run_agent(cfg: dict, agent_name: str, seed: int):
+    """Scripted agents come from agents.py; 'llm' is the three-role LLM agent."""
+    if agent_name in ("llm", "llm_nosens", "llm_sonnet"):
+        from .llm_agent import LLMAgent, load_strategy
+        llm_cfg = cfg["llm"]
+        if agent_name == "llm_nosens":     # ablation: no sensitivity tool (still learns)
+            llm_cfg = {**llm_cfg, "use_sensitivity": False}
+        text = llm_cfg.get("strategy_text")
+        if text is None:
+            text = load_strategy(llm_cfg.get("strategy_file", ""))
+        return LLMAgent(llm_cfg, text)
+    if agent_name == "llm_nostrategy":     # ablation: never reads or writes notes
+        from .llm_agent import LLMAgent
+        return LLMAgent(cfg["llm"], "")
+    if agent_name == "a_optimal":
+        from .aoptimal import AOptimalAgent
+        return AOptimalAgent(cfg.get("aoptimal"))
+    return make_agent(agent_name, seed)
+
+
 def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx: int,
             out_root: Path, verbose: bool = True) -> dict:
     out = out_root / model_name / agent_name / stopping / f"run{run_idx}"
@@ -108,7 +128,8 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
 
     run_seed = int(cfg["seed"]) * 1000 + run_idx
     lab, tools = build_task(cfg["models"][model_name], cfg, run_seed)
-    agent = make_agent(agent_name, run_seed)
+    agent = make_run_agent(cfg, agent_name, run_seed)
+    state_path = out / "agent_state.json"      # LLM agents: plan, notes, token use
     mask = identifiable_mask(cfg["models"][model_name], tools.model.param_ids)
     stop_cfg = cfg["stopping"]
 
@@ -123,6 +144,8 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
         tools.estimate = np.array(steps[-1]["estimate"])
         tools.n_fits = len(steps)
         stable = steps[-1]["stable_count"]
+        if hasattr(agent, "restore") and state_path.exists():
+            agent.restore(json.loads(state_path.read_text(encoding="utf-8")))
         if verbose:
             print(f"  resuming {out} from step {len(steps)}")
 
@@ -135,11 +158,15 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
             break
         exp = agent.next_experiment(tools, step)
         if exp is None:
+            if getattr(agent, "finished", None) not in (None, "budget"):
+                reason = "agent_finished"
             break
         rec = tools.run_experiment(exp)
         if "error" in rec:
             raise RuntimeError(f"agent asked for an invalid experiment: {rec['error']}")
         fit = tools.fit_parameters()
+        if hasattr(agent, "observe"):
+            agent.observe(rec, fit)
         # Q9: "stable" = no parameter changed by more than the threshold.
         if step > 0 and fit["max_relative_change"] < stop_cfg["threshold"]:
             stable += 1
@@ -149,8 +176,12 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
                 "param_error": param_error(tools.estimate, lab.true_params, mask),
                 "param_error_all": param_error(tools.estimate, lab.true_params),
                 "stable_count": stable}
+        if hasattr(agent, "last_step_log"):
+            line["agent_log"] = agent.last_step_log
         with log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(line) + "\n")
+        if hasattr(agent, "state"):
+            state_path.write_text(json.dumps(agent.state(), indent=1), encoding="utf-8")
         if verbose:
             print(f"  step {step}: cost {rec['cost']:g}, left {lab.remaining:g}, "
                   f"param error {line['param_error']:.3f}, change {fit['max_relative_change']:.2f}")
@@ -187,8 +218,13 @@ def run_one(cfg: dict, model_name: str, agent_name: str, stopping: str, run_idx:
         "n_identifiable_learned": (len(model.param_ids)
                                    - len(sens.get("not_identifiable_yet", model.param_ids))),
         "n_params": len(model.param_ids),
-        "llm_cost_usd": 0.0,  # no LLM in milestone 1
+        "llm_cost_usd": agent.meter.total_usd if hasattr(agent, "meter") else 0.0,
     }
+    if hasattr(agent, "meter"):
+        summary["llm_usage"] = agent.meter.to_dict()
+        summary["strategy_used"] = agent.strategy
+        summary["plan"] = agent.plan
+        state_path.write_text(json.dumps(agent.state(), indent=1), encoding="utf-8")
     if cfg["eval"].get("profile_at_end") and tools.records:
         summary["profile_likelihood"] = profile_likelihood(
             model, tools.estimate, tools.records, lab.noise_sd,
