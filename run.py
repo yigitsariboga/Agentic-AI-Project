@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 from afr.curriculum import run_curriculum
+from afr.llm import BudgetExceeded
 from afr.runner import run_one
 
 
@@ -45,8 +46,15 @@ def main():
     for a in [a for a in agents if a.startswith("llm")]:
         for mode in cfg.get("llm", {}).get("stopping_modes", cfg["stopping"]["modes"]):
             for k in range(runs):
-                for s in run_curriculum(cfg, a, mode, k, out_root,
-                                        args.models, verbose=not args.quiet):
+                try:
+                    done = run_curriculum(cfg, a, mode, k, out_root, args.models,
+                                          verbose=not args.quiet)
+                except BudgetExceeded as e:
+                    # Safety limit hit: stop this learning chain, keep everything saved.
+                    print(f"  !! {e}. Skipping the rest of {a} / {mode} / run {k}. "
+                          "Raise llm.max_usd in the config and run again to continue.")
+                    continue
+                for s in done:
                     report(s)
                     rows.append(s)
     agents = [a for a in agents if not a.startswith("llm")]
