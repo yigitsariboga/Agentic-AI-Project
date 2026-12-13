@@ -125,7 +125,7 @@ llm:
   roles: {}                      # e.g. reflector: {model: claude-sonnet-5-5}
   stopping_modes: [stable, full_budget]   # Q6-A (Yigit): both rules, own learning chain each
   max_usd: 2.0                   # TEMPORARY: stop a single run if it costs more
-  max_tool_calls_per_step: 6     # TEMPORARY
+  max_tool_calls_per_step: 6     # Q7-B (Yigit)
   reflector_sees_truth: true     # Q3-A (Yigit): true score on training models only
   # Q4-D (Yigit): scored lessons; score 0 -> removed (kept in the file, not shown)
   max_lessons: 15                # Q5-B (Yigit): 5 models x 3 new = 15, so only votes remove lessons
