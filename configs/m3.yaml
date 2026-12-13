@@ -130,7 +130,7 @@ llm:
   # Q4-D (Yigit): scored lessons; score 0 -> removed (kept in the file, not shown)
   max_lessons: 15                # Q5-B (Yigit): 5 models x 3 new = 15, so only votes remove lessons
 
-aoptimal:                        # TEMPORARY: all A-optimal settings
-  factors: [0.2, 5.0]
-  n_points: 10
-  gain_per_cost: true
+aoptimal:                        # A-optimal baseline settings
+  factors: [0.2, 5.0]            # TEMPORARY
+  n_points: 10                   # TEMPORARY
+  gain_per_cost: true            # Q9-A (Yigit): uncertainty reduction per unit cost
