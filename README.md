@@ -91,7 +91,9 @@ the A-optimal baseline.
 
    Extra agents (not in the default `agents` list, started explicitly):
    `llm_2pass` goes through the training models twice before the test models
-   (pass-1 runs are saved as agent `llm_2pass_pass1`).
+   (pass-1 runs are saved as agent `llm_2pass_pass1`); `llm_anon` is the main
+   agent with species and parameter names hidden from the LLM (sp1, par1, ...),
+   a check that it does not rely on knowing the published models.
    Lessons: main agent in `results/m3/strategy/<stop>/run<k>/`, every other
    learning agent in `results/m3/strategy/<agent>/<stop>/run<k>/`.
 
