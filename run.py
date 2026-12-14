@@ -23,6 +23,9 @@ def main():
     ap.add_argument("--models", nargs="*", help="only these models (default: all)")
     ap.add_argument("--agents", nargs="*", help="only these agents (default: all)")
     ap.add_argument("--runs", type=int, help="override number of runs")
+    ap.add_argument("--run-index", type=int, nargs="+", metavar="K",
+                    help="only these repeats, counted from 1 (e.g. --run-index 2); lets "
+                         "several repeats run at the same time in separate windows")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--tag", help="save to results/<config>_<tag> (e.g. a small trial)")
     args = ap.parse_args()
@@ -33,6 +36,8 @@ def main():
     models = args.models or list(cfg["models"])
     agents = args.agents or cfg["agents"]
     runs = args.runs or cfg["runs"]
+    # Repeat numbers shown to people start at 1; folders are run0, run1, run2.
+    run_ids = [k - 1 for k in args.run_index] if args.run_index else list(range(runs))
 
     rows = []
 
@@ -46,7 +51,7 @@ def main():
     # curriculum order (training models first, then frozen test models).
     for a in [a for a in agents if a.startswith("llm") and a != "llm_sonnet"]:
         for mode in cfg.get("llm", {}).get("stopping_modes", cfg["stopping"]["modes"]):
-            for k in range(runs):
+            for k in run_ids:
                 try:
                     done = run_curriculum(cfg, a, mode, k, out_root, args.models,
                                           verbose=not args.quiet)
@@ -60,7 +65,7 @@ def main():
                     rows.append(s)
     # Q13-B: Sonnet on the development model with the lessons Haiku learned.
     if "llm_sonnet" in agents:
-        for k in range(runs):
+        for k in run_ids:
             try:
                 for s in run_model_comparison(cfg, k, out_root, verbose=not args.quiet):
                     report(s)
@@ -72,14 +77,15 @@ def main():
     for m in models:
         for a in agents:
             for mode in cfg["stopping"]["modes"]:
-                for k in range(runs):
+                for k in run_ids:
                     print(f"[{m} | {a} | {mode} | run {k}]")
                     s = run_one(cfg, m, a, mode, k, out_root, verbose=not args.quiet)
                     rows.append(s)
                     report(s)
 
     # Small summary table for all runs.
-    table = out_root / "summary.json"
+    table = out_root / ("summary.json" if not args.run_index else
+                        "summary_run" + "_".join(str(k) for k in args.run_index) + ".json")
     table.write_text(json.dumps(rows, indent=2), encoding="utf-8")
     print(f"\nSaved {len(rows)} run summaries to {table}")
 

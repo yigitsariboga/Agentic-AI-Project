@@ -71,6 +71,14 @@ the A-optimal baseline.
    `results/m3/strategy/`), then solves the test models with frozen notes.
    Interrupted? Run the same command again.
 
+   **Repeats at the same time.** Each repeat learns on its own, so repeats can run
+   in parallel in separate PowerShell windows (no activation needed):
+   ```powershell
+   & .\.venv\Scripts\python.exe run.py --config configs/m3.yaml --run-index 2 --quiet
+   & .\.venv\Scripts\python.exe run.py --config configs/m3.yaml --run-index 3 --quiet
+   ```
+   (repeats are counted from 1; their folders are `run1`, `run2`).
+
 On macOS / Linux the steps are the same, except step 3 activates the environment
 with `source .venv/bin/activate`.
 
