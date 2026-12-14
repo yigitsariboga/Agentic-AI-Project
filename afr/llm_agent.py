@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from . import llm_tools as T
+from .anonymize import Identity, Namer
 from .llm import LLMClient, UsageMeter, make_client, tool_loop
 from .tools import AgentTools
 
@@ -72,8 +73,8 @@ experiment would still help. Keep your thinking short.
 """
 
 
-def _task_text(tools: AgentTools) -> str:
-    return json.dumps(_short(tools.task_description()), indent=1)
+def _task_text(tools: AgentTools, names=Identity) -> str:
+    return json.dumps(names.anon(_short(tools.task_description())), indent=1)
 
 
 class LLMAgent:
@@ -97,6 +98,14 @@ class LLMAgent:
         self.finished: str | None = None
         self.last_step_log: dict = {}
         self.plan_log: dict | None = None
+        # memorisation check (agent llm_anon): the LLM sees neutral names only
+        self.anonymize = bool(llm_cfg.get("anonymize", False))
+        self.names = Identity
+
+    def _names_for(self, tools: AgentTools):
+        if self.anonymize and isinstance(self.names, type):
+            self.names = Namer(list(tools.model.species), list(tools.model.param_ids))
+        return self.names
 
     # ---------------------------------------------------------------- state
     def state(self) -> dict:
@@ -124,7 +133,7 @@ class LLMAgent:
 
     def make_plan(self, tools: AgentTools) -> str:
         client = self.clients["planner"]
-        msg = (f"{self._strategy_block()}\n\nTask:\n{_task_text(tools)}\n\n"
+        msg = (f"{self._strategy_block()}\n\nTask:\n{_task_text(tools, self._names_for(tools))}\n\n"
                "Write the plan.")
         calls: list[dict] = []
         reply, _ = tool_loop(client, self.meter, "planner", PLANNER_SYSTEM,
@@ -153,10 +162,11 @@ class LLMAgent:
             if i == len(self.history) - 1:     # full data only for the latest one
                 entry["data"] = h.get("data")
             past.append(entry)
-        return (f"{self._strategy_block()}\n\nTask:\n{_task_text(tools)}\n\n"
+        nm = self._names_for(tools)
+        return (f"{self._strategy_block()}\n\nTask:\n{_task_text(tools, nm)}\n\n"
                 f"Plan:\n{self.plan}\n\n"
-                f"Experiments so far:\n{json.dumps(past, indent=1) if past else '(none)'}\n\n"
-                f"Current parameter estimate:\n{json.dumps(tools.params_dict())}\n\n"
+                f"Experiments so far:\n{json.dumps(nm.anon(past), indent=1) if past else '(none)'}\n\n"
+                f"Current parameter estimate:\n{json.dumps(nm.anon(tools.params_dict()))}\n\n"
                 f"Step {step}. Budget left: {tools.lab.remaining:g} of {tools.lab.budget:g}. "
                 "Choose the next experiment.")
 
@@ -170,8 +180,13 @@ class LLMAgent:
             self.finished = "budget"
             return None
         chosen: dict = {}
+        nm = self._names_for(tools)
 
         def execute(name: str, inp: dict) -> dict:
+            # the LLM speaks neutral names when anonymised; the program uses real ones
+            return nm.anon(_execute(name, nm.real(inp)))
+
+        def _execute(name: str, inp: dict) -> dict:
             if name == "sensitivity" and self.use_sensitivity:
                 return _short(tools.sensitivity(inp.get("candidate")))
             if name == "simulate":

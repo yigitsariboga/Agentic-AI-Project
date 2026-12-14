@@ -101,17 +101,25 @@ def final_lessons(out_root: Path, stopping: str, run_idx: int) -> list[dict] | N
     return json.loads(last.read_text(encoding="utf-8"))["lessons"] if last.exists() else None
 
 
+# Extra agents that reuse the main agent's final lessons (frozen, no reflection):
+# agent name -> config key under `llm`.
+FROZEN_CHECKS = {"llm_sonnet": "model_comparison",   # Q13-B: stronger LLM
+                 "llm_anon": "anon_check"}           # memorisation check: neutral names
+
+
 def run_model_comparison(cfg: dict, run_idx: int, out_root: Path,
-                         verbose: bool = True) -> list[dict]:
+                         verbose: bool = True, key: str = "model_comparison") -> list[dict]:
     """Q13-B (Yigit): stronger model (Sonnet) as planner and executor, using the
-    lessons the Haiku agent learned in the same run; frozen, no reflection."""
-    comp = cfg["llm"]["model_comparison"]
+    lessons the Haiku agent learned in the same run; frozen, no reflection.
+    With key="anon_check": the same Haiku agent with hidden species/parameter
+    names, on a few models, to test whether the LLM recognises known models."""
+    comp = cfg["llm"][key]
     lessons = final_lessons(out_root, comp["stopping"], run_idx)
     if lessons is None:
         print(f"  ({comp['agent']}: run {run_idx} of the main llm agent has not finished "
               "training yet; skipping for now)")
         return []
-    llm = {**cfg["llm"], "roles": {**cfg["llm"].get("roles", {}), **comp["roles"]},
+    llm = {**cfg["llm"], "roles": {**cfg["llm"].get("roles", {}), **comp.get("roles", {})},
            "max_usd": comp.get("max_usd", cfg["llm"].get("max_usd"))}
     sub = {**cfg, "llm": {**llm, "strategy_text": render_strategy(lessons)}}
     rows = []

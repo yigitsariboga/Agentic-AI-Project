@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from afr.curriculum import run_curriculum, run_model_comparison
+from afr.curriculum import FROZEN_CHECKS, run_curriculum, run_model_comparison
 from afr.llm import BudgetExceeded
 from afr.runner import run_one
 
@@ -44,7 +44,7 @@ def main():
 
     # LLM agents learn across models, so they go through the models in the
     # curriculum order (training models first, then frozen test models).
-    for a in [a for a in agents if a.startswith("llm") and a != "llm_sonnet"]:
+    for a in [a for a in agents if a.startswith("llm") and a not in FROZEN_CHECKS]:
         for mode in cfg.get("llm", {}).get("stopping_modes", cfg["stopping"]["modes"]):
             for k in range(runs):
                 try:
@@ -59,14 +59,17 @@ def main():
                     report(s)
                     rows.append(s)
     # Q13-B: Sonnet on the development model with the lessons Haiku learned.
-    if "llm_sonnet" in agents:
+    # Memorisation check: Haiku with neutral names on a few models, same lessons.
+    for a, key in FROZEN_CHECKS.items():
+        if a not in agents or key not in cfg.get("llm", {}):
+            continue
         for k in range(runs):
             try:
-                for s in run_model_comparison(cfg, k, out_root, verbose=not args.quiet):
+                for s in run_model_comparison(cfg, k, out_root, verbose=not args.quiet, key=key):
                     report(s)
                     rows.append(s)
             except BudgetExceeded as e:
-                print(f"  !! {e}. Skipping llm_sonnet run {k}.")
+                print(f"  !! {e}. Skipping {a} run {k}.")
     agents = [a for a in agents if not a.startswith("llm")]
 
     for m in models:
