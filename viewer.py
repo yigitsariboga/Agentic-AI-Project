@@ -287,17 +287,50 @@ def repeat_boxes(cfg, all_runs):
                         text=L(f"{n_done} / {n_exp} iş bitti", f"{n_done} / {n_exp} jobs done")
                         + (L(f" (+{extra} ek)", f" (+{extra} extra)") if extra else ""))
             st.markdown(L("Harcama", "Spent") + f": **${usd:.3f}**")
-            if live:
-                r = live[0]
-                st.markdown(L("Şu an: ", "Now: ") + f"{r['model']} · {agent_name(r['agent'])} · "
-                            f"{stop_name(r['stopping'])}")
-            else:
-                st.markdown(L("Şu an çalışan iş yok", "Nothing running now"))
+            n_live = sum(1 for r in live if is_live(r))
+            st.markdown(L(f"Şu an çalışan: **{n_live} iş**", f"Running now: **{n_live} jobs**")
+                        + (L(" (aşağıdaki tabloda)", " (see the table below)") if n_live else ""))
             st.caption(L("Son değişiklik", "Last change") + f": {ago(last)}")
     st.caption(L("🟢 = son bir saatte dosya yazdı (çalışıyor). İşler: o tekrarda yapılacak model × "
                  "ajan × durma kuralı sayısı.",
                  "🟢 = wrote a file in the last hour (running). Jobs: model × agent × stopping "
                  "rule combinations of that repeat."))
+    running_table(all_runs)
+
+
+LIVE_WINDOW_S = 3600        # a job that wrote a file in the last hour counts as running
+
+
+def is_live(r: dict) -> bool:
+    return not r["done"] and pd.Timestamp.now().timestamp() - r["mtime"] < LIVE_WINDOW_S
+
+
+def running_table(all_runs):
+    """Yigit: one row per job running now, so parallel windows all show up."""
+    live = sorted([r for r in all_runs if is_live(r)], key=lambda r: r["mtime"], reverse=True)
+    st.subheader(L("Şu an çalışanlar", "Running now"))
+    if not live:
+        st.info(L("Son bir saatte dosya yazan, bitmemiş iş yok.",
+                  "No unfinished job wrote a file in the last hour."))
+        return
+    rows = []
+    for r in live:
+        steps = read_jsonl(r["dir"] / "log.jsonl")
+        rows.append({
+            L("Tekrar", "Repeat"): r["run"] + 1, L("Ajan", "Agent"): agent_name(r["agent"]),
+            "Model": r["model"], L("Durma kuralı", "Stopping rule"): stop_name(r["stopping"]),
+            L("Deney sayısı", "Experiments"): len(steps),
+            L("Hata şimdi", "Error now"): steps[-1]["param_error"] if steps else None,
+            L("Son yazma", "Last write"): ago(r["mtime"]),
+        })
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                 column_config={L("Hata şimdi", "Error now"):
+                                st.column_config.NumberColumn(format="%.3f")})
+    st.caption(L("Bir satır = bitmemiş ve son bir saatte dosya yazmış bir iş. Bir pencere yeni "
+                 "bir modele geçtiğinde, ilk deneyi bitene kadar (birkaç dakika) burada görünmez.",
+                 "One row = an unfinished job that wrote a file in the last hour. When a window "
+                 "moves to a new model, it shows up here once its first experiment is done "
+                 "(a few minutes)."))
 
 
 def overview(cfg, runs):
@@ -322,13 +355,9 @@ def overview(cfg, runs):
     c[2].metric(L("Gösterilen tekrar", "Repeat shown"),
                 L("hepsi", "all") if REPEAT is None else str(REPEAT + 1),
                 help=L("Sol menüden değiştir.", "Change it in the sidebar."))
-    now_label = L("Şu an çalışan", "Running now")
-    if running:
-        r = running[0]
-        c[3].metric(now_label, f"{r['model']} · {r['agent']}",
-                    help=f"{stop_name(r['stopping'])}, {rep_name(r['run'])}")
-    else:
-        c[3].metric(now_label, "—")
+    c[3].metric(L("Şu an çalışan iş", "Jobs running now"), sum(1 for r in running if is_live(r)),
+                help=L("Hangileri olduğu yukarıdaki 'Şu an çalışanlar' tablosunda.",
+                       "See the 'Running now' table above for which ones."))
 
     if expected:
         st.subheader(L("İlerleme", "Progress"))
