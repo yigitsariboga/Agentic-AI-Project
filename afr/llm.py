@@ -17,6 +17,8 @@ Every LLM role (planner, executor, reflector) talks to a model only through
 from __future__ import annotations
 
 import json
+import random
+import time
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -108,9 +110,15 @@ class AnthropicClient(LLMClient):
                  max_retries: int = 4, timeout: float = 300.0):
         import anthropic  # imported here so tests run without the package
         self._anthropic = anthropic
+        self._max_retries, self._timeout = max_retries, timeout
         self.client = anthropic.Anthropic(max_retries=max_retries, timeout=timeout)
         self.model = model
         self.effort = effort
+        try:
+            from anthropic.lib.credentials import WorkloadIdentityError
+            self._signin_error: type[BaseException] | None = WorkloadIdentityError
+        except ImportError:                      # older SDK without browser sign-in
+            self._signin_error = None
 
     def chat(self, system, messages, tools=None, max_tokens=4000) -> Reply:
         kwargs: dict[str, Any] = dict(model=self.model, max_tokens=max_tokens, system=system,
@@ -121,17 +129,40 @@ class AnthropicClient(LLMClient):
             kwargs["tools"] = tools
         if self.effort:
             kwargs["output_config"] = {"effort": self.effort}
-        try:
-            resp = self.client.messages.create(**kwargs)
-        except self._anthropic.AuthenticationError as e:
-            raise RuntimeError(
-                "Claude sign-in not found or expired. In PowerShell run:  ant auth login"
-            ) from e
+        resp = self._create_with_signin_retry(kwargs)
         content = [b.model_dump(exclude_none=True) for b in resp.content]
         usage = resp.usage.model_dump(exclude_none=True) if resp.usage else {}
         if resp.stop_reason == "refusal":
             raise RuntimeError(f"model refused the request: {getattr(resp, 'stop_details', None)}")
         return Reply(content, resp.stop_reason, usage)
+
+
+    # Several windows share one browser sign-in (one credentials file). When its
+    # short-lived token runs out, two processes can renew it at the same moment;
+    # the slower one then holds an already-replaced refresh token and gets
+    # "invalid_grant". By then the file already holds the new token, so waiting
+    # a little and building a fresh client (which re-reads the file) fixes it.
+    SIGNIN_RETRIES = 6
+
+    def _create_with_signin_retry(self, kwargs: dict):
+        for attempt in range(self.SIGNIN_RETRIES + 1):
+            try:
+                return self.client.messages.create(**kwargs)
+            except self._anthropic.AuthenticationError as e:
+                raise RuntimeError(
+                    "Claude sign-in not found or expired. In PowerShell run:  ant auth login"
+                ) from e
+            except Exception as e:
+                if (self._signin_error is None or not isinstance(e, self._signin_error)
+                        or attempt == self.SIGNIN_RETRIES):
+                    raise
+                wait = random.uniform(5, 20) * (attempt + 1)
+                print(f"  (sign-in token renewal clashed with another window: {e}; "
+                      f"retrying in {wait:.0f} s)", flush=True)
+                time.sleep(wait)
+                self.client = self._anthropic.Anthropic(max_retries=self._max_retries,
+                                                        timeout=self._timeout)
+        raise AssertionError("unreachable")
 
 
 class ScriptedClient(LLMClient):
