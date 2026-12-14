@@ -45,6 +45,9 @@ def agent_name(a: str) -> str:
             "llm_nosens": L("LLM ajanı, belirsizlik aracı yok",
                             "LLM agent, no uncertainty tool"),
             "llm_sonnet": L("LLM ajanı, Sonnet modeli", "LLM agent, Sonnet model"),
+            "llm_2pass": L("LLM ajanı, iki öğrenme turu", "LLM agent, two learning passes"),
+            "llm_2pass_pass1": L("LLM ajanı, iki tur (1. tur eğitimi)",
+                                 "LLM agent, two passes (pass 1 training)"),
             "a_optimal": L("A-optimal (matematiksel yöntem)", "A-optimal (mathematical design)"),
             "random": L("Rastgele", "Random"),
             "round_robin": L("Sırayla (sabit)", "Round robin (fixed)")}.get(a, a)
@@ -657,6 +660,14 @@ def measurement_chart(model_obj, rec: dict, estimate: np.ndarray):
 # --------------------------------------------------------------------- Dersler
 def lessons_tab(cfg):
     base = res / "strategy"
+    # The main agent keeps its lessons in strategy/<stop>/run<k>; every other
+    # learning agent in strategy/<agent>/<stop>/run<k>.
+    learners = ["llm"] + sorted(p.name for p in base.glob("llm_*") if p.is_dir())
+    if len(learners) > 1:
+        who = st.selectbox(L("Ajan", "Agent"), learners, format_func=agent_name,
+                           key=f"ls_agent_{LANG}")
+        if who != "llm":
+            base = base / who
     chains = sorted(base.glob("*/run*/train_order.json"))
     if not chains:
         st.info(L("Henüz ders yazılmadı (ilk eğitim modeli bitince reflektör ilk dersleri yazar).",
@@ -677,15 +688,19 @@ def lessons_tab(cfg):
     d = base / stop / f"run{k}"
     order = read_json(d / "train_order.json") or []
     snaps = []                                    # (model, after_<m>.json content)
-    for m in order:
+    # Two-pass agent: pass 1 notes are after_<m>_pass1.json, then pass 2 after_<m>.json.
+    passes = ([f"{m}_pass1" for m in order] if (d / f"after_{order[0]}_pass1.json").exists()
+              else []) if order else []
+    seq = [m.replace("_pass1", L(" (1. tur)", " (pass 1)")) for m in passes + order]
+    for m in passes + order:
         a = read_json(d / f"after_{m}.json")
         if a is None:
             break
-        snaps.append((m, a))
+        snaps.append((m.replace("_pass1", L(" (1. tur)", " (pass 1)")), a))
     waiting = L("bekliyor", "waiting")
     st.markdown(L("**Eğitim modellerinin sırası:** ", "**Order of the training models:** ") +
                 " → ".join(f"**{m}**" if i < len(snaps) else f"{m} ({waiting})"
-                           for i, m in enumerate(order)))
+                           for i, m in enumerate(seq)))
     st.caption(L("Reflektör (ders yazan yapay zekâ) her eğitim modelinden sonra dersleri oylar: "
                  "+1 işe yaradı, −1 yanılttı, 0 bu modelde geçerli değildi. Puan 0'a inen ders "
                  "silinir. Test modellerinde dersler donar, değişmez.",
