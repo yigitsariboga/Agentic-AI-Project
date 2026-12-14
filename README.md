@@ -71,6 +71,33 @@ the A-optimal baseline.
    `results/m3/strategy/`), then solves the test models with frozen notes.
    Interrupted? Run the same command again.
 
+   **Repeats at the same time.** Each repeat learns on its own, so repeats can run
+   in parallel in separate PowerShell windows (no activation needed):
+   ```powershell
+   & .\.venv\Scripts\python.exe run.py --config configs/m3.yaml --run-index 2 --quiet
+   & .\.venv\Scripts\python.exe run.py --config configs/m3.yaml --run-index 3 --quiet
+   ```
+   (repeats are counted from 1; their folders are `run1`, `run2`).
+
+   **All remaining M3 work in one go** (repeats 2 and 3, the corrected repeat 1
+   of `llm_nosens`, and the two-pass agent `llm_2pass` x 3 repeats), in three
+   windows; run it again at any time, finished work is skipped:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\start_m3_rest.ps1 -AutoResume
+   ```
+   `-AutoResume` puts a small file in the Startup folder, so after a restart
+   (e.g. Windows Update) signing in starts the remaining work again. Remove it
+   when everything is done: `... start_m3_rest.ps1 -RemoveAutoResume`.
+
+   Extra agents (not in the default `agents` list, started explicitly):
+   `llm_2pass` goes through the training models twice before the test models
+   (pass-1 runs are saved as agent `llm_2pass_pass1`).
+   Lessons: main agent in `results/m3/strategy/<stop>/run<k>/`, every other
+   learning agent in `results/m3/strategy/<agent>/<stop>/run<k>/`.
+
+   **Budget to reach a target error** (proposal metric):
+   `python scripts/budget_to_target.py results/m3 --config configs/m3.yaml --target 0.1`
+
 On macOS / Linux the steps are the same, except step 3 activates the environment
 with `source .venv/bin/activate`.
 

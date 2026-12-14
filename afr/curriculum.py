@@ -29,13 +29,28 @@ def _with_strategy(cfg: dict, text: str) -> dict:
     return {**cfg, "llm": {**cfg["llm"], "strategy_text": text}}
 
 
+def strategy_dir(out_root: Path, agent_name: str, stopping: str, run_idx: int) -> Path:
+    """Where an agent keeps its lessons. The main agent keeps the original place
+    (results of run 1 live there); every other learning agent has its own folder,
+    so it never reads another agent's lessons."""
+    if agent_name == "llm":
+        return out_root / "strategy" / stopping / f"run{run_idx}"
+    return out_root / "strategy" / agent_name / stopping / f"run{run_idx}"
+
+
+def train_passes(agent_name: str) -> int:
+    """llm_2pass goes through the training models twice (extra condition)."""
+    return 2 if agent_name == "llm_2pass" else 1
+
+
 def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
                    out_root: Path, models: list[str] | None = None,
                    verbose: bool = True) -> list[dict]:
     llm = cfg["llm"]
     split = cfg["split"]
     learn = agent_name != "llm_nostrategy"   # ablation: never reflects, empty notes
-    strat_dir = out_root / "strategy" / stopping / f"run{run_idx}"
+    strat_dir = strategy_dir(out_root, agent_name, stopping, run_idx)
+    passes = train_passes(agent_name)
     strat_dir.mkdir(parents=True, exist_ok=True)
     lessons: list[dict] = []
     rows = []
@@ -50,37 +65,43 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
     def wanted(m):
         return models is None or m in models
 
-    for m in train:
-        if wanted(m):
-            print(f"[{m} | {agent_name} | {stopping} | run {run_idx} | training]")
-            s = run_one(_with_strategy(cfg, render_strategy(lessons)), m, agent_name, stopping, run_idx,
-                        out_root, verbose)
-            rows.append(s)
-        if not learn:
-            continue
-        note = strat_dir / f"after_{m}.json"
-        if note.exists():
-            lessons = json.loads(note.read_text(encoding="utf-8"))["lessons"]
-            continue
-        if not wanted(m):
-            # Later models need this model's lessons: stop this learning chain here.
-            print(f"  (training model {m} not selected and not done yet: "
-                  f"stopping {agent_name} / {stopping} / run {run_idx} here)")
-            return rows
-        run_dir = out_root / m / agent_name / stopping / f"run{run_idx}"
-        steps = [json.loads(x) for x in (run_dir / "log.jsonl").read_text(encoding="utf-8")
-                 .splitlines() if x.strip()]
-        meter = UsageMeter(llm.get("max_usd"))
-        client = make_client(llm.get("roles", {}).get("reflector", llm.get("default", {})))
-        lessons, raw = reflect(client, meter, lessons, s, steps,
-                               sees_truth=bool(llm.get("reflector_sees_truth", True)),
-                               model_name=m,
-                               max_active=int(llm.get("max_lessons", 15)))
-        note.with_suffix(".md").write_text(render_strategy_file(lessons), encoding="utf-8")
-        note.write_text(json.dumps({"lessons": lessons, "reflector_answer": raw,
-                                    "usage": meter.to_dict()}, indent=1), encoding="utf-8")
-        if verbose:
-            print(f"  reflector wrote {note} (${meter.total_usd:.4f})")
+    for p in range(1, passes + 1):
+        # The last pass keeps the plain names (agent folder, after_<m>.json), so
+        # tables, the viewer and final_lessons() treat it like the one-pass agent.
+        last = p == passes
+        run_agent = agent_name if last else f"{agent_name}_pass{p}"
+        suffix = "" if last else f"_pass{p}"
+        for m in train:
+            if wanted(m):
+                print(f"[{m} | {run_agent} | {stopping} | run {run_idx} | training, pass {p}/{passes}]")
+                s = run_one(_with_strategy(cfg, render_strategy(lessons)), m, run_agent, stopping,
+                            run_idx, out_root, verbose)
+                rows.append(s)
+            if not learn:
+                continue
+            note = strat_dir / f"after_{m}{suffix}.json"
+            if note.exists():
+                lessons = json.loads(note.read_text(encoding="utf-8"))["lessons"]
+                continue
+            if not wanted(m):
+                # Later models need this model's lessons: stop this learning chain here.
+                print(f"  (training model {m} not selected and not done yet: "
+                      f"stopping {agent_name} / {stopping} / run {run_idx} here)")
+                return rows
+            run_dir = out_root / m / run_agent / stopping / f"run{run_idx}"
+            steps = [json.loads(x) for x in (run_dir / "log.jsonl").read_text(encoding="utf-8")
+                     .splitlines() if x.strip()]
+            meter = UsageMeter(llm.get("max_usd"))
+            client = make_client(llm.get("roles", {}).get("reflector", llm.get("default", {})))
+            lessons, raw = reflect(client, meter, lessons, s, steps,
+                                   sees_truth=bool(llm.get("reflector_sees_truth", True)),
+                                   model_name=m,
+                                   max_active=int(llm.get("max_lessons", 15)))
+            note.with_suffix(".md").write_text(render_strategy_file(lessons), encoding="utf-8")
+            note.write_text(json.dumps({"lessons": lessons, "reflector_answer": raw,
+                                        "usage": meter.to_dict()}, indent=1), encoding="utf-8")
+            if verbose:
+                print(f"  reflector wrote {note} (${meter.total_usd:.4f})")
 
     # Frozen strategy for test models and the development model.
     for m in split["test"] + split.get("development", []):
@@ -93,7 +114,7 @@ def run_curriculum(cfg: dict, agent_name: str, stopping: str, run_idx: int,
 
 def final_lessons(out_root: Path, stopping: str, run_idx: int) -> list[dict] | None:
     """Lessons the main LLM agent ended its training with (None if not done yet)."""
-    d = out_root / "strategy" / stopping / f"run{run_idx}"
+    d = strategy_dir(out_root, "llm", stopping, run_idx)
     order = d / "train_order.json"
     if not order.exists():
         return None

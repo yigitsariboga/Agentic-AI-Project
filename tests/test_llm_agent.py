@@ -271,3 +271,49 @@ def test_anonymized_agent_never_sees_real_names(llm_cfg, tmp_path, monkeypatch):
         for q in (f'"{real}"', f"'{real}'", f'\\"{real}\\"'):
             assert q not in seen, q
     assert '\\"sp1\\"' in seen and '\\"par1\\"' in seen
+def _curriculum_setup(llm_cfg, monkeypatch, replies):
+    import afr.curriculum as cur
+    llm_cfg["models"]["toy_b"] = dict(llm_cfg["models"]["toy"])
+    llm_cfg["split"] = {"train": ["toy"], "test": ["toy_b"]}
+    client = ScriptedClient(replies)
+    monkeypatch.setattr(la, "make_client", lambda role_cfg: client)
+    monkeypatch.setattr(cur, "make_client", lambda role_cfg: client)
+    return client
+
+
+ONE_MODEL = [
+    [{"type": "text", "text": "Plan."}],
+    [_call(1, "choose_experiment", **EXP_NONE)],
+    [_call(2, "finish", reason="enough")],
+]
+
+
+def test_each_learning_agent_keeps_its_own_lessons(llm_cfg, tmp_path, monkeypatch):
+    """Regression: llm_nosens used to read the main agent's lesson files."""
+    from afr.curriculum import run_curriculum
+    upd = lambda text: [[_call(9, "update_lessons", votes=[], new_lessons=[text])]]
+    _curriculum_setup(llm_cfg, monkeypatch, ONE_MODEL + upd("MAIN") + ONE_MODEL
+                      + ONE_MODEL + upd("NOSENS") + ONE_MODEL)
+    run_curriculum(llm_cfg, "llm", "full_budget", 0, tmp_path, verbose=False)
+    rows = run_curriculum(llm_cfg, "llm_nosens", "full_budget", 0, tmp_path, verbose=False)
+    assert (tmp_path / "strategy" / "full_budget" / "run0" / "after_toy.json").exists()
+    own = tmp_path / "strategy" / "llm_nosens" / "full_budget" / "run0" / "after_toy.md"
+    assert "NOSENS" in own.read_text() and "MAIN" not in own.read_text()
+    assert rows[1]["strategy_used"].strip() == "- (score 1) NOSENS"
+
+
+def test_two_pass_agent_trains_twice(llm_cfg, tmp_path, monkeypatch):
+    from afr.curriculum import run_curriculum
+    first = [[_call(9, "update_lessons", votes=[], new_lessons=["FIRST"])]]
+    second = [[_call(9, "update_lessons", votes=[{"id": 1, "vote": 1, "why": "worked again"}],
+                     new_lessons=[])]]
+    client = _curriculum_setup(llm_cfg, monkeypatch,
+                               ONE_MODEL + first + ONE_MODEL + second + ONE_MODEL)
+    rows = run_curriculum(llm_cfg, "llm_2pass", "full_budget", 0, tmp_path, verbose=False)
+    assert [r["agent"] for r in rows] == ["llm_2pass_pass1", "llm_2pass", "llm_2pass"]
+    d = tmp_path / "strategy" / "llm_2pass" / "full_budget" / "run0"
+    assert (d / "after_toy_pass1.json").exists() and (d / "after_toy.json").exists()
+    # pass 2 planner read pass 1's lesson; test model got the score-2 lesson
+    assert "FIRST" in client.calls[4]["messages"][0]["content"]
+    assert rows[2]["strategy_used"].strip() == "- (score 2) FIRST"
+    assert len(run_curriculum(llm_cfg, "llm_2pass", "full_budget", 0, tmp_path, verbose=False)) == 3
