@@ -45,6 +45,7 @@ def agent_name(a: str) -> str:
             "llm_nosens": L("LLM ajanı, belirsizlik aracı yok",
                             "LLM agent, no uncertainty tool"),
             "llm_sonnet": L("LLM ajanı, Sonnet modeli", "LLM agent, Sonnet model"),
+            "llm_anon": L("LLM ajanı, isimler gizli", "LLM agent, names hidden"),
             "llm_2pass": L("LLM ajanı, iki öğrenme turu", "LLM agent, two learning passes"),
             "llm_2pass_pass1": L("LLM ajanı, iki tur (1. tur eğitimi)",
                                  "LLM agent, two passes (pass 1 training)"),
@@ -559,6 +560,13 @@ def single_run(cfg, runs):
         with st.expander(title):
             if log.get("reason"):
                 st.markdown(L("**Ajanın gerekçesi:** ", "**The agent's reason:** ") + log["reason"])
+            if run["agent"] == "llm_anon" and (log.get("reason") or "conversation" in log):
+                st.caption(L("Bu ajan tür ve parametre adlarını gizli görür (sp1, par1 gibi); "
+                             "gerekçede ve ara düşüncelerde bu gizli adlar geçer. Yukarıdaki "
+                             "deney başlığı gerçek adları gösterir.",
+                             "This agent sees species and parameter names hidden (like sp1, "
+                             "par1); its reasons and thinking use these hidden names. The "
+                             "experiment title above shows the real names."))
             if "conversation" in log:
                 st.markdown(L("**Ajanın bu adımdaki ara düşünceleri ve araç kullanımı:**",
                               "**The agent's thinking and tool use in this step:**"))
