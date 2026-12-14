@@ -86,3 +86,33 @@ def test_tool_error_is_reported_not_raised():
     _, msgs = tool_loop(client, UsageMeter(), "executor", "sys",
                         [{"role": "user", "content": "go"}], [{"name": "bad"}], execute, 3)
     assert msgs[2]["content"][0]["is_error"] is True
+
+
+def test_signin_clash_is_retried(monkeypatch):
+    """Two windows renewing the shared sign-in at once: the loser retries."""
+    import anthropic
+    from anthropic.lib.credentials import WorkloadIdentityError
+    import afr.llm as L
+
+    calls = {"n": 0, "clients": 0}
+
+    class FakeResp:
+        content, stop_reason, usage = [], "end_turn", None
+
+    class FakeMessages:
+        def create(self, **kw):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise WorkloadIdentityError("user_oauth refresh failed (HTTP 400): invalid_grant")
+            return FakeResp()
+
+    class FakeAnthropic:
+        def __init__(self, **kw):
+            calls["clients"] += 1
+            self.messages = FakeMessages()
+
+    monkeypatch.setattr(anthropic, "Anthropic", FakeAnthropic)
+    monkeypatch.setattr(L.time, "sleep", lambda s: None)
+    c = L.AnthropicClient()
+    r = c.chat("sys", [{"role": "user", "content": "hi"}])
+    assert r.stop_reason == "end_turn" and calls["n"] == 2 and calls["clients"] == 2
