@@ -1,0 +1,61 @@
+# Starts all remaining M3 work in parallel PowerShell windows (Yigit, 2026-12-14).
+# Safe to run again at any time: finished runs are skipped, unfinished ones
+# continue from their last saved step, and a window that is already running is
+# not started twice.
+#
+#   Window 1: repeat 2 of every agent              -> results\m3_run2.log
+#   Window 2: repeat 3 of every agent              -> results\m3_run3.log
+#   Window 3: (a) redo repeat 1 of llm_nosens with the fixed code (old results
+#                 moved to results\m3_old_nosens, nothing deleted)
+#             (b) llm_2pass, repeats 1, 2, 3       -> results\m3_fix_2pass.log
+#
+# Usage (in the code folder):
+#   powershell -ExecutionPolicy Bypass -File scripts\start_m3_rest.ps1
+#   ... -AutoResume     also start this script by itself after every sign-in
+#                       (e.g. after a Windows Update restart)
+#   ... -RemoveAutoResume   remove that again (when everything is finished)
+
+param([switch]$AutoResume, [switch]$RemoveAutoResume)
+
+$ErrorActionPreference = "Stop"
+$code = Split-Path -Parent $PSScriptRoot
+Set-Location $code
+$py = Join-Path $code ".venv\Scripts\python.exe"
+# Auto-resume = a small file in the user's Startup folder (needs no admin rights).
+$startup = Join-Path ([Environment]::GetFolderPath("Startup")) "AgenticAI-M3-resume.cmd"
+
+if ($RemoveAutoResume) {
+    Remove-Item $startup -ErrorAction SilentlyContinue
+    Write-Host "Auto-resume removed."
+    return
+}
+if (-not (Test-Path $py)) { throw "Python of the project not found: $py" }
+
+if ($AutoResume) {
+    Set-Content -Path $startup -Encoding ASCII -Value `
+        "powershell -ExecutionPolicy Bypass -File `"$PSCommandPath`""
+    Write-Host "Auto-resume on: after a restart, signing in starts the remaining work again."
+}
+
+# Command lines of python processes already running (to avoid double starts).
+$running = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
+             ForEach-Object { $_.CommandLine })
+
+function Start-Job-Window($tag, $cmd, $log) {
+    if ($running | Where-Object { $_ -like "*$tag*" }) {
+        Write-Host "already running, not started again: $tag"
+        return
+    }
+    $full = "Set-Location '$code'; $cmd 2>&1 | Tee-Object -Append -FilePath $log"
+    Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $full
+    Write-Host "started: $tag  (log: $log)"
+}
+
+$m3 = "run.py --config configs/m3.yaml --quiet"
+Start-Job-Window "--quiet --run-index 2" "& '$py' -u $m3 --run-index 2" "results\m3_run2.log"
+Start-Job-Window "--quiet --run-index 3" "& '$py' -u $m3 --run-index 3" "results\m3_run3.log"
+$w3 = "& '$py' scripts/archive_old_nosens.py results/m3; " +
+      "& '$py' -u $m3 --agents llm_nosens --run-index 1; " +
+      "& '$py' -u $m3 --agents llm_2pass --run-index 1 2 3"
+# both commands of window 3 contain this text, so it is never started twice
+Start-Job-Window "--agents llm_" $w3 "results\m3_fix_2pass.log"

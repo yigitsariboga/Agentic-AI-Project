@@ -84,8 +84,14 @@ def main():
                     report(s)
 
     # Small summary table for all runs.
-    table = out_root / ("summary.json" if not args.run_index else
-                        "summary_run" + "_".join(str(k) for k in args.run_index) + ".json")
+    # Parallel windows must not overwrite each other's table: name it after the
+    # repeats and agents chosen (plain summary.json for a full run).
+    name = "summary"
+    if args.run_index:
+        name += "_run" + "_".join(str(k) for k in args.run_index)
+    if args.agents:
+        name += "_" + "-".join(args.agents)
+    table = out_root / (name + ".json")
     table.write_text(json.dumps(rows, indent=2), encoding="utf-8")
     print(f"\nSaved {len(rows)} run summaries to {table}")
 
