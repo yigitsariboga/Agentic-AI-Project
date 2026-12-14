@@ -455,13 +455,15 @@ def reflection_input(summary: dict, steps: list[dict], sees_truth: bool) -> dict
 
 def reflect(client: LLMClient, meter: UsageMeter, lessons: list[dict], summary: dict,
             steps: list[dict], sees_truth: bool, model_name: str,
-            max_active: int = 25) -> tuple[list[dict], dict]:
-    """Return the updated lesson list and the reflector's raw update."""
+            max_active: int = 25, anon: "Anonymiser | None" = None) -> tuple[list[dict], dict]:
+    """Return the updated lesson list and the reflector's raw update.
+    `anon` (llm_anon): the reflector sees hidden names too."""
     current = [{"id": l["id"], "score": l["score"], "text": l["text"]}
                for l in active_lessons(lessons)]
+    info = reflection_input(summary, steps, sees_truth)
     msg = (f"Current lessons:\n{json.dumps(current, indent=1) if current else '(none yet)'}\n\n"
            f"What happened on this training model:\n"
-           f"{json.dumps(reflection_input(summary, steps, sees_truth), indent=1)}\n\n"
+           f"{json.dumps(anon.hide(info) if anon else info, indent=1)}\n\n"
            "Call update_lessons.")
     got: dict = {}
 

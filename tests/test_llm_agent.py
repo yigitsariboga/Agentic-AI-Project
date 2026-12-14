@@ -308,3 +308,16 @@ def test_anonymiser_text_and_overlap():
     a = la.Anonymiser(["MAPK", "MAPK_PP"], ["k1"])
     assert a.hide_text("cannot measure MAPK_PP or MAPK") == "cannot measure sp2 or sp1"
     assert a.reveal(a.hide({"MAPK_PP": [1], "k1": "MAPK"})) == {"MAPK_PP": [1], "k1": "MAPK"}
+
+
+def test_anon_reflector_sees_hidden_names(llm_cfg, tmp_path, monkeypatch):
+    from afr.curriculum import run_curriculum
+    exp = {**EXP_NONE, "measure": ["sp2"]}
+    one = [[{"type": "text", "text": "Plan."}], [_call(1, "choose_experiment", **exp)],
+           [_call(2, "finish", reason="enough")]]
+    client = _curriculum_setup(llm_cfg, monkeypatch, one + [[_call(9, "update_lessons", votes=[],
+                                                                     new_lessons=["L"])]] + one)
+    run_curriculum(llm_cfg, "llm_anon", "full_budget", 0, tmp_path, verbose=False)
+    refl = client.calls[3]["messages"][0]["content"]
+    assert "sp2" in refl and '"P"' not in refl
+    assert (tmp_path / "strategy" / "llm_anon" / "full_budget" / "run0" / "after_toy.json").exists()
