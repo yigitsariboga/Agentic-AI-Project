@@ -26,6 +26,8 @@ def main():
     ap.add_argument("--run-index", type=int, nargs="+", metavar="K",
                     help="only these repeats, counted from 1 (e.g. --run-index 2); lets "
                          "several repeats run at the same time in separate windows")
+    ap.add_argument("--stopping", nargs="+", metavar="MODE",
+                    help="only these stopping rules (stable, full_budget; default: all)")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--tag", help="save to results/<config>_<tag> (e.g. a small trial)")
     args = ap.parse_args()
@@ -51,6 +53,8 @@ def main():
     # curriculum order (training models first, then frozen test models).
     for a in [a for a in agents if a.startswith("llm") and a not in FROZEN_CHECKS]:
         for mode in cfg.get("llm", {}).get("stopping_modes", cfg["stopping"]["modes"]):
+            if args.stopping and mode not in args.stopping:
+                continue
             for k in run_ids:
                 try:
                     done = run_curriculum(cfg, a, mode, k, out_root, args.models,
@@ -80,6 +84,8 @@ def main():
     for m in models:
         for a in agents:
             for mode in cfg["stopping"]["modes"]:
+                if args.stopping and mode not in args.stopping:
+                    continue
                 for k in run_ids:
                     print(f"[{m} | {a} | {mode} | run {k}]")
                     s = run_one(cfg, m, a, mode, k, out_root, verbose=not args.quiet)

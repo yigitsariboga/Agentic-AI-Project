@@ -8,6 +8,7 @@
 #   Window 3: (a) redo repeat 1 of llm_nosens with the fixed code (old results
 #                 moved to results\m3_old_nosens, nothing deleted)
 #             (b) llm_2pass, repeats 1, 2, 3       -> results\m3_fix_2pass.log
+#   Window 4: llm_anon (names hidden), repeats 1-3 -> results\m3_anon.log
 #
 # Usage (in the code folder):
 #   powershell -ExecutionPolicy Bypass -File scripts\start_m3_rest.ps1
@@ -41,14 +42,16 @@ if ($AutoResume) {
 $running = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
              ForEach-Object { $_.CommandLine })
 
-function Start-Job-Window($tag, $cmd, $log) {
-    if ($running | Where-Object { $_ -like "*$tag*" }) {
-        Write-Host "already running, not started again: $tag"
-        return
+function Start-Job-Window($tags, $cmd, $log) {
+    foreach ($tag in @($tags)) {
+        if ($running | Where-Object { $_ -like "*$tag*" }) {
+            Write-Host "already running, not started again: $tag"
+            return
+        }
     }
     $full = "Set-Location '$code'; $cmd 2>&1 | Tee-Object -Append -FilePath $log"
     Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $full
-    Write-Host "started: $tag  (log: $log)"
+    Write-Host "started: $(@($tags)[0])  (log: $log)"
 }
 
 $m3 = "run.py --config configs/m3.yaml --quiet"
@@ -57,5 +60,8 @@ Start-Job-Window "--quiet --run-index 3" "& '$py' -u $m3 --run-index 3" "results
 $w3 = "& '$py' scripts/archive_old_nosens.py results/m3; " +
       "& '$py' -u $m3 --agents llm_nosens --run-index 1; " +
       "& '$py' -u $m3 --agents llm_2pass --run-index 1 2 3"
-# both commands of window 3 contain this text, so it is never started twice
-Start-Job-Window "--agents llm_" $w3 "results\m3_fix_2pass.log"
+# either command of window 3 running means window 3 is running
+Start-Job-Window @("--agents llm_nosens", "--agents llm_2pass") $w3 "results\m3_fix_2pass.log"
+# Window 4 (Yigit 2026-12-14): names-hidden memorisation check, own lessons,
+# 3 repeats, both stopping rules
+Start-Job-Window "--agents llm_anon" "& '$py' -u $m3 --agents llm_anon --run-index 1 2 3" "results\m3_anon.log"

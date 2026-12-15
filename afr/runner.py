@@ -104,8 +104,8 @@ def make_run_agent(cfg: dict, agent_name: str, seed: int):
         llm_cfg = cfg["llm"]
         if agent_name == "llm_nosens":     # ablation: no sensitivity tool (still learns)
             llm_cfg = {**llm_cfg, "use_sensitivity": False}
-        if agent_name == "llm_anon":       # memorisation check: neutral names
-            llm_cfg = {**llm_cfg, "anonymize": True}
+        if agent_name == "llm_anon":       # memorisation check: names hidden from the LLM
+            llm_cfg = {**llm_cfg, "anonymise": True}
         text = llm_cfg.get("strategy_text")
         if text is None:
             text = load_strategy(llm_cfg.get("strategy_file", ""))

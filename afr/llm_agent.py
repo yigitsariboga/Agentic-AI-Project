@@ -16,6 +16,7 @@ so the comparison is fair. The executor may still stop early with `finish`.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -77,6 +78,41 @@ def _task_text(tools: AgentTools, names=Identity) -> str:
     return json.dumps(names.anon(_short(tools.task_description())), indent=1)
 
 
+class Anonymiser:
+    """Hides the model's species and parameter names from the LLM (memorisation
+    check, proposal): species become sp1, sp2, ... and parameters par1, par2, ...
+    in model order. Everything the LLM reads goes through `hide`, every experiment
+    it writes goes through `reveal`, so the lab and the runner only see real names."""
+
+    def __init__(self, species: list[str], params: list[str]):
+        self.to_anon = {n: f"sp{i + 1}" for i, n in enumerate(species)}
+        self.to_anon.update({n: f"par{i + 1}" for i, n in enumerate(params)})
+        self.to_real = {v: k for k, v in self.to_anon.items()}
+        # longest names first, so "MAPK_PP" is replaced before "MAPK"
+        self._pattern = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(
+            re.escape(n) for n in sorted(self.to_anon, key=len, reverse=True)) + r")(?![A-Za-z0-9_])")
+
+    def _map(self, x, table: dict):
+        if isinstance(x, dict):
+            return {table.get(k, k) if isinstance(k, str) else k: self._map(v, table)
+                    for k, v in x.items()}
+        if isinstance(x, list):
+            return [self._map(v, table) for v in x]
+        if isinstance(x, str):
+            return table.get(x, x)
+        return x
+
+    def hide(self, x):
+        return self._map(x, self.to_anon)
+
+    def reveal(self, x):
+        return self._map(x, self.to_real)
+
+    def hide_text(self, text: str) -> str:
+        """Names inside free text (e.g. an error message from the lab)."""
+        return self._pattern.sub(lambda m: self.to_anon[m.group(1)], text)
+
+
 class LLMAgent:
     """Implements the runner's agent interface: next_experiment(tools, step)."""
 
@@ -98,14 +134,8 @@ class LLMAgent:
         self.finished: str | None = None
         self.last_step_log: dict = {}
         self.plan_log: dict | None = None
-        # memorisation check (agent llm_anon): the LLM sees neutral names only
-        self.anonymize = bool(llm_cfg.get("anonymize", False))
-        self.names = Identity
-
-    def _names_for(self, tools: AgentTools):
-        if self.anonymize and isinstance(self.names, type):
-            self.names = Namer(list(tools.model.species), list(tools.model.param_ids))
-        return self.names
+        self.anonymise = bool(llm_cfg.get("anonymise", False))   # llm_anon
+        self.anon: Anonymiser | None = None
 
     # ---------------------------------------------------------------- state
     def state(self) -> dict:
@@ -126,6 +156,16 @@ class LLMAgent:
         self.plan_log = st.get("plan_log")
         self.meter.restore(st.get("usage"))
 
+    def _hide(self, tools: AgentTools, x):
+        if not self.anonymise:
+            return x
+        if self.anon is None:
+            self.anon = Anonymiser(tools.model.species, tools.model.param_ids)
+        return self.anon.hide(x)
+
+    def _task(self, tools: AgentTools) -> str:
+        return json.dumps(_short(self._hide(tools, tools.task_description())), indent=1)
+
     # -------------------------------------------------------------- planner
     def _strategy_block(self) -> str:
         return ("Strategy notes from earlier models:\n" + self.strategy) if self.strategy \
@@ -133,7 +173,7 @@ class LLMAgent:
 
     def make_plan(self, tools: AgentTools) -> str:
         client = self.clients["planner"]
-        msg = (f"{self._strategy_block()}\n\nTask:\n{_task_text(tools, self._names_for(tools))}\n\n"
+        msg = (f"{self._strategy_block()}\n\nTask:\n{self._task(tools)}\n\n"
                "Write the plan.")
         calls: list[dict] = []
         reply, _ = tool_loop(client, self.meter, "planner", PLANNER_SYSTEM,
@@ -162,11 +202,10 @@ class LLMAgent:
             if i == len(self.history) - 1:     # full data only for the latest one
                 entry["data"] = h.get("data")
             past.append(entry)
-        nm = self._names_for(tools)
-        return (f"{self._strategy_block()}\n\nTask:\n{_task_text(tools, nm)}\n\n"
+        return (f"{self._strategy_block()}\n\nTask:\n{self._task(tools)}\n\n"
                 f"Plan:\n{self.plan}\n\n"
-                f"Experiments so far:\n{json.dumps(nm.anon(past), indent=1) if past else '(none)'}\n\n"
-                f"Current parameter estimate:\n{json.dumps(nm.anon(tools.params_dict()))}\n\n"
+                f"Experiments so far:\n{json.dumps(past, indent=1) if past else '(none)'}\n\n"
+                f"Current parameter estimate:\n{json.dumps(self._hide(tools, tools.params_dict()))}\n\n"
                 f"Step {step}. Budget left: {tools.lab.remaining:g} of {tools.lab.budget:g}. "
                 "Choose the next experiment.")
 
@@ -182,24 +221,33 @@ class LLMAgent:
         chosen: dict = {}
         nm = self._names_for(tools)
 
+        hide = lambda x: self._hide(tools, x)                         # noqa: E731
+        reveal = (lambda x: self.anon.reveal(x)) if self.anonymise else (lambda x: x)  # noqa: E731
+        err_text = (lambda e: self.anon.hide_text(str(e))) if self.anonymise else str  # noqa: E731
+        hide(None)                                    # builds the name table if needed
+
         def execute(name: str, inp: dict) -> dict:
             # the LLM speaks neutral names when anonymised; the program uses real ones
             return nm.anon(_execute(name, nm.real(inp)))
 
         def _execute(name: str, inp: dict) -> dict:
             if name == "sensitivity" and self.use_sensitivity:
-                return _short(tools.sensitivity(inp.get("candidate")))
+                cand = inp.get("candidate")
+                return _short(hide(tools.sensitivity(reveal(cand) if cand else cand)))
             if name == "simulate":
                 exp = {k: v for k, v in inp.items() if k != "reason"}
-                return _short(tools.simulate(exp))
+                out = tools.simulate(reveal(exp))
+                if isinstance(out.get("error"), str):
+                    out = {**out, "error": err_text(out["error"])}
+                return _short(hide(out))
             if name == "choose_experiment":
                 exp = {k: v for k, v in inp.items() if k != "reason"}
                 try:
-                    lab.check(exp)
+                    lab.check(reveal(exp))
                 except (ValueError, KeyError, TypeError) as e:
-                    return {"error": str(e)}
+                    return {"error": err_text(e)}
                 chosen["exp"], chosen["reason"] = exp, inp.get("reason", "")
-                return {"done": True, "cost": lab.cost(exp)}
+                return {"done": True, "cost": lab.cost(reveal(exp))}
             if name == "finish":
                 chosen["finish"] = inp.get("reason", "")
                 return {"done": True}
@@ -232,9 +280,10 @@ class LLMAgent:
             self.finished = "no experiment chosen"
             self.last_step_log["finish_reason"] = self.finished
             return None
+        # history keeps what the LLM wrote (hidden names); the lab gets real names
         self.history.append({"experiment": chosen["exp"], "reason": chosen["reason"]})
         self.last_step_log["reason"] = chosen["reason"]
-        return chosen["exp"]
+        return reveal(chosen["exp"])
 
 
 def call_record(model: str, reply) -> dict:
@@ -412,13 +461,15 @@ def reflection_input(summary: dict, steps: list[dict], sees_truth: bool) -> dict
 
 def reflect(client: LLMClient, meter: UsageMeter, lessons: list[dict], summary: dict,
             steps: list[dict], sees_truth: bool, model_name: str,
-            max_active: int = 25) -> tuple[list[dict], dict]:
-    """Return the updated lesson list and the reflector's raw update."""
+            max_active: int = 25, anon: "Anonymiser | None" = None) -> tuple[list[dict], dict]:
+    """Return the updated lesson list and the reflector's raw update.
+    `anon` (llm_anon): the reflector sees hidden names too."""
     current = [{"id": l["id"], "score": l["score"], "text": l["text"]}
                for l in active_lessons(lessons)]
+    info = reflection_input(summary, steps, sees_truth)
     msg = (f"Current lessons:\n{json.dumps(current, indent=1) if current else '(none yet)'}\n\n"
            f"What happened on this training model:\n"
-           f"{json.dumps(reflection_input(summary, steps, sees_truth), indent=1)}\n\n"
+           f"{json.dumps(anon.hide(info) if anon else info, indent=1)}\n\n"
            "Call update_lessons.")
     got: dict = {}
 

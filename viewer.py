@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent
 REFRESH_EVERY = timedelta(minutes=15)       # Yigit: every 15 minutes
 DEFAULT_LANG = "tr"                         # language when the page opens
 LANG = DEFAULT_LANG                         # set from the sidebar on every run
+REPEAT: int | None = None                   # Yigit: narrow the page to one repeat (None = all)
 
 
 def L(tr: str, en: str) -> str:
@@ -44,6 +45,7 @@ def agent_name(a: str) -> str:
             "llm_nosens": L("LLM ajanı, belirsizlik aracı yok",
                             "LLM agent, no uncertainty tool"),
             "llm_sonnet": L("LLM ajanı, Sonnet modeli", "LLM agent, Sonnet model"),
+            "llm_anon": L("LLM ajanı, isimler gizli", "LLM agent, names hidden"),
             "llm_2pass": L("LLM ajanı, iki öğrenme turu", "LLM agent, two learning passes"),
             "llm_2pass_pass1": L("LLM ajanı, iki tur (1. tur eğitimi)",
                                  "LLM agent, two passes (pass 1 training)"),
@@ -61,6 +63,18 @@ def reason_name(r: str) -> str:
     return {"stable": L("tahmin oturdu", "estimate stable"),
             "budget": L("bütçe bitti", "budget used up"),
             "agent_finished": L("ajan kendisi bitirdi", "agent finished itself")}.get(r, r)
+
+
+def rep_name(k: int) -> str:
+    """Repeats are shown counted from 1 (like run.py --run-index); folders are run0, run1, ..."""
+    return L(f"Tekrar {k + 1}", f"Repeat {k + 1}")
+
+
+def ago(ts: float) -> str:
+    m = int(max(0, pd.Timestamp.now().timestamp() - ts) // 60)
+    if m < 60:
+        return L(f"{m} dk önce", f"{m} min ago")
+    return L(f"{m // 60} sa {m % 60} dk önce", f"{m // 60} h {m % 60} min ago")
 
 
 def error_help() -> str:
@@ -147,9 +161,11 @@ def run_usd(run: dict) -> float:
     return float((st_ or {}).get("usage", {}).get("total_usd") or 0)
 
 
-def reflector_usd(res: Path) -> float:
+def reflector_usd(res: Path, repeat: int | None = None) -> float:
     tot = 0.0
     for p in (res / "strategy").rglob("after_*.json"):
+        if repeat is not None and p.parent.name != f"run{repeat}":
+            continue
         tot += float(((read_json(p) or {}).get("usage") or {}).get("total_usd") or 0)
     return tot
 
@@ -211,6 +227,12 @@ with st.sidebar:
                    "No results in results/ yet. Run run.py first."))
         st.stop()
     res = st.selectbox(L("Sonuç klasörü", "Results folder"), folders, format_func=lambda p: p.name)
+    _reps = sorted({r["run"] for r in find_runs(res)}) or [0]
+    REPEAT = st.selectbox(L("Tekrar", "Repeat"), [None] + _reps,
+                          format_func=lambda k: L("Hepsi", "All") if k is None else rep_name(k),
+                          key=f"repeat_{LANG}",
+                          help=L("Seçince bütün sekmeler sadece o tekrarı gösterir.",
+                                 "When chosen, every tab shows only that repeat."))
     if st.button(L("🔄 Yenile", "🔄 Refresh"), width="stretch"):
         st.rerun()
     auto = st.toggle(L("Her 15 dakikada kendiliğinden yenile", "Reload by itself every 15 minutes"),
@@ -222,11 +244,13 @@ with st.sidebar:
 @st.fragment(run_every=REFRESH_EVERY if auto else None)
 def body():
     cfg = load_config(res)
-    runs = find_runs(res)
+    all_runs = find_runs(res)
+    runs = [r for r in all_runs if REPEAT is None or r["run"] == REPEAT]
     st.caption(L("Son okuma", "Last read") + f": {pd.Timestamp.now():%H:%M:%S}")
     tab1, tab2, tab3 = st.tabs([L("📊 Genel", "📊 Overview"), L("🔎 Tek deneme", "🔎 Single run"),
                                 L("📚 Dersler", "📚 Lessons")])
     with tab1:
+        repeat_boxes(cfg, all_runs)
         overview(cfg, runs)
     with tab2:
         single_run(cfg, runs)
@@ -239,14 +263,84 @@ def no_runs():
 
 
 # ---------------------------------------------------------------------- Genel
+def repeat_boxes(cfg, all_runs):
+    """Yigit: one box per repeat, side by side (repeats 2 and 3 run in parallel)."""
+    if not all_runs:
+        return
+    reps = sorted({r["run"] for r in all_runs})
+    st.subheader(L("Tekrarlar", "Repeats"))
+    cols = st.columns(min(len(reps), 4))
+    for i, k in enumerate(reps):
+        rr = [r for r in all_runs if r["run"] == k]
+        done = {(r["model"], r["agent"], r["stopping"]) for r in rr if r["done"]}
+        exp = {(m, a, s) for (m, a, s, _) in expected_jobs(cfg, k)} if cfg else set()
+        n_exp = len(exp) or len(rr)
+        n_done = len(done & exp) if exp else len(done)
+        extra = len(done - exp) if exp else 0          # e.g. llm_2pass pass-1 runs
+        usd = sum(run_usd(r) for r in rr) + reflector_usd(res, k)
+        live = sorted([r for r in rr if not r["done"]], key=lambda r: r["mtime"], reverse=True)
+        last = max(r["mtime"] for r in rr)
+        with cols[i % len(cols)].container(border=True):
+            st.markdown(f"**{rep_name(k)}**" + (" 🟢" if live and
+                        pd.Timestamp.now().timestamp() - live[0]["mtime"] < 3600 else ""))
+            st.progress(min(1.0, n_done / n_exp) if n_exp else 0.0,
+                        text=L(f"{n_done} / {n_exp} iş bitti", f"{n_done} / {n_exp} jobs done")
+                        + (L(f" (+{extra} ek)", f" (+{extra} extra)") if extra else ""))
+            st.markdown(L("Harcama", "Spent") + f": **${usd:.3f}**")
+            n_live = sum(1 for r in live if is_live(r))
+            st.markdown(L(f"Şu an çalışan: **{n_live} iş**", f"Running now: **{n_live} jobs**")
+                        + (L(" (aşağıdaki tabloda)", " (see the table below)") if n_live else ""))
+            st.caption(L("Son değişiklik", "Last change") + f": {ago(last)}")
+    st.caption(L("🟢 = son bir saatte dosya yazdı (çalışıyor). İşler: o tekrarda yapılacak model × "
+                 "ajan × durma kuralı sayısı.",
+                 "🟢 = wrote a file in the last hour (running). Jobs: model × agent × stopping "
+                 "rule combinations of that repeat."))
+    running_table(all_runs)
+
+
+LIVE_WINDOW_S = 3600        # a job that wrote a file in the last hour counts as running
+
+
+def is_live(r: dict) -> bool:
+    return not r["done"] and pd.Timestamp.now().timestamp() - r["mtime"] < LIVE_WINDOW_S
+
+
+def running_table(all_runs):
+    """Yigit: one row per job running now, so parallel windows all show up."""
+    live = sorted([r for r in all_runs if is_live(r)], key=lambda r: r["mtime"], reverse=True)
+    st.subheader(L("Şu an çalışanlar", "Running now"))
+    if not live:
+        st.info(L("Son bir saatte dosya yazan, bitmemiş iş yok.",
+                  "No unfinished job wrote a file in the last hour."))
+        return
+    rows = []
+    for r in live:
+        steps = read_jsonl(r["dir"] / "log.jsonl")
+        rows.append({
+            L("Tekrar", "Repeat"): r["run"] + 1, L("Ajan", "Agent"): agent_name(r["agent"]),
+            "Model": r["model"], L("Durma kuralı", "Stopping rule"): stop_name(r["stopping"]),
+            L("Deney sayısı", "Experiments"): len(steps),
+            L("Hata şimdi", "Error now"): steps[-1]["param_error"] if steps else None,
+            L("Son yazma", "Last write"): ago(r["mtime"]),
+        })
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                 column_config={L("Hata şimdi", "Error now"):
+                                st.column_config.NumberColumn(format="%.3f")})
+    st.caption(L("Bir satır = bitmemiş ve son bir saatte dosya yazmış bir iş. Bir pencere yeni "
+                 "bir modele geçtiğinde, ilk deneyi bitene kadar (birkaç dakika) burada görünmez.",
+                 "One row = an unfinished job that wrote a file in the last hour. When a window "
+                 "moves to a new model, it shows up here once its first experiment is done "
+                 "(a few minutes)."))
+
+
 def overview(cfg, runs):
     if not runs:
         no_runs()
         return
     llm_usd = sum(run_usd(r) for r in runs)
-    refl = reflector_usd(res)
-    n_runs = max(r["run"] for r in runs) + 1
-    expected = [j for k in range(n_runs) for j in expected_jobs(cfg, k)] if cfg else []
+    refl = reflector_usd(res, REPEAT)
+    reps = sorted({r["run"] for r in runs})
+    expected = [j for k in reps for j in expected_jobs(cfg, k)] if cfg else []
     done = {(r["model"], r["agent"], r["stopping"], r["run"]) for r in runs if r["done"]}
     running = [r for r in runs if not r["done"]]
     running.sort(key=lambda r: r["mtime"], reverse=True)
@@ -258,14 +352,12 @@ def overview(cfg, runs):
     c[1].metric(L("Toplam yapay zekâ harcaması", "Total LLM spending"), f"${llm_usd + refl:.3f}",
                 help=L(f"Ajanlar: ${llm_usd:.4f}, ders yazan reflektör: ${refl:.4f}",
                        f"Agents: ${llm_usd:.4f}, lesson-writing reflector: ${refl:.4f}"))
-    c[2].metric(L("Koşu sayısı (şimdiye kadar)", "Runs (so far)"), n_runs)
-    now_label = L("Şu an çalışan", "Running now")
-    if running:
-        r = running[0]
-        c[3].metric(now_label, f"{r['model']} · {r['agent']}",
-                    help=f"{stop_name(r['stopping'])}, {L('koşu', 'run')} {r['run']}")
-    else:
-        c[3].metric(now_label, "—")
+    c[2].metric(L("Gösterilen tekrar", "Repeat shown"),
+                L("hepsi", "all") if REPEAT is None else str(REPEAT + 1),
+                help=L("Sol menüden değiştir.", "Change it in the sidebar."))
+    c[3].metric(L("Şu an çalışan iş", "Jobs running now"), sum(1 for r in running if is_live(r)),
+                help=L("Hangileri olduğu yukarıdaki 'Şu an çalışanlar' tablosunda.",
+                       "See the 'Running now' table above for which ones."))
 
     if expected:
         st.subheader(L("İlerleme", "Progress"))
@@ -276,7 +368,7 @@ def overview(cfg, runs):
             prog[key] = (tot + 1, ok + ((m, a, s, k) in done))
         col_p = L("İlerleme", "Progress")
         rows = [{L("Ajan", "Agent"): a, L("Durma kuralı", "Stopping rule"): s,
-                 L("Koşu", "Run"): k, L("Biten model", "Models done"): ok,
+                 L("Tekrar", "Repeat"): k + 1, L("Biten model", "Models done"): ok,
                  L("Toplam model", "Models in total"): tot, col_p: ok / tot}
                 for (a, s, k), (tot, ok) in prog.items()]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
@@ -298,7 +390,7 @@ def overview(cfg, runs):
         rows.append({
             "Model": r["model"], L("Tür", "Kind"): model_role(cfg, r["model"]),
             L("Ajan", "Agent"): agent_name(r["agent"]),
-            L("Durma kuralı", "Stopping rule"): stop_name(r["stopping"]), L("Koşu", "Run"): r["run"],
+            L("Durma kuralı", "Stopping rule"): stop_name(r["stopping"]), L("Tekrar", "Repeat"): r["run"] + 1,
             L("Durum", "Status"): L("bitti", "done") if s else L("çalışıyor", "running"),
             L("Deney sayısı", "Experiments"): len(steps),
             L("Bütçe", "Budget"): f"{s['budget_used']:g}/{s['budget']:g}" if s else
@@ -336,7 +428,8 @@ def single_run(cfg, runs):
     stop = pick(c[1], L("Durma kuralı", "Stopping rule"), [r["stopping"] for r in r1],
                 latest["stopping"], stop_name, f"sr_stop_{LANG}")
     r2 = [r for r in r1 if r["stopping"] == stop]
-    k = pick(c[2], L("Koşu", "Run"), [r["run"] for r in r2], latest["run"], key=f"sr_run_{LANG}")
+    k = pick(c[2], L("Tekrar", "Repeat"), [r["run"] for r in r2], latest["run"], rep_name,
+             key=f"sr_run_{LANG}_{REPEAT}")
     r3 = [r for r in r2 if r["run"] == k]
     model = pick(c[3], "Model", [r["model"] for r in r3], latest["model"],
                  lambda m: f"{m} ({model_role(cfg, m)})" if model_role(cfg, m) else m, f"sr_model_{LANG}")
@@ -496,6 +589,13 @@ def single_run(cfg, runs):
         with st.expander(title):
             if log.get("reason"):
                 st.markdown(L("**Ajanın gerekçesi:** ", "**The agent's reason:** ") + log["reason"])
+            if run["agent"] == "llm_anon" and (log.get("reason") or "conversation" in log):
+                st.caption(L("Bu ajan tür ve parametre adlarını gizli görür (sp1, par1 gibi); "
+                             "gerekçede ve ara düşüncelerde bu gizli adlar geçer. Yukarıdaki "
+                             "deney başlığı gerçek adları gösterir.",
+                             "This agent sees species and parameter names hidden (like sp1, "
+                             "par1); its reasons and thinking use these hidden names. The "
+                             "experiment title above shows the real names."))
             if "conversation" in log:
                 st.markdown(L("**Ajanın bu adımdaki ara düşünceleri ve araç kullanımı:**",
                               "**The agent's thinking and tool use in this step:**"))
@@ -615,8 +715,13 @@ def lessons_tab(cfg):
     stops = sorted({p.parts[-3] for p in chains})
     stop = c[0].selectbox(L("Durma kuralı", "Stopping rule"), stops, format_func=stop_name,
                           key=f"ls_stop_{LANG}")
-    ks = sorted({int(p.parts[-2][3:]) for p in chains if p.parts[-3] == stop})
-    k = c[1].selectbox(L("Koşu", "Run"), ks, key=f"ls_run_{LANG}")
+    ks = sorted({int(p.parts[-2][3:]) for p in chains if p.parts[-3] == stop
+                 and (REPEAT is None or int(p.parts[-2][3:]) == REPEAT)})
+    if not ks:
+        st.info(L("Bu tekrar için henüz ders yok.", "No lessons yet for this repeat."))
+        return
+    k = c[1].selectbox(L("Tekrar", "Repeat"), ks, format_func=rep_name,
+                       key=f"ls_run_{LANG}_{REPEAT}")
     d = base / stop / f"run{k}"
     order = read_json(d / "train_order.json") or []
     snaps = []                                    # (model, after_<m>.json content)

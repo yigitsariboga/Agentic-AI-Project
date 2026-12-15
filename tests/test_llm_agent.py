@@ -317,3 +317,48 @@ def test_two_pass_agent_trains_twice(llm_cfg, tmp_path, monkeypatch):
     assert "FIRST" in client.calls[4]["messages"][0]["content"]
     assert rows[2]["strategy_used"].strip() == "- (score 2) FIRST"
     assert len(run_curriculum(llm_cfg, "llm_2pass", "full_budget", 0, tmp_path, verbose=False)) == 3
+
+
+def test_anon_agent_hides_names(llm_cfg, tmp_path, monkeypatch):
+    """llm_anon: the LLM sees sp1/sp2 and par1..par4; the lab gets real names."""
+    up = {"intervention": {"type": "initial", "species": "sp1", "factor": 5.0},
+          "measure": ["sp2"], "n_points": 10, "spacing": "even", "reason": "raise sp1"}
+    client = ScriptedClient([
+        [{"type": "text", "text": "Plan."}],
+        [_call(1, "sensitivity")],
+        [_call(2, "choose_experiment", **{**up, "measure": ["sp1"]})],   # hidden -> error
+        [_call(3, "choose_experiment", **up)],
+        [_call(4, "finish", reason="enough")],
+    ])
+    monkeypatch.setattr(la, "make_client", lambda role_cfg: client)
+    s = run_one(llm_cfg, "toy", "llm_anon", "full_budget", 0, tmp_path, verbose=False)
+    assert s["n_experiments"] == 1
+    sent = json.dumps([c["messages"] for c in client.calls] + [c["system"] for c in client.calls])
+    for real in ("k_tx", "d_m", "k_tl", "d_p", '"M"', '"P"'):
+        assert real not in sent, real
+    assert "par1" in sent and "sp2" in sent
+    err = client.calls[3]["messages"][-1]["content"][0]
+    assert err["is_error"] is True and "sp1" in err["content"]
+    run_dir = tmp_path / "toy" / "llm_anon" / "full_budget" / "run0"
+    line = json.loads((run_dir / "log.jsonl").read_text().splitlines()[0])
+    assert line["record"]["experiment"]["intervention"]["species"] == "M"
+    assert line["record"]["experiment"]["measure"] == ["P"]
+
+
+def test_anonymiser_text_and_overlap():
+    a = la.Anonymiser(["MAPK", "MAPK_PP"], ["k1"])
+    assert a.hide_text("cannot measure MAPK_PP or MAPK") == "cannot measure sp2 or sp1"
+    assert a.reveal(a.hide({"MAPK_PP": [1], "k1": "MAPK"})) == {"MAPK_PP": [1], "k1": "MAPK"}
+
+
+def test_anon_reflector_sees_hidden_names(llm_cfg, tmp_path, monkeypatch):
+    from afr.curriculum import run_curriculum
+    exp = {**EXP_NONE, "measure": ["sp2"]}
+    one = [[{"type": "text", "text": "Plan."}], [_call(1, "choose_experiment", **exp)],
+           [_call(2, "finish", reason="enough")]]
+    client = _curriculum_setup(llm_cfg, monkeypatch, one + [[_call(9, "update_lessons", votes=[],
+                                                                     new_lessons=["L"])]] + one)
+    run_curriculum(llm_cfg, "llm_anon", "full_budget", 0, tmp_path, verbose=False)
+    refl = client.calls[3]["messages"][0]["content"]
+    assert "sp2" in refl and '"P"' not in refl
+    assert (tmp_path / "strategy" / "llm_anon" / "full_budget" / "run0" / "after_toy.json").exists()
