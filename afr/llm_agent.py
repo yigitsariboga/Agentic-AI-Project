@@ -22,7 +22,6 @@ from pathlib import Path
 import numpy as np
 
 from . import llm_tools as T
-from .anonymize import Identity, Namer
 from .llm import LLMClient, UsageMeter, make_client, tool_loop
 from .tools import AgentTools
 
@@ -74,8 +73,8 @@ experiment would still help. Keep your thinking short.
 """
 
 
-def _task_text(tools: AgentTools, names=Identity) -> str:
-    return json.dumps(names.anon(_short(tools.task_description())), indent=1)
+def _task_text(tools: AgentTools) -> str:
+    return json.dumps(_short(tools.task_description()), indent=1)
 
 
 class Anonymiser:
@@ -219,7 +218,6 @@ class LLMAgent:
             self.finished = "budget"
             return None
         chosen: dict = {}
-        nm = self._names_for(tools)
 
         hide = lambda x: self._hide(tools, x)                         # noqa: E731
         reveal = (lambda x: self.anon.reveal(x)) if self.anonymise else (lambda x: x)  # noqa: E731
@@ -227,10 +225,6 @@ class LLMAgent:
         hide(None)                                    # builds the name table if needed
 
         def execute(name: str, inp: dict) -> dict:
-            # the LLM speaks neutral names when anonymised; the program uses real ones
-            return nm.anon(_execute(name, nm.real(inp)))
-
-        def _execute(name: str, inp: dict) -> dict:
             if name == "sensitivity" and self.use_sensitivity:
                 cand = inp.get("candidate")
                 return _short(hide(tools.sensitivity(reveal(cand) if cand else cand)))

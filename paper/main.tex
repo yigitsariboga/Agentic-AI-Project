@@ -41,9 +41,14 @@ simulation tools, and a reflector that keeps a scored list of verbal lessons,
 updated on five training models and frozen on five unseen test models. We compare
 the agent (Claude Haiku~5.5) with random design, a fixed round-robin design and a
 classical A-optimal design based on the Fisher information matrix, together with
-two ablations and a stronger LLM. \PH{RESULT: one or two sentences with the main
-numbers, e.g.\ parameter error of the agent vs.\ random and A-optimal on the test
-models, effect of the lessons, LLM cost per model.}
+two ablations and a stronger LLM, over 561 runs. On unseen models the agent lowers the
+mean parameter error from 0.44 (initial guess) to 0.23, below random (0.36) and a fixed
+round-robin design (0.36), while classical A-optimal design reaches 0.19 and gets there
+on a smaller share of the budget. The learned lessons gave no detectable benefit on
+unseen models, and hiding the model's species and parameter names changed nothing;
+removing the sensitivity tool was the largest ablation effect. A ten times larger LLM
+halved the error on the development model at about 28 times the cost. The whole study
+cost \$4.89 of LLM usage.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -399,8 +404,10 @@ during training.
 for oscillators and 1.5 times the settling time for settling models (e.g.\ 40 for
 084, 1300\,s for 072, 4000\,s for MAPK).
 
-\textbf{Protocol.} Agents: LLM agent, the two ablations, A-optimal, random and
-round-robin, each under both stopping rules, plus the Sonnet run on MAPK. Every
+\textbf{Protocol.} Agents: the LLM agent, three LLM variants (no lessons, no
+sensitivity tool, hidden names) and a two-pass training variant, A-optimal, random and
+round-robin, each under both stopping rules, plus the Sonnet run on MAPK: 561 runs in
+total. Every
 configuration is repeated three times with different seeds (which change the
 starting guess, the noise and the order of training models); within a run, all agents
 face the same starting guess and held-out experiments. With few models, we report
@@ -411,62 +418,156 @@ significance tests.
 \section{Results}
 \label{sec:results}
 
-\PH{RESULT: this section is filled in after the full experiment (3 runs). Planned
-content below.}
+All numbers below come from 561 runs (11 models $\times$ 8 agents $\times$ 2 stopping
+rules $\times$ 3 repeats, plus the Sonnet comparison). For each repeat we average over
+the models of a split and report the mean and sample standard deviation over the three
+repeats. Paired comparisons use the Wilcoxon signed-rank test over the 15 model
+$\times$ repeat pairs of a split; they are \emph{not} corrected for multiple comparisons,
+and repeats of the same model are not independent, so p-values are descriptive only.
 
 \begin{table}[t]
 \centering
-\caption{Test models, stable stopping rule, mean over 3 runs (± spread).
-Lower is better. \PH{RESULT}}
+\caption{Test models, full budget. Mean $\pm$ SD over 3 repeats; lower is better.
+``reached 0.1'' counts the 15 model $\times$ repeat runs whose parameter error ever
+reached 0.1.}
 \label{tab:main}
-\small
-\begin{tabular}{@{}lrrrr@{}}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccrr@{}}
 \toprule
-Agent & $E_\theta$ & $E_{\text{pred}}$ & Budget used & LLM \$ \\
+Agent & $E_\theta$ & $E_{\text{pred}}$ & hit 0.1 & \$/run \\
 \midrule
-Start (no data)     & \PH{--} & \PH{--} & -- & -- \\
-Random              & \PH{--} & \PH{--} & \PH{--} & 0 \\
-Round-robin         & \PH{--} & \PH{--} & \PH{--} & 0 \\
-A-optimal           & \PH{--} & \PH{--} & \PH{--} & 0 \\
-LLM, no lessons     & \PH{--} & \PH{--} & \PH{--} & \PH{--} \\
-LLM, no sensitivity & \PH{--} & \PH{--} & \PH{--} & \PH{--} \\
-LLM (full)          & \PH{--} & \PH{--} & \PH{--} & \PH{--} \\
+Start (initial guess) & 0.439 & 0.826 & -- & -- \\
+\midrule
+A-optimal           & \textbf{0.185} $\pm$ 0.110 & 0.098 $\pm$ 0.043 & 8/15 & 0 \\
+LLM, no lessons     & 0.194 $\pm$ 0.034 & 0.091 $\pm$ 0.023 & 6/15 & 0.009 \\
+LLM, two passes     & 0.223 $\pm$ 0.092 & 0.115 $\pm$ 0.014 & 6/15 & 0.011 \\
+LLM (full)          & 0.232 $\pm$ 0.064 & 0.142 $\pm$ 0.037 & 7/15 & 0.011 \\
+LLM, names hidden   & 0.267 $\pm$ 0.117 & 0.093 $\pm$ 0.061 & 6/15 & 0.010 \\
+LLM, no sensitivity & 0.304 $\pm$ 0.057 & 0.142 $\pm$ 0.011 & 5/15 & 0.006 \\
+Random              & 0.358 $\pm$ 0.109 & \textbf{0.086} $\pm$ 0.009 & 4/15 & 0 \\
+Round-robin         & 0.361 $\pm$ 0.066 & 0.163 $\pm$ 0.021 & 3/15 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Main comparison (Q1)}
-\PH{RESULT: Table~\ref{tab:main} and a per-model table/figure (parameter error per
-test model and agent). Say where the LLM agent beats random and round-robin, and
-where A-optimal wins (proposal expected A-optimal may win on some models).}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/test_by_agent.png}
+\caption{Test models, full budget: parameter error (left) and held-out prediction
+error (right), mean $\pm$ SD over three repeats.}
+\label{fig:bars}
+\end{figure}
 
-\subsection{Transfer of lessons (Q2)}
-\PH{RESULT: full agent vs.\ ``no lessons'' on the test models; how lessons and
-their scores evolve during training (number added, removed, final list for one run,
-quoted). Figure: lesson score over the five training models.}
+\subsection{Designing experiments helps; the LLM is not the best designer (Q1)}
+Table~\ref{tab:main} and Fig.~\ref{fig:bars} give the main comparison. All agents
+improve on the starting guess ($E_\theta = 0.439$). The LLM agent reaches
+$E_\theta = 0.232$ on the test models, below random (0.358, $p = 0.041$) and
+round-robin (0.361, $p = 0.048$); under the stable rule the same ordering holds
+(0.214 vs.\ 0.378, $p = 0.073$; vs.\ 0.362, $p = 0.012$). On the training models the
+gap to round-robin is larger and clearer (0.095 vs.\ 0.281, $p = 0.002$).
 
-\subsection{Tools, stopping and model size (Q3)}
-\PH{RESULT: (a) no-sensitivity ablation; (b) stable vs.\ full budget: budget saved
-vs.\ error lost; (c) Sonnet vs.\ Haiku on MAPK (error and cost); (d) LLM cost per
-model and total; (e) development model table.}
+Classical A-optimal design is at least as good as the LLM agent everywhere
+($E_\theta = 0.185$ on test, 0.067 on training); the paired difference is not
+significant ($p = 0.28$ full budget, $p = 0.21$ stable), but the point estimate
+favours the classical method in every split; it and the no-lessons ablation were the
+only agents that reached $E_\theta \le 0.3$ in all 15 test runs. Fig.~\ref{fig:curve} shows why: A-optimal
+drives the error down earlier, after spending about 20--40\% of the budget, while the
+LLM agent needs most of the budget to arrive at a similar place. A-optimal pays for
+this with compute, not money: it scores a few hundred candidate designs per step,
+whereas the agent needs a handful of LLM calls.
+
+Held-out prediction error tells a different story: random design is as good as any
+agent (0.086 vs.\ 0.142 for the LLM agent) and no comparison is significant. Random
+designs spread measurements over many different interventions, which is enough to
+predict \emph{behaviour}, while identifying individual parameters needs the targeted,
+repeated interventions that the designing agents choose. A method should therefore be
+judged on the metric that matches its purpose.
 
 \begin{figure}[t]
 \centering
-\fbox{\parbox[c][35mm][c]{0.9\columnwidth}{\centering\PH{FIGURE: parameter error
-vs.\ budget spent, one line per agent, averaged over test models}}}
-\caption{Parameter error as a function of spent budget. \PH{RESULT}}
+\includegraphics[width=\columnwidth]{figures/error_vs_budget.png}
+\caption{Parameter error against the share of the budget spent (mean over the models
+of a split, band = SD over three repeats). After a run stops, its last estimate is
+carried forward. The early bump is the first fit moving away from the starting guess
+before enough data is available.}
 \label{fig:curve}
 \end{figure}
+
+\subsection{The lessons did not transfer (Q2)}
+This is a null result. On the test models the full agent (0.232) is not better than
+the ablation that never writes or reads lessons (0.194); the paired difference is not
+significant ($p = 0.72$ full budget, $p = 0.49$ stable) and its sign even flips
+between the two stopping rules (full budget favours the ablation, stable favours the
+full agent, 0.214 vs.\ 0.240). Letting the agent see the training models \emph{twice}
+(\emph{two passes}, 0.223) did not help either ($p = 0.76 / 0.30$). The reflector
+produced readable, plausible advice, and all of its votes and rewritings are logged,
+but with five training models, three repeats and ten evaluation models we cannot
+detect any benefit from it; with this sample size, ``no detected difference'' is not
+evidence that the effect is zero.
+
+We see three likely reasons. First, the lessons are general design heuristics, while
+the useful decisions are model-specific (which species carries information about which
+parameter), and that information is already in the \code{sensitivity} tool. Second,
+the planner and executor already receive a detailed task description, so generic advice
+adds little. Third, the reward signal is weak: one scalar error per model, five times
+per run.
+
+\subsection{Tools, stopping, names and model size (Q3)}
+\textbf{The sensitivity tool matters most.} Removing it is the largest single effect
+we measured: $E_\theta$ rises from 0.232 to 0.304 on the test models, and the number
+of runs reaching 0.1 falls from 7/15 to 5/15. The difference is not significant on its
+own ($p = 0.39$), but it is the only ablation that moves every split in the same
+direction, and it also makes the agent cheaper (\$0.006 vs.\ \$0.011 per run), i.e.\
+the agent does use the identifiability information it is given.
+
+\textbf{Stopping early is nearly free.} The stable rule used 95\% of the budget on
+test models (82\% for A-optimal) and gave essentially the same errors as spending
+everything (LLM agent 0.214 vs.\ 0.232). Measured as budget to a target error, the
+agents differ more than the end points suggest: to reach $E_\theta = 0.3$ on test
+models, the LLM agent needed a median of 67\% of the budget and A-optimal 37\%, and
+round-robin reached it in only 8 of 15 runs.
+
+\textbf{Hidden names change nothing.} With species and parameters renamed
+\code{sp1}, \code{par1}, \dots, the agent reaches 0.267 instead of 0.232
+($p = 0.49$ full budget, $p = 0.72$ stable). We take this as evidence that the agent's
+performance does not come from recognising well-known published models.
+
+\textbf{A larger LLM designs better experiments, expensively.} On the development
+model (MAPK), Claude Sonnet~5.5 as planner and executor reached
+$E_\theta = 0.051 \pm 0.013$ against $0.092 \pm 0.025$ for Haiku~5.5, using the same
+lessons and the same tools, at \$0.41 instead of \$0.015 per run, about 28 times the
+cost. A-optimal reached 0.033 on the same model at no monetary cost.
+
+\textbf{Cost.} The whole study cost \$4.89 of LLM usage, about \$0.01 per Haiku model
+run (\$0.21 of it for the reflector). Monetary cost is therefore not what limits this
+kind of agent; the experiment budget is.
+
+\textbf{Per-model variation.} Means hide large differences between models. On the two
+p53 models and the circadian clock every agent ends below 0.2, while on the crosstalk
+model 116 and the calcium spiking model 098 the LLM agent stays at 0.35 and 0.28 and
+A-optimal at 0.12 and 0.08. The hardest cases for the agent are the models with the
+fewest visible species (one or two), where a wrong first guess about what to measure
+costs most of the budget.
 
 % =====================================================================
 \section{Discussion and Limitations}
 
+\textbf{A null result, not a refutation.} Our central hypothesis, that verbal lessons
+transfer between calibration tasks, was not supported. We report it because the
+alternative, quietly dropping the component, would misrepresent the study; but ten
+models and three repeats give little power, and a design with more training tasks, a
+denser reward or model-specific memory might still show an effect.
+
 \textbf{Fitting oscillators.} In oscillating models a small change of a rate
 shifts the phase of all later peaks, so the region around $\theta^\star$ where a
-local optimiser converges is very narrow. In a preliminary run, on four of twenty
-runs the final estimate fitted the data much worse than the true parameters
-(e.g.\ $\chi^2 = 427$ vs.\ 51 in model 098), a sign of a local minimum: on 098 a
-start at $1.02\,\theta^\star$ converged and a start at $1.1\,\theta^\star$ did not.
+local optimiser converges is very narrow. In the final study, 21 of 155 runs ended with
+$\chi^2$ per point above 2, mostly on oscillating models and, notably, for the
+A-optimal agent, whose large informative datasets are also the hardest to fit; the
+median run is near 0.9, i.e.\ as good as the noise allows. In a preliminary run the
+stuck estimates fitted the data much worse than the true parameters
+(e.g.\ $\chi^2 = 427$ vs.\ 51 in model 098): on 098 a start at $1.02\,\theta^\star$
+converged and a start at $1.1\,\theta^\star$ did not.
 More function evaluations, more random starts, differential evolution, staged
 time windows and shorter experiments did not fix this, so we kept the fitter and
 report the effect. In these cases the prediction error stayed low (about 0.1--0.2),
@@ -482,10 +583,12 @@ prediction error partly covers.
 \textbf{Small sample.} Ten models and three runs give limited statistical power;
 results are reported as effect sizes and per-model tables.
 
-\textbf{Memorisation.} The models keep their original species and parameter names,
-and some are well known, so the LLM might recall published values. The agent never
-proposes parameter values itself (the fitter does), which limits but does not remove
-this risk. \PH{TODO: confirm, or anonymise names as the proposal planned.}
+\textbf{Memorisation.} The models keep their original species and parameter names, and
+some are well known, so the LLM might recall published values. We tested this directly
+with the \emph{names hidden} condition and found no difference, and the agent never
+proposes parameter values itself (the fitter does). The test covers recognition of the
+\emph{names}; an LLM could in principle still recognise a model from the structure of
+its task description.
 
 \textbf{Simulated lab.} Real experiments have systematic errors, delays and
 failed runs; our lab has only proportional noise and a linear cost.
@@ -498,9 +601,17 @@ runs and full logs mitigate this.
 
 We presented \emph{Ask, Fit, Reflect}, an LLM agent that buys experiments to
 calibrate biological ODE models under a budget and improves its strategy across
-models through scored verbal lessons. \PH{RESULT: two or three sentences on the
-answers to Q1--Q3.} Future work includes a learned (bandit) choice between
-strategies, real experimental data, and larger models.
+models through scored verbal lessons. Choosing experiments with an LLM is clearly
+better than choosing them at random or by a fixed routine, and the agent uses the
+identifiability information it is given: removing the sensitivity tool was the largest
+ablation effect we measured. But a classical A-optimal rule, which costs nothing but
+compute, was at least as accurate and reached a given error earlier, and the
+self-improvement component, the part this project set out to test, produced no
+measurable transfer to unseen models. The value of the LLM here is therefore its
+flexibility and its readable justifications rather than better designs per unit of
+budget. Future work should give the memory something model-specific to carry, provide a
+denser learning signal than one score per model, use more training tasks, and test the
+same loop on real experimental data.
 
 % =====================================================================
 \bibliographystyle{IEEEtran}

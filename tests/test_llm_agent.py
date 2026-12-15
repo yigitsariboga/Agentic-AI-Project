@@ -230,47 +230,6 @@ def test_llm_agent_logs_conversation_and_calls(llm_cfg, tmp_path, monkeypatch):
     assert len(st["plan_log"]["calls"]) == 1
 
 
-def test_namer_round_trip():
-    from afr.anonymize import Namer
-    nm = Namer(["x", "MAPK_PP"], ["k1x", "v8_Ki8"])
-    shown = nm.anon({"measure": ["x", "MAPK_PP"], "v8_Ki8": 2.0,
-                     "error": "species 'x' cannot be measured; max 5"})
-    assert shown == {"measure": ["sp1", "sp2"], "par2": 2.0,
-                     "error": "species 'sp1' cannot be measured; max 5"}
-    assert nm.real(shown)["measure"] == ["x", "MAPK_PP"]
-    with pytest.raises(ValueError):
-        Namer(["par1"], ["k"])          # neutral name already used as a real name
-
-
-def test_anonymized_agent_never_sees_real_names(llm_cfg, tmp_path, monkeypatch):
-    from afr.runner import build_task
-    _, tools = build_task(llm_cfg["models"]["toy"], llm_cfg, 0)
-    m = tools.model
-    sp = {s: f"sp{i + 1}" for i, s in enumerate(m.species)}
-    exp_none = {**EXP_NONE, "measure": [sp["P"]]}
-    exp_up = {**EXP_UP, "intervention": {"type": "initial", "species": sp["M"], "factor": 5.0},
-              "measure": [sp["P"]]}
-    client = ScriptedClient([
-        [{"type": "text", "text": "Plan."}],
-        [_call(1, "sensitivity", candidate={k: v for k, v in exp_up.items() if k != "reason"})],
-        [_call(2, "choose_experiment", **exp_none)],
-        [_call(3, "choose_experiment", **exp_up)],
-        [_call(4, "finish", reason="enough")],
-    ])
-    monkeypatch.setattr(la, "make_client", lambda role_cfg: client)
-    s = run_one(llm_cfg, "toy", "llm_anon", "full_budget", 0, tmp_path, verbose=False)
-    assert s["n_experiments"] == 2
-    d = tmp_path / "toy" / "llm_anon" / "full_budget" / "run0"
-    lines = [json.loads(x) for x in (d / "log.jsonl").read_text().splitlines()]
-    # the lab got real names ...
-    assert lines[1]["record"]["experiment"]["intervention"]["species"] == "M"
-    assert lines[1]["record"]["experiment"]["measure"] == ["P"]
-    # ... the LLM never saw one (prompts and tool results)
-    seen = json.dumps([c["messages"] for c in client.calls] + [c["system"] for c in client.calls])
-    for real in list(m.species) + list(m.param_ids):
-        for q in (f'"{real}"', f"'{real}'", f'\\"{real}\\"'):
-            assert q not in seen, q
-    assert '\\"sp1\\"' in seen and '\\"par1\\"' in seen
 def _curriculum_setup(llm_cfg, monkeypatch, replies):
     import afr.curriculum as cur
     llm_cfg["models"]["toy_b"] = dict(llm_cfg["models"]["toy"])

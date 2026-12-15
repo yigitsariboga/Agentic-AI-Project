@@ -18,3 +18,14 @@ keeps going, but lists every question here so he can change any choice later.
 
 Yer tutucular (kırmızı `[RESULT ...]`): özet, Bölüm VII (sonuçlar), Tablo II, Şekil 2,
 sonuç bölümü. Tam deney bitince doldurulacak.
+
+## Sonuç bölümü yazılırken (2026-12-15)
+
+| # | Soru | Seçenekler | Seçim | Kim | Neden |
+|---|------|-----------|-------|-----|-------|
+| 10 | Derslerin işe yaramadığı sonucu | dürüstçe yaz / zayıflat / bölümü çıkar | Dürüstçe "null result" olarak yaz, ayrı bir başlıkla ve olası üç nedenle | Claude (önerilen) | Veriler böyle; gizlemek çalışmayı yanlış tanıtır. Dürüst negatif sonuç akademik olarak daha güçlü |
+| 11 | A-optimal bizden iyi çıktı, nasıl sunalım | açıkça yaz / sadece "fark anlamlı değil" de | Açıkça yaz: ortalaması daha iyi, bütçeyi daha erken kullanıyor; fark istatistiksel olarak anlamlı değil | Claude (önerilen) | Tabloda zaten görünüyor; sözlü sınavda dürüst duruş daha iyi |
+| 12 | p değerleri | düzeltme uygula (Bonferroni) / düzeltmesiz ver + uyar | Düzeltmesiz ver, "betimleyici, çoklu karşılaştırma düzeltmesi yok" uyarısıyla | Claude (önerilen) | Az örnek var; düzeltme her şeyi anlamsız yapar, uyarı ile vermek dürüst ve okunur |
+| 13 | Hangi grafikler | ikisi de / sadece bar / sadece eğri | İkisi de (Şekil 2 bar, Şekil 3 bütçe eğrisi) | Claude (önerilen) | Biri son durumu, diğeri bütçenin nasıl harcandığını gösteriyor; ikisi farklı soruları yanıtlıyor |
+| 14 | Fit sorunları (21/155 kötü uyum) | yaz / yazma | Tartışma bölümünde sayısıyla yaz | Claude (önerilen) | Denetim thread'inde senin kararın bu yöndeydi; medyan değerinin iyi olduğunu da belirttim |
+| 15 | Sayfa sayısı | 6 / 8+ | 6 sayfa | Claude (önerilen) | Tüm bölümler ve 2 tablo + 3 şekil sığdı, fazlası gereksiz |
