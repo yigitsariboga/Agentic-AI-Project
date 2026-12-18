@@ -1,0 +1,168 @@
+{
+  "model": "m036",
+  "agent": "llm_2pass",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    0.19167120496798784,
+    67.06629319529961,
+    0.09689316810850959,
+    0.05628541232468072,
+    0.05126744274878701,
+    1.6407264234682504,
+    0.01298970747251636,
+    0.009848558203156858,
+    1998.581668312114
+  ],
+  "estimate": [
+    0.9995074725975149,
+    0.08659759257673277,
+    50.105652426439335,
+    0.4867365516288865,
+    0.09990401679847001,
+    0.09522941946178959,
+    7.780206874694851,
+    0.07882025130029,
+    0.03702429103298257,
+    156.86417889923248
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.5831738686024273,
+  "param_error_final": 0.09561610847316444,
+  "param_error_all_initial": 0.5723090509866015,
+  "param_error_all_final": 0.1461688250463547,
+  "heldout_error_initial": 0.7072960446811727,
+  "heldout_error_final": 0.10578708252322862,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 10,
+  "llm_cost_usd": 0.008311775,
+  "llm_usage": {
+    "total_usd": 0.008312,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1254,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1997,
+        "usd": 0.000877
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 32,
+        "output_tokens": 3520,
+        "cache_read_input_tokens": 23555,
+        "cache_creation_input_tokens": 43488,
+        "usd": 0.007435
+      }
+    }
+  },
+  "strategy_used": "- (score 10) Open with one baseline run at reference starting amounts, measuring two species with even time spacing, so the fit has a common anchor before any intervention is chosen.\n- (score 10) Spend the rest of the budget on interventions that change the system: knock each species down (to about 0.1) and raise each key starting amount 10x. Each intervention isolates that species' own decay and the production it drives, which a plain run mixes together. This works even for hidden species.\n- (score 10) Refit after every run and let the largest remaining confidence interval pick the next experiment. Use early time spacing for fast responses (knockdowns, decay) and even spacing for slower or saturating behavior. With a tight budget, keep a fixed run format (for example 10 points x 2 species) so the final run can be bought exactly.\n- (score 9) Rank candidate interventions by a predicted sensitivity or optimal-design score before buying them; in practice this tracked realized error reduction reasonably well.\n- (score 9) Measure every observable species in every run when the per-point cost is the same. The extra species add constraints at no extra budget, and the cost stays predictable for the final purchase.\n- (score 8) A run that temporarily raises the fit's max relative change or chi2 can still be valuable. Judge each experiment by how much it shrinks the widest remaining confidence intervals, not by whether the fit looks smoother.\n- (score 7) Hidden species are constrained only indirectly, through the measured species they feed. Choose interventions that move the measured outputs strongly, so that hidden-state parameters are pinned by their effect on visible species.\n- (score 7) Keep the per-run cost fixed and plan the budget so the final run is affordable. Reserve the last purchase for the candidate with the lowest predicted design score after a refit, even if it is a small targeted knockdown.\n- (score 5) Plan the whole budget as a fixed number of identical runs up front; the diminishing returns after the third or fourth run were small, so reserve the last 1-2 runs for targeted checks of the widest remaining interval.\n- (score 4) Large starting-amount raises can be useful even with high max relative change; use the fit's CI-based score rather than the jump size to decide whether to keep raising a species.\n- (score 4) If the fit error stops improving over two consecutive runs, switch intervention type (for example from a knockdown to a 10x raise of a different species) rather than repeating the same kind of run.\n- (score 3) Prefer knockdowns of measured species (to about 0.1) with early spacing as the first interventions. In this run they gave larger error drops than 10x raises, because they isolate each species' own decay.\n- (score 2) Do not repeat the same intervention on the same species back to back. The second raise of one species gave a much smaller gain than the first, so after one intervention on a species, prefer a different species or a knockdown until the remaining score gains are compared.\n- (score 2) Knockdowns of hidden source species (not just measured ones) are among the strongest early interventions, since they isolate the source's production and decay and pin its parameters through the visible outputs.\n- (score 1) After a baseline and one knockdown, 10x raises of each measured species were often the largest error reducers; include one raise per key species before repeating any intervention type.",
+  "plan": "1. **Run 1 (baseline):** Both M and P at reference amounts (1.0), 10 even time points over 0\u201360, measuring M and P. Cost 25 (5 + 2\u00d710). This gives a common anchor for the fit.\n2. **Refit after each run.** Use the largest remaining confidence interval to choose the next experiment.\n3. **Run 2 (knockdown of M to 0.1):** Early spacing (dense at start, sparse later) to catch fast decay. Measure M and P, 10 points. Cost 25. This isolates M's own decay and the production it drives.\n4. **Run 3 (knockdown of P to 0.1):** Same format as Run 2. Cost 25. Isolates P's decay and its feedback effect on M.\n5. **Run 4 (10x raise of M, e.g., 10.0):** Even spacing, 10 points, both species measured. Cost 25. Probes production and saturation terms (the TC/DBT parameters).\n6. **Run 5 (10x raise of P, e.g., 10.0):** Even spacing, 10 points, both species measured. Cost 25. Probes TL_V and the protein-side parameters.\n7. **Run 6 (final targeted run):** Choose the single intervention with the largest predicted design score after the refit (a knockdown or a raise of whichever species drives the widest interval). Cost 25.\n8. **Budget check:** 6 runs \u00d7 25 = 150, exactly the budget. Every run uses the same 10-point \u00d7 2-species format, so the final purchase is affordable without a remainder.\n9. **Switching rule:** If the fit error stops improving over two consecutive runs, switch intervention type (knockdown to raise, or to the other species) rather than repeating the same kind of run.\n10. **No back-to-back repeats:** Do not repeat the same intervention on the same species in consecutive runs. Compare predicted design scores before buying any second intervention on a species.\n11. **Hidden-state note:** Both species are measurable here, so there is no hidden-source constraint. The knockdowns still pin the decay and production parameters through the visible outputs.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.9995074725975149,
+      "ci95_low": 0.6306465806982375,
+      "ci95_high": 1.5841125891338144,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.08659759257673277,
+      "ci95_low": 0.054639387050593013,
+      "ci95_high": 0.13724793495838483,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 50.105652426439335,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.4867365516288865,
+      "ci95_low": 0.30711000207720873,
+      "ci95_high": 0.7714254471986196,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.09990401679847001,
+      "ci95_low": 0.06303517314206726,
+      "ci95_high": 0.15833719612341587,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.09522941946178959,
+      "ci95_low": 0.0600857016200012,
+      "ci95_high": 0.1509284586270142,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 7.780206874694851,
+      "ci95_low": 3.0973561452056346,
+      "ci95_high": 12.330796911643024,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.07882025130029,
+      "ci95_low": 0.007882025130028999,
+      "ci95_high": 0.12492167971390383,
+      "identifiable": true
+    },
+    "DBT_J": {
+      "estimate": 0.03702429103298257,
+      "ci95_low": null,
+      "ci95_high": 0.05867954681387311,
+      "identifiable": false
+    },
+    "DBT_Keq": {
+      "estimate": 156.86417889923248,
+      "ci95_low": 62.448754422771074,
+      "ci95_high": null,
+      "identifiable": false
+    }
+  }
+}

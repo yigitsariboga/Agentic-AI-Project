@@ -1,0 +1,577 @@
+{
+ "plan": "1. **Scope check:** Only sp4, sp6, and sp8 are measured, and all three start at 0 by default. Scaling sp2, sp4, sp6, or sp8 does nothing from a zero default, so raise sp1, sp3, sp5, or sp7 (non-zero defaults) instead. If the tool supports absolute levels, also try sp2 at about 0.5 and sp4/sp6/sp8 at their reference levels.\n2. **Cost per run:** Each run costs 5 + (3 species \u00d7 points). Ten points cost 35, so six runs use the full 210. Plan on about 6 runs of 10 points, or one 7-point run to leave a small reserve.\n3. **Run 1 (baseline):** Default start, sp4/sp6/sp8, 10 evenly spaced points over 0\u201340. This is the reference for the refit.\n4. **Run 2 (strongest upstream probe):** Raise sp1 about 10\u00d7 (0.5 \u2192 5), early spacing to catch fast transients, measuring sp4/sp6/sp8.\n5. **Run 3 (second branch):** Raise sp7 about 10\u00d7 (1 \u2192 10), even spacing. This tests a different branch from sp1.\n6. **Run 4 (knockdown):** Knock sp5 down to 0.1\u00d7, early spacing, to probe the sp5-dependent parameters.\n7. **Run 5 (another branch):** Raise sp3 about 5\u201310\u00d7, even spacing, to constrain the remaining parameters.\n8. **Before each purchase:** Simulate each candidate with the current fit. Skip any whose predicted change in sp4/sp6/sp8 is below about 10% noise.\n9. **After each refit:** Track chi\u00b2 per point and parameter error. If chi\u00b2 stays well above 1 with a stalled fit, refit from several starting points or switch to a probe of the mismatched species.\n10. **Possible knockdown of sp7 or sp1:** Use only if the refit still leaves parameters poorly constrained.\n11. **Stopping rule:** Stop once two consecutive refits change parameters very little and prediction error on candidate experiments is low. Unused budget is fine.\n12. **Avoid repeats:** Do not repeat the same intervention, since the knockdown in past runs made the fit worse.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference run at default starting amounts to anchor the refit before any interventions.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.5439,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0646,
+      0.198,
+      0.304
+     ],
+     [
+      0.0229,
+      0.125,
+      0.538
+     ],
+     [
+      0.00806,
+      0.0706,
+      0.478
+     ],
+     [
+      0.00449,
+      0.0361,
+      0.402
+     ],
+     [
+      0.003,
+      0.0183,
+      0.201
+     ],
+     [
+      0.003,
+      0.0133,
+      0.0901
+     ],
+     [
+      0.00277,
+      0.00822,
+      0.0501
+     ],
+     [
+      0.00242,
+      0.00861,
+      0.0389
+     ],
+     [
+      0.00251,
+      0.00789,
+      0.0309
+     ],
+     [
+      0.0024,
+      0.00893,
+      0.0213
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Simulated sp1 10x raise produces large, fast changes in sp4/sp6/sp8 (well above noise) and the sensitivity analysis shows it cuts parameter uncertainty most.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 1698.0,
+    "chi2_per_point": 0.5222,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.179,
+      0.00353,
+      3.64e-05
+     ],
+     [
+      0.319,
+      0.0152,
+      0.000419
+     ],
+     [
+      0.759,
+      0.0641,
+      0.00377
+     ],
+     [
+      0.991,
+      0.279,
+      0.0266
+     ],
+     [
+      0.922,
+      0.563,
+      0.183
+     ],
+     [
+      1.07,
+      1.07,
+      0.858
+     ],
+     [
+      1.05,
+      0.934,
+      0.998
+     ],
+     [
+      0.464,
+      0.967,
+      0.89
+     ],
+     [
+      0.0508,
+      0.557,
+      0.83
+     ],
+     [
+      0.00273,
+      0.0117,
+      0.128
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp5"
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows the sp5 knockdown has by far the best design score (A-optimal 1510 -> 38), far better than sp3 or sp7 raises, and it constrains par4/par6/par10/par12 that are currently unidentifiable.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 121.5,
+    "chi2_per_point": 0.5817,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0157,
+      0.000167,
+      2.1e-06
+     ],
+     [
+      0.0343,
+      0.000891,
+      1.79e-05
+     ],
+     [
+      0.0609,
+      0.00293,
+      0.000197
+     ],
+     [
+      0.119,
+      0.0135,
+      0.00175
+     ],
+     [
+      0.128,
+      0.042,
+      0.0118
+     ],
+     [
+      0.118,
+      0.0723,
+      0.0568
+     ],
+     [
+      0.0544,
+      0.12,
+      0.197
+     ],
+     [
+      0.0193,
+      0.0586,
+      0.346
+     ],
+     [
+      0.00312,
+      0.0112,
+      0.095
+     ],
+     [
+      0.00243,
+      0.00456,
+      0.0118
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x sp3 raise best among remaining candidates (A-optimal 9.42 -> 6.53), on a different branch from sp1 and the sp5 knockdown.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 1.63,
+    "chi2_per_point": 0.6593,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0201,
+      0.0004,
+      3.56e-06
+     ],
+     [
+      0.0396,
+      0.0015,
+      3.82e-05
+     ],
+     [
+      0.0717,
+      0.00652,
+      0.000408
+     ],
+     [
+      0.15,
+      0.0223,
+      0.00373
+     ],
+     [
+      0.136,
+      0.0769,
+      0.0228
+     ],
+     [
+      0.115,
+      0.123,
+      0.12
+     ],
+     [
+      0.0555,
+      0.251,
+      0.337
+     ],
+     [
+      0.0185,
+      0.16,
+      0.577
+     ],
+     [
+      0.00378,
+      0.0222,
+      0.278
+     ],
+     [
+      0.00305,
+      0.0099,
+      0.0261
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Of the candidates I checked, a 10x sp1 raise with even spacing gives the largest predicted gain (A-optimal score 29.7 -> 11.5, par4 uncertainty 5.26 -> 3.21). Even spacing covers later times that the earlier early-spaced sp1 run did not, and it is affordable (35 of the remaining 70).",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 2.475,
+    "chi2_per_point": 0.6639,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.974,
+      0.948,
+      0.98
+     ],
+     [
+      0.599,
+      0.961,
+      0.823
+     ],
+     [
+      0.226,
+      0.917,
+      1.08
+     ],
+     [
+      0.0943,
+      0.667,
+      0.861
+     ],
+     [
+      0.0338,
+      0.457,
+      0.907
+     ],
+     [
+      0.0102,
+      0.252,
+      0.956
+     ],
+     [
+      0.00584,
+      0.0827,
+      0.809
+     ],
+     [
+      0.0047,
+      0.0341,
+      0.488
+     ],
+     [
+      0.00312,
+      0.0189,
+      0.286
+     ],
+     [
+      0.0027,
+      0.0119,
+      0.137
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp7",
+     "factor": 10
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 10x sp7 raise gives the largest A-optimal improvement (2.3 to 1.6) among remaining candidates, on a branch not yet probed; it uses the final 35 budget exactly.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 1.335,
+    "chi2_per_point": 0.6886,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0608,
+      0.187,
+      0.394
+     ],
+     [
+      0.0229,
+      0.158,
+      0.629
+     ],
+     [
+      0.00964,
+      0.0747,
+      0.571
+     ],
+     [
+      0.00475,
+      0.0352,
+      0.447
+     ],
+     [
+      0.00275,
+      0.0188,
+      0.213
+     ],
+     [
+      0.0025,
+      0.00949,
+      0.105
+     ],
+     [
+      0.00241,
+      0.00885,
+      0.061
+     ],
+     [
+      0.00265,
+      0.00872,
+      0.0501
+     ],
+     [
+      0.00283,
+      0.0086,
+      0.0327
+     ],
+     [
+      0.00261,
+      0.00931,
+      0.0253
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.01258,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1848,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2105,
+    "usd": 0.001188
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 38,
+    "output_tokens": 5233,
+    "cache_read_input_tokens": 42128,
+    "cache_creation_input_tokens": 66810,
+    "usd": 0.011393
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1848,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2105,
+    "usd": 0.0011875,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

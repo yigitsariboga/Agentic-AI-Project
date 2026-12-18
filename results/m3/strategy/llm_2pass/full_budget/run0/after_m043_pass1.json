@@ -1,0 +1,255 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Budget cost is 5 + (number of measured values), so measuring 2 species at 10 points costs 25, not 21. Recompute costs from n_points x species before committing to a plan.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The cost formula (5 + measured values x points) matched the 37-per-experiment cost, and the budget check showed four experiments fit in 150."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Cost was 25 per experiment with 2 species at 10 points, exactly matching 5 + measured values, so the plan fit the 150 budget with no waste."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The cost formula was correct (5 + 2 species x 10 points = 25) and the plan fit exactly six experiments into the 150 budget."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Start with one plain baseline run to get the overall dynamics, then use interventions (raise a starting amount about 10x, or knock one down to about 0.1x) to isolate parameters that plain runs leave poorly determined. Hidden species' initial amounts are especially valuable to perturb because they expose parameters no measured trajectory reveals.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Plain baseline first, then interventions on initial amounts, including a hidden species (G knockdown), gave the largest parameter-error drops (1.16 to 0.157 after the R raise, to 0.147 at the end)."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline first, then interventions on hidden and measured species. Parameter error fell from 0.678 after the baseline to 0.043 at the end, with the largest drops coming from interventions."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "A plain baseline followed by interventions on measured and hidden species was the run's structure. The Y raise and knockdowns gave the largest gains, though the Rho intervention temporarily worsened error."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Refit after every experiment and track the max relative parameter change and per-parameter uncertainty. Always spend the full budget; if changes have not settled, keep using interventions rather than stopping. Use early spacing after interventions to catch fast transients and even spacing for slow behaviour.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Refitting after every experiment and using the full budget worked (148 of 150 used). However, max relative change never settled to a few percent (29.5% at the end), so the stopping rule was not reached; the refit-and-continue part still helped."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Refitting after each run, spending the full budget, and using early spacing after perturbations all followed. Error kept falling through the last experiment."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after every experiment and spending the full budget was followed. Error kept falling from 0.455 to 0.167 across later slots."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Before each intervention, score the candidate perturbations (raise or knock down each species, measured or hidden) by predicted uncertainty reduction under the current fit, and pick the best one. In this run, sensitivity-ranked choices (raising a hidden species, then knocking one down) cut the predicted uncertainty score each time.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Sensitivity-ranked choices were used at each step after the first few. Predicted scores fell as the planner expected, and the chosen perturbations improved the fit."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Sensitivity-ranked candidate selection was used each slot. Predicted scores dropped each time, and the final prediction error fell from 0.531 to 0.117."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "A plain baseline run can leave parameters badly determined: parameter error after the baseline fit was worse than at the start. Plan for at least two interventions early rather than spending most of the budget on plain runs. Pick the intervention by ranking, because the first one is not guaranteed to help.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The baseline fit made parameter error worse (0.479 to 0.678). The first intervention (raise hidden Z) gave the biggest improvement (to 0.318)."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The baseline fit did worsen parameter error (0.336 to 0.37), and the first intervention did not immediately help, so interventions early were needed. Reworded to reflect that the first intervention was not automatically the biggest gain."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Do not treat a large max relative parameter change after an early fit as a failure. Early fits on poorly identified parameters swing widely (here over 3000x), so judge progress by the change in mean log-error and predicted-prediction error across experiments, not by one fit's max change.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Max relative change was large early (39x) and shrank steadily to under 1x. Judging by mean log-error gave a correct read of progress."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Early max relative changes of 24 to 42 occurred and then settled to under 0.1 by the end. Judging progress by error trends rather than one fit's max change was correct."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Repeating the same kind of perturbation (raising the same hidden species twice) gave diminishing returns. Switching to a different species (raising or knocking down a measured one) gave the final large drop in error, so diversify targets once a species has been well probed.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Diversifying targets helped: after the Y probes, the Z knockdown and Z raise gave smaller but steady improvements. Repeating the Rho and Y types was less useful than switching species."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Late interventions can give diminishing returns: when error plateaus, switch to a different species or perturbation type rather than repeating the same kind. Still spend the full budget.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Error plateaued near 0.17-0.18 for the last four interventions and never got below 0.1, so the claimed late drop from 0.1 to 0.04 did not occur here. Do not assume late interventions will keep cutting error; keep spending budget, but expect diminishing returns."
+    }
+   ],
+   "removed": "m043",
+   "why": "Error plateaued near 0.17-0.18 for the last four interventions and never got below 0.1, so the claimed late drop from 0.1 to 0.04 did not occur here. Do not assume late interventions will keep cutting error; keep spending budget, but expect diminishing returns."
+  },
+  {
+   "id": 9,
+   "text": "Compute the experiment count from the cost formula before starting (budget divided by per-experiment cost), and plan which interventions go in each slot, keeping the last slot for the top-ranked candidate after refitting.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The count was computed from the cost formula and the last slot went to the top-ranked candidate after refitting, as planned."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "A hidden species at default 0 makes a knockdown a no-op and a 10x raise may not be informative enough; set it to a nonzero reference value instead when a sensitivity ranking points to it.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 11,
+   "text": "After an intervention, watch chi2 per point as well as parameter error: a large jump (here about 8) signals a poor fit or a strong new signal, and it may take several refits before the parameters settle again.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 12,
+   "text": "Early in the budget, prefer interventions that move a measured species the most (raise or knock down the species whose dynamics the poorest parameters control), since these gave the largest error drops in this run.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The cost formula was correct (5 + 2 species x 10 points = 25) and the plan fit exactly six experiments into the 150 budget."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "A plain baseline followed by interventions on measured and hidden species was the run's structure. The Y raise and knockdowns gave the largest gains, though the Rho intervention temporarily worsened error."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Refitting after every experiment and spending the full budget was followed. Error kept falling from 0.455 to 0.167 across later slots."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "Sensitivity-ranked candidate selection was used each slot. Predicted scores dropped each time, and the final prediction error fell from 0.531 to 0.117."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "The baseline fit did worsen parameter error (0.336 to 0.37), and the first intervention did not immediately help, so interventions early were needed. Reworded to reflect that the first intervention was not automatically the biggest gain.",
+    "new_text": "A plain baseline run can leave parameters badly determined: parameter error after the baseline fit was worse than at the start. Plan for at least two interventions early rather than spending most of the budget on plain runs. Pick the intervention by ranking, because the first one is not guaranteed to help."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Early max relative changes of 24 to 42 occurred and then settled to under 0.1 by the end. Judging progress by error trends rather than one fit's max change was correct."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "Diversifying targets helped: after the Y probes, the Z knockdown and Z raise gave smaller but steady improvements. Repeating the Rho and Y types was less useful than switching species."
+   },
+   {
+    "id": 8,
+    "vote": -1,
+    "why": "Error plateaued near 0.17-0.18 for the last four interventions and never got below 0.1, so the claimed late drop from 0.1 to 0.04 did not occur here. Do not assume late interventions will keep cutting error; keep spending budget, but expect diminishing returns.",
+    "new_text": "Late interventions can give diminishing returns: when error plateaus, switch to a different species or perturbation type rather than repeating the same kind. Still spend the full budget."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "The count was computed from the cost formula and the last slot went to the top-ranked candidate after refitting, as planned."
+   }
+  ],
+  "new_lessons": [
+   "A hidden species at default 0 makes a knockdown a no-op and a 10x raise may not be informative enough; set it to a nonzero reference value instead when a sensitivity ranking points to it.",
+   "After an intervention, watch chi2 per point as well as parameter error: a large jump (here about 8) signals a poor fit or a strong new signal, and it may take several refits before the parameters settle again.",
+   "Early in the budget, prefer interventions that move a measured species the most (raise or knock down the species whose dynamics the poorest parameters control), since these gave the largest error drops in this run."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001591,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2111,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4282,
+    "usd": 0.001591
+   }
+  }
+ }
+}

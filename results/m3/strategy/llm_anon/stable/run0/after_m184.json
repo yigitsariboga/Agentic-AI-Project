@@ -1,0 +1,167 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run from reference starting amounts, measuring the observable species with dense early time points to capture fast transients. Then spend the next runs on interventions (knocking a species down to about 0.1x, or raising one several-fold) because plain runs confound production and degradation terms that interventions separate.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Baseline first, then interventions worked. The baseline plus a reference-start variant anchored the fit, and the knockdown of sp2 produced the largest single drop in parameter error (0.519 to 0.031)."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline first, then interventions, worked: the baseline fit was rough (error 0.358), and the interventions that followed drove the error down to 0.029."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Rank candidate experiments by predicted reduction in parameter uncertainty (an A-optimal-style score) before buying, and prefer interventions on species that feed into the poorly constrained parameters. Refit after every run and check how much the estimates moved.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The A-optimal ranking plus refit after each run identified the sp2 knockdown as the most informative move. Refits tracked how much each estimate moved, which guided the choices."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Ranking candidates by predicted A-optimal score and refitting after each run picked informative interventions. The sp3 knockdown and sp1 knockdown cut error sharply."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Stop buying experiments when predictions for new candidate experiments agree with the data and the parameter error stops improving across two consecutive refits. Do not rely on max relative change alone: weakly identified parameters can keep moving by tens of percent even after the rest have converged. Unspent budget costs nothing, so stopping early is fine.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The run never met the stopping rule. max_relative_change stayed at 0.08 to 1180 for every run, and the budget was exhausted. Relative change in weakly identified parameters stayed large even as error fell, so the rule as written did not apply here."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The budget ran out before any stopping rule triggered. Error was still falling at the last refit, so the rule was never tested here."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Diversify interventions across different species rather than repeating the same species at several magnitudes. In this run, sp5 at 5x, 10x and sp4 at 10x gave small gains each, while a knockdown of an upstream species gave the largest gain.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Species were varied (sp2 raise, sp2 and sp1 and sp3 knockdowns), but the second sp2 knockdown added nothing (0.029 to 0.029). Repeating a species is only wasteful once its gain has flattened."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Prioritize knockdowns (to about 0.1x) of species that feed the weakest parameters. A knockdown exposes production and degradation terms that raising a starting amount can leave confounded, and it produced the biggest error reduction in this run.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Knockdowns gave the biggest gains. The sp3 knockdown (0.311 to 0.105) and the sp1 knockdown (0.105 to 0.029) were the two largest steps, while the sp2 raise gave little."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Spacing choice (early vs even) mattered little for the measured species in this run, so spend effort on which intervention to run rather than on time-grid tuning. Keep the same 10-point grid across runs to keep fits comparable.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Only early spacing was used, so the run gives no evidence on spacing choice either way."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Knockdowns of unmeasured species can be the most informative experiments. Knocking down a hidden species changed the measured outputs enough to pin down its linked parameters, so do not skip hidden species when ranking interventions.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 8,
+   "text": "A large max relative parameter change after an intervention (hundreds of percent) usually means the earlier fit was poorly constrained, not that the new data is wrong. Judge progress by the mean error across parameters and by how much the error fell on the last refit.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 9,
+   "text": "Once an intervention gives essentially zero error reduction on refit, switch to a different species or stop. Spending the last budget unit on a repeat of the same knockdown bought nothing.",
+   "score": 1,
+   "added": "m184"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Baseline first, then interventions, worked: the baseline fit was rough (error 0.358), and the interventions that followed drove the error down to 0.029."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Ranking candidates by predicted A-optimal score and refitting after each run picked informative interventions. The sp3 knockdown and sp1 knockdown cut error sharply."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "The budget ran out before any stopping rule triggered. Error was still falling at the last refit, so the rule was never tested here."
+   },
+   {
+    "id": 4,
+    "vote": 0,
+    "why": "Species were varied (sp2 raise, sp2 and sp1 and sp3 knockdowns), but the second sp2 knockdown added nothing (0.029 to 0.029). Repeating a species is only wasteful once its gain has flattened."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Knockdowns gave the biggest gains. The sp3 knockdown (0.311 to 0.105) and the sp1 knockdown (0.105 to 0.029) were the two largest steps, while the sp2 raise gave little."
+   },
+   {
+    "id": 6,
+    "vote": 0,
+    "why": "Only early spacing was used, so the run gives no evidence on spacing choice either way."
+   }
+  ],
+  "new_lessons": [
+   "Knockdowns of unmeasured species can be the most informative experiments. Knocking down a hidden species changed the measured outputs enough to pin down its linked parameters, so do not skip hidden species when ranking interventions.",
+   "A large max relative parameter change after an intervention (hundreds of percent) usually means the earlier fit was poorly constrained, not that the new data is wrong. Judge progress by the mean error across parameters and by how much the error fell on the last refit.",
+   "Once an intervention gives essentially zero error reduction on refit, switch to a different species or stop. Spending the last budget unit on a repeat of the same knockdown bought nothing."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.00135,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1680,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4073,
+    "usd": 0.00135
+   }
+  }
+ }
+}

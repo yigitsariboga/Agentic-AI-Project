@@ -1,0 +1,425 @@
+{
+ "plan": "1. **Run 1 (reference, cost 20):** Start at the default amounts (Z=0.15, Y=1.6), measure Z only, 15 points with \"early\" spacing to capture fast initial changes. This gives the baseline for v0, v1, and the k/kf scale.\n2. **Refit after Run 1** and check the relative uncertainty of each parameter before buying more.\n3. **Run 2 (boost Y 10x, cost 20):** Set Y to 16, measure Z, 15 points, early spacing. Y is an intervenable source feeding the measured Z, so this should isolate the production terms (v1, Ka, kf) that the reference run cannot separate.\n4. **Refit, then Run 3 (boost Z 10x, cost 20):** Set Z to 1.5, measure Z, 15 points, even spacing. This probes the Z-dependent consumption and feedback terms (Vm2, K2, Kr). Boosts are preferred over knockdowns because Z is the only measured signal and a knockdown could drop it toward the noise floor.\n5. **Refit, then Run 4 (knock Y down to 0.1x, cost 20):** Set Y to 0.16, measure Z, 15 points. This is the alternate-source check for parameters still weak after Runs 2 and 3 (typically v0 and Vm3). Skip it if the Run 3 refit already shows parameter changes under about 5%.\n6. **Budget split:** Runs 1\u20134 use 80 of 90 units, leaving a 10-unit reserve.\n7. **Final cheap run (cost 10):** Use the reserve on a 5-point Z run under the single intervention that targets the parameter with the largest remaining relative error (for example, a Y boost at late times).\n8. **Stop rule:** Stop early only if the largest relative change in any parameter is a few percent or less across the last refit. If errors remain in the tens of percent, spend the next run on the weakest parameter.\n9. **Judge each run by parameter error after refit, not by chi2.** A rising chi2 after an intervention is not by itself a failure.\n10. **Do not treat the reference-run fit as progress.** It can look worse before the interventions help, so move to interventions quickly.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Reference baseline run measuring Z with dense early points to get v0, v1 and k/kf scale.",
+   "cost": 20.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 50.79,
+    "chi2_per_point": 0.6639,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.154
+     ],
+     [
+      0.157
+     ],
+     [
+      0.205
+     ],
+     [
+      0.224
+     ],
+     [
+      0.201
+     ],
+     [
+      0.187
+     ],
+     [
+      0.23
+     ],
+     [
+      0.236
+     ],
+     [
+      0.222
+     ],
+     [
+      0.295
+     ],
+     [
+      0.301
+     ],
+     [
+      0.271
+     ],
+     [
+      0.234
+     ],
+     [
+      0.256
+     ],
+     [
+      0.272
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Y boost gives the largest predicted reduction in the design score (186000 to 910), and Y feeds the measured Z.",
+   "cost": 20.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 166.1,
+    "chi2_per_point": 1.145,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.211
+     ],
+     [
+      0.31
+     ],
+     [
+      0.352
+     ],
+     [
+      0.994
+     ],
+     [
+      6.85
+     ],
+     [
+      13.8
+     ],
+     [
+      8.33
+     ],
+     [
+      4.73
+     ],
+     [
+      1.89
+     ],
+     [
+      0.502
+     ],
+     [
+      0.181
+     ],
+     [
+      0.252
+     ],
+     [
+      0.318
+     ],
+     [
+      0.22
+     ],
+     [
+      0.212
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows the Z boost gives the largest predicted drop in the design score among the remaining options, and it probes Vm2/K2/Kr, which are still weakly determined.",
+   "cost": 20.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 0.4109,
+    "chi2_per_point": 2.707,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.333,
+     0.667,
+     1.0,
+     1.33,
+     1.67,
+     2.0,
+     2.33,
+     2.67,
+     3.0,
+     3.33,
+     3.67,
+     4.0,
+     4.33,
+     4.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.215
+     ],
+     [
+      0.236
+     ],
+     [
+      0.274
+     ],
+     [
+      0.328
+     ],
+     [
+      0.281
+     ],
+     [
+      0.39
+     ],
+     [
+      0.261
+     ],
+     [
+      0.216
+     ],
+     [
+      0.227
+     ],
+     [
+      0.235
+     ],
+     [
+      0.224
+     ],
+     [
+      0.39
+     ],
+     [
+      0.604
+     ],
+     [
+      0.216
+     ],
+     [
+      0.231
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a Y boost with 10 points gives the largest drop in design score (1690 to 1260) at cost 15, and v1/Vm2 remain the weakest parameters.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 20.24,
+    "chi2_per_point": 1.081,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.225
+     ],
+     [
+      0.341
+     ],
+     [
+      1.52
+     ],
+     [
+      11.3
+     ],
+     [
+      7.96
+     ],
+     [
+      2.55
+     ],
+     [
+      0.222
+     ],
+     [
+      0.242
+     ],
+     [
+      0.425
+     ],
+     [
+      0.197
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z boost with 10 early points gives the largest predicted score reduction (4.68 to 3.15) for the 15 remaining budget, mainly helping v0 and v1.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.01074,
+    "chi2_per_point": 1.367,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.81
+     ],
+     [
+      1.82
+     ],
+     [
+      1.86
+     ],
+     [
+      1.77
+     ],
+     [
+      1.04
+     ],
+     [
+      0.272
+     ],
+     [
+      0.184
+     ],
+     [
+      0.262
+     ],
+     [
+      0.214
+     ],
+     [
+      0.239
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00712,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1246,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1794,
+    "usd": 0.000848
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 32,
+    "output_tokens": 3399,
+    "cache_read_input_tokens": 32759,
+    "cache_creation_input_tokens": 33935,
+    "usd": 0.006272
+   }
+  }
+ }
+}

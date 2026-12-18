@@ -1,0 +1,465 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + number of measured values)**\n\n1. **Reference run, no intervention (cost about 45).** Use 20 points with \"early\" spacing, measuring RL and Ga over t = 0 to 1300. Dense early points capture the fast binding and activation transients, which recover most rates.\n2. **Refit and check which parameters are weak.** Look at the relative change and the uncertainty for each of the 8 parameters. Note that reaction_0_k1 (2.22e-18) multiplies the huge L pool, so its effect is hard to see in a plain run. reaction_4_k1 (1.68e-6) is also likely weak.\n3. **Boost R to 10x (cost about 35).** Set R to 100000 with 15 \"early\" points on RL and Ga. This raises the binding flux, so it isolates reaction_0 and separates the binding rate from the dissociation rate (reaction_0_k2).\n4. **Knock down G to 0.1x (cost about 35).** Use 15 points on RL and Ga. This tests the G-dependent steps, reaction_1_v and reaction_2_k1, which a plain trajectory cannot separate. Gbg and Gd are hidden, so intervene on G as the upstream source.\n5. **Refit after each run.** Watch whether the largest relative parameter change shrinks with each experiment.\n6. **Optional final run (about 35 left).** Spend the remaining budget only if a specific parameter is still weak, such as reaction_4_k1 or reaction_6_k1. Use a knockdown or boost of Ga or Gbg (for example Ga at 10x or Gbg at 0.1x) with about 15 points on RL and Ga.\n7. **Stop early if the fit is stable.** If the last refit changes all parameters by only a few percent, stop and keep the unused budget.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Reference run with dense early points to recover most rates, per the strategy notes.",
+   "cost": 45.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 98.73,
+    "chi2_per_point": 0.7845,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     1.87,
+     2.69,
+     3.87,
+     5.57,
+     8.01,
+     11.5,
+     16.6,
+     23.8,
+     34.3,
+     49.3,
+     70.9,
+     102.0,
+     147.0,
+     211.0,
+     304.0,
+     437.0,
+     628.0,
+     904.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8900.0,
+      721.0
+     ],
+     [
+      11400.0,
+      1440.0
+     ],
+     [
+      9980.0,
+      1530.0
+     ],
+     [
+      10000.0,
+      2390.0
+     ],
+     [
+      8950.0,
+      3580.0
+     ],
+     [
+      10700.0,
+      3230.0
+     ],
+     [
+      10400.0,
+      3650.0
+     ],
+     [
+      9000.0,
+      4100.0
+     ],
+     [
+      8500.0,
+      4550.0
+     ],
+     [
+      8410.0,
+      4350.0
+     ],
+     [
+      9540.0,
+      4230.0
+     ],
+     [
+      8090.0,
+      3590.0
+     ],
+     [
+      7110.0,
+      4210.0
+     ],
+     [
+      6070.0,
+      3370.0
+     ],
+     [
+      5410.0,
+      3600.0
+     ],
+     [
+      3730.0,
+      2980.0
+     ],
+     [
+      2940.0,
+      1980.0
+     ],
+     [
+      1800.0,
+      1520.0
+     ],
+     [
+      1320.0,
+      921.0
+     ],
+     [
+      1030.0,
+      984.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "G"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows G knockdown best reduces the weakly identified reaction_2_k1 and reaction_3_k1 (and reaction_1_v), which the reference run cannot separate.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 39.38,
+    "chi2_per_point": 0.7407,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.13,
+     3.49,
+     5.71,
+     9.36,
+     15.3,
+     25.1,
+     41.1,
+     67.3,
+     110.0,
+     181.0,
+     296.0,
+     485.0,
+     794.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8440.0,
+      61.0
+     ],
+     [
+      9160.0,
+      103.0
+     ],
+     [
+      10400.0,
+      205.0
+     ],
+     [
+      9170.0,
+      261.0
+     ],
+     [
+      8910.0,
+      407.0
+     ],
+     [
+      7950.0,
+      513.0
+     ],
+     [
+      9830.0,
+      529.0
+     ],
+     [
+      8150.0,
+      556.0
+     ],
+     [
+      8140.0,
+      563.0
+     ],
+     [
+      5520.0,
+      444.0
+     ],
+     [
+      5290.0,
+      306.0
+     ],
+     [
+      3860.0,
+      257.0
+     ],
+     [
+      2340.0,
+      150.0
+     ],
+     [
+      1430.0,
+      81.1
+     ],
+     [
+      1080.0,
+      72.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x R boost gives the largest reduction in the design score (1170 vs 10600 now), mainly pinning reaction_0_k2 and reaction_0_k1.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 314.2,
+    "chi2_per_point": 0.8647,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.13,
+     3.49,
+     5.71,
+     9.36,
+     15.3,
+     25.1,
+     41.1,
+     67.3,
+     110.0,
+     181.0,
+     296.0,
+     485.0,
+     794.0,
+     1300.0
+    ],
+    "values": [
+     [
+      93000.0,
+      5590.0
+     ],
+     [
+      108000.0,
+      9080.0
+     ],
+     [
+      92600.0,
+      9600.0
+     ],
+     [
+      104000.0,
+      8700.0
+     ],
+     [
+      89900.0,
+      7980.0
+     ],
+     [
+      72200.0,
+      10500.0
+     ],
+     [
+      98900.0,
+      8820.0
+     ],
+     [
+      82300.0,
+      8210.0
+     ],
+     [
+      68500.0,
+      7740.0
+     ],
+     [
+      52600.0,
+      8310.0
+     ],
+     [
+      49300.0,
+      8360.0
+     ],
+     [
+      27400.0,
+      8210.0
+     ],
+     [
+      18700.0,
+      5450.0
+     ],
+     [
+      4450.0,
+      3320.0
+     ],
+     [
+      1750.0,
+      1280.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ga",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Ga boost gives the largest drop in design score (2260 vs 6240), mainly pinning reaction_0_k2 and reaction_2_k1/reaction_3_k1 that are still weak.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.489,
+    "chi2_per_point": 0.8556,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.13,
+     3.49,
+     5.71,
+     9.36,
+     15.3,
+     25.1,
+     41.1,
+     67.3,
+     110.0,
+     181.0,
+     296.0,
+     485.0,
+     794.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8980.0,
+      42400.0
+     ],
+     [
+      10500.0,
+      39500.0
+     ],
+     [
+      9820.0,
+      33400.0
+     ],
+     [
+      9150.0,
+      28600.0
+     ],
+     [
+      9900.0,
+      19200.0
+     ],
+     [
+      9600.0,
+      13500.0
+     ],
+     [
+      9810.0,
+      9850.0
+     ],
+     [
+      7890.0,
+      8420.0
+     ],
+     [
+      7940.0,
+      6720.0
+     ],
+     [
+      7190.0,
+      6500.0
+     ],
+     [
+      7320.0,
+      4690.0
+     ],
+     [
+      3900.0,
+      3160.0
+     ],
+     [
+      2280.0,
+      2290.0
+     ],
+     [
+      1480.0,
+      1140.0
+     ],
+     [
+      784.0,
+      893.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006451,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1314,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1341,
+    "usd": 0.000825
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 26,
+    "output_tokens": 2686,
+    "cache_read_input_tokens": 30297,
+    "cache_creation_input_tokens": 31821,
+    "usd": 0.005626
+   }
+  }
+ }
+}

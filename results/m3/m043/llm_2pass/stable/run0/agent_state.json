@@ -1,0 +1,512 @@
+{
+ "plan": "1. Budget: each run with 10 points on 2 measured species costs 25, so 150 covers six such runs. Plan for a baseline plus four or five perturbations, and keep the last slot as a reserve.\n2. Run 1 (baseline): default amounts, measure Z and Y, 10 points, early spacing. Y starts at 0.36, but Z starts at 0, so Z only shows what is produced and will be weakly informative. Use this run to get the first fit and the scale of each species.\n3. Run 2 (Z raise): set Z to its reference value 0.438, not 10x, measure Z and Y, 10 points, even spacing. This exposes Z's consumption terms, such as v5 and v6.\n4. Run 3 (Rho raise): Rho starts at 0, so set it to the reference 0.891 to avoid a zero start. Measure Z and Y, 10 points, even spacing. This probes the terms fed by Rho.\n5. Run 4 (Y knockdown): drop Y to 0.3x (about 0.108) before going to the 0.1 level, measure Z and Y, 10 points, early spacing. This separates the Y-consuming rate terms (v2, v3) from the vin inputs.\n6. Run 5 (targeted): pick the knockdown or raise (Z, Rho, or Y at 0.3x or 3x) whose species feeds the least-identified parameter, using the A-optimal ranking from the current fit.\n7. Refit after every run. Check whether the top-uncertainty parameter's relative uncertainty dropped. Treat any refit with max relative change above about 100 as unstable, and confirm it with a follow-up run before trusting it.\n8. Keep the large-scale parameters (a \u2248 26800, v6_Kd \u2248 22700) under watch. Their relative errors can look small while absolute errors stay large, so judge them by relative uncertainty.\n9. Stop when the well-identified parameters stop moving and the top A-optimal score is no longer clearly ahead of the rest. Unspent budget is acceptable; do not buy runs only to use the budget.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to get a first fit and the scale of Z and Y dynamics.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 84.78,
+    "chi2_per_point": 0.9475,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.011,
+      0.341
+     ],
+     [
+      0.027,
+      0.435
+     ],
+     [
+      0.041,
+      0.318
+     ],
+     [
+      0.0574,
+      0.387
+     ],
+     [
+      0.0583,
+      0.534
+     ],
+     [
+      0.0778,
+      0.535
+     ],
+     [
+      0.104,
+      0.791
+     ],
+     [
+      0.224,
+      0.531
+     ],
+     [
+      0.0703,
+      0.717
+     ],
+     [
+      0.256,
+      0.563
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 0.438
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z starts at 0 by default, so set Z to a nonzero reference level (0.438 absolute, i.e. factor 0.438 would be wrong). Next: test Z consumption terms v5/v6 with a nonzero Z start.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 1365.0,
+    "chi2_per_point": 3.717,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.158,
+      1.05
+     ],
+     [
+      0.229,
+      0.592
+     ],
+     [
+      0.243,
+      0.467
+     ],
+     [
+      0.192,
+      0.312
+     ],
+     [
+      0.0746,
+      0.833
+     ],
+     [
+      0.183,
+      0.712
+     ],
+     [
+      0.255,
+      0.418
+     ],
+     [
+      0.196,
+      0.343
+     ],
+     [
+      0.0835,
+      0.866
+     ],
+     [
+      0.177,
+      0.682
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 1.0
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Rho starts at 0; factor 1.0 is wrong, so this must set Rho to 0.891 (reference). Sensitivity ranks a Rho raise highest for the A-optimal score (1540 -> 1250), mainly constraining Z-producing and v2/v3 terms.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 20.61,
+    "chi2_per_point": 7.558,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.132,
+      0.881
+     ],
+     [
+      0.449,
+      0.977
+     ],
+     [
+      0.242,
+      0.72
+     ],
+     [
+      0.252,
+      0.425
+     ],
+     [
+      0.203,
+      0.288
+     ],
+     [
+      0.158,
+      0.331
+     ],
+     [
+      0.106,
+      0.898
+     ],
+     [
+      0.256,
+      0.534
+     ],
+     [
+      0.213,
+      0.353
+     ],
+     [
+      0.177,
+      0.294
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 3.0
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z and Rho start at zero, so factor raises on them do nothing; Y raise to 3x gives the best A-optimal improvement (518 to 491) among feasible runs.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.558,
+    "chi2_per_point": 6.636,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0144,
+      1.13
+     ],
+     [
+      0.0316,
+      1.13
+     ],
+     [
+      0.0507,
+      1.07
+     ],
+     [
+      0.0652,
+      1.11
+     ],
+     [
+      0.0826,
+      1.01
+     ],
+     [
+      0.101,
+      1.11
+     ],
+     [
+      0.308,
+      0.889
+     ],
+     [
+      0.232,
+      0.658
+     ],
+     [
+      0.212,
+      0.275
+     ],
+     [
+      0.191,
+      0.347
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 3.0
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "vin_v0 is the least identified parameter (relative uncertainty ~18); Rho raise gave the largest A-optimal gain (322 to 264 for Y knockdown, Rho the top-ranked in the earlier ranking), and simulation shows the Rho raise produces a nonzero response.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 3.641,
+    "chi2_per_point": 8.098,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0722,
+      0.647
+     ],
+     [
+      0.261,
+      0.704
+     ],
+     [
+      0.242,
+      0.44
+     ],
+     [
+      0.176,
+      0.361
+     ],
+     [
+      0.0615,
+      0.714
+     ],
+     [
+      0.314,
+      0.618
+     ],
+     [
+      0.231,
+      0.497
+     ],
+     [
+      0.223,
+      0.358
+     ],
+     [
+      0.0675,
+      0.804
+     ],
+     [
+      0.309,
+      0.647
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 0.438
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a Z-start run best for the A-optimal score (89 -> 54), and it is the only remaining affordable run (25 budget left).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.007084,
+    "chi2_per_point": 7.454,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.158,
+      0.369
+     ],
+     [
+      0.141,
+      0.496
+     ],
+     [
+      0.106,
+      0.474
+     ],
+     [
+      0.0852,
+      0.624
+     ],
+     [
+      0.0688,
+      0.611
+     ],
+     [
+      0.0832,
+      0.929
+     ],
+     [
+      0.169,
+      0.926
+     ],
+     [
+      0.245,
+      0.501
+     ],
+     [
+      0.068,
+      0.655
+     ],
+     [
+      0.238,
+      0.685
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010207,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1781,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2294,
+    "usd": 0.001178
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4889,
+    "cache_read_input_tokens": 35141,
+    "cache_creation_input_tokens": 49839,
+    "usd": 0.009029
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1781,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2294,
+    "usd": 0.0011777,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

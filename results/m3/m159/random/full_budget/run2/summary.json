@@ -1,0 +1,87 @@
+{
+  "model": "m159",
+  "agent": "random",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 8,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.04143120983952962,
+    6.133478558975611,
+    0.13413258639059922,
+    0.01937863362170192,
+    0.05628541232468072
+  ],
+  "estimate": [
+    0.30465971386796725,
+    3.198217916537818,
+    0.3761560598747797,
+    0.09872317796794283,
+    0.1000091706070519
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.5158314402175912,
+  "param_error_final": 0.007849665734621746,
+  "param_error_all_initial": 0.5158314402175912,
+  "param_error_all_final": 0.007849665734621746,
+  "heldout_error_initial": 0.7999000998040514,
+  "heldout_error_final": 0.008761491539599058,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.0,
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.30465971386796725,
+      "ci95_low": 0.1922272840322281,
+      "ci95_high": 0.482853106526492,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.198217916537818,
+      "ci95_low": 2.017939083687678,
+      "ci95_high": 5.068833803927954,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.3761560598747797,
+      "ci95_low": 0.23733842864872357,
+      "ci95_high": 0.5961671785985333,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09872317796794283,
+      "ci95_low": 0.06229011420929874,
+      "ci95_high": 0.1564656926995196,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.1000091706070519,
+      "ci95_low": 0.06310152070989207,
+      "ci95_high": 0.15850385367879866,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "model": "m043",
+  "agent": "llm_anon",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "a",
+    "vin_v0",
+    "vin_v1",
+    "v2_Vm2",
+    "v2_K2",
+    "v3_Vm3",
+    "v3_Ky",
+    "v4_Kf",
+    "v5_K",
+    "v6_Kd",
+    "v7_Kr"
+  ],
+  "true_params": [
+    40000.0,
+    1.0,
+    1.0,
+    6.5,
+    0.1,
+    50.0,
+    0.2,
+    1.0,
+    10.0,
+    5000.0,
+    5.0
+  ],
+  "initial_guess": [
+    19606.373196554065,
+    3.919936989496171,
+    0.14029308093720858,
+    2.032174848034334,
+    0.058458817567993454,
+    36.68827815061029,
+    0.24277945778583027,
+    0.3180128292971986,
+    4.747030217635218,
+    3966.3129745066685,
+    0.6143881542647498
+  ],
+  "estimate": [
+    6563.9794747622,
+    1.8010662409602851,
+    0.0041498531468442,
+    8.519728099989743,
+    0.15140451162817065,
+    158.3292232973901,
+    0.13961764886920225,
+    1.0438935511691034,
+    9.305641860107077,
+    16300.975825334886,
+    17.716735946667082
+  ],
+  "scored_params": [
+    "a",
+    "v2_Vm2",
+    "v2_K2",
+    "v3_Vm3",
+    "v3_Ky",
+    "v4_Kf",
+    "v5_K",
+    "v6_Kd",
+    "v7_Kr"
+  ],
+  "param_error_initial": 0.3442925730803012,
+  "param_error_final": 0.31686576797755683,
+  "param_error_all_initial": 0.4131705446403362,
+  "param_error_all_final": 0.49902626085037255,
+  "heldout_error_initial": 0.7838737289625684,
+  "heldout_error_final": 0.10904688137860322,
+  "not_identifiable_fim": [
+    "vin_v1"
+  ],
+  "n_identifiable_learned": 10,
+  "n_params": 11,
+  "llm_cost_usd": 0.010490619999999999,
+  "llm_usage": {
+    "total_usd": 0.010491,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1350,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1273,
+        "usd": 0.000835
+      },
+      "executor": {
+        "calls": 14,
+        "input_tokens": 42,
+        "output_tokens": 6229,
+        "cache_read_input_tokens": 45677,
+        "cache_creation_input_tokens": 48645,
+        "usd": 0.009656
+      }
+    }
+  },
+  "strategy_used": "- (score 1) Perturbation experiments beat extra baseline points: after one reference-condition run, each intervention (raising a starting amount ~3-10x, or knocking a species down) cut parameter error far more than another plain run. Plan for a baseline plus several varied interventions rather than repeated baselines.\n- (score 1) Pick each next intervention from a sensitivity or identifiability ranking of the still-uncertain parameters, not by intuition. Knockdowns of the most abundant or dominant measured species and of hidden species (sampled through measured ones) were the most informative; re-rank after every refit.\n- (score 1) Do not trust one refit as final: after a new experiment the parameter error can rise (e.g. a hidden-species knockdown made it worse before the next run fixed it). Keep buying informative perturbations while refits still move parameters substantially, and use the full budget only if the refits are still changing.",
+  "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so about 6 runs total)**\n\n1. **Baseline (25):** default starting amounts, sp2 and sp4 measured at 10 evenly spaced points over 0\u20135. This is the reference for all later comparisons.\n2. **Refit, then rank sensitivities:** fit all 11 parameters, then rank them by local sensitivity and identifiability (for example, the Fisher information or the parameter-error spread under the current noise).\n3. **Intervention 1 (25): raise sp3 to about 1.0** (default is 0, so a factor cannot be applied directly). sp3 is intervenable but not measurable, so its effect shows up through sp2/sp4. This probes the parameters that link sp3 to the measured species.\n4. **Intervention 2 (25): knock sp2 down to 0.1x**, since sp2 is measurable and likely dominant. Use early spacing if the fast initial response is unclear from the baseline.\n5. **Intervention 3 (25): raise sp4 to about 10x (3.6)**, which tests the sp4-driven dynamics and the parameters governing its production and loss.\n6. **Refit and re-rank after each experiment.** Expect error to rise after some interventions. Do not stop on one good fit.\n7. **Intervention 4 (25): knock sp4 down to 0.1x, or raise sp2 (about 3\u201310x)**, choosing whichever parameters still rank highest as poorly identified.\n8. **Reserve (25):** spend it on the top-ranked remaining uncertainty, using early spacing if fast transients are still unresolved. Use the full reserve only if the last refits are still moving parameters substantially; otherwise stop early.",
+  "profile_likelihood": {
+    "a": {
+      "estimate": 6563.9794747622,
+      "ci95_low": 4141.591058618452,
+      "ci95_high": 10403.206385005084,
+      "identifiable": true
+    },
+    "vin_v0": {
+      "estimate": 1.8010662409602851,
+      "ci95_low": 1.1363959726292252,
+      "ci95_high": 2.8544976244694835,
+      "identifiable": true
+    },
+    "vin_v1": {
+      "estimate": 0.0041498531468442,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v2_Vm2": {
+      "estimate": 8.519728099989743,
+      "ci95_low": 5.37558501766281,
+      "ci95_high": 13.502859067293398,
+      "identifiable": true
+    },
+    "v2_K2": {
+      "estimate": 0.15140451162817065,
+      "ci95_low": 0.09552978859923111,
+      "ci95_high": 0.23995997978738717,
+      "identifiable": true
+    },
+    "v3_Vm3": {
+      "estimate": 158.3292232973901,
+      "ci95_low": 99.89898628533281,
+      "ci95_high": 250.93490817168907,
+      "identifiable": true
+    },
+    "v3_Ky": {
+      "estimate": 0.13961764886920225,
+      "ci95_low": 0.05558278715064978,
+      "ci95_high": 0.22127906124022473,
+      "identifiable": true
+    },
+    "v4_Kf": {
+      "estimate": 1.0438935511691034,
+      "ci95_low": 0.6586523029656562,
+      "ci95_high": 1.6544597829019692,
+      "identifiable": true
+    },
+    "v5_K": {
+      "estimate": 9.305641860107077,
+      "ci95_low": 5.8714630767368865,
+      "ci95_high": 14.748448435564876,
+      "identifiable": true
+    },
+    "v6_Kd": {
+      "estimate": 16300.975825334886,
+      "ci95_low": 10285.220419189127,
+      "ci95_high": 25835.30561604644,
+      "identifiable": true
+    },
+    "v7_Kr": {
+      "estimate": 17.716735946667082,
+      "ci95_low": 11.178504665765846,
+      "ci95_high": 28.079134194503755,
+      "identifiable": true
+    }
+  }
+}

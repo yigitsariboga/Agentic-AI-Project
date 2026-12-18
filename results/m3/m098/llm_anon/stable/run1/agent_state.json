@@ -1,0 +1,438 @@
+{
+ "plan": "**Experiment plan (budget 90; cost = 5 + 1 per measured point, sp1 is the only measured species)**\n\n1. **Baseline, 10 points, even spacing over t=0\u20135 (cost 15).** Fit all nine parameters and record chi2 per point and the parameter error. This is the reference for judging later purchases.\n2. **Raise sp2 about 10x (1.6 \u2192 16), 15 points, early spacing (cost 20).** sp2 is upstream and on a different branch from sp1, so this should constrain parameters the baseline cannot. Dense early sampling should capture fast transients. Before buying, simulate the sp1 change to confirm it is well above the 10% noise.\n3. **Knock sp1 down to 0.1x (0.15 \u2192 0.015), 10 points, even spacing (cost 15).** This probes sp1's own loss and feedback terms, which are likely weakly identified by the baseline. Refit and compare error with the previous fit.\n4. **Raise sp1 about 5\u201310x (to ~1.0\u20131.5), 15 points, early spacing (cost 20).** Pick this if the knockdown barely moves sp1; otherwise choose the sp2 knockdown (1.6 \u2192 0.16) as a different-regime probe.\n5. **Final run, 10 points (cost 15), only if the error is still falling.** Use the remaining budget (about 15) on whichever candidate has the largest simulated change in sp1 and probes a parameter group that is still poorly constrained.\n\n**Checks after each purchase:** compare refit parameter error and chi2 per point with the previous step. If an intervention makes error worse, do not repeat it. Refit from several starting points if chi2 stays well above 1. Stop once two consecutive refits agree and prediction error on candidate runs is low. Unused budget is acceptable.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference run at default conditions to anchor the fit and judge later interventions.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 45.32,
+    "chi2_per_point": 11.2,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.283
+     ],
+     [
+      0.294
+     ],
+     [
+      1.15
+     ],
+     [
+      0.251
+     ],
+     [
+      0.217
+     ],
+     [
+      0.28
+     ],
+     [
+      0.412
+     ],
+     [
+      0.204
+     ],
+     [
+      0.24
+     ],
+     [
+      0.303
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 10
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Raising sp2 10x produces a large simulated sp1 transient (peak ~10 vs baseline ~0.2), far above noise, and sp2 is an upstream branch the baseline cannot constrain.",
+   "cost": 20.0,
+   "remaining_budget": 55.0,
+   "fit": {
+    "max_relative_change": 51.52,
+    "chi2_per_point": 7.284,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.231
+     ],
+     [
+      0.305
+     ],
+     [
+      0.346
+     ],
+     [
+      0.848
+     ],
+     [
+      6.64
+     ],
+     [
+      12.8
+     ],
+     [
+      8.93
+     ],
+     [
+      4.87
+     ],
+     [
+      2.08
+     ],
+     [
+      0.475
+     ],
+     [
+      0.253
+     ],
+     [
+      0.202
+     ],
+     [
+      0.272
+     ],
+     [
+      0.222
+     ],
+     [
+      0.213
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising sp1 10x drops the A-optimal score from 1840 to 27, the largest gain among candidates; sp1 is measured so the signal is direct.",
+   "cost": 20.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 17.33,
+    "chi2_per_point": 6.359,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      1.72
+     ],
+     [
+      1.91
+     ],
+     [
+      2.02
+     ],
+     [
+      1.92
+     ],
+     [
+      2.06
+     ],
+     [
+      1.32
+     ],
+     [
+      1.02
+     ],
+     [
+      0.593
+     ],
+     [
+      0.244
+     ],
+     [
+      0.218
+     ],
+     [
+      0.236
+     ],
+     [
+      0.267
+     ],
+     [
+      0.306
+     ],
+     [
+      0.259
+     ],
+     [
+      0.233
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 10
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "A 10x sp2 raise with even spacing had the largest predicted gain (A-optimal score 38900 to 25900). Even spacing samples the slower sp1 recovery that the early-spaced run under-covered, and sp2 is the upstream branch that constrains par1 and par2.",
+   "cost": 20.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 1.203,
+    "chi2_per_point": 5.597,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.333,
+     0.667,
+     1.0,
+     1.33,
+     1.67,
+     2.0,
+     2.33,
+     2.67,
+     3.0,
+     3.33,
+     3.67,
+     4.0,
+     4.33,
+     4.67,
+     5.0
+    ],
+    "values": [
+     [
+      1.23
+     ],
+     [
+      0.245
+     ],
+     [
+      0.195
+     ],
+     [
+      0.257
+     ],
+     [
+      0.267
+     ],
+     [
+      0.286
+     ],
+     [
+      0.419
+     ],
+     [
+      0.206
+     ],
+     [
+      0.241
+     ],
+     [
+      0.294
+     ],
+     [
+      0.233
+     ],
+     [
+      0.336
+     ],
+     [
+      0.33
+     ],
+     [
+      0.222
+     ],
+     [
+      0.214
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Simulated sp1 10x raise gives a large transient (1.9 falling to 0.28) well above noise; it is the most informative remaining option that fits the leftover budget of 15.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 4.905,
+    "chi2_per_point": 4.931,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.88
+     ],
+     [
+      1.98
+     ],
+     [
+      1.99
+     ],
+     [
+      1.64
+     ],
+     [
+      1.06
+     ],
+     [
+      0.237
+     ],
+     [
+      0.191
+     ],
+     [
+      0.254
+     ],
+     [
+      0.291
+     ],
+     [
+      0.24
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008514,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1147,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1963,
+    "usd": 0.000819
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 5251,
+    "cache_read_input_tokens": 45226,
+    "cache_creation_input_tokens": 36903,
+    "usd": 0.007694
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1147,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1963,
+    "usd": 0.0008193,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,169 @@
+{
+  "model": "m036",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    0.19167120496798784,
+    67.06629319529961,
+    0.09689316810850959,
+    0.05628541232468072,
+    0.05126744274878701,
+    1.6407264234682504,
+    0.01298970747251636,
+    0.009848558203156858,
+    1998.581668312114
+  ],
+  "estimate": [
+    0.9584284522606331,
+    0.10835948955570823,
+    88.48644141087229,
+    0.5162802830256982,
+    0.1032430081735247,
+    0.09652301865199929,
+    10.609496373278624,
+    0.02793894611200377,
+    0.05421861507720643,
+    206.62983470980816
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.5831738686024273,
+  "param_error_final": 0.022488888226891542,
+  "param_error_all_initial": 0.5723090509866015,
+  "param_error_all_final": 0.05565532599296778,
+  "heldout_error_initial": 0.7072960446811727,
+  "heldout_error_final": 0.051269126967056856,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.00559405,
+  "llm_usage": {
+    "total_usd": 0.005594,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1363,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1811,
+        "usd": 0.000908
+      },
+      "executor": {
+        "calls": 6,
+        "input_tokens": 24,
+        "output_tokens": 1982,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 29539,
+        "usd": 0.004686
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every measurable species.\n- (score 4) Track the per-step parameter error and the fit's max relative change after each run. When successive runs stop reducing them substantially (about 3-4 diverse interventions here), use a remaining run at a different intervention level as a nonlinearity check.\n- (score 3) Start with one baseline run at reference amounts, then add interventions that each excite a different pathway. Raise and knock down measured species (about 10x or 0.1x) early, since they give large, measurable responses. Hidden-species interventions gave smaller gains in the runs so far, so try them after the measured-species interventions.\n- (score 3) Keep a per-run record of parameter error and max relative change. Stop buying only when the error and max relative change have plateaued across several runs. Choose the final run from the least-explored species or pathway, but check that it is likely to help before buying.\n- (score 3) Plan about six runs of equal cost and spend the full budget unless the error has fully plateaued. Late runs may give little gain.\n- (score 3) A knockdown or raise can temporarily worsen the fit because it exposes structural misfit. Do not judge an intervention by one step; check whether later runs recover the error.\n- (score 2) Interventions that move a measured species into a new regime (a 10x raise into saturation or a 0.1x knockdown) gave large single-step error drops. Prioritize these when saturation constants are uncertain.\n- (score 2) Keep spending the full budget while per-run error is still falling sharply. Stopping early risks leaving parameters unresolved, as the last runs here still cut error by about half.\n- (score 2) For each measured species, try both a raise (about 10x) and a knockdown (about 0.1x) so that both sides of saturation and the low-level regime are constrained.\n- (score 1) Max relative change near 0.001 after a run means the fit has converged, not that parameters are accurate. Use the remaining budget on a new intervention type to test identifiability, not on repeats of the same type.\n- (score 1) Prediction error on new experiments can drop to near zero while parameter error stays around 0.07. Judge progress by parameter error where the true values are known, not by the prediction fit alone.\n- (score 1) When a late run worsens the parameter error, consider a different intervention type next time instead of repeating a similar one, since the last-run choice did not improve the fit here.\n- (score 1) Use measured-species interventions first, since they gave the largest early drops. Save hidden-species interventions for later runs, and expect them to add smaller gains.",
+  "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so six runs use the full budget)**\n\n1. **Run 1, baseline:** M=1, P=1, 10 points, t in [0, 60], measure M and P. Use early spacing (about 5 points in the first 10 units, then sparse) to catch fast transients. Record parameter error and max relative change.\n2. **Run 2, raise M to 10x (M=10):** Tests the M-driven pathways (TC and mRNA/DBT terms) and pushes M toward saturation, which constrains TC_Pcrit, TC_Keq, and DBT_J. Use early spacing again.\n3. **Run 3, knock down M to 0.1x (M=0.1):** Probes the low-M regime and the opposite side of saturation. Compare the error drop against Run 2 before deciding the next step.\n4. **Run 4, raise P to 10x (P=10):** Excites the P-dependent feedback and protein-degradation terms (ProteinD_D, DBT_k2, DBT_Keq). Use even spacing if the P response is slow.\n5. **Run 5, knock down P to 0.1x (P=0.1):** Constrains the low-P regime and the P-side saturation. This covers both raise and knockdown for each measured species.\n6. **Run 6, decide by plateau:** If error and max relative change have fallen sharply through Run 5, use this run as a nonlinearity check at an intermediate level (e.g., M=3, P=0.3), since a repeat of a previous type adds little. If error is still dropping, spend it on whichever single-species intervention had the largest error drop, at the level not yet tried.\n7. **Spacing throughout:** Use 10 points per run, early spacing for the first ~10 units, even spacing for the rest. Measure both species in every run.\n8. **Judgment rules:** Do not judge an intervention by one step, since a knockdown or raise can temporarily worsen the fit. Check whether later runs recover the error. Judge progress by parameter error, not prediction fit, and treat max relative change near 0.001 as convergence, not accuracy.\n9. **Identifiability caveat:** DBT_Keq (initial 2000) and DBT_J (0.00985) are the most likely to stay poorly constrained. Prioritize Runs 2 and 3 for DBT_J and check whether Run 6 still leaves them unresolved.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.9584284522606331,
+      "ci95_low": 0.6047274711126307,
+      "ci95_high": 1.5190067294489187,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.10835948955570823,
+      "ci95_low": 0.06837021577929892,
+      "ci95_high": 0.17173821733540312,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 88.48644141087229,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.5162802830256982,
+      "ci95_low": 0.3257508363853771,
+      "ci95_high": 0.8182491059693261,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.1032430081735247,
+      "ci95_low": 0.06514193427331405,
+      "ci95_high": 0.16362914082342642,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.09652301865199929,
+      "ci95_low": 0.06090190752987765,
+      "ci95_high": 0.15297867517735078,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 10.609496373278624,
+      "ci95_low": 6.694139657956121,
+      "ci95_high": 16.81491857745016,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.02793894611200377,
+      "ci95_low": null,
+      "ci95_high": 0.044280245497452665,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.05421861507720643,
+      "ci95_low": null,
+      "ci95_high": 0.08593071394053393,
+      "identifiable": false
+    },
+    "DBT_Keq": {
+      "estimate": 206.62983470980816,
+      "ci95_low": 130.37461179888183,
+      "ci95_high": 327.48621839094,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "model": "m184",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.006905201639921605,
+    0.9583560248399392,
+    13.413258639059922,
+    0.029067950432552878,
+    0.08442811848702107,
+    0.05126744274878701,
+    2.4610896352023754,
+    0.04329902490838788,
+    0.09848558203156857,
+    0.4996454170780285,
+    0.14600551146209975,
+    0.11007704761790191
+  ],
+  "estimate": [
+    0.05129642409613882,
+    0.5366571386556495,
+    87.25355134042982,
+    0.10705923223327496,
+    0.21261702630826654,
+    0.08482198991503664,
+    18.78258225632027,
+    0.1214234179747728,
+    0.4087439660757353,
+    0.054457996998823005,
+    0.3224799324849111,
+    0.08560561000209373
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.5264047346428716,
+  "param_error_final": 0.05341177984244458,
+  "param_error_all_initial": 0.5145374417023344,
+  "param_error_all_final": 0.09311692123621522,
+  "heldout_error_initial": 0.6602430463012262,
+  "heldout_error_final": 0.03472078115035672,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 12,
+  "n_params": 12,
+  "llm_cost_usd": 0.0053345499999999995,
+  "llm_usage": {
+    "total_usd": 0.005335,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1399,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1539,
+        "usd": 0.000892
+      },
+      "executor": {
+        "calls": 6,
+        "input_tokens": 24,
+        "output_tokens": 2135,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 26979,
+        "usd": 0.004442
+      }
+    }
+  },
+  "strategy_used": "- (score 3) Start with one baseline run at reference amounts, then add interventions that each excite a different pathway. Raise measured species and knock down measured species (about 10x or 0.1x) first, since they produce large, measurable responses. Raising an unmeasured species is worth one try but may add little. Each intervention should target the parameters the previous fit left most uncertain.\n- (score 3) Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every measurable species.\n- (score 2) Track the per-step parameter error and the fit's max relative change after each run. When successive runs stop reducing them substantially (about 3-4 diverse interventions here), use a remaining run at a different intervention level as a nonlinearity check.\n- (score 1) Keep a per-run record of parameter error and max relative change. Stop buying only when the error and max relative change have plateaued across several runs. Reserve the final run for the least-explored species or pathway.\n- (score 1) Plan about six runs of equal cost and spend the full budget unless the error has fully plateaued. Late runs may give little gain.\n- (score 1) A knockdown of a measured species can temporarily worsen the fit (error rose from 0.386 to 0.483) because it exposes structural misfit. Do not judge an intervention by one step; check whether later runs recover the error.\n- (score 1) Interventions that raise a measured species into a saturable regime gave the largest single error drop here (0.386 to 0.179). Prioritize these when the fit has large uncertainty in saturation constants.\n- (score 1) Max relative change near 0.001 after a run means the fit has converged, not that parameters are accurate. Use the remaining budget on a new intervention type to test identifiability, not on repeats of the same type.",
+  "plan": "**Experiment plan (budget 150; each 10-point, two-species run costs 25, so six runs total 150)**\n\n1. **Run 1, baseline:** reference amounts (X=0.1, Y=1.5, Z=0.1), 10 points, even spacing over 0\u2013460, measuring X and Y. This anchors the fit and sets the per-run error and max relative change.\n2. **Run 2, raise X 10\u00d7 (X=1.0):** early spacing, with about 6 points in the first 10 time units and the rest sparse. This pushes the X-driven pathways into a saturable regime, which the notes report gives the largest error drop, and it captures fast transients.\n3. **Run 3, knock down Y to 0.1\u00d7 (Y=0.15):** even spacing. This exposes the Y-dependent pathways (vM2, k2, kf, kp, vp) that the baseline can't separate. Expect the error may rise temporarily from structural misfit, so don't judge it by this step alone.\n4. **Run 4, raise Y 10\u00d7 (Y=15):** early or even spacing, depending on where Run 3 left the largest uncertainty. This tests the saturation constants on the Y side and checks whether Run 3's apparent worsening was real.\n5. **Run 5, raise Z 10\u00d7 (Z=1.0, unmeasured):** one try, since Z is visible only through its effect on X and Y. Use it to test whether vin, kout, and kdeg are identifiable. If it adds little, don't repeat the type.\n6. **Run 6, nonlinearity check at a different level:** pick the intervention that targets the parameters still most uncertain (for example, an intermediate 3\u00d7 or 0.3\u00d7 change in X or Y). Reserve this run, and don't spend it on repeats.\n\nAfter each run, record the per-parameter error and the fit's max relative change. Stop early only if both have plateaued across several runs, and treat max relative change near 0.001 as convergence, not accuracy.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.05129642409613882,
+      "ci95_low": 0.032365855529029555,
+      "ci95_high": 0.08129935334756863,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.5366571386556495,
+      "ci95_low": 0.33860776310250745,
+      "ci95_high": 0.8505442457409987,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 87.25355134042982,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "k_CaA": {
+      "estimate": 0.10705923223327496,
+      "ci95_low": 0.042621048026018855,
+      "ci95_high": 0.2689206328145965,
+      "identifiable": true
+    },
+    "k_CaI": {
+      "estimate": 0.21261702630826654,
+      "ci95_low": 0.03369752775972971,
+      "ci95_high": 0.5340698234916502,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.08482198991503664,
+      "ci95_low": 0.053519057510317256,
+      "ci95_high": 0.1344337943873468,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 18.78258225632027,
+      "ci95_low": 4.717971351836348,
+      "ci95_high": 29.768386754882897,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.1214234179747728,
+      "ci95_low": 0.04833953336887145,
+      "ci95_high": 0.3050018360783483,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.4087439660757353,
+      "ci95_low": 0.2579000074074481,
+      "ci95_high": 0.6478155292929892,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.054457996998823005,
+      "ci95_low": 0.021680119099212268,
+      "ci95_high": 0.08631010871850231,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.3224799324849111,
+      "ci95_low": 0.20347108184883148,
+      "ci95_high": 0.511096249700655,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.08560561000209373,
+      "ci95_low": 0.054013488359528135,
+      "ci95_high": 0.13567574852879938,
+      "identifiable": true
+    }
+  }
+}

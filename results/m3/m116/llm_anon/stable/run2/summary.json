@@ -1,0 +1,254 @@
+{
+  "model": "m116",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "parameter_0",
+    "parameter_1",
+    "parameter_2",
+    "parameter_3",
+    "parameter_4",
+    "parameter_5",
+    "parameter_6",
+    "parameter_8",
+    "parameter_9",
+    "parameter_10",
+    "parameter_11",
+    "parameter_13",
+    "parameter_15",
+    "parameter_16",
+    "parameter_17",
+    "parameter_18",
+    "parameter_19"
+  ],
+  "true_params": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "initial_guess": [
+    1.3810403279843209,
+    19.167120496798784,
+    3.3533146597649806,
+    1.9378633621701917,
+    5.628541232468072,
+    5.126744274878701,
+    0.16407264234682503,
+    0.43299024908387873,
+    0.19697116406313714,
+    9.99290834156057,
+    0.4866850382069992,
+    1.3759630952237738,
+    0.17897913695986273,
+    8.245161690138497,
+    0.8115574004753003,
+    0.9620080870726506,
+    0.4472841307380543
+  ],
+  "estimate": [
+    138.10044996162677,
+    418.12248323127665,
+    30.410185772021908,
+    0.18874656711490656,
+    10.422637260110102,
+    19.06380241182514,
+    1.5839883501950616,
+    0.03064558801712543,
+    0.024219325907329895,
+    0.09993419151727259,
+    0.13784650920063043,
+    28.556960861413316,
+    17.896923653987255,
+    820.091618200769,
+    6.650462632831695,
+    0.009620314570381839,
+    1.1838879568892564
+  ],
+  "scored_params": [
+    "parameter_0",
+    "parameter_1",
+    "parameter_2",
+    "parameter_3",
+    "parameter_4",
+    "parameter_5",
+    "parameter_9",
+    "parameter_10",
+    "parameter_11",
+    "parameter_13",
+    "parameter_17",
+    "parameter_18",
+    "parameter_19"
+  ],
+  "param_error_initial": 0.42176016412358597,
+  "param_error_final": 1.0086337710768591,
+  "param_error_all_initial": 0.48792733013038886,
+  "param_error_all_final": 1.117191988642419,
+  "heldout_error_initial": 1.286664506582367,
+  "heldout_error_final": 0.38514159842608886,
+  "not_identifiable_fim": [
+    "parameter_0",
+    "parameter_1",
+    "parameter_2",
+    "parameter_3",
+    "parameter_6",
+    "parameter_8",
+    "parameter_9",
+    "parameter_10",
+    "parameter_11",
+    "parameter_13",
+    "parameter_15",
+    "parameter_16",
+    "parameter_17",
+    "parameter_18",
+    "parameter_19"
+  ],
+  "n_identifiable_learned": 2,
+  "n_params": 17,
+  "llm_cost_usd": 0.009670245,
+  "llm_usage": {
+    "total_usd": 0.00967,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1353,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2280,
+        "usd": 0.000962
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 32,
+        "output_tokens": 3653,
+        "cache_read_input_tokens": 24727,
+        "cache_creation_input_tokens": 53051,
+        "usd": 0.008708
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Start the first experiment from the reference (non-zero) initial amounts rather than zeros, so the dynamics excite most rate parameters in a single run.\n- (score 4) Use single-species interventions on hidden species (elevate to about 3-5x or knock down to about 0.1x) when a plain run cannot separate parameters. After each one, refit and check that parameter error actually dropped; a predicted sensitivity gain can fail to materialize. Stop when parameter error and prediction error stop changing.\n- (score 4) Rank candidate interventions by a sensitivity score, but verify each one after refitting: a knockdown that was predicted to help can leave parameter error flat or slightly worse, so do not assume every planned run is worth its cost.\n- (score 3) Compare sampling schedules cheaply: a dense-early time grid often sharpens fast initial rates more than another even-spaced run, so try one early-dense run after a baseline before buying interventions.\n- (score 3) Upstream hidden-species elevations can be the most informative runs, but which species helps is not predictable from ranking alone; test the top-ranked one, verify after refit, and move to the next candidate if it does not help.\n- (score 3) Judge stabilization by change in overall parameter error and prediction error, not by max relative change, which was erratic (0.0005 then 60) because of poorly identified parameters. Keep budget only if the overall error is still falling.\n- (score 3) Expect some runs to worsen the fit: after each run, check whether overall parameter error and chi2 per point moved in the right direction. A run that increases error or chi2 signals a model-data mismatch or a poorly chosen intervention, so do not keep buying the same type.\n- (score 3) Spend the first run as a baseline, then compare interventions by their measured drop in parameter error rather than by predicted scores. Reserve a final run for the parameter group that remains worst after the refit.\n- (score 2) Use the early-dense sampling comparison as a cheap test right after the baseline. Keep it if it lowers overall parameter error; in this run it was the biggest single improvement.\n- (score 2) Finish with a run only if the last refit still shows falling error. Do not spend the final budget on an intervention type that has already worsened the fit once; a late run that worsens error is wasted budget.\n- (score 1) Large elevations of a hidden species (around 5x) can cause big fit swings and high chi2 (chi2 per point rose to 6.4 in one refit). Prefer moderate factors (about 3x) first, and refit with a check that the new data are consistent with prior data before trusting the estimates.\n- (score 1) Knockdowns of a species to 0.1x were unreliable in this run (two of two gave flat or worse error), so prefer elevations of hidden or upstream species over knockdowns unless the sensitivity gain is large and clearly verified.\n- (score 1) Do not judge an intervention type by one run: the same kind of elevation (hidden species at 3x) helped a lot for one species and hurt for another, so test different hidden species before concluding a whole class is useless.\n- (score 1) Spend the first two runs on a reference-start baseline and an early-dense schedule at equal cost; the denser early grid gave a large error drop for little extra cost, so keep it if it wins.\n- (score 1) When a run worsens overall parameter error after refit, drop that specific species and move to the next-ranked hidden species rather than stopping; in this run the next candidate gave the largest gain.",
+  "plan": "1. **Baseline (cost 25):** Start from the reference amounts (sp1=1.02, sp2=2.15, sp3=6.27, sp4=3.2, sp5=8.23, sp6=9.31), no intervention. Measure sp3 and sp6 at 10 evenly spaced times over 0\u201320. This excites most rate parameters in one run and sets the reference error.\n2. **Early-dense comparison (cost 25, cumulative 50):** Repeat the baseline with the \"early\" spacing, same 10 points. Keep this schedule if overall parameter error drops more than the extra cost justifies. It is cheap and often gives the largest gain.\n3. **First intervention (cost 25, cumulative 75):** Elevate one upstream hidden species (sp1 or sp2 first) to about 3x, using the early-dense grid on sp3 and sp6. Avoid 5x to limit fit swings.\n4. **Refit and verify:** Check that overall parameter error and chi2 per point both fell. If they did, keep that intervention type. If not, drop that species and move to the next-ranked hidden upstream candidate (e.g., sp4, then sp5) at 3x.\n5. **Remaining interventions (8 points each, cost 21 per run):** Run at most two to three more single-species elevations at 3x on the next candidates. Refit after each one and stop a line of experiments once error stops falling.\n6. **Knockdowns:** Use a 0.1x knockdown only if a sensitivity gain is large and the refit confirms it. Earlier knockdowns gave flat or worse error.\n7. **Final run:** Spend the last 10\u201320 budget units on the parameter group still worst after the latest refit, only if error is still falling. Otherwise stop early.\n8. **Budget split:** About 50 for two baseline-type runs (sampling and reference), about 60\u201385 for interventions, and the remainder held in reserve. Total must stay within 150.\n9. **Stopping rule:** Stop when both parameter error and prediction error change little between refits. Do not repeat an intervention type that already worsened the fit.",
+  "profile_likelihood": {
+    "parameter_0": {
+      "estimate": 138.10044996162677,
+      "ci95_low": null,
+      "ci95_high": 1381.004499616268,
+      "identifiable": false
+    },
+    "parameter_1": {
+      "estimate": 418.12248323127665,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_2": {
+      "estimate": 30.410185772021908,
+      "ci95_low": 7.638693302042752,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_3": {
+      "estimate": 0.18874656711490656,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_4": {
+      "estimate": 10.422637260110102,
+      "ci95_low": 2.6180481114216754,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_5": {
+      "estimate": 19.06380241182514,
+      "ci95_low": 7.589436438162642,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_6": {
+      "estimate": 1.5839883501950616,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_8": {
+      "estimate": 0.03064558801712543,
+      "ci95_low": null,
+      "ci95_high": 0.12200228335445966,
+      "identifiable": false
+    },
+    "parameter_9": {
+      "estimate": 0.024219325907329895,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_10": {
+      "estimate": 0.09993419151727259,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_11": {
+      "estimate": 0.13784650920063043,
+      "ci95_low": 0.0346254776092024,
+      "ci95_high": 0.8697526739109431,
+      "identifiable": true
+    },
+    "parameter_13": {
+      "estimate": 28.556960861413316,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_15": {
+      "estimate": 17.896923653987255,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_16": {
+      "estimate": 820.091618200769,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_17": {
+      "estimate": 6.650462632831695,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_18": {
+      "estimate": 0.009620314570381839,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_19": {
+      "estimate": 1.1838879568892564,
+      "ci95_low": null,
+      "ci95_high": 1.8763359635104788,
+      "identifiable": false
+    }
+  }
+}

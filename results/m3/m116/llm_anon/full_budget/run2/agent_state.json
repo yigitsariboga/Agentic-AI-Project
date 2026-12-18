@@ -1,0 +1,509 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + measured values; measure sp3 and sp6 only)**\n\n1. **Run 1, baseline (about 25):** Start from the reference amounts, which are the same as the defaults and are not quiet. Measure sp3 and sp6 at 10 evenly spaced points to t=20. This gives the reference trajectory and a first fit.\n2. **Refit after each run.** Check chi-squared per point and rank parameters by sensitivity or uncertainty. Pick the next run to target the least-constrained parameter.\n3. **Run 2, raise a measured species (about 21\u201325):** Start sp3 at about 3x with early spacing (dense early, sparse late) to capture the fast transient that constrains its production and decay.\n4. **Run 3, knockdown of a measured species (about 21\u201325):** Knock sp6 down to 0.1x and measure sp3 and sp6 with even spacing. This isolates sp6 production and its couplings.\n5. **Run 4, adaptive (about 21):** Choose between a hidden-species knockdown (sp1, sp2, sp4 or sp5) or a raised start of sp6 based on the sensitivity ranking. Use a hidden-species intervention only if the ranking clearly favors it.\n6. **Stop adaptive buying once the fit stabilizes.** If a run barely moves the estimates, switch perturbation type or stop early.\n7. **Keep a real reserve (about 25 minimum) for the final run.** Do not spend it on extra exploration.\n8. **Final run: held-out check (about 25).** Use a new condition not used for fitting, such as a different starting mix or a knockdown of sp3. Predict the trajectory before running it, then compare. If the prediction is within the ~10% noise, stop and keep the fit.\n9. **If chi-squared per point rises well above 1,** check for a local minimum with multiple starts before buying more runs of the same type.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference trajectory from reference amounts to get a first fit and chi-squared check.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.98,
+    "chi2_per_point": 0.636,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.34,
+      7.91
+     ],
+     [
+      7.16,
+      9.39
+     ],
+     [
+      5.58,
+      10.5
+     ],
+     [
+      6.92,
+      8.05
+     ],
+     [
+      7.01,
+      8.76
+     ],
+     [
+      5.69,
+      10.0
+     ],
+     [
+      5.83,
+      8.04
+     ],
+     [
+      5.9,
+      8.91
+     ],
+     [
+      6.25,
+      8.58
+     ],
+     [
+      6.4,
+      9.6
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 3
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking gives the lowest A-optimal score after a 3x sp3 raise with early spacing, which best separates the unidentified rate parameters.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 821.1,
+    "chi2_per_point": 0.6379,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      17.4,
+      9.43
+     ],
+     [
+      17.0,
+      9.42
+     ],
+     [
+      17.3,
+      8.92
+     ],
+     [
+      11.0,
+      10.9
+     ],
+     [
+      8.02,
+      9.08
+     ],
+     [
+      7.86,
+      9.74
+     ],
+     [
+      9.2,
+      8.92
+     ],
+     [
+      7.99,
+      8.97
+     ],
+     [
+      7.96,
+      7.12
+     ],
+     [
+      10.2,
+      4.54
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp1"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking clearly favors the sp1 knockdown (A-optimal score drops ~11x, vs ~2x for sp6 knockdown or raise), so it best constrains the remaining unidentified parameters.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 8.531,
+    "chi2_per_point": 0.8329,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      0.0923,
+      8.53
+     ],
+     [
+      0.101,
+      10.2
+     ],
+     [
+      0.102,
+      9.31
+     ],
+     [
+      0.11,
+      9.99
+     ],
+     [
+      0.133,
+      8.08
+     ],
+     [
+      0.111,
+      10.3
+     ],
+     [
+      0.139,
+      7.84
+     ],
+     [
+      0.139,
+      9.95
+     ],
+     [
+      0.124,
+      9.45
+     ],
+     [
+      0.112,
+      8.59
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp6",
+     "factor": 3
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 3x sp6 raise with early spacing as the lowest A-optimal score (3.7M vs 8.2M now), the best remaining reduction for the poorly constrained rate parameters. This keeps 50 budget, enough for one more run plus a reserve check.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 27.41,
+    "chi2_per_point": 0.883,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.11,
+      30.2
+     ],
+     [
+      5.19,
+      22.1
+     ],
+     [
+      5.19,
+      14.8
+     ],
+     [
+      6.01,
+      10.4
+     ],
+     [
+      5.26,
+      11.1
+     ],
+     [
+      5.77,
+      9.1
+     ],
+     [
+      5.11,
+      10.1
+     ],
+     [
+      4.57,
+      10.7
+     ],
+     [
+      4.79,
+      8.04
+     ],
+     [
+      5.85,
+      8.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp4"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "The sp4 knockdown has the largest A-optimal score drop (98.4M to 15.5M) of the candidates, the best remaining improvement. It leaves 25 for the final check.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 82.48,
+    "chi2_per_point": 0.9834,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.71,
+      8.79
+     ],
+     [
+      9.1,
+      1.91
+     ],
+     [
+      9.99,
+      0.373
+     ],
+     [
+      12.1,
+      0.418
+     ],
+     [
+      9.98,
+      0.418
+     ],
+     [
+      9.03,
+      0.419
+     ],
+     [
+      9.3,
+      0.51
+     ],
+     [
+      9.18,
+      0.485
+     ],
+     [
+      11.1,
+      0.52
+     ],
+     [
+      10.5,
+      0.485
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp5"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks the sp5 knockdown lowest A-optimal score (6.4e8 vs 1.9e9 for the best alternative), and it best constrains the poorly identified parameters. This uses the remaining 25 budget exactly.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.8486,
+    "chi2_per_point": 0.9118,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      8.92,
+      2.92
+     ],
+     [
+      9.12,
+      1.8
+     ],
+     [
+      10.5,
+      2.23
+     ],
+     [
+      9.72,
+      1.79
+     ],
+     [
+      9.27,
+      2.09
+     ],
+     [
+      10.4,
+      1.95
+     ],
+     [
+      10.7,
+      1.83
+     ],
+     [
+      9.43,
+      1.92
+     ],
+     [
+      10.8,
+      2.01
+     ],
+     [
+      10.8,
+      2.1
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011822,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1549,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1952,
+    "usd": 0.001019
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 5180,
+    "cache_read_input_tokens": 28628,
+    "cache_creation_input_tokens": 63391,
+    "usd": 0.010804
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1549,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1952,
+    "usd": 0.0010189,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

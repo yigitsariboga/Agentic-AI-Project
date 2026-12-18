@@ -1,0 +1,169 @@
+{
+  "model": "m036",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.4901593299138516,
+    0.3919936989496171,
+    28.058616187441714,
+    0.1563211421564872,
+    0.058458817567993454,
+    0.07337655630122057,
+    12.138972889291512,
+    0.009540384878915958,
+    0.02373515108817609,
+    158.65251898026673
+  ],
+  "estimate": [
+    0.9619066065473612,
+    0.10357504762343363,
+    2078.366347785092,
+    0.509933062545213,
+    0.09927776198147999,
+    0.1047389525928765,
+    13.64035820443783,
+    0.00011682407736431003,
+    0.05735949996346176,
+    330.77552863319966
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.3090427859029696,
+  "param_error_final": 0.3207194498189784,
+  "param_error_all_initial": 0.36343488203798213,
+  "param_error_all_final": 0.39031671545412633,
+  "heldout_error_initial": 1.3312364006882027,
+  "heldout_error_final": 0.049544997766795565,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.010595259999999999,
+  "llm_usage": {
+    "total_usd": 0.010595,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1101,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2049,
+        "usd": 0.000807
+      },
+      "executor": {
+        "calls": 13,
+        "input_tokens": 40,
+        "output_tokens": 5074,
+        "cache_read_input_tokens": 34511,
+        "cache_creation_input_tokens": 55217,
+        "usd": 0.009788
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most.\n- (score 4) Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit.\n- (score 4) Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.\n- (score 4) Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.\n- (score 3) Watch fit diagnostics for blow-up: very large max_relative_change values (several units or more) signal unstable or unidentified parameters. Prioritise the intervention that pins them, and confirm against the truth-proxy that the change actually lowers error.\n- (score 2) Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result.\n- (score 2) After the first two or three informative purchases, parameter error can plateau at a low level. Once it stops improving, further interventions on the same species or direction add little, so use the remaining budget to test a species or direction not yet tried.\n- (score 2) Cover each measured-or-hidden driver species in both directions (raise and 0.1x knockdown) early in the budget. One knockdown of an upstream species can outperform several raises, so test the knockdowns early rather than leaving them for later.\n- (score 2) Do not assume the last purchase will help. Compare the parameter error after each refit and be prepared to accept a purchase that makes no gain, since the final refit can slightly worsen the estimate.\n- (score 1) Sampling spacing is a design variable: the same knockdown with early-dense sampling gave a far larger parameter-error drop than with even spacing. When re-buying a species, try a different spacing as well as a different direction.\n- (score 1) Parameter error can rise for several purchases in a row before a single run sharply lowers it. Do not abandon a species after one or two non-improving refits, but do stop if the same intervention shows no gain on two tries.\n- (score 1) Early in the budget, buy 0.1x knockdowns of upstream or hidden driver species first (typically 2-3 of them). In this run, parameter error dropped from 0.77 to about 0.15 within the first four purchases.\n- (score 1) Track the best parameter error seen across refits and report that fit, not the last one. Stop buying when the predicted gain is marginal, because the final purchase can make the estimate worse.\n- (score 1) Compare budget use against measured points: with a fixed per-experiment overhead, a larger final experiment costs more but adds little, so plan the number of experiments and points up front to use the budget efficiently.",
+  "plan": "**Experiment plan (budget 150; each experiment = 5 + 1 per measured value)**\n\n1. **Buy 0.1x knockdown of M, early-dense spacing, 8 time points, both M and P measured.** Cost 21. M is the upstream driver, so this is the first test of a knockdown. Refit and record parameter error against the truth-proxy.\n2. **Buy 0.1x knockdown of P, early-dense spacing, 8 points, both species.** Cost 21. This covers the other driver in the knockdown direction before any raises.\n3. **Refit, then rank the four remaining interventions (M/P \u00d7 raise 10x / knockdown 0.1x) by A-optimal sensitivity.** Confirm each candidate against the truth-proxy error, not the chi2.\n4. **Buy the top-ranked intervention not yet tried, with even spacing, 8 points.** Cost 21. If one of the two knockdowns already gave the largest drop, prefer the raise of the other species.\n5. **Buy the remaining untried direction on the other species, with early-dense spacing, 8 points.** Cost 21. This completes the raise/knockdown coverage of both species.\n6. **Refit and track the best parameter error seen across all refits.** Report that fit, not necessarily the last one.\n7. **Buy one more experiment only if the sensitivity ranking still predicts a material gain.** Use the species and direction that have lowered error so far, with a different spacing (e.g., even instead of early). Cost 21. Stop if the error plateaus or rises.\n\n**Budget split:** 7 experiments \u00d7 21 = 147 of 150, so 8 points per species per experiment (16 values). Early-dense spacing gets the most weight, since it helped the most in earlier runs.\n\n**Rules:** Do not repeat an intervention that failed to lower error on two tries. Watch max_relative_change for blow-up (values of several units or more), and prioritise whatever intervention pins those parameters. Ignore chi2 when judging purchases.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.9619066065473612,
+      "ci95_low": 0.606922038105077,
+      "ci95_high": 1.5245192325002834,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.10357504762343363,
+      "ci95_low": 0.06535143700289124,
+      "ci95_high": 0.1641553878872156,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 2078.366347785092,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.509933062545213,
+      "ci95_low": 0.3217460110061799,
+      "ci95_high": 0.8081894394387552,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.09927776198147999,
+      "ci95_low": 0.0626400330657713,
+      "ci95_high": 0.1573446491272224,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.1047389525928765,
+      "ci95_low": 0.06608581139163822,
+      "ci95_high": 0.16600005294995726,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 13.64035820443783,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "DBT_k2": {
+      "estimate": 0.00011682407736431003,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.05735949996346176,
+      "ci95_low": null,
+      "ci95_high": 0.09090868101506402,
+      "identifiable": false
+    },
+    "DBT_Keq": {
+      "estimate": 330.77552863319966,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    }
+  }
+}

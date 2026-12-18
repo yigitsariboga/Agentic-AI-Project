@@ -1,0 +1,87 @@
+{
+  "model": "m159",
+  "agent": "round_robin",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "stable",
+  "n_experiments": 5,
+  "budget_used": 125.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.20066091719813428,
+    0.32238169489544394,
+    0.31223827932965875,
+    0.13322801331752332,
+    0.13442839985860125
+  ],
+  "estimate": [
+    0.260578968813485,
+    2.8452003212978547,
+    0.412659398574556,
+    0.10081261005424881,
+    0.10292769814866286
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.3064196986084825,
+  "param_error_final": 0.02835957833406247,
+  "param_error_all_initial": 0.3064196986084825,
+  "param_error_all_final": 0.02835957833406247,
+  "heldout_error_initial": 0.4218449242746847,
+  "heldout_error_final": 0.010805054255990586,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.0,
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.260578968813485,
+      "ci95_low": 0.1644142141899436,
+      "ci95_high": 0.4129898337710292,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 2.8452003212978547,
+      "ci95_low": 1.7952000392402867,
+      "ci95_high": 4.509338620413143,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.412659398574556,
+      "ci95_low": 0.26037047829939547,
+      "ci95_high": 0.6540210716059112,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.10081261005424881,
+      "ci95_low": 0.06360845672994607,
+      "ci95_high": 0.15977721938921577,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.10292769814866286,
+      "ci95_low": 0.06494298709733923,
+      "ci95_high": 0.16312940811150814,
+      "identifiable": true
+    }
+  }
+}

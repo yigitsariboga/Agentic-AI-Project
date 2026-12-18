@@ -1,0 +1,275 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so six runs use 150 exactly)**\n\n1. **Baseline, reference amounts** (x=0.919, y=0.807, y0=1.3), measure x and y at 10 even times to t=55. This gives the overall dynamics and checks the scale of the fit.\n2. **Knock down x** (x\u00d70.1, y and y0 at reference), measure x and y, using \"early\" spacing. Lower x reduces y production through alpha_xy, which isolates alpha_xy and beta_x, since alpha_xy is the parameter most likely to be far off (guess 12.5).\n3. **Raise x** (x\u00d710 or ~5 to avoid extremes), measure x and y, using \"early\" spacing. This gives a strong, distinct response in y that pins down alpha_xy and tests for nonlinearity.\n4. **Raise y0** (y0\u00d710, x and y at reference), measure x and y. This isolates the y0-driven production term and alpha_0.\n5. **Knock down y0** (y0\u00d70.1), measure x and y, using \"even\" spacing. This confirms alpha_0 from the opposite direction and separates it from the baseline.\n6. **Knock down y** (y\u00d70.1, x at reference), measure x and y, using \"early\" spacing. The early data on y's decay and self-term reveals beta_y and alpha_y, which are weakly identified in the baseline.\n\n**Rules and checks:**\n- Fit after each run. Skip or swap a planned run if the fit already pins a parameter tightly. Use leftover budget on a repeat of the most uncertain intervention.\n- Keep spacing \"early\" for any run where the first few time units are fast, and \"even\" for slow, late-time behavior.\n- Use the reserved intervention on hidden species only if the fit shows a parameter that no measured-species experiment can constrain.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline at reference amounts gives overall dynamics; all parameters currently unidentified.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 5.721,
+    "chi2_per_point": 0.8077,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.802,
+      0.219
+     ],
+     [
+      0.135,
+      0.736
+     ],
+     [
+      0.101,
+      0.771
+     ],
+     [
+      0.119,
+      0.739
+     ],
+     [
+      0.123,
+      0.781
+     ],
+     [
+      0.14,
+      0.832
+     ],
+     [
+      0.145,
+      0.629
+     ],
+     [
+      0.172,
+      0.679
+     ],
+     [
+      0.177,
+      0.589
+     ],
+     [
+      0.165,
+      0.545
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 0.1
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Lowering starting x tests how y production via alpha_xy and x decay (beta_x) respond, separating these parameters, which the baseline alone did not constrain.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.0866,
+    "chi2_per_point": 0.6367,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.109,
+      6.38e-06
+     ],
+     [
+      0.118,
+      2.45e-05
+     ],
+     [
+      0.173,
+      0.000163
+     ],
+     [
+      0.259,
+      0.000845
+     ],
+     [
+      0.452,
+      0.00549
+     ],
+     [
+      0.939,
+      0.0327
+     ],
+     [
+      0.617,
+      0.238
+     ],
+     [
+      0.13,
+      0.757
+     ],
+     [
+      0.135,
+      0.825
+     ],
+     [
+      0.164,
+      0.576
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising y0 is the only candidate that makes beta_y, alpha_y and alpha_0 identifiable (predicted score drops from 2e8 to 0.014).",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.05331,
+    "chi2_per_point": 0.6249,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0205,
+      3.92
+     ],
+     [
+      0.0192,
+      4.59
+     ],
+     [
+      0.0253,
+      3.59
+     ],
+     [
+      0.0253,
+      2.79
+     ],
+     [
+      0.0399,
+      2.41
+     ],
+     [
+      0.0569,
+      1.75
+     ],
+     [
+      0.0736,
+      1.25
+     ],
+     [
+      0.103,
+      0.988
+     ],
+     [
+      0.118,
+      0.662
+     ],
+     [
+      0.143,
+      0.668
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.003218,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1399,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.000803
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 16,
+    "output_tokens": 1247,
+    "cache_read_input_tokens": 7712,
+    "cache_creation_input_tokens": 13709,
+    "usd": 0.002416
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1399,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.0008025,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+  "model": "m036",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 5,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.668869723993781,
+    0.010074427965482623,
+    156.11913966482936,
+    0.6661400665876166,
+    0.13442839985860125,
+    0.016788147285626196,
+    26.3216959368728,
+    0.020686610772982367,
+    0.09880751860878927,
+    909.2346943971302
+  ],
+  "estimate": [
+    1.0391573960380351,
+    0.10908489377826061,
+    4865.428469930722,
+    0.48092378958393256,
+    0.10191830720552104,
+    0.09272326966673985,
+    5.683075549174926,
+    0.08697656371336833,
+    0.03371021044857776,
+    84.54812333558495
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.4149704052742968,
+  "param_error_final": 0.1516928087949388,
+  "param_error_all_initial": 0.3842307493809674,
+  "param_error_all_final": 0.2751326375563029,
+  "heldout_error_initial": 0.9430345597725124,
+  "heldout_error_final": 0.03558445646322079,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 10,
+  "llm_cost_usd": 0.00737755,
+  "llm_usage": {
+    "total_usd": 0.007378,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1150,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1885,
+        "usd": 0.000811
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 30,
+        "output_tokens": 3081,
+        "cache_read_input_tokens": 27090,
+        "cache_creation_input_tokens": 38017,
+        "usd": 0.006567
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Start with one reference run (no intervention) using dense early time points. It is a cheap baseline, but on its own it usually leaves large uncertainty (tens of percent), so plan interventions right after it.\n- (score 4) Intervene on hidden or unmeasured source species (e.g. a starting amount that drives production) with a knockdown or large boost. These runs isolate the parameters that a plain trajectory cannot separate, and the fitted error kept falling after each one.\n- (score 4) When a species feeds the measured complex, a large boost (around 10x) of its starting amount was the most informative single intervention. Prefer boosts over knockdowns when the measured signal is small, because a knockdown can push the signal toward the noise floor.\n- (score 3) Refit after every run and judge each experiment by the change in parameter error, not the predicted design score. Interventions can sometimes worsen the fit, so check.\n- (score 3) Use the design-score sensitivity ranking to choose the intervention: in this run the predicted reduction for boosting the measured product species matched the real gain, so trust the ranking when the top option is a boost of a measured species.\n- (score 3) Small, cheap targeted runs (about 5 points on one measured species) late in the budget can still cut error noticeably. Save roughly 10-15 budget units for a final refinement run instead of spending everything on 35-cost runs.\n- (score 3) Each 15-point, two-species run costs about 35 units, so five such runs exhaust a 150 budget quickly. Prefer fewer full runs and more reduced-point runs aimed at the parameters that still have the largest relative uncertainty.\n- (score 2) A plain reference run can make the fit worse before interventions help, so do not treat the baseline's refit error as progress. Move to interventions quickly.\n- (score 2) Alternate interventions across different hidden or measured source species instead of repeating one type. Each new source gave a fresh drop in error.\n- (score 2) A rising chi2 per point after an intervention is not by itself a sign of a bad run. Judge the run by parameter error after refit, not by chi2.\n- (score 1) Keep the stop rule conditional: stop early only when the largest relative change falls to a few percent across the last refit. If it is still tens of percent or more, spend the next run on the parameter that stays weakest, such as the one with the largest uncertainty.\n- (score 1) Choose the intervention that boosts a hidden source feeding the measured system first, since it gave the largest error drop right after the baseline.\n- (score 1) Match the measured species to the intervention: a boosted run measuring only the species downstream of the boosted source is cheap and targeted, and works well for late refinement.\n- (score 1) Spend the largest share of the budget on the first few interventions (full-point runs) and keep a small reserve (about 5 to 10 percent) for late cheap targeted runs on the weakest parameter.",
+  "plan": "**Experiment plan (budget 150; full 2-species, 15-point run \u2248 35 units)**\n\n1. **Run 1, reference (35 units):** M=1, P=1, both species measured, 15 points, \"early\" spacing to capture fast initial changes. This is the baseline for the refit.\n2. **Run 2, boost M \u00d710 (35 units):** Raise the starting M, which is the likely production source for P. Measure both M and P with 15 points, even spacing. Expect the strongest signal on the TC/TL and translation-related parameters.\n3. **Refit after each run** and judge progress by the change in relative parameter error, not chi2. Check the design-score ranking before picking the next intervention.\n4. **Run 3, perturb the P side (35 units):** Boost P \u00d710 if the P signal is strong. If P is small, use a knockdown only if the signal stays well above noise. This targets the degradation and feedback terms (DBT_k1, DBT_k2, DBT_J, DBT_Keq), which the M runs cannot separate.\n5. **Run 4, alternate source (about 20\u201335 units):** Knock M down to 0.1 to test the TC_Pcrit/TC_Keq regime, or boost M again at different time spacing. Choose whichever the refit shows has the largest remaining error. If only P is needed, use 15 points on P alone (20 units).\n6. **Reserve (about 25 units):** Hold this back for late, cheap targeted runs (about 5\u201310 points on one measured species, 10\u201315 units each) aimed at the parameter with the largest remaining relative uncertainty.\n7. **Stop rule:** Stop early only if the largest relative parameter change across the last refit is a few percent. If any parameter still moves by tens of percent, spend the next run on it.\n8. **Avoid wasting budget:** Do not repeat the same intervention type twice in a row. Each new source (M boost, P perturbation, M knockdown) should give a fresh drop in error.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 1.0391573960380351,
+      "ci95_low": 0.6556639911011111,
+      "ci95_high": 1.6469534828762993,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.10908489377826061,
+      "ci95_low": 0.017288790554950886,
+      "ci95_high": 0.17288790554950892,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 4865.428469930722,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.48092378958393256,
+      "ci95_low": 0.3034423971732293,
+      "ci95_high": 0.7622128402041757,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.10191830720552104,
+      "ci95_low": 0.06430610446831211,
+      "ci95_high": 0.16152963127719078,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.09272326966673985,
+      "ci95_low": 0.05850442800044704,
+      "ci95_high": 0.14695647887755206,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 5.683075549174926,
+      "ci95_low": 0.9007067750129542,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "DBT_k2": {
+      "estimate": 0.08697656371336833,
+      "ci95_low": null,
+      "ci95_high": 0.21847525025093845,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.03371021044857776,
+      "ci95_low": null,
+      "ci95_high": 0.08467622022911496,
+      "identifiable": false
+    },
+    "DBT_Keq": {
+      "estimate": 84.54812333558495,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    }
+  }
+}

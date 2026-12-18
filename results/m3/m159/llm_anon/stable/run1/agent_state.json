@@ -1,0 +1,275 @@
+{
+ "plan": "**Experiment plan (budget 150; each run with 2 measured species and 10 points costs 25, so about 6 runs)**\n\n1. **Baseline (25):** Run at reference amounts (sp1 0.919, sp2 0.807, sp3 1.3), measure sp1 and sp2, 10 evenly spaced points to t=55. This anchors the fit and checks the model structure.\n2. **Raise sp1 about 10x (25):** Measured species, nonzero default-reference, so the factor is meaningful. Use early spacing to capture fast transients that drive par1 and par2.\n3. **Raise sp2 about 5-10x (25):** Second measured pool, probing the other branch. Use early spacing, since a large upstream change should produce fast dynamics. Refit after each run and compare error.\n4. **Knock sp3 down to 0.1x (25):** sp3 is hidden, so this only shows up through sp1/sp2 changes. Use even spacing, since a knockdown is likely slower. This targets par3-par5, which the baseline is least likely to constrain.\n5. **Check the reference and sp3 fit (25):** Pick whichever of the two earlier interventions had the larger simulated effect on the measured species, or a second sp2 level (for example, 0.1x knockdown) if sp2 is the weakest. Use a different regime than run 2 or 3.\n6. **Reserve (about 25):** Spend only if chi2 per point stays well above 1 or parameter error rose after a refit. Then refit from several starting points, or probe the mismatched species.\n\nBefore each purchase, simulate the candidate and skip it if the measured sp1/sp2 change is under about 10% noise. Default-zero species (all three in the default list) cannot be scaled, so perturb only the nonzero reference amounts.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchors the fit at reference amounts and checks structure.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 5.721,
+    "chi2_per_point": 0.8077,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.802,
+      0.219
+     ],
+     [
+      0.135,
+      0.736
+     ],
+     [
+      0.101,
+      0.771
+     ],
+     [
+      0.119,
+      0.739
+     ],
+     [
+      0.123,
+      0.781
+     ],
+     [
+      0.14,
+      0.832
+     ],
+     [
+      0.145,
+      0.629
+     ],
+     [
+      0.172,
+      0.679
+     ],
+     [
+      0.177,
+      0.589
+     ],
+     [
+      0.165,
+      0.545
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising sp2 10x gives the largest reduction in parameter uncertainty (a-optimal score 0.118 vs 27200 for sp1 raise), and it probes the sp2 branch.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.08878,
+    "chi2_per_point": 0.7463,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.00886,
+      8.72
+     ],
+     [
+      0.0103,
+      6.77
+     ],
+     [
+      0.0122,
+      8.52
+     ],
+     [
+      0.0123,
+      7.51
+     ],
+     [
+      0.0132,
+      7.13
+     ],
+     [
+      0.0175,
+      5.24
+     ],
+     [
+      0.0185,
+      4.46
+     ],
+     [
+      0.0353,
+      2.68
+     ],
+     [
+      0.131,
+      0.837
+     ],
+     [
+      0.165,
+      0.575
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising sp1 10x gives the best predicted reduction in parameter uncertainty (score 0.0147 vs 0.11 now), and it is a different pathway branch from the sp2 raise.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.06511,
+    "chi2_per_point": 0.6249,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      8.29,
+      0.000525
+     ],
+     [
+      9.04,
+      0.00245
+     ],
+     [
+      10.4,
+      0.0102
+     ],
+     [
+      7.95,
+      0.0465
+     ],
+     [
+      7.14,
+      0.239
+     ],
+     [
+      0.879,
+      0.855
+     ],
+     [
+      0.0515,
+      1.86
+     ],
+     [
+      0.0399,
+      2.6
+     ],
+     [
+      0.0576,
+      1.37
+     ],
+     [
+      0.149,
+      0.648
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.00414,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1187,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1510,
+    "usd": 0.000783
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 20,
+    "output_tokens": 1960,
+    "cache_read_input_tokens": 18479,
+    "cache_creation_input_tokens": 17528,
+    "usd": 0.003358
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1187,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1510,
+    "usd": 0.0007826,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

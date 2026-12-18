@@ -1,0 +1,429 @@
+{
+ "plan": "1. **Run 1 (baseline):** No intervention, Z only, 20 points evenly spaced over 0\u20135 (cost 25). Refit all 9 parameters from the default start and treat this as the reference fit. Judge it by parameter error, not chi2 alone.\n2. **Run 2 (Z raise):** Set Z\u2080 = 1.5 (10x), early spacing, 15 points on Z (cost 20). Z is the only measurable species, so this is the main lever on the Z-dependent terms (v0, Vm2/K2, Ka).\n3. **Refit after Run 2:** Fit from several starting points, then compare the parameter error with Run 1. Check that chi2 per point stays near 1.\n4. **Run 3 (Y raise):** Set Y\u2080 = 16 (10x), early spacing, 15 points on Z (cost 20). Y is intervenable but hidden, so measure Z only. This tests the Y-driven terms (v1, Vm3/Kr, kf, k). Raise rather than knock down, since a raise is more likely to be informative for decay terms.\n5. **Refit after Run 3:** Compare error across Runs 1\u20133. If Run 3 raised error or chi2 per point rose well above 1, drop it and refit from the baseline plus Run 2.\n6. **Run 4 (targeted, last):** Choose the intervention aimed at the weakest parameter group still identified from the Run 1\u20133 fits. Default is a Z raise at 5x with even spacing if Z-side terms are weak, or a Y knockdown to 0.1 if Y-side terms are weak. Use 20 points on Z (cost 25).\n7. **Budget split:** 25 + 20 + 20 + 25 = 90. No unperturbed tail run; the last budget goes to one intervention.\n8. **Stopping rule:** Stop buying once a run lowers parameter error by about 0.01 or less, or once the remaining budget cannot buy a useful run. Do not treat a max relative change above 1 as a stop signal.\n9. **Checks throughout:** Keep the best-error fit, not the most recent one. Re-run the multi-start refit after every experiment.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Baseline unperturbed run over 0-5 to get a reference fit before any interventions (Z is the only measurable species).",
+   "cost": 25.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 91.26,
+    "chi2_per_point": 3.665,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0
+    ],
+    "values": [
+     [
+      0.244
+     ],
+     [
+      0.219
+     ],
+     [
+      0.315
+     ],
+     [
+      0.3
+     ],
+     [
+      0.292
+     ],
+     [
+      1.44
+     ],
+     [
+      0.235
+     ],
+     [
+      0.192
+     ],
+     [
+      0.265
+     ],
+     [
+      0.238
+     ],
+     [
+      0.245
+     ],
+     [
+      0.312
+     ],
+     [
+      0.294
+     ],
+     [
+      0.353
+     ],
+     [
+      0.234
+     ],
+     [
+      0.208
+     ],
+     [
+      0.231
+     ],
+     [
+      0.229
+     ],
+     [
+      0.27
+     ],
+     [
+      0.292
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Baseline Z is flat near 0.25 with a fit that is not converged, so raising Z 10x (early spacing) tests the Z-dependent terms (v0, Vm2/K2, Ka) that the baseline cannot constrain.",
+   "cost": 20.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.09451,
+    "chi2_per_point": 7.888,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      1.82
+     ],
+     [
+      2.09
+     ],
+     [
+      2.01
+     ],
+     [
+      2.12
+     ],
+     [
+      2.02
+     ],
+     [
+      1.58
+     ],
+     [
+      1.05
+     ],
+     [
+      0.876
+     ],
+     [
+      0.203
+     ],
+     [
+      0.223
+     ],
+     [
+      0.199
+     ],
+     [
+      0.285
+     ],
+     [
+      0.33
+     ],
+     [
+      0.254
+     ],
+     [
+      0.215
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Y-driven terms (v1, Vm3/Kr, kf, k) are not yet constrained; a 10x Y raise with early sampling of Z is the planned next run. Chi2 per point of 7.9 after Run 2 signals misfit, so this run should also help check the fit.",
+   "cost": 20.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 173.1,
+    "chi2_per_point": 5.062,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.184
+     ],
+     [
+      0.24
+     ],
+     [
+      0.336
+     ],
+     [
+      1.02
+     ],
+     [
+      5.83
+     ],
+     [
+      11.0
+     ],
+     [
+      8.62
+     ],
+     [
+      4.95
+     ],
+     [
+      2.41
+     ],
+     [
+      0.386
+     ],
+     [
+      0.212
+     ],
+     [
+      0.25
+     ],
+     [
+      0.364
+     ],
+     [
+      0.182
+     ],
+     [
+      0.276
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "The Y raise run left chi2 near 5, and the Y-side terms (v1, Vm3/Kr, kf, k) are still poorly constrained. A Y knockdown with dense early sampling of Z tests the Y-driven pathway from the opposite direction; it is the only affordable run left (cost 25 of 25).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.7044,
+    "chi2_per_point": 1.119,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00719,
+     0.0103,
+     0.0149,
+     0.0214,
+     0.0308,
+     0.0443,
+     0.0637,
+     0.0916,
+     0.132,
+     0.19,
+     0.273,
+     0.392,
+     0.564,
+     0.812,
+     1.17,
+     1.68,
+     2.42,
+     3.48,
+     5.0
+    ],
+    "values": [
+     [
+      0.155
+     ],
+     [
+      0.187
+     ],
+     [
+      0.139
+     ],
+     [
+      0.166
+     ],
+     [
+      0.149
+     ],
+     [
+      0.165
+     ],
+     [
+      0.178
+     ],
+     [
+      0.162
+     ],
+     [
+      0.157
+     ],
+     [
+      0.191
+     ],
+     [
+      0.172
+     ],
+     [
+      0.158
+     ],
+     [
+      0.151
+     ],
+     [
+      0.176
+     ],
+     [
+      0.133
+     ],
+     [
+      0.187
+     ],
+     [
+      0.136
+     ],
+     [
+      0.141
+     ],
+     [
+      0.16
+     ],
+     [
+      0.157
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.004112,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1411,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1820,
+    "usd": 0.000933
+   },
+   "executor": {
+    "calls": 4,
+    "input_tokens": 16,
+    "output_tokens": 1737,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 18471,
+    "usd": 0.003179
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1411,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1820,
+    "usd": 0.0009334,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

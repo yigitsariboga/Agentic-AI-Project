@@ -1,0 +1,575 @@
+{
+ "plan": "**Experiment plan (budget 210; each run costs 5 + 1 per measured value, so a 10-point run on 3 species costs 35, and six such runs use the full budget)**\n\n1. **Pre-check:** All default starting amounts are nonzero, so every intervention can act. Use only observable species (MKKK_P, MKK_PP, MAPK_PP) for measurements.\n2. **Run 1, baseline (35):** Default amounts, 10 points, early spacing (the fast initial decay of the cascade needs dense early sampling). Fit all 21 parameters and record parameter uncertainties and the A-optimal ranking.\n3. **Run 2, first perturbation (35):** Pick the top-ranked intervention from the refit. Likely candidates are a 0.3x knockdown of an upstream hidden species (MKKK or MKK) or a 3x raise of MKK or MAPK. Measure all three observables, 10 points, even spacing.\n4. **Runs 3 to 4 (70):** Re-rank by A-optimal score before each purchase and target the least-identified parameter's rate-consuming or feeding species. Use moderate changes (0.3x or 3x) and avoid 10x raises, which previously produced unstable fits. Refit after each run.\n5. **Runs 5 to 6 (70):** Continue the same loop, covering the downstream rate terms (J4 to J9: MKK_P, MKK_PP, MAPK, MAPK_P) that the earlier runs have not yet separated. Hold one run in reserve only if the last gain is uncertain.\n6. **Stopping rule:** Stop when the most uncertain parameters' relative errors have dropped, the top A-optimal score is no longer clearly ahead of the rest, and new refits no longer move well-identified estimates. Unspent budget is acceptable. Do not buy runs just to use the budget.\n7. **Monitoring:** After each refit, check that max relative change is not huge (above about 100). If it is, treat the move as unstable until a follow-up run confirms it.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to get a first fit and see the scale of each observable; early spacing captures the fast initial dynamics.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.93,
+    "chi2_per_point": 1.829,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.3,
+      8.87,
+      11.4
+     ],
+     [
+      21.9,
+      8.92,
+      8.07
+     ],
+     [
+      27.9,
+      8.66,
+      7.55
+     ],
+     [
+      56.0,
+      14.1,
+      6.2
+     ],
+     [
+      89.2,
+      37.4,
+      13.7
+     ],
+     [
+      75.9,
+      138.0,
+      154.0
+     ],
+     [
+      45.9,
+      257.0,
+      341.0
+     ],
+     [
+      3.78,
+      108.0,
+      254.0
+     ],
+     [
+      51.3,
+      94.5,
+      151.0
+     ],
+     [
+      7.21,
+      0.83,
+      141.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "MKKK knockdown gives the lowest A-optimal score after the experiment (8860 vs 14200 for MKK knockdown and 19900 for MAPK raise), so it best separates the poorly identified upstream rate terms.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 76.31,
+    "chi2_per_point": 0.6531,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      31.2,
+      187.0,
+      280.0
+     ],
+     [
+      1.46,
+      13.1,
+      322.0
+     ],
+     [
+      3.61,
+      0.174,
+      91.5
+     ],
+     [
+      59.0,
+      47.9,
+      48.3
+     ],
+     [
+      5.5,
+      46.3,
+      275.0
+     ],
+     [
+      2.72,
+      0.107,
+      149.0
+     ],
+     [
+      37.3,
+      18.8,
+      12.6
+     ],
+     [
+      11.4,
+      87.8,
+      309.0
+     ],
+     [
+      2.13,
+      0.152,
+      183.0
+     ],
+     [
+      19.0,
+      3.62,
+      19.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "MKK knockdown has the lowest post-experiment A-optimal score (7230 vs 12400 for MKK_PP knockdown and 13500 for MAPK raise), targeting the poorly identified upstream and downstream rate terms.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 251.1,
+    "chi2_per_point": 0.7045,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      53.0,
+      248.0,
+      330.0
+     ],
+     [
+      7.8,
+      146.0,
+      330.0
+     ],
+     [
+      3.95,
+      1.09,
+      210.0
+     ],
+     [
+      18.0,
+      2.25,
+      62.6
+     ],
+     [
+      51.3,
+      120.0,
+      284.0
+     ],
+     [
+      4.84,
+      26.3,
+      253.0
+     ],
+     [
+      6.28,
+      0.492,
+      122.0
+     ],
+     [
+      66.1,
+      52.0,
+      75.7
+     ],
+     [
+      20.3,
+      92.4,
+      254.0
+     ],
+     [
+      4.47,
+      0.464,
+      202.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_PP",
+     "factor": 3
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising MAPK_PP 3x directly exposes the MAPK_PP dephosphorylation (J9) that is the least identified rate term, with a moderate perturbation; A-optimal score drops the most among candidates here.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 3.422,
+    "chi2_per_point": 0.7447,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      44.1,
+      224.0,
+      342.0
+     ],
+     [
+      4.5,
+      98.0,
+      315.0
+     ],
+     [
+      3.97,
+      0.456,
+      204.0
+     ],
+     [
+      25.6,
+      8.93,
+      35.9
+     ],
+     [
+      29.4,
+      104.0,
+      290.0
+     ],
+     [
+      3.38,
+      1.9,
+      234.0
+     ],
+     [
+      13.1,
+      1.78,
+      112.0
+     ],
+     [
+      42.4,
+      105.0,
+      191.0
+     ],
+     [
+      4.52,
+      27.4,
+      325.0
+     ],
+     [
+      5.97,
+      0.428,
+      128.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKK_PP"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "MKK_PP knockdown has the largest predicted A-optimal improvement (8350 to 1740) and directly probes the poorly identified J9 dephosphorylation terms (J9_V10, J9_KK10).",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 89.49,
+    "chi2_per_point": 0.7196,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      93.9,
+      0.884,
+      0.0339
+     ],
+     [
+      107.0,
+      0.976,
+      0.0344
+     ],
+     [
+      83.6,
+      1.04,
+      0.0292
+     ],
+     [
+      99.5,
+      1.03,
+      0.035
+     ],
+     [
+      92.7,
+      1.07,
+      0.0379
+     ],
+     [
+      103.0,
+      0.897,
+      0.0406
+     ],
+     [
+      99.0,
+      1.02,
+      0.0399
+     ],
+     [
+      89.7,
+      1.15,
+      0.0392
+     ],
+     [
+      121.0,
+      0.902,
+      0.0344
+     ],
+     [
+      79.9,
+      1.09,
+      0.0308
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 3
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Among the affordable final runs (35 budget left), a 3x MAPK raise gives the lowest predicted A-optimal score (137 vs 303 now), improving the weakly identified downstream terms.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 3.447,
+    "chi2_per_point": 0.6893,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      40.0,
+      252.0,
+      805.0
+     ],
+     [
+      1.23,
+      78.4,
+      908.0
+     ],
+     [
+      1.04,
+      0.0246,
+      719.0
+     ],
+     [
+      1.43,
+      0.0325,
+      643.0
+     ],
+     [
+      2.31,
+      0.0778,
+      317.0
+     ],
+     [
+      5.84,
+      0.492,
+      161.0
+     ],
+     [
+      55.0,
+      41.4,
+      50.0
+     ],
+     [
+      9.03,
+      71.2,
+      685.0
+     ],
+     [
+      1.46,
+      0.0379,
+      502.0
+     ],
+     [
+      2.11,
+      0.0674,
+      348.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.016392,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1555,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2737,
+    "usd": 0.00112
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 38,
+    "output_tokens": 5585,
+    "cache_read_input_tokens": 66427,
+    "cache_creation_input_tokens": 94490,
+    "usd": 0.015272
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1555,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2737,
+    "usd": 0.00112,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

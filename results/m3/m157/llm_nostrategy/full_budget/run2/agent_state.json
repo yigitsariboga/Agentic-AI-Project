@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline (Exp 1):** Default start (x=0, y=0.8, y0=0.1), even spacing, 10 points, measure x and y. Cost 25. This anchors the unperturbed dynamics and gives a reference for all later fits.\n2. **Raise x (Exp 2):** Start at reference x=0.977, same y and y0, even spacing, 10 points, measure x and y. Cost 25. This isolates the x-driven terms (beta_x, and the x-dependence of beta_y and k/alpha_k).\n3. **Raise y0 (Exp 3):** Set y0 to about 1.0 (factor 10 up), x=0, y=0.8, even spacing, 10 points. Cost 25. This targets alpha_0 and the y0-driven production of y.\n4. **Knock down y (Exp 4):** Set y to 0.08 (knockdown 0.1), x=0, y0=0.1, 10 points. Cost 25. Early spacing is useful here because the y-decay and production rates show up in the initial slope. This separates alpha_y from beta_y.\n5. **Knock down or raise x (Exp 5, if needed):** Use the data so far to choose the direction. Large x or long-time behavior is needed to reveal k and alpha_k, since k\u22485.6e-5 is tiny and likely matters only at high levels. Use x=0.977 or higher with a dense late sampling window. Cost about 25.\n6. **Final check (Exp 6, only if budget remains):** Repeat whichever experiment has the largest parameter uncertainty after refitting, using early spacing for fast transients or even spacing for slow ones. Cost about 25.\n\n**Budget split:** About 100 on the four core experiments (Exps 1\u20134), about 50 reserved for Exps 5\u20136, chosen adaptively. Keep the total within 150 and cap each run at 20 points.\n\n**Spacing:** Use even spacing by default. Switch to early spacing when the fit shows a poorly constrained fast rate (beta_y, alpha_y). Measure both x and y in every run, since each measured value costs the same.\n\n**Refit after every experiment,** and redirect the next purchase toward the parameter with the largest relative uncertainty. Expect the parameters that are hardest to identify (k, alpha_k) to need the high-x intervention.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline unperturbed dynamics anchor all parameter fits (cost 25).",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.161,
+    "chi2_per_point": 0.4788,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.331,
+      0.22
+     ],
+     [
+      1.11,
+      0.487
+     ],
+     [
+      0.357,
+      0.996
+     ],
+     [
+      0.000796,
+      0.52
+     ],
+     [
+      0.413,
+      0.271
+     ],
+     [
+      0.803,
+      0.553
+     ],
+     [
+      0.323,
+      0.722
+     ],
+     [
+      0.00174,
+      0.527
+     ],
+     [
+      0.44,
+      0.264
+     ],
+     [
+      0.896,
+      0.576
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising x to a high level exposes the x-driven terms (beta_x, beta_y dependence, and k/alpha_k) that the baseline does not excite; the baseline x stays near zero or oscillates.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.1596,
+    "chi2_per_point": 0.6167,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      3.46,
+      5.17
+     ],
+     [
+      1.44e-05,
+      4.35
+     ],
+     [
+      4.85e-05,
+      1.79
+     ],
+     [
+      0.000606,
+      0.774
+     ],
+     [
+      0.401,
+      0.267
+     ],
+     [
+      0.818,
+      0.641
+     ],
+     [
+      0.216,
+      0.902
+     ],
+     [
+      0.00519,
+      0.556
+     ],
+     [
+      0.454,
+      0.276
+     ],
+     [
+      0.925,
+      0.591
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows the early-dense unperturbed run gives the best overall reduction (A-score 0.203 -> 0.093), and it refines the fast transients in beta_y, alpha_y and alpha_0.",
+   "cost": 45.0,
+   "remaining_budget": 55.0,
+   "fit": {
+    "max_relative_change": 0.1101,
+    "chi2_per_point": 0.8318,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0252,
+     0.0362,
+     0.0521,
+     0.0749,
+     0.108,
+     0.155,
+     0.223,
+     0.321,
+     0.461,
+     0.664,
+     0.955,
+     1.37,
+     1.98,
+     2.84,
+     4.09,
+     5.88,
+     8.46,
+     12.2,
+     17.5
+    ],
+    "values": [
+     [
+      0.000162,
+      0.675
+     ],
+     [
+      0.000185,
+      0.806
+     ],
+     [
+      0.000191,
+      0.727
+     ],
+     [
+      0.000212,
+      0.771
+     ],
+     [
+      0.000271,
+      0.614
+     ],
+     [
+      0.000245,
+      0.767
+     ],
+     [
+      0.000346,
+      0.563
+     ],
+     [
+      0.000419,
+      0.681
+     ],
+     [
+      0.000526,
+      0.604
+     ],
+     [
+      0.000979,
+      0.498
+     ],
+     [
+      0.00711,
+      0.54
+     ],
+     [
+      0.0502,
+      0.445
+     ],
+     [
+      0.188,
+      0.257
+     ],
+     [
+      0.453,
+      0.226
+     ],
+     [
+      0.917,
+      0.336
+     ],
+     [
+      0.913,
+      0.521
+     ],
+     [
+      0.0211,
+      0.952
+     ],
+     [
+      0.267,
+      0.311
+     ],
+     [
+      0.373,
+      0.886
+     ],
+     [
+      1.07,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising y0 gives the largest A-optimal score reduction (0.078 to 0.057) among candidates, mainly sharpening alpha_0 and beta_y.",
+   "cost": 25.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 0.1666,
+    "chi2_per_point": 0.898,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.00236,
+      0.664
+     ],
+     [
+      0.41,
+      0.307
+     ],
+     [
+      0.829,
+      0.59
+     ],
+     [
+      0.268,
+      0.831
+     ],
+     [
+      0.00815,
+      0.581
+     ],
+     [
+      0.551,
+      0.279
+     ],
+     [
+      0.787,
+      0.654
+     ],
+     [
+      0.122,
+      0.931
+     ],
+     [
+      0.0203,
+      0.394
+     ],
+     [
+      0.584,
+      0.286
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "k is the only parameter still uncertain (relative 0.21), and x-only measurements at high initial x carry the most k information per cost; this leaves 5 budget units.",
+   "cost": 25.0,
+   "remaining_budget": 5.0,
+   "fit": {
+    "max_relative_change": 0.09655,
+    "chi2_per_point": 0.8254,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.875,
+     1.75,
+     2.62,
+     3.5,
+     4.38,
+     5.25,
+     6.12,
+     7.0,
+     7.88,
+     8.75,
+     9.62,
+     10.5,
+     11.4,
+     12.2,
+     13.1,
+     14.0,
+     14.9,
+     15.8,
+     16.6,
+     17.5
+    ],
+    "values": [
+     [
+      8.27
+     ],
+     [
+      4.17
+     ],
+     [
+      1.04e-05
+     ],
+     [
+      1.64e-05
+     ],
+     [
+      2.37e-05
+     ],
+     [
+      3.62e-05
+     ],
+     [
+      0.000125
+     ],
+     [
+      0.00062
+     ],
+     [
+      0.116
+     ],
+     [
+      0.441
+     ],
+     [
+      0.758
+     ],
+     [
+      0.874
+     ],
+     [
+      0.648
+     ],
+     [
+      0.238
+     ],
+     [
+      0.000241
+     ],
+     [
+      0.00617
+     ],
+     [
+      0.193
+     ],
+     [
+      0.591
+     ],
+     [
+      0.858
+     ],
+     [
+      0.931
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006921,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1349,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 834,
+    "usd": 0.000779
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 32,
+    "output_tokens": 3922,
+    "cache_read_input_tokens": 33323,
+    "cache_creation_input_tokens": 30753,
+    "usd": 0.006142
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1349,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 834,
+    "usd": 0.0007791,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

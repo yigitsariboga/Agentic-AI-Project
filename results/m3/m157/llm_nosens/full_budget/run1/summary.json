@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.44114339692246646,
+    4.311930688445789,
+    0.11223446474976687,
+    0.2501138274503795,
+    5.845881756799345e-05,
+    1.2474014571207497
+  ],
+  "estimate": [
+    0.8823780585655572,
+    1.111956931544392,
+    0.8009917196565004,
+    0.8038612637386626,
+    7.353823833077353e-05,
+    1.6671576790075733
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.4380750820180728,
+  "param_error_final": 0.02631187782064689,
+  "param_error_all_initial": 0.4380750820180728,
+  "param_error_all_final": 0.02631187782064689,
+  "heldout_error_initial": 1.1853826564599441,
+  "heldout_error_final": 0.01863587704848299,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.00687483,
+  "llm_usage": {
+    "total_usd": 0.006875,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1682,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1890,
+        "usd": 0.001078
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 26,
+        "output_tokens": 3600,
+        "cache_read_input_tokens": 5658,
+        "cache_creation_input_tokens": 31504,
+        "usd": 0.005797
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Start with a strong intervention (a large, about 10x, raise of a measured species) rather than a plain unperturbed run. Unperturbed runs rarely move parameters that the default trajectory does not excite.\n- (score 5) Spend budget on distinct interventions, each targeting a different species (raise or knock down measured species, and raise or knock down hidden ones). Hidden-species interventions are the only way to constrain their feedback parameters. Avoid repeating the same perturbation.\n- (score 4) Choose each next run from the refit: check per-step error and the widest-uncertainty parameters first. When the error stops moving after a run (changes under about 0.01), further runs of the same type add little; switch species or stop buying.\n- (score 2) Prefer large raises of species first. Use knockdowns only for species whose parameters are still uncertain, since knockdowns of fitted species gave little gain.\n- (score 2) Before buying, check that a planned intervention actually targets a parameter that is still uncertain. Keep at least one run in reserve for the last poorly constrained parameter, rather than spreading budget evenly over every species.\n- (score 2) Early fits on few runs can get worse, not better (error rose from 0.412 to 0.517 after the first run). Do not judge a run by the first refit alone; compare error after several runs.\n- (score 2) Watch the fit diagnostics for blow-ups: a max relative parameter change in the thousands (e.g. 2500x or 2700x) signals a poorly identified parameter being pushed around. Respond with a targeted run on that parameter's species, not by trusting the jump.\n- (score 2) Raise each hidden species once (within the budget) as an early run: a hidden-species raise can expose feedback parameters that measured-species interventions cannot reach, and it gave the largest drop after the first raise.\n- (score 2) Measure every observable species at every run, with dense early times, so each intervention is informative about all coupled parameters.\n- (score 1) Do not commit to a fixed multi-run plan up front. The plan was written for all six runs before any data, which limits adaptivity. Buy one or two runs, refit, and then pick the next intervention by which parameter is still widest.\n- (score 1) Use each run to predict the next one: the prediction error on new experiments fell from 0.474 to 0.01, so a run whose predictions already match the data adds little, and a run that misses them is the most informative choice for what to buy next.\n- (score 1) Do not treat knockdowns as low-value. When the widest-uncertainty parameter sits in a saturating reaction, a knockdown (e.g. to 0.1x) of its input species can move the parameter off saturation and produce the largest error drop, so include one knockdown among the late runs.\n- (score 1) Use the refit error as the stop signal: keep buying while the error still drops by more than about 0.05 per run. Only stop or reserve budget when several consecutive refits change by less than about 0.01.\n- (score 1) Cover every hidden species with one strong raise early, then spend the remaining runs on the widest parameter, alternating between a raise and a knockdown of the species that feeds it. Keep the last run for the most uncertain parameter after the final refit.",
+  "plan": "**Experiment plan (budget 150; each run = 5 + 10 time points \u00d7 2 measured species = 25, so six runs total)**\n\n1. **Run 1 (hidden raise):** Raise y0 by 10x (0.1 \u2192 1.0), with \"early\" spacing over 0\u201317.5 and 10 points. Measure x and y. y0 is hidden, so only an intervention can expose its feedback parameters (alpha_0, and likely k/alpha_k).\n2. **Refit and check** per-parameter uncertainty and the error. Don't judge the run by this first fit alone (early fits can rise).\n3. **Run 2 (measured raise):** Raise x to the reference 0.977 (default is 0, so this is the strong raise available). Use \"early\" spacing, 10 points, measuring x and y. This targets beta_y and the x-driven production terms.\n4. **Run 3 (measured raise):** Raise y by 10x (0.8 \u2192 8.0). Measure x and y. This probes alpha_y and whether the k/alpha_k term saturates at high y.\n5. **Refit** and rank parameters by relative uncertainty and error change. Stop buying a run type if the error changes by less than about 0.01 across consecutive refits.\n6. **Run 4 (knockdown of the widest-uncertainty input):** Most likely y0 or y at 0.1x (knockdown level). Use this only if the widest parameter sits in a saturating reaction, to move it off saturation. Otherwise choose a distinct species.\n7. **Run 5 (targeted at the remaining widest parameter):** Choose whichever of beta_x, beta_y, alpha_0, or k/alpha_k is still widest after the refit. Do not repeat a previous perturbation.\n8. **Run 6 (reserve):** Hold for the last poorly constrained parameter after the final refit. If the error still drops by more than about 0.05 per run, spend it; otherwise leave it unspent.\n9. **Spacing and points:** Use early spacing for the raise runs (fast transients) and even spacing for the knockdown. Always measure both x and y at all points, and keep to 10 points per run so the budget divides evenly.\n10. **Blow-up rule:** If a fit shows a max relative parameter change in the thousands, respond with a targeted run on that parameter's species rather than trusting the jump.\n11. **Stopping rule:** Stop early only if several consecutive refits change by less than about 0.01 and predictions of the next run already match the data.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8823780585655572,
+      "ci95_low": 0.5567429166601123,
+      "ci95_high": 1.3984749781976054,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.111956931544392,
+      "ci95_low": 0.7015973927035936,
+      "ci95_high": 1.7623329711146554,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.8009917196565004,
+      "ci95_low": 0.5053916083850889,
+      "ci95_high": 1.269486323701308,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8038612637386626,
+      "ci95_low": 0.5072021682990387,
+      "ci95_high": 1.274034244582594,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 7.353823833077353e-05,
+      "ci95_low": null,
+      "ci95_high": 0.00029276099989352977,
+      "identifiable": false
+    },
+    "alpha_k": {
+      "estimate": 1.6671576790075733,
+      "ci95_low": 1.0519053819763808,
+      "ci95_high": 2.6422668562183733,
+      "identifiable": true
+    }
+  }
+}

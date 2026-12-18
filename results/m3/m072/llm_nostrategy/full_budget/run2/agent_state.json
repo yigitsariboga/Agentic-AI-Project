@@ -1,0 +1,503 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Run 1, baseline:** default initial amounts, t_end = 1300, \"early\" spacing, 10 points, measure RL and Ga. Cost 25. This shows the fast L-binding transient and the slow G-cycle relaxation, and it fixes the time scale for later runs.\n2. **Run 2, pre-loaded complex:** set RL = 9840 at t=0 (intervene on RL), 8 points, even spacing, measure RL and Ga. Cost 21. Because binding is bypassed, this isolates reaction_0_k2 (dissociation) and the downstream G activation (reaction_1_v) from reaction_0_k1, which is poorly identifiable at this L level.\n3. **Run 3, Ga pre-loaded:** set Ga = 4540 with RL = 0, 8 points, even spacing. Cost 21. This isolates Ga decay and reassociation (reaction_6_k1 and the Ga-consuming reactions) without the receptor cycle.\n4. **Run 4, receptor knockdown:** set R to 0.1\u00d7 (1000), 8 points, early spacing. Cost 21. This tests how strongly RL formation depends on reaction_0_k1 and whether reaction_0_k1's wrong guess (about 4.6e-19) matters at all.\n5. **Run 5, G-subunit perturbation:** knock down Gbg (or Gd) to 0.1\u00d7 and start Ga at 0, 8 points, even spacing. Cost 21. This probes reaction_2 to reaction_4 (G-subunit reassociation and Ga formation), which are the least constrained by the measured species.\n6. **Reserve, about 41:** after each fit, check which parameters still have wide confidence intervals. Spend the remainder on one more intervention aimed at the worst-determined parameter, using 8\u201312 points (cost about 21\u201329).\n7. **Rules:** keep every experiment at 8\u201310 points so the total budget covers at least 5 runs. Use early spacing when the species change fast (at the start of runs 1, 4, and 5) and even spacing for slower relaxations. Refit after every run and stop when the remaining budget cannot buy a useful experiment.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default initial amounts to see the fast L-binding transient and slow G-cycle relaxation, and to set the time scale for later experiments.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.669,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9290.0,
+      643.0
+     ],
+     [
+      11200.0,
+      1820.0
+     ],
+     [
+      8670.0,
+      3620.0
+     ],
+     [
+      10500.0,
+      3740.0
+     ],
+     [
+      10100.0,
+      4260.0
+     ],
+     [
+      7300.0,
+      4600.0
+     ],
+     [
+      5890.0,
+      3200.0
+     ],
+     [
+      3710.0,
+      2560.0
+     ],
+     [
+      1800.0,
+      1320.0
+     ],
+     [
+      1070.0,
+      900.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "RL",
+     "factor": 1.0
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Ga cannot be preloaded (default 0 makes initial-factor useless), so the RL pre-load gives the largest predicted sensitivity gain (score 32200 to 9250) for the poorly determined reaction_0_k2 and reaction_1_v.",
+   "cost": 21.0,
+   "remaining_budget": 104.0,
+   "fit": {
+    "max_relative_change": 9981.0,
+    "chi2_per_point": 0.8385,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     162.0,
+     325.0,
+     488.0,
+     650.0,
+     812.0,
+     975.0,
+     1140.0,
+     1300.0
+    ],
+    "values": [
+     [
+      10300.0,
+      5180.0
+     ],
+     [
+      5980.0,
+      3830.0
+     ],
+     [
+      4090.0,
+      2620.0
+     ],
+     [
+      2180.0,
+      2330.0
+     ],
+     [
+      1460.0,
+      1440.0
+     ],
+     [
+      1200.0,
+      1250.0
+     ],
+     [
+      1230.0,
+      1020.0
+     ],
+     [
+      997.0,
+      993.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gbg"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Gbg knockdown gives the largest a-optimal improvement (1880 to 1260) and targets the poorly determined reaction_2_k1 and reaction_0_k2.",
+   "cost": 25.0,
+   "remaining_budget": 79.0,
+   "fit": {
+    "max_relative_change": 9993.0,
+    "chi2_per_point": 1.079,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      7330.0,
+      646.0
+     ],
+     [
+      8810.0,
+      1850.0
+     ],
+     [
+      8810.0,
+      3010.0
+     ],
+     [
+      9240.0,
+      4320.0
+     ],
+     [
+      10600.0,
+      3660.0
+     ],
+     [
+      7930.0,
+      4410.0
+     ],
+     [
+      7840.0,
+      2910.0
+     ],
+     [
+      4850.0,
+      2660.0
+     ],
+     [
+      1990.0,
+      1350.0
+     ],
+     [
+      1040.0,
+      750.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "G"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Among the valid interventions, G knockdown gives the largest predicted reduction in the a-optimal score (1310 to 1140), and it probes the poorly determined reaction_2 and reaction_0_k2 region. Ga initial-factor runs are not valid because Ga defaults to 0.",
+   "cost": 25.0,
+   "remaining_budget": 54.0,
+   "fit": {
+    "max_relative_change": 9998.0,
+    "chi2_per_point": 1.103,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9370.0,
+      67.5
+     ],
+     [
+      8870.0,
+      150.0
+     ],
+     [
+      9240.0,
+      297.0
+     ],
+     [
+      10600.0,
+      460.0
+     ],
+     [
+      8650.0,
+      651.0
+     ],
+     [
+      8400.0,
+      507.0
+     ],
+     [
+      5820.0,
+      444.0
+     ],
+     [
+      3190.0,
+      292.0
+     ],
+     [
+      1490.0,
+      100.0
+     ],
+     [
+      1020.0,
+      63.7
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gbg"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Gbg knockdown gives the largest predicted a-optimal improvement (704 to 602) and targets the poorly determined reaction_2_k1 and reaction_0_k2; even spacing covers the late-time relaxation.",
+   "cost": 21.0,
+   "remaining_budget": 33.0,
+   "fit": {
+    "max_relative_change": 0.2281,
+    "chi2_per_point": 1.094,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     162.0,
+     325.0,
+     488.0,
+     650.0,
+     812.0,
+     975.0,
+     1140.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5530.0,
+      3980.0
+     ],
+     [
+      3280.0,
+      2690.0
+     ],
+     [
+      2290.0,
+      1440.0
+     ],
+     [
+      2030.0,
+      1230.0
+     ],
+     [
+      1360.0,
+      1020.0
+     ],
+     [
+      1070.0,
+      904.0
+     ],
+     [
+      1020.0,
+      1020.0
+     ],
+     [
+      967.0,
+      936.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows R knockdown gives by far the largest a-optimal improvement (766 to 20), targeting reaction_0_k2 and reaction_2_k1; it is the best use of the remaining 33 budget (cost 31).",
+   "cost": 31.0,
+   "remaining_budget": 2.0,
+   "fit": {
+    "max_relative_change": 0.6946,
+    "chi2_per_point": 0.9663,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.31,
+     4.11,
+     7.31,
+     13.0,
+     23.1,
+     41.1,
+     73.1,
+     130.0,
+     231.0,
+     411.0,
+     731.0,
+     1300.0
+    ],
+    "values": [
+     [
+      2530.0,
+      134.0
+     ],
+     [
+      4230.0,
+      407.0
+     ],
+     [
+      8530.0,
+      1460.0
+     ],
+     [
+      13800.0,
+      2840.0
+     ],
+     [
+      22400.0,
+      6070.0
+     ],
+     [
+      41900.0,
+      7380.0
+     ],
+     [
+      68100.0,
+      7660.0
+     ],
+     [
+      87900.0,
+      8480.0
+     ],
+     [
+      131000.0,
+      9080.0
+     ],
+     [
+      151000.0,
+      9610.0
+     ],
+     [
+      124000.0,
+      7920.0
+     ],
+     [
+      138000.0,
+      9210.0
+     ],
+     [
+      146000.0,
+      9200.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011133,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1710,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1110,
+    "usd": 0.000994
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 40,
+    "output_tokens": 5465,
+    "cache_read_input_tokens": 42789,
+    "cache_creation_input_tokens": 55792,
+    "usd": 0.010138
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1710,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1110,
+    "usd": 0.0009942,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

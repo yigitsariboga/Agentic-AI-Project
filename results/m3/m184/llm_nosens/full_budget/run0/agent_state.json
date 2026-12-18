@@ -1,0 +1,510 @@
+{
+ "plan": "1. **Baseline (25 units):** Run the reference state with even spacing, 10 points, measuring X and Y (5 + 20). Use it only to set time scales, since its refit will be poorly identified.\n2. **Refit** all 12 parameters after each experiment.\n3. **Knock down Y to 0.1x (0.15), early spacing, 10 points (25 units):** Y is the main upstream reactant, so this exposes the association and production terms that the baseline barely constrains.\n4. **Raise X 5-10x (about 0.5-1.0), even spacing, 10 points (25 units):** Isolates X production and decay, with Y and Z left at reference.\n5. **Knock down X to 0.1x, early spacing, 10 points (25 units):** Tests the X-dependent couplings (vin, kout, k2) from the other direction.\n6. **Raise Y 5-10x (about 7.5-15), even spacing, 10 points (25 units):** Isolates Y decay (kdeg, kp, vp) and the Z-dependent pathways that Y feeds.\n7. **Raise or knock down Z (Z is intervenable but not measurable, so read its effect through X and Y), even spacing, 10 points (25 units):** Targets the remaining Z-linked couplings (kf, kip3, vM3).\n8. **Stopping rule:** After each refit, check which parameter still moves most. Stop early if refit changes fall well below the 10% noise level. Otherwise, spend the last experiment (about 25 units) as a late-time check of that coupling, with even spacing so the plateau is covered.\n9. **Budget check:** Six experiments of 10 points each use 150 exactly. If an early run shows the error has already dropped to about 0.05 or below with little movement on refit, drop the remaining full-size runs and use short late-time checks (for example, 5 points, 15 units) on the least-constrained coupling.\n10. All species start nonzero (X 0.1, Y 1.5, Z 0.1), so every species is a valid raise target. Avoid wasting budget on zero-start species.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline from reference state to set time scales for the trajectories of X and Y.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 39.43,
+    "chi2_per_point": 1.2,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0242,
+      0.962
+     ],
+     [
+      0.038,
+      3.26
+     ],
+     [
+      0.0446,
+      3.62
+     ],
+     [
+      0.291,
+      0.813
+     ],
+     [
+      0.0225,
+      1.2
+     ],
+     [
+      0.0356,
+      2.34
+     ],
+     [
+      0.0482,
+      3.57
+     ],
+     [
+      0.262,
+      0.703
+     ],
+     [
+      0.0227,
+      1.05
+     ],
+     [
+      0.0309,
+      2.63
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking Y down to 0.1x exposes the production and association terms that the baseline barely constrains; early spacing catches fast changes.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.7896,
+    "chi2_per_point": 0.9336,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00966,
+      0.166
+     ],
+     [
+      0.00978,
+      0.149
+     ],
+     [
+      0.0108,
+      0.175
+     ],
+     [
+      0.00922,
+      0.143
+     ],
+     [
+      0.00858,
+      0.158
+     ],
+     [
+      0.0075,
+      0.156
+     ],
+     [
+      0.00953,
+      0.143
+     ],
+     [
+      0.00836,
+      0.149
+     ],
+     [
+      0.00915,
+      0.164
+     ],
+     [
+      0.00719,
+      0.149
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising X about 5x isolates X production and decay with Y and Z at reference, per plan step 4 (vin, kout, k2 couplings).",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 100.4,
+    "chi2_per_point": 0.8571,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.028,
+      0.897
+     ],
+     [
+      0.0345,
+      3.09
+     ],
+     [
+      0.0402,
+      4.43
+     ],
+     [
+      0.398,
+      1.12
+     ],
+     [
+      0.0251,
+      0.789
+     ],
+     [
+      0.0241,
+      3.02
+     ],
+     [
+      0.0469,
+      3.97
+     ],
+     [
+      0.349,
+      1.01
+     ],
+     [
+      0.0236,
+      0.806
+     ],
+     [
+      0.0256,
+      2.51
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Plan step 5: knock X to 0.1x with early sampling to test the X-dependent couplings (vin, kout, k2) from the other direction; the X raise run showed large relative changes, so more X-side constraint is needed.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 3.442,
+    "chi2_per_point": 0.7909,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00977,
+      1.14
+     ],
+     [
+      0.0107,
+      0.815
+     ],
+     [
+      0.00999,
+      0.43
+     ],
+     [
+      0.00937,
+      0.253
+     ],
+     [
+      0.0103,
+      0.218
+     ],
+     [
+      0.0102,
+      0.257
+     ],
+     [
+      0.0108,
+      0.279
+     ],
+     [
+      0.00916,
+      0.305
+     ],
+     [
+      0.0101,
+      0.279
+     ],
+     [
+      0.0106,
+      0.314
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising Y about 5x isolates Y decay and the Y-fed pathways (kdeg, kp, vp), which the baseline and Y-knockdown constrain least.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 6.529,
+    "chi2_per_point": 0.7476,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0888,
+      0.346
+     ],
+     [
+      0.0246,
+      1.95
+     ],
+     [
+      0.0362,
+      3.24
+     ],
+     [
+      0.05,
+      4.8
+     ],
+     [
+      0.0766,
+      0.401
+     ],
+     [
+      0.0273,
+      1.79
+     ],
+     [
+      0.0348,
+      3.64
+     ],
+     [
+      0.064,
+      4.8
+     ],
+     [
+      0.083,
+      0.457
+     ],
+     [
+      0.0266,
+      1.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z has not been probed yet; raising Z 10x (0.1 to 1.0) tests the Z-linked couplings (kf, kip3, vM3) that the remaining budget can still constrain. This uses the last 25 units.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.5231,
+    "chi2_per_point": 0.781,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.048,
+      0.562
+     ],
+     [
+      0.0275,
+      2.77
+     ],
+     [
+      0.0364,
+      3.99
+     ],
+     [
+      0.637,
+      3.06
+     ],
+     [
+      0.0501,
+      0.614
+     ],
+     [
+      0.0329,
+      2.83
+     ],
+     [
+      0.0398,
+      3.7
+     ],
+     [
+      0.569,
+      2.18
+     ],
+     [
+      0.0448,
+      0.703
+     ],
+     [
+      0.0323,
+      2.31
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005272,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1249,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1427,
+    "usd": 0.000803
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2314,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 26474,
+    "usd": 0.004469
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1249,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1427,
+    "usd": 0.0008033,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

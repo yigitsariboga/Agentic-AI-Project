@@ -1,0 +1,526 @@
+{
+ "plan": "1. **Run 1 (baseline, cost ~21):** Measure species_2 and species_5 at 8 time points with \"early\" spacing, dense over the first ~2-3 time units to capture the fast transient, sparser out to t=20. Refit all 17 parameters.\n2. **Runs 2-4 (high starts, ~21 each):** Raise each hidden species (species_0, species_1, species_3, species_4) to about 10x its default in turn, using the same 8-point early-spaced design. Start with the hidden species that shows the largest unexplained dynamics in the baseline fit, then refit after each run.\n3. **Check after each refit:** Record the change in parameter error. Keep the interventions that reduce it, and don't assume any run helps.\n4. **Runs 5-6 (low starts, ~21 each):** For the hidden species whose high-start runs helped most, run a 0.1x start to probe the Michaelis-type constants that high starts saturate.\n5. **Knockdowns:** Consider a knockdown of species_2 or species_5 (to 0.1x) only if error is still falling and the refit suggests a measured-species coupling is unresolved. Judge it strictly by the refit.\n6. **Stopping rule:** If error is flat for two consecutive runs, stop and bank the rest. If error is still falling near the end, spend the remainder on one more hidden-species high start.\n7. **Budget split:** Roughly 21 per run, giving about 7 runs in total (~147 of 150). Use 8 time points per run rather than 12 to get more interventions for the same cost, as long as the fast transient is covered.\n8. **Hidden-species rule:** Hidden species (0, 1, 3, 4) need at least one intervention on their starting amounts early, since measured species alone won't reveal their couplings.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline run to see the fast transient in the measured species and anchor the refit before any intervention.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 97.72,
+    "chi2_per_point": 0.7753,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      6.07,
+      8.87
+     ],
+     [
+      7.42,
+      11.3
+     ],
+     [
+      6.37,
+      8.21
+     ],
+     [
+      6.4,
+      9.35
+     ],
+     [
+      5.74,
+      10.9
+     ],
+     [
+      6.93,
+      8.09
+     ],
+     [
+      6.85,
+      8.07
+     ],
+     [
+      6.01,
+      8.52
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_4",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x species_4 start gives the largest predicted reduction in a-optimal score among hidden-species high starts, and it probes hidden-species couplings the baseline can't reveal.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 4134.0,
+    "chi2_per_point": 0.5147,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      5.75,
+      10.8
+     ],
+     [
+      5.87,
+      9.82
+     ],
+     [
+      6.6,
+      11.3
+     ],
+     [
+      5.82,
+      9.04
+     ],
+     [
+      5.71,
+      9.93
+     ],
+     [
+      5.14,
+      9.82
+     ],
+     [
+      6.53,
+      8.91
+     ],
+     [
+      5.82,
+      9.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_1",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x species_1 start gives the largest predicted drop in the A-optimal score among the remaining hidden-species high starts.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 3.911,
+    "chi2_per_point": 0.712,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      7.5,
+      9.64
+     ],
+     [
+      9.3,
+      11.2
+     ],
+     [
+      8.71,
+      10.1
+     ],
+     [
+      9.83,
+      8.72
+     ],
+     [
+      8.52,
+      7.88
+     ],
+     [
+      6.91,
+      10.1
+     ],
+     [
+      9.75,
+      7.75
+     ],
+     [
+      9.25,
+      4.37
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_0",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x species_0 start gives the largest drop in the A-optimal score (345M to 3.9M) of the remaining options, and species_0 is still unidentified.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 39.01,
+    "chi2_per_point": 0.7519,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      6.17,
+      9.82
+     ],
+     [
+      7.01,
+      9.82
+     ],
+     [
+      7.24,
+      9.25
+     ],
+     [
+      7.8,
+      9.29
+     ],
+     [
+      8.9,
+      7.9
+     ],
+     [
+      8.7,
+      7.7
+     ],
+     [
+      9.16,
+      7.62
+     ],
+     [
+      8.53,
+      6.09
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_0",
+     "factor": 0.1
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 0.1x species_0 start gives the largest drop in the A-optimal score among remaining options (species_0 is still poorly constrained, and the high start did not pin it down); a low start probes its Michaelis-type constants.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 76.44,
+    "chi2_per_point": 0.6751,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      5.95,
+      8.23
+     ],
+     [
+      5.83,
+      10.1
+     ],
+     [
+      5.98,
+      8.96
+     ],
+     [
+      4.97,
+      9.7
+     ],
+     [
+      4.72,
+      9.42
+     ],
+     [
+      6.01,
+      9.17
+     ],
+     [
+      5.57,
+      10.1
+     ],
+     [
+      6.46,
+      9.68
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_3",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "species_3 is the only hidden species never perturbed; a 10x start probes its unexplained couplings, and the budget (45) covers one 8-point run (cost 21).",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 1.394,
+    "chi2_per_point": 0.7575,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      5.81,
+      9.0
+     ],
+     [
+      5.88,
+      11.4
+     ],
+     [
+      5.67,
+      9.96
+     ],
+     [
+      6.59,
+      11.5
+     ],
+     [
+      6.25,
+      9.63
+     ],
+     [
+      6.86,
+      11.6
+     ],
+     [
+      6.02,
+      9.15
+     ],
+     [
+      5.99,
+      8.58
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_3",
+     "factor": 0.1
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "Low start of species_3 gives the largest predicted drop in the A-optimal score among affordable options (about 3.2M vs 16.7M now), probing its Michaelis-type constants; 9 points x 2 species costs 23 of the remaining 24.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 4.395,
+    "chi2_per_point": 0.8492,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0474,
+     0.112,
+     0.267,
+     0.632,
+     1.5,
+     3.56,
+     8.43,
+     20.0
+    ],
+    "values": [
+     [
+      6.35,
+      9.12
+     ],
+     [
+      6.87,
+      8.63
+     ],
+     [
+      6.85,
+      8.61
+     ],
+     [
+      5.67,
+      10.1
+     ],
+     [
+      5.33,
+      10.0
+     ],
+     [
+      7.56,
+      6.81
+     ],
+     [
+      6.2,
+      10.3
+     ],
+     [
+      6.37,
+      9.07
+     ],
+     [
+      5.57,
+      9.44
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.012324,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1195,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2145,
+    "usd": 0.000866
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 38,
+    "output_tokens": 4862,
+    "cache_read_input_tokens": 29564,
+    "cache_creation_input_tokens": 69818,
+    "usd": 0.011458
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1195,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2145,
+    "usd": 0.000866,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

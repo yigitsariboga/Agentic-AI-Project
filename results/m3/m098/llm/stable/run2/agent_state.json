@@ -1,0 +1,453 @@
+{
+ "plan": "1. **Budget:** cost is 5 + (points \u00d7 1 measured species, Z only). Use 8 points per run (13 per run). Six such runs cost 78, leaving 12, which buys one 7-point run (12). That gives 7 runs total, with the last one as a prediction check.\n2. **Run 1 (baseline):** default amounts (Z=0.15, Y=1.6), 8 points, even spacing over 0\u20135, measuring Z. This sets the reference fit for all nine parameters.\n3. **Run 2 (raise Y ~10x, to 16):** Y drives the Vm3/Kr/Ka/kf/k block, which a plain run barely excites. Use early spacing if the Z response is fast initially, otherwise even.\n4. **Run 3 (knock Z down to 0.1x, to 0.015):** a low-Z start isolates the v0 and v1 production terms and the Vm2/K2 saturation regime, which only shows up at low Z.\n5. **Run 4 (raise Z ~10x, to 1.5):** tests the Vm2/K2 saturation at high Z. Watch for blow-up, and check that estimates stay sane after the refit.\n6. **Run 5 (knock Y down to 0.1x, to 0.16):** a different intervention type that separates Ka and Kr from the Y-driven terms. Alternate types rather than repeating one.\n7. **After each run:** refit all parameters, then rank by relative uncertainty (or sensitivity score). Choose the next intervention to target the top-ranked parameter, favouring the species with the broadest downstream role.\n8. **Do not stop on one bad refit:** if error rises (as seen before), check whether the next run of a different type recovers it.\n9. **Run 6 (adaptive):** whichever intervention the refit ranking points to, most likely the parameter with the largest remaining error.\n10. **Run 7 (final prediction check, 7 points, cost 12):** a new combination of intervention types (e.g., Y raised with Z knocked down) that the fit has not been trained on. Compare predicted vs. measured Z; a large miss means refit before trusting the estimates.\n11. **Stopping rule:** stop early only if refits no longer move the estimates and the prediction check is accurate. Otherwise spend the full budget.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default amounts to anchor the fit for all nine parameters, measuring only Z to keep cost low.",
+   "cost": 13.0,
+   "remaining_budget": 77.0,
+   "fit": {
+    "max_relative_change": 27.57,
+    "chi2_per_point": 0.1065,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.27
+     ],
+     [
+      0.279
+     ],
+     [
+      0.246
+     ],
+     [
+      0.255
+     ],
+     [
+      0.269
+     ],
+     [
+      0.28
+     ],
+     [
+      0.265
+     ],
+     [
+      0.245
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Raising Y 10x is predicted to cut the largest uncertainties (Ka, Vm3, Kr, k, v0) the most among the candidates tested; the baseline run leaves nine parameters unidentified.",
+   "cost": 13.0,
+   "remaining_budget": 64.0,
+   "fit": {
+    "max_relative_change": 84.44,
+    "chi2_per_point": 1.292,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.203
+     ],
+     [
+      0.258
+     ],
+     [
+      0.288
+     ],
+     [
+      0.523
+     ],
+     [
+      0.261
+     ],
+     [
+      0.286
+     ],
+     [
+      0.347
+     ],
+     [
+      0.286
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising Z 10x gives the largest predicted drop in the a-optimal score (7650 to 428), constraining v0, kf, k, Vm3 and Kr that the earlier runs left loose.",
+   "cost": 13.0,
+   "remaining_budget": 51.0,
+   "fit": {
+    "max_relative_change": 0.002156,
+    "chi2_per_point": 1.306,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.179
+     ],
+     [
+      0.226
+     ],
+     [
+      0.29
+     ],
+     [
+      0.219
+     ],
+     [
+      0.227
+     ],
+     [
+      0.278
+     ],
+     [
+      0.314
+     ],
+     [
+      0.238
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks lowering Y to 0.1x as the largest predicted drop in the a-optimal score (497 to 218), exciting v0, v1, K2, Vm3 and kf, which the previous runs left loose.",
+   "cost": 13.0,
+   "remaining_budget": 38.0,
+   "fit": {
+    "max_relative_change": 2.951,
+    "chi2_per_point": 2.356,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.155
+     ],
+     [
+      0.19
+     ],
+     [
+      0.145
+     ],
+     [
+      0.179
+     ],
+     [
+      0.167
+     ],
+     [
+      0.208
+     ],
+     [
+      0.302
+     ],
+     [
+      0.212
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Predicted largest drop in the a-optimal score (3200 to 1120) among candidates; early spacing captures the fast initial Y-driven transient, and Y was not raised in the early-spacing runs.",
+   "cost": 13.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 86.33,
+    "chi2_per_point": 2.255,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.223
+     ],
+     [
+      0.432
+     ],
+     [
+      6.13
+     ],
+     [
+      9.84
+     ],
+     [
+      2.05
+     ],
+     [
+      0.178
+     ],
+     [
+      0.358
+     ],
+     [
+      0.207
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Y knockdown gives the largest predicted drop in the a-optimal score among candidates (77200 to 72600), exciting v1, Ka and k, which remain loose.",
+   "cost": 13.0,
+   "remaining_budget": 12.0,
+   "fit": {
+    "max_relative_change": 2.937,
+    "chi2_per_point": 1.711,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.15
+     ],
+     [
+      0.131
+     ],
+     [
+      0.149
+     ],
+     [
+      0.141
+     ],
+     [
+      0.176
+     ],
+     [
+      0.181
+     ],
+     [
+      0.163
+     ],
+     [
+      0.146
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 7,
+    "spacing": "early"
+   },
+   "reason": "Final budget (12) buys one 7-point run; sensitivity shows raising Z 10x is the only candidate that reduces the largest remaining uncertainty (v0, relative uncertainty 10.2), lowering the a-optimal score from 104 to 72.",
+   "cost": 12.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 7.519,
+    "chi2_per_point": 2.181,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0158,
+     0.05,
+     0.158,
+     0.5,
+     1.58,
+     5.0
+    ],
+    "values": [
+     [
+      1.96
+     ],
+     [
+      1.79
+     ],
+     [
+      1.82
+     ],
+     [
+      0.612
+     ],
+     [
+      0.232
+     ],
+     [
+      0.297
+     ],
+     [
+      0.206
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010553,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1162,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1674,
+    "usd": 0.000791
+   },
+   "executor": {
+    "calls": 16,
+    "input_tokens": 46,
+    "output_tokens": 5593,
+    "cache_read_input_tokens": 52938,
+    "cache_creation_input_tokens": 51453,
+    "usd": 0.009762
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1162,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1674,
+    "usd": 0.0007906,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

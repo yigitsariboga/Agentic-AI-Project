@@ -1,0 +1,188 @@
+{
+  "model": "m184",
+  "agent": "llm_2pass",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.006905201639921605,
+    0.9583560248399392,
+    13.413258639059922,
+    0.029067950432552878,
+    0.08442811848702107,
+    0.05126744274878701,
+    2.4610896352023754,
+    0.04329902490838788,
+    0.09848558203156857,
+    0.4996454170780285,
+    0.14600551146209975,
+    0.11007704761790191
+  ],
+  "estimate": [
+    0.05025348969509383,
+    0.508780974161467,
+    17.189394326763303,
+    0.1390769837936081,
+    0.13944863895980178,
+    0.10382169668015043,
+    6.057208483921963,
+    0.076636093248236,
+    0.2942877898137009,
+    0.08368414393564759,
+    0.3662025790296754,
+    0.07810156310964085
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.5264047346428716,
+  "param_error_final": 0.1207035467213541,
+  "param_error_all_initial": 0.5145374417023344,
+  "param_error_all_final": 0.12647035934930997,
+  "heldout_error_initial": 0.6602430463012262,
+  "heldout_error_final": 0.02437733886161007,
+  "not_identifiable_fim": [
+    "vM3",
+    "k_CaA",
+    "k_CaI"
+  ],
+  "n_identifiable_learned": 9,
+  "n_params": 12,
+  "llm_cost_usd": 0.008243795,
+  "llm_usage": {
+    "total_usd": 0.008244,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1140,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2089,
+        "usd": 0.000832
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 32,
+        "output_tokens": 3413,
+        "cache_read_input_tokens": 23757,
+        "cache_creation_input_tokens": 43720,
+        "usd": 0.007412
+      }
+    }
+  },
+  "strategy_used": "- (score 8) Do not rely on plain baseline trajectories alone. Interventions that change the starting amount of a species (raise it about 10x or knock it down to about 0.1x) expose parameters that a reference run cannot separate, and they reduced parameter error far more per unit cost in this run.\n- (score 8) Before each purchase, compare candidate interventions by how much they shrink the predicted uncertainty of the least-identified parameters, and re-fit after every run. Let the next experiment target whichever parameter is still least certain, rather than following a fixed plan.\n- (score 8) Use early-weighted or dense time spacing for runs that probe fast transients, and measure every observable species in every run. Keep runs at a moderate point count (about 10) and shorten them only once the fit stops changing.\n- (score 7) Spread interventions across different species rather than repeating knockdowns of one species: each intervention should target a different group of weakly identified parameters, and downstream knockdowns gave small gains after the first few runs.\n- (score 5) Track mean parameter error and per-parameter uncertainty after each run. A small change in mean error over two runs does not by itself mean the fit is done: check whether the least-identified parameters are still moving, and try a knockdown of each observed species before stopping.\n- (score 4) Among raise interventions, try raising the most upstream or most-consuming species by about 10x first; in past runs this gave the largest single error drop, ahead of knockdowns and other raises.\n- (score 4) Plan interventions as a sequence of distinct groups: first raise the most upstream species, then knock down a mid-network species that drives a different reaction branch, then use the refit's least-certain parameter to choose the next target.\n- (score 3) Mean error can plateau across runs and then drop sharply, because different interventions constrain different parameter subspaces. Keep trying distinct intervention types on each observed species until the weakest parameters stop responding, rather than stopping at the first plateau.\n- (score 3) Judge an intervention by the refit after all data, not by the mean error of a single step. A run can raise mean error temporarily as parameters trade off (one x raise went from 0.022 to 0.037 here) and recover on the next run.\n- (score 2) Use a reference baseline run first, then make the first intervention a large raise (about 10x) of the species that feeds the biggest binding or consumption pool. This gave the largest single early error drop.\n- (score 2) Watch the fit after each run: if one intervention lowers mean error by less than about 0.01 while others gave bigger gains, move to a different species or factor rather than repeating the same type.\n- (score 1) Do not repeat the same intervention type on the same species at the same factor once it has stopped moving the error: a second Rho 10x raise after a Y 0.1x run gave zero change. Switch to a different species or a knockdown instead.\n- (score 1) Keep the budget for the end of the run: the late, high-value intervention was the one that the refit suggested after the earlier runs had stalled. Reserve roughly one run's cost for a refit-driven choice.\n- (score 1) Once mean error has flattened over two or more runs, do not spend the last run on a plain baseline with different spacing. Choose an intervention on a species not yet perturbed, since baseline runs add little new information.\n- (score 1) Always start with a plain baseline run with early-dense spacing: in this run it alone cut mean parameter error from about 0.59 to 0.19, the single biggest gain, so do not skip it.",
+  "plan": "**Experiment plan (budget 150; about 25 per 10-point run, so roughly 6 runs)**\n\n1. **Run 1, baseline, early-dense spacing, 10 points, measure X and Y.** Cost \u2248 25. This catches the fast initial transients and gives the reference trajectory. Do not skip it.\n2. **Refit after Run 1.** Record mean error and per-parameter uncertainty. Identify the least-certain parameters.\n3. **Run 2, raise X 10x (most upstream species), early spacing, 10 points, measure X and Y.** Cost \u2248 25. X feeds the largest consumption pool, so this should give the biggest single error drop.\n4. **Refit, then Run 3, knock down Y to 0.1x, early spacing, 10 points, measure X and Y.** Cost \u2248 25. This targets a different reaction branch from the X raise.\n5. **Refit, then Run 4, Z intervention (raise Z 10x, or knock Z to 0.1x if raising showed little effect).** Cost \u2248 25. Z is hidden, so only its effect on X and Y reveals its parameters. This covers the species not yet perturbed.\n6. **Refit, then Run 5, choose the intervention that most shrinks the least-certain parameter.** Compare candidates by predicted uncertainty reduction. Do not repeat a species and factor that has stopped moving error.\n7. **Keep Run 6 (about 25) as a reserve for a refit-driven choice.** If the earlier runs stall, use it on an unperturbed species or factor. Do not spend it on a plain baseline with different spacing.\n8. **Stopping rule.** Stop when mean error and the weakest parameters stop changing across two runs, and every observed species has had at least one knockdown or raise. Re-fit after every purchase, and judge each run by the refit on all data, not by one step's error.\n9. **Spacing and points.** Use 10 points per run, shortening only after the fit stops changing. Measure both X and Y in every run.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.05025348969509383,
+      "ci95_low": 0.031707808408879164,
+      "ci95_high": 0.07964641371516891,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.508780974161467,
+      "ci95_low": 0.321019092378965,
+      "ci95_high": 0.8063635024022426,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 17.189394326763303,
+      "ci95_low": 2.7243354051016837,
+      "ci95_high": 108.45774597637471,
+      "identifiable": true
+    },
+    "k_CaA": {
+      "estimate": 0.1390769837936081,
+      "ci95_low": 0.05536754450718792,
+      "ci95_high": 0.22042216484251412,
+      "identifiable": true
+    },
+    "k_CaI": {
+      "estimate": 0.13944863895980178,
+      "ci95_low": 0.055515503093822874,
+      "ci95_high": 0.22101119858535748,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.10382169668015043,
+      "ci95_low": 0.06550706203673581,
+      "ci95_high": 0.16454630029813302,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 6.057208483921963,
+      "ci95_low": 3.821840179978299,
+      "ci95_high": 15.215019803588293,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.076636093248236,
+      "ci95_low": 0.04835410588724346,
+      "ci95_high": 0.12146002248594433,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.2942877898137009,
+      "ci95_low": 0.11715807933117475,
+      "ci95_high": 0.4664147147001616,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.08368414393564759,
+      "ci95_low": 0.052801125232734475,
+      "ci95_high": 0.2102050656844479,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.3662025790296754,
+      "ci95_low": 0.23105820680636208,
+      "ci95_high": 0.5803919745658355,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.07810156310964085,
+      "ci95_low": 0.04927875485941122,
+      "ci95_high": 0.12378263569304179,
+      "identifiable": true
+    }
+  }
+}

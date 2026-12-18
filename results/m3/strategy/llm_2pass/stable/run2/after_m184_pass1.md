@@ -1,0 +1,17 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 4] Do not rely on plain baseline trajectories alone. Interventions that change the starting amount of a species (raise it about 10x or knock it down to about 0.1x) expose parameters that a reference run cannot separate, and they reduced parameter error far more per unit cost in this run.
+- [id 2, score 4] Before each purchase, compare candidate interventions by how much they shrink the predicted uncertainty of the least-identified parameters, and re-fit after every run. Let the next experiment target whichever parameter is still least certain, rather than following a fixed plan.
+- [id 3, score 4] Use early-weighted or dense time spacing for runs that probe fast transients, and measure every observable species in every run. Keep runs at a moderate point count (about 10) and shorten them only once the fit stops changing.
+- [id 6, score 3] Spread interventions across different species rather than repeating knockdowns of one species: each intervention should target a different group of weakly identified parameters, and downstream knockdowns gave small gains after the first few runs.
+- [id 4, score 2] Among raise interventions, try raising the most upstream or most-consuming species by about 10x first; in past runs this gave the largest single error drop, ahead of knockdowns and other raises.
+- [id 9, score 2] Plan interventions as a sequence of distinct groups: first raise the most upstream species, then knock down a mid-network species that drives a different reaction branch, then use the refit's least-certain parameter to choose the next target.
+- [id 5, score 1] Track mean parameter error and per-parameter uncertainty after each run. A small change in mean error over two runs does not by itself mean the fit is done: check whether the least-identified parameters are still moving, and try a knockdown of each observed species before stopping.
+- [id 7, score 1] Do not repeat the same intervention type on the same species at the same factor once it has stopped moving the error: a second Rho 10x raise after a Y 0.1x run gave zero change. Switch to a different species or a knockdown instead.
+- [id 10, score 1] Include knockdowns (0.1x) of the most-observed upstream species, not just raises. In this run an upstream knockdown produced the largest late error drop (about 0.16) after raises and downstream knockdowns had stalled.
+- [id 11, score 1] Mean error can plateau across runs and then drop sharply, because different interventions constrain different parameter subspaces. Keep trying distinct intervention types on each observed species until the weakest parameters stop responding, rather than stopping at the first plateau.
+- [id 12, score 1] Keep the budget for the end of the run: the late, high-value intervention was the one that the refit suggested after the earlier runs had stalled. Reserve roughly one run's cost for a refit-driven choice.
+
+# Removed lessons (not shown to the agent)
+
+- [id 8, removed after m184] Do not stop on two flat runs alone. Only stop when the remaining budget's best candidate intervention is predicted to change the least-identified parameters by very little, and consider a short final check run before the budget is spent. (why: The fit change was below 0.01 only in a noisy sense. Stopping after two flat runs would have missed the X knockdown, which gave the largest final improvement.)

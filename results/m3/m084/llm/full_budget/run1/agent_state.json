@@ -1,0 +1,633 @@
+{
+ "plan": "1. Budget: 210 total. With 3 measured species and 6 time points, each experiment costs 5 + 18 = 23, so plan 9 experiments (207 total, 3 spare).\n2. Experiment 1 (reference): default amounts, even spacing, 6 points on x1p, x2p, x3p. This is the only baseline run; it anchors the fit.\n3. Experiments 2-3: knock down the upstream hidden species R and Rin to 0.1x, using early spacing (dense at start) to catch fast transients.\n4. Experiment 4: knock down x1 to 0.1x, early spacing, to probe the v3/v5 branch.\n5. Experiment 5: raise Rin 10x, even spacing, to test whether the knockdown gain carries over in the other direction.\n6. Experiment 6: raise x2 10x, early spacing, to constrain v2 and v4 (small Vm2 and large Km6 are likely poorly identified).\n7. Experiment 7: knock down x3 to 0.1x, early spacing, to pin v6/v8.\n8. Experiment 8: raise x3 10x, or x1 10x if x1 has not yet been tested in the raise direction.\n9. After each purchase, refit all parameters and compare error against the truth-proxy, not chi2. Watch max_relative_change; values of several units or more mean that parameter is unidentified, so prioritise the next intervention that pins it.\n10. Rank candidates by A-optimal sensitivity before each buy, but skip any intervention that has already failed to lower error. Do not repeat the same species and direction twice without changing spacing.\n11. If error plateaus after 3-4 informative purchases, move the remaining budget to an untried species or direction (for example, a knockdown of a species not yet knocked down). Use the final slot on an untried species/direction.\n12. Accept a final purchase even if it shows no gain, but keep the best-error fit as the reported result.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 6,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference run to anchor the fit; no parameters are identifiable without data.",
+   "cost": 23.0,
+   "remaining_budget": 187.0,
+   "fit": {
+    "max_relative_change": 92.95,
+    "chi2_per_point": 0.1581,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     6.67,
+     13.3,
+     20.0,
+     26.7,
+     33.3,
+     40.0
+    ],
+    "values": [
+     [
+      0.0315,
+      0.17,
+      0.47
+     ],
+     [
+      0.00701,
+      0.0506,
+      0.425
+     ],
+     [
+      0.00308,
+      0.0172,
+      0.174
+     ],
+     [
+      0.0028,
+      0.0098,
+      0.0762
+     ],
+     [
+      0.00252,
+      0.00807,
+      0.0357
+     ],
+     [
+      0.00283,
+      0.00898,
+      0.0249
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x1"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks x1 knockdown to 0.1x (early spacing) best by A-optimal score (6250 after vs 13100 for Rin raise, 18100 for R knockdown); it is also an untried species/direction.",
+   "cost": 23.0,
+   "remaining_budget": 164.0,
+   "fit": {
+    "max_relative_change": 456.2,
+    "chi2_per_point": 0.2956,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.159,
+     0.634,
+     2.52,
+     10.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.00965,
+      0.000192,
+      1.98e-06
+     ],
+     [
+      0.0287,
+      0.00262,
+      0.000136
+     ],
+     [
+      0.0751,
+      0.0263,
+      0.00575
+     ],
+     [
+      0.0469,
+      0.113,
+      0.0821
+     ],
+     [
+      0.00594,
+      0.05,
+      0.243
+     ],
+     [
+      0.00151,
+      0.00469,
+      0.0149
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "Knocking R down to 0.1x with early sampling tests the upstream driver in the knockdown direction, which the x1 knockdown did not cover.",
+   "cost": 23.0,
+   "remaining_budget": 141.0,
+   "fit": {
+    "max_relative_change": 13.33,
+    "chi2_per_point": 0.3517,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.159,
+     0.634,
+     2.52,
+     10.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.00163,
+      3.11e-05,
+      3.89e-07
+     ],
+     [
+      0.00677,
+      0.000573,
+      2.1e-05
+     ],
+     [
+      0.023,
+      0.00633,
+      0.0014
+     ],
+     [
+      0.0833,
+      0.0845,
+      0.0607
+     ],
+     [
+      0.151,
+      0.484,
+      0.914
+     ],
+     [
+      0.197,
+      0.649,
+      0.936
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rin"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "Rin knockdown is untried and has the best A-optimal score (about 24.5 after, versus 27 for Rin raise and about 3e6 for x2 raise), so it pins v1/v2/v3 best.",
+   "cost": 23.0,
+   "remaining_budget": 118.0,
+   "fit": {
+    "max_relative_change": 1.145,
+    "chi2_per_point": 0.4617,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.159,
+     0.634,
+     2.52,
+     10.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0185,
+      0.000367,
+      3.26e-06
+     ],
+     [
+      0.062,
+      0.00444,
+      0.000211
+     ],
+     [
+      0.127,
+      0.0471,
+      0.0108
+     ],
+     [
+      0.102,
+      0.151,
+      0.201
+     ],
+     [
+      0.00985,
+      0.0984,
+      0.513
+     ],
+     [
+      0.00101,
+      0.00236,
+      0.0108
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x2"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "x2 knockdown is untried and has the lowest A-optimal score after purchase (3.84 vs 7.2 for x1 raise, 8.0 for Rin raise, 8.3 for x3 knockdown), and it pins v2/v4/v6 which are weakly constrained.",
+   "cost": 23.0,
+   "remaining_budget": 95.0,
+   "fit": {
+    "max_relative_change": 0.6788,
+    "chi2_per_point": 0.4679,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.159,
+     0.634,
+     2.52,
+     10.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0172,
+      0.00017,
+      2.14e-06
+     ],
+     [
+      0.0613,
+      0.00252,
+      0.000105
+     ],
+     [
+      0.119,
+      0.0268,
+      0.00625
+     ],
+     [
+      0.0881,
+      0.0871,
+      0.0871
+     ],
+     [
+      0.0128,
+      0.053,
+      0.251
+     ],
+     [
+      0.00217,
+      0.00461,
+      0.0145
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x3"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "x3 knockdown is untried and gives the lowest A-optimal score after purchase (2.93), and it constrains v7 and v8, which are still poorly pinned.",
+   "cost": 23.0,
+   "remaining_budget": 72.0,
+   "fit": {
+    "max_relative_change": 1.193,
+    "chi2_per_point": 0.5634,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.159,
+     0.634,
+     2.52,
+     10.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.018,
+      0.000299,
+      2.22e-06
+     ],
+     [
+      0.0691,
+      0.00499,
+      0.000118
+     ],
+     [
+      0.163,
+      0.048,
+      0.00521
+     ],
+     [
+      0.099,
+      0.175,
+      0.106
+     ],
+     [
+      0.011,
+      0.109,
+      0.265
+     ],
+     [
+      0.00236,
+      0.0064,
+      0.0124
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rin",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "Rin raise (opposite direction to the Rin knockdown) has the best A-optimal score after purchase (4.27), and v1_Km1 and v2_Vm2 are still the least identified parameters.",
+   "cost": 23.0,
+   "remaining_budget": 49.0,
+   "fit": {
+    "max_relative_change": 0.9871,
+    "chi2_per_point": 0.5422,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.159,
+     0.634,
+     2.52,
+     10.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0172,
+      0.000375,
+      4.65e-06
+     ],
+     [
+      0.0634,
+      0.00494,
+      0.000273
+     ],
+     [
+      0.136,
+      0.0441,
+      0.00836
+     ],
+     [
+      0.0891,
+      0.167,
+      0.161
+     ],
+     [
+      0.0131,
+      0.103,
+      0.498
+     ],
+     [
+      0.00325,
+      0.00963,
+      0.0372
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "x1 raise is the untried direction for x1 and has the lowest A-optimal score after purchase (2.35), with v1_Km1 still the least identified parameter.",
+   "cost": 23.0,
+   "remaining_budget": 26.0,
+   "fit": {
+    "max_relative_change": 0.1745,
+    "chi2_per_point": 0.5588,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.159,
+     0.634,
+     2.52,
+     10.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0189,
+      0.000352,
+      4.54e-06
+     ],
+     [
+      0.074,
+      0.00504,
+      0.000255
+     ],
+     [
+      0.141,
+      0.0549,
+      0.0117
+     ],
+     [
+      0.0949,
+      0.167,
+      0.247
+     ],
+     [
+      0.0143,
+      0.123,
+      0.64
+     ],
+     [
+      0.00274,
+      0.00923,
+      0.0282
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 7,
+    "spacing": "early"
+   },
+   "reason": "R raise is untried and has the best A-optimal score (1.19 after vs 2.3 for x2 or x3 raises), pinning v1_Km1 and v2_Vm2, the weakest parameters. Uses the exact remaining budget (26 = 5 + 21 values).",
+   "cost": 26.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.8965,
+    "chi2_per_point": 0.5603,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.126,
+     0.4,
+     1.26,
+     4.0,
+     12.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.195,
+      0.00359,
+      4.51e-05
+     ],
+     [
+      0.521,
+      0.0309,
+      0.00113
+     ],
+     [
+      1.14,
+      0.24,
+      0.0317
+     ],
+     [
+      1.39,
+      0.751,
+      0.429
+     ],
+     [
+      0.884,
+      0.879,
+      1.05
+     ],
+     [
+      0.214,
+      0.881,
+      0.897
+     ],
+     [
+      0.00309,
+      0.013,
+      0.118
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.019878,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1293,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2278,
+    "usd": 0.000932
+   },
+   "executor": {
+    "calls": 17,
+    "input_tokens": 52,
+    "output_tokens": 7159,
+    "cache_read_input_tokens": 50959,
+    "cache_creation_input_tokens": 118816,
+    "usd": 0.018946
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1293,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2278,
+    "usd": 0.0009317,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

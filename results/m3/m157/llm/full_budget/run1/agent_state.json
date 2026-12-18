@@ -1,0 +1,511 @@
+{
+ "plan": "1. **Budget math:** 150 = 5 per experiment + 1 per value. Use 6 experiments with 10 time points \u00d7 2 measured species (x, y) = 20 values each, costing 25 apiece, for exactly 150.\n2. **Experiment 1 (y0 knockdown, 0.1x):** Hidden upstream driver, and the notes say early knockdowns of these give the largest early drops. Use early spacing (dense at t\u22480\u20133, sparse to t=17.5) and measure x and y.\n3. **Experiment 2 (y knockdown, 0.1x):** Test the y-decay and feedback pathway (beta_y, alpha_y) in the opposite direction to the y0 test. Use early spacing again, since spacing changes the error drop.\n4. **Experiment 3 (x at reference 0.977):** Default x0 is 0.0, so x cannot be knocked down or scaled by a factor. Setting x to 0.977 is the only way to probe the x-driven terms (beta_x, k, alpha_k). Use even spacing.\n5. **Experiment 4 (y0 raise, 10x):** Directly tests alpha_0 and the y0 production pathway from the other side. Buy only if Experiment 1 gave a clear drop.\n6. **Refit after each purchase:** Log parameter error against the truth-proxy, and track max_relative_change. Values of several units or more mean unidentified parameters, so prioritise the experiment that pins them.\n7. **Experiment 5 (adaptive):** Repeat the single best-performing direction with the other spacing (even if early was best, or vice versa), or test the remaining untried direction on y. Do not repeat any intervention that failed twice.\n8. **Experiment 6 (final, optional):** Buy only if the predicted gain is still meaningful. Keep the best fit seen across refits, not necessarily the last one.\n9. **Stopping rule:** Stop once error plateaus or two consecutive purchases give no gain. Report the best fit observed.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Hidden upstream driver y0; a 0.1x knockdown with early sampling gives the largest predicted information on several parameters at once, and it is the first purchase of the plan.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 5.733,
+    "chi2_per_point": 0.3528,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000223,
+      0.778
+     ],
+     [
+      0.000192,
+      0.876
+     ],
+     [
+      0.000205,
+      0.723
+     ],
+     [
+      0.000318,
+      0.651
+     ],
+     [
+      0.000753,
+      0.634
+     ],
+     [
+      0.0331,
+      0.522
+     ],
+     [
+      0.392,
+      0.204
+     ],
+     [
+      2.08,
+      0.054
+     ],
+     [
+      6.43,
+      0.0109
+     ],
+     [
+      14.8,
+      0.009
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a y 0.1x knockdown is the only candidate that makes beta_y identifiable and cuts k uncertainty sharply (A-optimal score drops from infinite to 0.86).",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 192.5,
+    "chi2_per_point": 0.5459,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.0135,
+      0.0869
+     ],
+     [
+      0.0267,
+      0.0679
+     ],
+     [
+      0.0639,
+      0.0866
+     ],
+     [
+      0.135,
+      0.0787
+     ],
+     [
+      0.293,
+      0.0795
+     ],
+     [
+      0.73,
+      0.067
+     ],
+     [
+      1.24,
+      0.0766
+     ],
+     [
+      2.74,
+      0.0859
+     ],
+     [
+      6.78,
+      0.0878
+     ],
+     [
+      14.2,
+      0.0761
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x raise of hidden y0 best (A-optimal score 1.34, lowest of candidates), and it pins beta_y and alpha_0 that the y knockdown left loose; it is the opposite direction to the earlier y0 knockdown.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 29.76,
+    "chi2_per_point": 0.4529,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000175,
+      0.76
+     ],
+     [
+      0.000188,
+      0.771
+     ],
+     [
+      0.000213,
+      0.699
+     ],
+     [
+      0.000161,
+      0.707
+     ],
+     [
+      0.000188,
+      0.832
+     ],
+     [
+      0.00024,
+      0.788
+     ],
+     [
+      0.0022,
+      0.571
+     ],
+     [
+      0.553,
+      0.333
+     ],
+     [
+      0.000386,
+      0.624
+     ],
+     [
+      0.556,
+      0.334
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "k is still unidentifiable; x is the only species with untried direction (knockdown), and it ranks best on A-optimal score among candidates (1.35 after vs 1.43 now), with alpha_0 and beta_y also tightened.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.3678,
+    "chi2_per_point": 0.6196,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.103,
+      0.904
+     ],
+     [
+      0.0817,
+      0.788
+     ],
+     [
+      0.0939,
+      0.7
+     ],
+     [
+      0.0923,
+      0.689
+     ],
+     [
+      0.103,
+      0.73
+     ],
+     [
+      0.0836,
+      0.526
+     ],
+     [
+      0.0899,
+      0.277
+     ],
+     [
+      0.0936,
+      0.161
+     ],
+     [
+      0.0736,
+      0.137
+     ],
+     [
+      0.0833,
+      0.152
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "k is the only parameter still poorly constrained (relative uncertainty ~0.98); a 10x raise of x (untried direction for x) with even spacing gives the best A-optimal score (0.747) of the candidates checked.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.5071,
+    "chi2_per_point": 0.6632,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      3.58,
+      4.81
+     ],
+     [
+      1.47e-05,
+      4.12
+     ],
+     [
+      4.35e-05,
+      1.46
+     ],
+     [
+      0.00059,
+      0.608
+     ],
+     [
+      0.526,
+      0.258
+     ],
+     [
+      0.846,
+      0.51
+     ],
+     [
+      0.221,
+      0.847
+     ],
+     [
+      0.00544,
+      0.436
+     ],
+     [
+      0.551,
+      0.305
+     ],
+     [
+      0.877,
+      0.496
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "k remains the only poorly constrained parameter (relative uncertainty 0.57); a 10x x raise with early spacing gives the lowest predicted A-optimal score (0.28) of the remaining candidates, and the spacing differs from the earlier even-spaced x raise.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1615,
+    "chi2_per_point": 0.6809,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      10.1,
+      0.738
+     ],
+     [
+      10.1,
+      0.885
+     ],
+     [
+      10.5,
+      0.736
+     ],
+     [
+      11.7,
+      0.819
+     ],
+     [
+      8.81,
+      1.26
+     ],
+     [
+      8.57,
+      2.43
+     ],
+     [
+      3.26,
+      5.1
+     ],
+     [
+      1.54e-05,
+      3.4
+     ],
+     [
+      0.165,
+      0.274
+     ],
+     [
+      0.805,
+      0.584
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010467,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1731,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1954,
+    "usd": 0.00111
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 38,
+    "output_tokens": 6191,
+    "cache_read_input_tokens": 41626,
+    "cache_creation_input_tokens": 46731,
+    "usd": 0.009357
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1731,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1954,
+    "usd": 0.0011102,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

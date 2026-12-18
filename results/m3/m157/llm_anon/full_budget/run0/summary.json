@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_anon",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.6019827515944028,
+    0.11081870762030886,
+    0.6244765586593175,
+    1.0658241065401866,
+    0.00013442839985860125,
+    0.2853985038556453
+  ],
+  "estimate": [
+    0.879991251392711,
+    1.1199987229457709,
+    0.7998252091774735,
+    0.800586558859718,
+    0.00011821980343122086,
+    1.6669915045896575
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.38451595372295255,
+  "param_error_final": 0.016534661845216753,
+  "param_error_all_initial": 0.38451595372295255,
+  "param_error_all_final": 0.016534661845216753,
+  "heldout_error_initial": 0.9483191218721234,
+  "heldout_error_final": 0.008446418724563792,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.010171479999999998,
+  "llm_usage": {
+    "total_usd": 0.010171,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1019,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1963,
+        "usd": 0.000755
+      },
+      "executor": {
+        "calls": 15,
+        "input_tokens": 44,
+        "output_tokens": 5275,
+        "cache_read_input_tokens": 51543,
+        "cache_creation_input_tokens": 50071,
+        "usd": 0.009416
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Interventions that change starting amounts or knock a species down (roughly 5x up or 0.1-0.2x down) revealed parameters that plain runs could not, including ones tied to hidden species. Measuring the visible species under these perturbations is the main way to pin down hidden-pathway terms.\n- (score 5) After each fit, rank candidate experiments by predicted reduction in parameter uncertainty (e.g. A-optimal score) and buy the top one. Keep runs to about 8-9 points so several experiments fit the budget, and stop once the max relative parameter change between fits is small (a few percent) and no parameter remains poorly constrained.\n- (score 4) Start with one plain baseline run plus one early-dense run (more points in the first part of the time window). Together they set the timescale and capture fast initial kinetics that even spacing smears out.\n- (score 4) Plan the budget from the cost formula (fixed overhead plus cost per measured species per point) and count how many runs fit before starting. Pick points-per-run so that the planned number of runs uses nearly all of the budget, and fit the final run into any leftover budget.\n- (score 4) Do not treat a large max-relative-parameter-change between fits as a reason to keep going forever. Poorly identified parameters keep it large. Track prediction error on candidate new experiments and the per-parameter uncertainty ranking instead, and stop when those stop improving.\n- (score 3) Price runs before planning: a run with 10 points costs more than one with 8 points, so a 10-point baseline can throw off a budget plan built on 8-point runs. Use the planned point count consistently, or recompute the run count after any deviation.\n- (score 3) When choosing between raises and knockdowns, rank them by predicted error reduction after each fit. In this run, large raises of the hidden-pathway start amounts and a knockdown of a mid-pathway visible species produced the biggest improvements, so these should be tried early.\n- (score 2) Do not rely on one headline metric. Track both held-out prediction error on candidate experiments and per-parameter uncertainty, since parameter-change metrics can stay large while the fit is actually improving.\n- (score 2) Early-dense runs and large raises (about 5-10x) of starting amounts are the most informative pairs in this setup. Use them early, then fill any gaps with a final run sized to the leftover budget.\n- (score 1) Do not spend two runs on unperturbed baselines. (Superseded by lesson 1: one plain baseline plus one early-dense run is acceptable, then move to perturbations.)\n- (score 1) A single refit after a strong perturbation can look worse (chi2 and parameter error rose after a large hidden-species raise). Judge a perturbation by the fits after the next one or two runs, not by the immediate fit.\n- (score 1) Recompute the A-optimal ranking of all candidate interventions after every fit. Scores often differ by orders of magnitude, so buying the top candidate is usually better than balancing across species.\n- (score 1) Spread perturbations across different species (raises and knockdowns of distinct visible and hidden species) rather than repeating one target. Each distinct species tended to unlock a different subset of parameters.\n- (score 1) Prediction error on candidate experiments fell most sharply during perturbation runs. Use it as the main progress signal, and keep some budget for a final run aimed at the parameters that remain poorly identified at the end.",
+  "plan": "**Budget plan (150 units):** Each measured value costs 1 and each run has a fixed overhead of 5. We measure sp1 and sp2, so an 8-point run costs 5 + 2\u00d78 = 21. Six 8-point runs plus one 9-point run cost 6\u00d721 + 23 = 149, which uses nearly the full budget. Keep to these point counts and recompute if any run deviates.\n\n1. **Run 1 (baseline, even spacing, 8 points, t = 0 to 17.5):** sp2 starts at 0.8 and sp1 at 0. Measure sp1 and sp2 to set the timescale.\n2. **Run 2 (early-dense, 8 points):** Place most points in the first ~3 time units to capture fast initial kinetics that even spacing smears out.\n3. **Fit after runs 1 and 2,** then rank all candidate interventions by predicted A-optimal reduction in parameter uncertainty. Buy the top one.\n4. **Priority perturbations:** Raise the hidden-pathway start amount, sp3, by about 5\u201310x (e.g., 0.1 \u2192 0.5\u20131.0), since large hidden-species raises were the most informative in earlier models. Also try a knockdown of the mid-pathway visible species, sp2, to 0.1x (0.08), and a raise of sp1 to about 5x its reference (0.977 \u2192 ~5) as a check on sp1-linked parameters.\n5. **Runs 3\u20135:** Spread perturbations across distinct species (sp3 raise, sp2 knockdown, sp1 changes) rather than repeating one target. Re-rank after each fit.\n6. **Judge perturbations by the fits after the next one or two runs,** not the immediate fit, since a single refit can look worse after a strong raise.\n7. **Track two signals:** prediction error on candidate experiments and per-parameter uncertainty. Do not stop based on the max relative parameter change alone, since poorly identified parameters keep it large.\n8. **Final run (9 points, ~23 units):** Target whichever parameters remain least identified at the end. Use leftover budget only for this.\n9. **Stop** when prediction error on candidate experiments stops improving and no parameter remains poorly constrained.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.879991251392711,
+      "ci95_low": 0.5552369431445471,
+      "ci95_high": 1.394692143757644,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1199987229457709,
+      "ci95_low": 0.7066714200510712,
+      "ci95_high": 1.7750783515618929,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.7998252091774735,
+      "ci95_low": 0.5046555900309337,
+      "ci95_high": 1.2676375291841637,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.800586558859718,
+      "ci95_low": 0.5051359692046635,
+      "ci95_high": 1.2688441871126357,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00011821980343122086,
+      "ci95_low": null,
+      "ci95_high": 0.0004706415144739394,
+      "identifiable": false
+    },
+    "alpha_k": {
+      "estimate": 1.6669915045896575,
+      "ci95_low": 1.0518005330069322,
+      "ci95_high": 2.6420034875146574,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,578 @@
+{
+ "plan": "Cost: 3 measured species, so each run costs 5 + 3\u00d7points. With 10 points a run costs 35; with 12 points, 41. Budget 210 allows about 5 runs at 10 points (175), leaving a reserve of about 35 for a final targeted run.\n\n1. Run 1 (baseline, 12 points, early spacing, all 3 measurable species, cost 41). It gives the MKKK_P, MKK_PP and MAPK_PP transients. Over 4000 time units, more than half the points fall in the early window.\n2. Fit after every run. Compare each new fit against earlier ones and re-check any parameter that moved. Do not trust a stable-looking fit on its own.\n3. Rank candidate interventions by predicted A-optimal covariance gain, then run the top one. Check the realized error change afterward.\n4. Run 2: raise hidden MKK (or MKK_P) 10x, with 10 early-weighted points. This probes the J1-J4 phosphorylation and dephosphorylation cascade (cost 35).\n5. Run 3: raise hidden MAPK or MAPK_P 10x. This probes the J5-J9 parameters, which sit in the MAPK layer and are only weakly seen at baseline (cost 35).\n6. Run 4: raise MKKK_P or MKKK 10x to constrain the J0 parameters (V1, Ki, K1). Ki is weakly identifiable, so a raised input helps. Choose between the two by predicted gain and coupling strength. Avoid species that couple only through tiny rates.\n7. Spread the raises across different hidden species, since each tends to fix a different parameter group. Skip knockdowns unless the predicted gain is clearly high.\n8. Reserve about 35-40 for a final run. Aim it at the worst-determined parameter group, with the sampling window matched to that group's sensitivity (early for fast transients, even for slow relaxation). Use the even-spacing option if the late dynamics are poorly constrained.\n9. Stop early and keep the unspent budget if two refits show no parameter movement after a large error drop. Do not buy confirmation runs.\n10. If chi2 per point jumps above 3 after an intervention, inspect residuals before accepting the fit. Do not rely on chi2 alone as an acceptance signal.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline run of all measurable species to get transients.",
+   "cost": 41.0,
+   "remaining_budget": 169.0,
+   "fit": {
+    "max_relative_change": 19.84,
+    "chi2_per_point": 0.3642,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.5,
+     14.0,
+     26.3,
+     49.3,
+     92.4,
+     173.0,
+     324.0,
+     608.0,
+     1140.0,
+     2130.0,
+     4000.0
+    ],
+    "values": [
+     [
+      15.0,
+      9.18,
+      8.6
+     ],
+     [
+      19.1,
+      7.63,
+      8.92
+     ],
+     [
+      23.3,
+      7.98,
+      8.37
+     ],
+     [
+      37.2,
+      9.51,
+      9.49
+     ],
+     [
+      55.7,
+      16.5,
+      8.16
+     ],
+     [
+      93.0,
+      56.2,
+      16.6
+     ],
+     [
+      90.3,
+      122.0,
+      120.0
+     ],
+     [
+      56.5,
+      262.0,
+      336.0
+     ],
+     [
+      19.5,
+      229.0,
+      329.0
+     ],
+     [
+      3.28,
+      1.94,
+      199.0
+     ],
+     [
+      15.1,
+      94.3,
+      291.0
+     ],
+     [
+      7.33,
+      0.685,
+      101.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Highest predicted A-optimal gain (47200 -> 315); probes MAPK layer J5-J9 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 134.0,
+   "fit": {
+    "max_relative_change": 26.09,
+    "chi2_per_point": 0.4949,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.8,
+      10.1,
+      8.86
+     ],
+     [
+      15.3,
+      9.03,
+      9.9
+     ],
+     [
+      27.6,
+      8.48,
+      8.38
+     ],
+     [
+      47.7,
+      15.0,
+      6.0
+     ],
+     [
+      75.4,
+      41.2,
+      13.9
+     ],
+     [
+      88.6,
+      162.0,
+      174.0
+     ],
+     [
+      45.5,
+      247.0,
+      1150.0
+     ],
+     [
+      0.223,
+      42.4,
+      2510.0
+     ],
+     [
+      0.312,
+      0.00128,
+      1990.0
+     ],
+     [
+      0.483,
+      0.00415,
+      1210.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_P",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Best predicted A-optimal gain (1950 -> 589); targets poorly determined MAPK-layer J5/J6/J9 parameters via hidden species raise.",
+   "cost": 35.0,
+   "remaining_budget": 99.0,
+   "fit": {
+    "max_relative_change": 5.174,
+    "chi2_per_point": 0.6046,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      12.3,
+      8.82,
+      9.84
+     ],
+     [
+      17.0,
+      9.9,
+      8.63
+     ],
+     [
+      23.2,
+      7.4,
+      10.0
+     ],
+     [
+      45.0,
+      12.5,
+      10.6
+     ],
+     [
+      67.2,
+      38.3,
+      20.9
+     ],
+     [
+      82.8,
+      107.0,
+      143.0
+     ],
+     [
+      35.7,
+      244.0,
+      419.0
+     ],
+     [
+      2.51,
+      28.7,
+      466.0
+     ],
+     [
+      50.0,
+      60.1,
+      87.7
+     ],
+     [
+      2.65,
+      0.617,
+      247.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_P",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Best predicted A-optimal gain (107 -> 71); hidden species raise probing J2-J4 and the J2_KK3 parameter.",
+   "cost": 35.0,
+   "remaining_budget": 64.0,
+   "fit": {
+    "max_relative_change": 111.8,
+    "chi2_per_point": 0.714,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.5,
+      11.3,
+      8.04
+     ],
+     [
+      18.2,
+      9.66,
+      8.52
+     ],
+     [
+      25.8,
+      11.5,
+      9.01
+     ],
+     [
+      55.2,
+      17.8,
+      9.7
+     ],
+     [
+      67.7,
+      56.3,
+      22.5
+     ],
+     [
+      71.8,
+      118.0,
+      193.0
+     ],
+     [
+      33.0,
+      298.0,
+      267.0
+     ],
+     [
+      3.14,
+      96.2,
+      271.0
+     ],
+     [
+      49.7,
+      82.4,
+      189.0
+     ],
+     [
+      9.02,
+      0.995,
+      107.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_PP",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Best predicted A-optimal gain (6660->2230); raises hidden-layer MKK_PP to probe J2_KK3, J6_KK7, J7_KK8, J9_KK10.",
+   "cost": 35.0,
+   "remaining_budget": 29.0,
+   "fit": {
+    "max_relative_change": 1036.0,
+    "chi2_per_point": 0.7231,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.1,
+      94.5,
+      13.6
+     ],
+     [
+      16.3,
+      94.9,
+      15.4
+     ],
+     [
+      18.2,
+      92.0,
+      32.6
+     ],
+     [
+      25.4,
+      76.7,
+      48.0
+     ],
+     [
+      28.2,
+      75.2,
+      101.0
+     ],
+     [
+      17.4,
+      66.5,
+      215.0
+     ],
+     [
+      6.33,
+      6.84,
+      263.0
+     ],
+     [
+      25.4,
+      3.75,
+      52.9
+     ],
+     [
+      4.75,
+      0.713,
+      187.0
+     ],
+     [
+      14.6,
+      90.3,
+      307.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Final run: largest predicted A-optimal gain (39.7 -> 21.6), cuts J2_KK3 uncertainty; uses remaining budget exactly (29).",
+   "cost": 29.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 7.481,
+    "chi2_per_point": 0.767,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.2,
+      8.68,
+      9.91
+     ],
+     [
+      22.5,
+      9.34,
+      8.41
+     ],
+     [
+      44.9,
+      9.82,
+      6.95
+     ],
+     [
+      87.5,
+      35.4,
+      12.4
+     ],
+     [
+      71.1,
+      180.0,
+      203.0
+     ],
+     [
+      23.7,
+      265.0,
+      269.0
+     ],
+     [
+      5.66,
+      1.55,
+      145.0
+     ],
+     [
+      4.78,
+      1.29,
+      235.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.314819,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 764,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2748,
+    "usd": 0.014518
+   },
+   "executor": {
+    "calls": 15,
+    "input_tokens": 42,
+    "output_tokens": 3968,
+    "cache_read_input_tokens": 78161,
+    "cache_creation_input_tokens": 97962,
+    "usd": 0.300301
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4,
+    "output_tokens": 764,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2748,
+    "usd": 0.014518,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

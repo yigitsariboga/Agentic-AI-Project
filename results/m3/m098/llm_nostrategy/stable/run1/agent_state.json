@@ -1,0 +1,439 @@
+{
+ "plan": "**Experiment plan (budget 90; cost = 5 per run + 1 per Z point)**\n\n1. **Baseline, even spacing:** Default start (Z=0.15, Y=1.6), 10 Z points over t=0\u20135 (cost 15). This gives the reference trajectory and a first fit.\n2. **Early-spacing baseline:** Same start, 10 Z points with \"early\" spacing (cost 15). This captures fast initial changes that set v0, v1, and kf.\n3. **Raise Z (about 10x, Z\u22481.5), even spacing:** 8 points (cost 13). Tests saturation of the Z-removal term, which constrains Vm2 and K2 and separates them from the Y-driven terms.\n4. **Raise Y (about 10x, Y\u224816), early spacing:** 8 points (cost 13). Drives the Y-dependent production/conversion, which constrains v1, Ka, and Kr.\n5. **Knock down Y (Y=0.1 via intervention), even spacing:** 8 points (cost 13). Isolates the Y-independent source v0 and shows how much of the Z dynamics depends on Y.\n6. **Knock down Z (Z=0.1), early spacing:** 8 points (cost 13). Exposes the Vm3/Kr branch and the k and kf decay/feedback terms when Z is low.\n7. **Reserve (about 12 budget left):** After refitting, spend the remainder on one experiment aimed at whichever parameters still have the widest confidence intervals, most likely a Y or Z intervention combined with the spacing that is most informative for them.\n\n**Rationale:** Only Z is measurable, so the interventions on Y and on Z (raise and knockdown) are needed to identify parameters that a plain run cannot. Spend roughly 60\u201365 on the five intervention-based runs, keep about 25 in reserve for a targeted refit-guided run, and use early spacing wherever fast kinetics matter. Refit after each experiment and stop early if parameters converge within the noise.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference trajectory at default start to anchor the fit.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 45.32,
+    "chi2_per_point": 11.2,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.283
+     ],
+     [
+      0.294
+     ],
+     [
+      1.15
+     ],
+     [
+      0.251
+     ],
+     [
+      0.217
+     ],
+     [
+      0.28
+     ],
+     [
+      0.412
+     ],
+     [
+      0.204
+     ],
+     [
+      0.24
+     ],
+     [
+      0.303
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising Y is the largest gain in identifiability (v1, Ka, Kr, k, Vm3), far more than the baseline repeats.",
+   "cost": 13.0,
+   "remaining_budget": 62.0,
+   "fit": {
+    "max_relative_change": 135.8,
+    "chi2_per_point": 7.899,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.231
+     ],
+     [
+      0.408
+     ],
+     [
+      5.96
+     ],
+     [
+      7.53
+     ],
+     [
+      2.1
+     ],
+     [
+      0.233
+     ],
+     [
+      0.297
+     ],
+     [
+      0.22
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows an early-spaced baseline gives the largest score improvement (3070 vs 4710 for Y knockdown), and it captures the fast initial Z transient that constrains v0, v1, and kf.",
+   "cost": 15.0,
+   "remaining_budget": 47.0,
+   "fit": {
+    "max_relative_change": 32.8,
+    "chi2_per_point": 0.6777,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.144
+     ],
+     [
+      0.16
+     ],
+     [
+      0.182
+     ],
+     [
+      0.199
+     ],
+     [
+      0.257
+     ],
+     [
+      0.207
+     ],
+     [
+      0.227
+     ],
+     [
+      0.264
+     ],
+     [
+      0.245
+     ],
+     [
+      0.289
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising Z gives the largest drop in the optimal-design score (3790 to 1670), mainly constraining v0, Vm2, K2 and Kr.",
+   "cost": 13.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 0.1346,
+    "chi2_per_point": 1.344,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.238
+     ],
+     [
+      0.303
+     ],
+     [
+      0.27
+     ],
+     [
+      0.216
+     ],
+     [
+      0.241
+     ],
+     [
+      0.277
+     ],
+     [
+      0.305
+     ],
+     [
+      0.231
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Y knockdown gives the largest drop in the optimal-design score (4110 to 2600) and constrains v0, Vm2 and K2, which are the least identified parameters.",
+   "cost": 13.0,
+   "remaining_budget": 21.0,
+   "fit": {
+    "max_relative_change": 0.0008268,
+    "chi2_per_point": 1.171,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.163
+     ],
+     [
+      0.159
+     ],
+     [
+      0.164
+     ],
+     [
+      0.165
+     ],
+     [
+      0.163
+     ],
+     [
+      0.138
+     ],
+     [
+      0.145
+     ],
+     [
+      0.165
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a low-Y start (Y=0.16) gives the largest remaining score improvement, mainly for v0, Vm2, K2 and kf; Z knockdown adds nothing. Using 15 points to spend the remaining budget.",
+   "cost": 20.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.1817,
+    "chi2_per_point": 1.094,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.157
+     ],
+     [
+      0.143
+     ],
+     [
+      0.16
+     ],
+     [
+      0.177
+     ],
+     [
+      0.173
+     ],
+     [
+      0.154
+     ],
+     [
+      0.202
+     ],
+     [
+      0.169
+     ],
+     [
+      0.163
+     ],
+     [
+      0.209
+     ],
+     [
+      0.196
+     ],
+     [
+      0.241
+     ],
+     [
+      0.245
+     ],
+     [
+      0.221
+     ],
+     [
+      0.195
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007065,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1209,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 838,
+    "usd": 0.00071
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3819,
+    "cache_read_input_tokens": 22161,
+    "cache_creation_input_tokens": 33764,
+    "usd": 0.006355
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1209,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 838,
+    "usd": 0.0007096,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

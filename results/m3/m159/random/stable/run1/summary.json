@@ -1,0 +1,91 @@
+{
+  "model": "m159",
+  "agent": "random",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "stable",
+  "n_experiments": 5,
+  "budget_used": 97.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.14704779897415546,
+    12.543798366387747,
+    0.05611723237488343,
+    0.03126422843129744,
+    0.058458817567993454
+  ],
+  "estimate": [
+    0.28986978209083214,
+    3.1219720447068458,
+    0.4049291912728362,
+    0.09933791649620416,
+    0.09933680919230332
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.4988015635511574,
+  "param_error_final": 0.007346624220469994,
+  "param_error_all_initial": 0.4988015635511574,
+  "param_error_all_final": 0.007346624220469994,
+  "heldout_error_initial": 0.6484187510356415,
+  "heldout_error_final": 0.004660986980032352,
+  "not_identifiable_fim": [
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "n_identifiable_learned": 2,
+  "n_params": 5,
+  "llm_cost_usd": 0.0,
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.28986978209083214,
+      "ci95_low": 0.1828954679530837,
+      "ci95_high": 0.45941264433594625,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.1219720447068458,
+      "ci95_low": 1.9698311908696304,
+      "ci95_high": 4.947992240709784,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.4049291912728362,
+      "ci95_low": 0.25549304722802096,
+      "ci95_high": 0.6417695186771023,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09933791649620416,
+      "ci95_low": 0.06267798799864018,
+      "ci95_high": 0.15743998760810454,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.09933680919230332,
+      "ci95_low": 0.06267728933711136,
+      "ci95_high": 0.15743823264969012,
+      "identifiable": true
+    }
+  }
+}

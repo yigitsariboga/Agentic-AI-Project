@@ -1,0 +1,99 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with a baseline run at default amounts (measure all observable species, about 10 points, early spacing) to get a first fit and check the scale of each species.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The default-amount baseline gave the first fit and the chi2 check, and the later perturbation runs were designed from it. Error fell from 0.439 to 0.525 at step 1 before improving, so the baseline was needed as a reference, not as the final answer."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Follow the baseline with intervention runs that knock down or raise each species in turn (including hidden ones, via their starting amounts). Each perturbation exposes different rate terms that a plain run cannot separate, and this reduced parameter error from about 0.3 to about 0.01 in four runs.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Perturbation runs drove most of the improvement. The Gd knockdown run dropped parameter error from 0.435 to 0.063, the largest single gain. Raising or lowering starting amounts of hidden species exposed rate terms the plain run could not separate."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Refit after every run. Stop when the well-identified estimates stop moving, judging by parameters whose uncertainty is already small; a few poorly identified parameters with large relative changes should not block stopping. Do not buy runs just to spend the budget.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The agent never stopped early. Max relative change stayed large (8 to 189) through the run because weakly identified parameters kept moving, so the stop rule never triggered and the full budget was spent. The advice itself is sound, but the relative-change criterion is unreliable when some parameters are poorly identified."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Rank candidate interventions by an expected-information or A-optimal score computed from the current fit, and target the least-identified parameter. Knocking down the species that feeds that parameter's rate gave the biggest gain in this run (error 0.435 to 0.063).",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 5,
+   "text": "Prefer interventions on hidden or upstream species (for example, a knockdown of a G-protein-like pool that feeds a downstream complex) over raising already-measured species. Late runs that only raised an observed complex to 10x gave small gains (0.063 to 0.044) at full cost.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 6,
+   "text": "Plan the budget as a baseline plus about four or five targeted perturbations at 10 points each. Keep a reserve, and check after each run whether the most uncertain parameter's uncertainty actually dropped before buying another.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The default-amount baseline gave the first fit and the chi2 check, and the later perturbation runs were designed from it. Error fell from 0.439 to 0.525 at step 1 before improving, so the baseline was needed as a reference, not as the final answer."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Perturbation runs drove most of the improvement. The Gd knockdown run dropped parameter error from 0.435 to 0.063, the largest single gain. Raising or lowering starting amounts of hidden species exposed rate terms the plain run could not separate."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "The agent never stopped early. Max relative change stayed large (8 to 189) through the run because weakly identified parameters kept moving, so the stop rule never triggered and the full budget was spent. The advice itself is sound, but the relative-change criterion is unreliable when some parameters are poorly identified.",
+    "new_text": "Refit after every run. Stop when the well-identified estimates stop moving, judging by parameters whose uncertainty is already small; a few poorly identified parameters with large relative changes should not block stopping. Do not buy runs just to spend the budget."
+   }
+  ],
+  "new_lessons": [
+   "Rank candidate interventions by an expected-information or A-optimal score computed from the current fit, and target the least-identified parameter. Knocking down the species that feeds that parameter's rate gave the biggest gain in this run (error 0.435 to 0.063).",
+   "Prefer interventions on hidden or upstream species (for example, a knockdown of a G-protein-like pool that feeds a downstream complex) over raising already-measured species. Late runs that only raised an observed complex to 10x gave small gains (0.063 to 0.044) at full cost.",
+   "Plan the budget as a baseline plus about four or five targeted perturbations at 10 points each. Keep a reserve, and check after each run whether the most uncertain parameter's uncertainty actually dropped before buying another."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001102,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1302,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3608,
+    "usd": 0.001102
+   }
+  }
+ }
+}

@@ -1,0 +1,527 @@
+{
+ "plan": "1. **Cost check:** each run costs 5 + (2 measured species \u00d7 points). With 150 budget, a 12-point run costs 29, a 10-point run costs 25.\n2. **Run 1 (baseline):** measure x and y, 12 points, \"early\" spacing so more than half the points fall in the fast-transient window (cost 29). Fit all six parameters and record the covariance/parameter estimates as the reference.\n3. **Run 2 (hidden raise, y0):** raise y0 from 0.1 to 1.0 (10x), measure x and y, 10 early-weighted points (cost 25). y0 is hidden and sits on the pathway feeding y, so this should expose alpha_0 and alpha_y couplings that the baseline cannot. Refit and compare each parameter against Run 1.\n4. **Run 3 (hidden-style raise, x):** set x to its reference level of 0.977 (default is 0), measure x and y, 10 early points (cost 25). Use it if the refit still shows a poorly determined beta_x or k/alpha_k group. Judge it by realized parameter change, not predicted covariance gain.\n5. **Run 4 (conditional):** only if Run 3 still moves the worst-determined parameter by a meaningful amount, do one more raise on a different species (e.g., y at 10x) with 10 points (cost 25). Stop if the realized change is near zero or negative.\n6. **Budget split:** after Runs 1\u20133 (79 spent), 71 remains. Hold at least 30 (about 20%) in reserve for a final targeted run.\n7. **Final run:** spend the reserve on the single worst-determined parameter group (most likely the k/alpha_k pair, since k starts very small), choosing a sampling window matched to its sensitivity, with points capped so the total stays within 150.\n8. **Stopping rule:** after the largest error has collapsed, refit two or three more times. If parameters stop moving, stop and keep the unspent budget.\n9. **Acceptance:** do not trust chi2 per point alone. Watch for a jump above about 3 (model mismatch) or a flat chi2 with rising parameter error, and compare each refit to earlier fits parameter by parameter.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline run measuring both observable species densely with early spacing to capture the fast transient; needed as the reference fit before any perturbation.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 5.89,
+    "chi2_per_point": 0.5194,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0328,
+     0.0614,
+     0.115,
+     0.216,
+     0.404,
+     0.758,
+     1.42,
+     2.66,
+     4.98,
+     9.34,
+     17.5
+    ],
+    "values": [
+     [
+      0.000222,
+      0.78
+     ],
+     [
+      0.000188,
+      0.882
+     ],
+     [
+      0.000192,
+      0.739
+     ],
+     [
+      0.000255,
+      0.69
+     ],
+     [
+      0.000323,
+      0.734
+     ],
+     [
+      0.000709,
+      0.744
+     ],
+     [
+      0.0139,
+      0.467
+     ],
+     [
+      0.209,
+      0.335
+     ],
+     [
+      0.86,
+      0.281
+     ],
+     [
+      0.596,
+      0.777
+     ],
+     [
+      0.594,
+      0.282
+     ],
+     [
+      0.916,
+      0.628
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising hidden y0 10x is the top candidate by predicted A-optimal gain (0.073 to 0.038) and couples to alpha_0 and alpha_y, which the baseline constrains poorly.",
+   "cost": 25.0,
+   "remaining_budget": 96.0,
+   "fit": {
+    "max_relative_change": 0.07122,
+    "chi2_per_point": 0.52,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000195,
+      0.872
+     ],
+     [
+      0.000177,
+      0.684
+     ],
+     [
+      0.000194,
+      0.877
+     ],
+     [
+      0.000185,
+      0.804
+     ],
+     [
+      0.000188,
+      0.81
+     ],
+     [
+      0.000273,
+      0.634
+     ],
+     [
+      0.00214,
+      0.519
+     ],
+     [
+      0.537,
+      0.317
+     ],
+     [
+      0.000476,
+      0.713
+     ],
+     [
+      0.637,
+      0.286
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising x (default 0) is the top predicted A-optimal gain (0.036 to 0.024) and couples strongly to beta_x, alpha_0, and beta_y; k remains the worst-determined parameter and is only weakly influenced by any intervention.",
+   "cost": 25.0,
+   "remaining_budget": 71.0,
+   "fit": {
+    "max_relative_change": 0.3613,
+    "chi2_per_point": 0.5793,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      8.79,
+      0.75
+     ],
+     [
+      9.56,
+      0.752
+     ],
+     [
+      11.0,
+      0.675
+     ],
+     [
+      8.51,
+      0.715
+     ],
+     [
+      9.67,
+      1.13
+     ],
+     [
+      8.98,
+      2.36
+     ],
+     [
+      3.44,
+      5.24
+     ],
+     [
+      1.65e-05,
+      4.16
+     ],
+     [
+      0.179,
+      0.292
+     ],
+     [
+      0.802,
+      0.669
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "k/alpha_k remain the worst-determined pair (k relative uncertainty ~0.9); the x-raise has the largest coupling to k and alpha_k, and even spacing samples the later times where the k-term matters. Cost 29.",
+   "cost": 29.0,
+   "remaining_budget": 42.0,
+   "fit": {
+    "max_relative_change": 0.6661,
+    "chi2_per_point": 0.5634,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.46,
+     2.92,
+     4.38,
+     5.83,
+     7.29,
+     8.75,
+     10.2,
+     11.7,
+     13.1,
+     14.6,
+     16.0,
+     17.5
+    ],
+    "values": [
+     [
+      6.0,
+      4.91
+     ],
+     [
+      9.87e-06,
+      5.08
+     ],
+     [
+      2.27e-05,
+      2.57
+     ],
+     [
+      7.04e-05,
+      1.2
+     ],
+     [
+      0.0067,
+      0.594
+     ],
+     [
+      0.408,
+      0.286
+     ],
+     [
+      0.87,
+      0.477
+     ],
+     [
+      0.524,
+      0.844
+     ],
+     [
+      0.000197,
+      0.74
+     ],
+     [
+      0.0761,
+      0.437
+     ],
+     [
+      0.564,
+      0.293
+     ],
+     [
+      0.921,
+      0.554
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising y 10x gave the best predicted A-optimal gain (0.322 to 0.235) among the candidates; k remains the worst-determined parameter, so even spacing covers later times. Cost 25 leaves 17 for one final targeted run.",
+   "cost": 25.0,
+   "remaining_budget": 17.0,
+   "fit": {
+    "max_relative_change": 0.0522,
+    "chi2_per_point": 0.5915,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      3.54e-05,
+      1.94
+     ],
+     [
+      0.0056,
+      0.503
+     ],
+     [
+      0.676,
+      0.208
+     ],
+     [
+      0.819,
+      0.705
+     ],
+     [
+      0.000173,
+      0.873
+     ],
+     [
+      0.0329,
+      0.388
+     ],
+     [
+      0.676,
+      0.298
+     ],
+     [
+      0.764,
+      0.581
+     ],
+     [
+      0.0113,
+      0.84
+     ],
+     [
+      0.0725,
+      0.331
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Remaining 17 budget buys exactly one 12-point single-species run (cost 17). Sensitivity predicts the unperturbed x-only run gives the largest A-optimal reduction (0.225 to 0.14), mainly on k, which is still the worst-determined parameter.",
+   "cost": 17.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.09354,
+    "chi2_per_point": 0.5987,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     1.46,
+     2.92,
+     4.38,
+     5.83,
+     7.29,
+     8.75,
+     10.2,
+     11.7,
+     13.1,
+     14.6,
+     16.0,
+     17.5
+    ],
+    "values": [
+     [
+      0.208
+     ],
+     [
+      0.79
+     ],
+     [
+      0.873
+     ],
+     [
+      0.0545
+     ],
+     [
+      0.00388
+     ],
+     [
+      0.347
+     ],
+     [
+      1.04
+     ],
+     [
+      0.626
+     ],
+     [
+      0.000217
+     ],
+     [
+      0.0608
+     ],
+     [
+      0.551
+     ],
+     [
+      0.939
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.009224,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1325,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2069,
+    "usd": 0.000922
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4944,
+    "cache_read_input_tokens": 37062,
+    "cache_creation_input_tokens": 43648,
+    "usd": 0.008302
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1325,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2069,
+    "usd": 0.0009215,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

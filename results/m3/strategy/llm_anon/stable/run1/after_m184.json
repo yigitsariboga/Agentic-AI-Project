@@ -1,0 +1,43 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Prefer intervention experiments (raising a starting amount by 5-10x or knocking a species down to about 0.1x) over repeated reference-condition runs. In this run, the plain baseline left parameter error near 0.8 while single intervention runs cut it sharply (a hidden-species raise took it from about 0.45 to 0.03), so the first run should be a baseline and the rest should mostly be interventions.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 2,
+   "text": "Pick each intervention by refitting after every run and checking which parameters are still poorly identified, then choose the species to raise or knock down that targets them. A hidden species can be probed through its effect on measured species, so interventions on hidden species are worth buying even though they cannot be measured directly.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 3,
+   "text": "Budget in fixed-size runs (about 10 time points, 2 measured species) so that roughly 5-6 experiments fit the budget, and reserve the last run for the least-identified parameter group after the refit. Stop when the fit stops changing much (max relative change under about 1%) and the remaining uncertain parameters are few.",
+   "score": 1,
+   "added": "m184"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [],
+  "new_lessons": [
+   "Prefer intervention experiments (raising a starting amount by 5-10x or knocking a species down to about 0.1x) over repeated reference-condition runs. In this run, the plain baseline left parameter error near 0.8 while single intervention runs cut it sharply (a hidden-species raise took it from about 0.45 to 0.03), so the first run should be a baseline and the rest should mostly be interventions.",
+   "Pick each intervention by refitting after every run and checking which parameters are still poorly identified, then choose the species to raise or knock down that targets them. A hidden species can be probed through its effect on measured species, so interventions on hidden species are worth buying even though they cannot be measured directly.",
+   "Budget in fixed-size runs (about 10 time points, 2 measured species) so that roughly 5-6 experiments fit the budget, and reserve the last run for the least-identified parameter group after the refit. Stop when the fit stops changing much (max relative change under about 1%) and the remaining uncertain parameters are few."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.000737,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 629,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3374,
+    "usd": 0.000737
+   }
+  }
+ }
+}

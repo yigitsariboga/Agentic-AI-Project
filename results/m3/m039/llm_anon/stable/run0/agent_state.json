@@ -1,0 +1,574 @@
+{
+ "plan": "**Experiment plan (budget 210; each 10-point, 3-species run costs 35, so about 6 runs total)**\n\n1. **Baseline (35):** Run at reference amounts, measure sp1, sp2, sp3 at 10 time points with early spacing to capture fast transients. This fixes the time grid for every later run.\n2. **Knockdown of sp4 to 0.1x (35):** sp4 starts large (85.5) and likely drives several parameters (par1, par8, par5 are large). Its knockdown separates production from degradation terms. This is the first intervention because the strategy notes rank knockdowns of upstream species highest.\n3. **Knockdown of sp5 to 0.1x (35):** Tests a second upstream/feedback node with a different starting amount. Refit after runs 2 and 3 and record the mean error and the largest parameter moves.\n4. **Choose run 4 from the refit (35):** Rank candidates (knockdowns of sp1, sp2, sp3, sp4 or sp5 again, or a 2\u20133x raise of sp1 or sp2) by an A-optimal-style score on the currently weakest parameters. Prefer knockdowns over large raises. Skip any raise above about 3x, since a 5x raise degraded fits in earlier models.\n5. **Run 5 (35):** Repeat step 4 on the next-best candidate, ideally on a different species than the previous intervention. Include hidden species (sp4, sp5) as candidates.\n6. **Run 6 (35), only if still improving:** Use it on the best remaining candidate for a poorly constrained parameter.\n7. **Keep the same 10-point early grid and t_end = 30 for every run.** Changing point counts makes the data sets inconsistent.\n8. **Refit after every run** and keep the best-so-far parameter set. If a refit increases mean error, do not build on it; switch species or stop.\n9. **Stop rule:** Stop when mean error fails to drop over two consecutive refits, or when a candidate's predicted gain is under about 20% of the current error on its parameters. Do not judge by max relative parameter change alone, since weakly identified parameters can keep moving. Unspent budget costs nothing.\n10. **Do not repeat the same knockdown** after it has given near-zero gain on refit.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2",
+     "sp3"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at reference amounts to fix the time grid and get a reference trajectory for all measurable species.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 51.22,
+    "chi2_per_point": 2.485,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.353,
+      0.716,
+      0.346
+     ],
+     [
+      0.452,
+      0.754,
+      0.261
+     ],
+     [
+      0.373,
+      0.731,
+      0.278
+     ],
+     [
+      0.391,
+      0.787,
+      0.272
+     ],
+     [
+      0.308,
+      0.614,
+      0.3
+     ],
+     [
+      0.131,
+      0.715,
+      0.302
+     ],
+     [
+      0.0683,
+      1.01,
+      0.34
+     ],
+     [
+      0.279,
+      0.739,
+      0.408
+     ],
+     [
+      0.399,
+      0.791,
+      0.601
+     ],
+     [
+      0.258,
+      0.791,
+      0.565
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp1"
+    },
+    "measure": [
+     "sp1",
+     "sp2",
+     "sp3"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the sp1 knockdown best (A-score after 32k vs 58k for sp4 and 206k for sp5), and it targets the weakest parameters par1, par2, par7, par8.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 10.4,
+    "chi2_per_point": 1.51,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.0321,
+      0.845,
+      0.272
+     ],
+     [
+      0.0348,
+      0.815,
+      0.339
+     ],
+     [
+      0.0329,
+      0.744,
+      0.268
+     ],
+     [
+      0.0368,
+      0.673,
+      0.302
+     ],
+     [
+      0.0378,
+      0.802,
+      0.274
+     ],
+     [
+      0.0349,
+      0.966,
+      0.315
+     ],
+     [
+      0.0285,
+      1.11,
+      0.283
+     ],
+     [
+      0.0305,
+      1.49,
+      0.297
+     ],
+     [
+      0.0355,
+      1.97,
+      0.288
+     ],
+     [
+      0.032,
+      2.57,
+      0.286
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp5"
+    },
+    "measure": [
+     "sp1",
+     "sp2",
+     "sp3"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the sp5 knockdown the lowest A-optimal score after the experiment (17.7k vs 80k for sp4 and 146k for sp2), and it targets the weakest parameters par1, par2, par5, par6, par8.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 83.33,
+    "chi2_per_point": 1.523,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.399,
+      0.778,
+      0.324
+     ],
+     [
+      0.504,
+      0.699,
+      0.337
+     ],
+     [
+      0.442,
+      0.709,
+      0.308
+     ],
+     [
+      0.36,
+      0.551,
+      0.44
+     ],
+     [
+      0.435,
+      0.699,
+      0.433
+     ],
+     [
+      0.371,
+      0.633,
+      0.513
+     ],
+     [
+      0.333,
+      0.688,
+      0.86
+     ],
+     [
+      0.436,
+      0.624,
+      1.58
+     ],
+     [
+      0.555,
+      0.674,
+      2.23
+     ],
+     [
+      0.507,
+      0.837,
+      4.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp1",
+     "sp2",
+     "sp3"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "sp3 knockdown has the lowest predicted A-optimal score after the run (1050 vs 2120 for sp4 and 3000 for sp2), and it targets par3, par8, par9 which are poorly constrained.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 2.132,
+    "chi2_per_point": 4.181,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.352,
+      0.792,
+      0.0312
+     ],
+     [
+      0.384,
+      0.742,
+      0.0289
+     ],
+     [
+      0.332,
+      0.741,
+      0.0298
+     ],
+     [
+      0.281,
+      0.726,
+      0.0254
+     ],
+     [
+      0.259,
+      0.654,
+      0.0266
+     ],
+     [
+      0.0551,
+      0.852,
+      0.0263
+     ],
+     [
+      0.0895,
+      1.11,
+      0.0396
+     ],
+     [
+      0.0674,
+      1.12,
+      0.0261
+     ],
+     [
+      0.0622,
+      1.16,
+      0.0311
+     ],
+     [
+      0.0409,
+      0.702,
+      0.0271
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp4"
+    },
+    "measure": [
+     "sp1",
+     "sp2",
+     "sp3"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the sp4 knockdown best among remaining candidates (A-score 197 vs 423 for sp2), and it informs par3, par5, par6, par7, par8 which are poorly constrained.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 23.29,
+    "chi2_per_point": 1.607,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.326,
+      0.664,
+      0.272
+     ],
+     [
+      0.359,
+      0.726,
+      0.282
+     ],
+     [
+      0.252,
+      0.76,
+      0.239
+     ],
+     [
+      0.168,
+      0.759,
+      0.285
+     ],
+     [
+      0.00546,
+      0.831,
+      0.307
+     ],
+     [
+      0.00576,
+      0.706,
+      0.329
+     ],
+     [
+      0.00563,
+      0.833,
+      0.323
+     ],
+     [
+      0.00523,
+      1.01,
+      0.315
+     ],
+     [
+      0.00742,
+      0.899,
+      0.274
+     ],
+     [
+      0.00543,
+      1.37,
+      0.238
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 2.5
+    },
+    "measure": [
+     "sp1",
+     "sp2",
+     "sp3"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Last affordable run (35 left). A 2.5x raise of sp2 has the best predicted A-score (732 vs 1620 for sp2 knockdown), and it is moderate enough not to distort the fit. Same 10-point early grid kept.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.9173,
+    "chi2_per_point": 1.453,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.6,
+      1.45,
+      0.563
+     ],
+     [
+      0.727,
+      1.1,
+      0.943
+     ],
+     [
+      0.553,
+      1.16,
+      1.16
+     ],
+     [
+      0.458,
+      0.871,
+      1.62
+     ],
+     [
+      0.38,
+      0.699,
+      1.3
+     ],
+     [
+      0.332,
+      0.67,
+      1.47
+     ],
+     [
+      0.385,
+      0.7,
+      1.03
+     ],
+     [
+      0.359,
+      0.792,
+      1.02
+     ],
+     [
+      0.357,
+      0.756,
+      0.583
+     ],
+     [
+      0.301,
+      0.699,
+      0.369
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009785,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1453,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2167,
+    "usd": 0.000998
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4037,
+    "cache_read_input_tokens": 30478,
+    "cache_creation_input_tokens": 51688,
+    "usd": 0.008788
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1453,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2167,
+    "usd": 0.0009978,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

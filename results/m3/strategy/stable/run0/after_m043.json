@@ -1,0 +1,238 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one reference run (no intervention) using dense early time points. It is a cheap baseline, but on its own it usually leaves large uncertainty (tens of percent), so plan interventions right after it.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The dense early reference run cut parameter error from 0.439 to 0.264, as the lesson predicted, though it did not recover everything alone."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The reference run cut mean error from 0.479 to 0.399, a real but modest gain. It did not recover most rates here, and max relative change stayed near 48%, so the wording overstated the effect."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The baseline was run as advised, but after its refit parameter error rose (0.336 to 0.441) and max relative change was 63%. It set up the later interventions but did not reduce error by itself."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Intervene on hidden or unmeasured source species (e.g. a starting amount that drives production) with a knockdown or large boost. These runs isolate the parameters that a plain trajectory cannot separate, and the fitted error kept falling after each one.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Interventions helped overall (0.264 to 0.117), but the source knockdown raised error to 0.514 and the claim that error fell after each one was false. Reworded to say refit before judging."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Boosting the hidden source Z lowered mean error from 0.399 to 0.356 even though max relative change jumped, and later interventions on other species also helped. Intervening on hidden species was useful."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Interventions on hidden source species (Rho boost, Z boost) drove most of the error reduction, from 0.441 down to 0.135 over steps 1 and 3."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Stop once refits show the largest relative parameter change is small and the parameter error is low, rather than spending the full budget. Unused budget is fine if the fit is stable; keep the remaining budget for a clearly weak parameter only.",
+   "score": 0,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "The stop rule never triggered: max relative change stayed large (0.489 at the end) and 3 parameters were still uncertain, so the full budget was used. The lesson's condition was not met, so it misled the framing; reworded to be conditional."
+    }
+   ],
+   "removed": "m072",
+   "why": "The stop rule never triggered: max relative change stayed large (0.489 at the end) and 3 parameters were still uncertain, so the full budget was used. The lesson's condition was not met, so it misled the framing; reworded to be conditional."
+  },
+  {
+   "id": 4,
+   "text": "When a species feeds the measured complex, a large boost (around 10x) of its starting amount was the most informative single intervention. Prefer boosts over knockdowns when the measured signal is small, because a knockdown can push the signal toward the noise floor.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The 10x Y boost (a measured species feeding the complex) gave the largest drop in error, 0.242 to 0.153. The boost-over-knockdown preference held, since the only knockdown was the final small run, which still helped a little."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The 10x Rho boost lowered error from 0.441 to 0.308. The Rho knockdown gave a smaller gain and pushed chi2 up to 2.16, so boosts were the more useful choice here."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Refit after every run and judge each experiment by the change in parameter error, not the predicted design score. Interventions can sometimes worsen the fit, so check.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "In this run error fell after every intervention, so no run made the fit worse. The warning did not apply, though refitting after each run was still the right habit."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after each run and tracking parameter error caught the baseline's worsening and confirmed that each later run helped."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Keep the stop rule conditional: stop early only when the largest relative change falls to a few percent across the last refit. If it is still tens of percent or more, spend the next run on the parameter that stays weakest, such as the one with the largest uncertainty.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The budget ran out before the stop rule could trigger, so this run gives no evidence either way. Max relative change was still 8% after the Y boost and 0.6% only at the very end."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The early-stop rule never triggered because the budget ran out first. Max relative change fell from 63% to 0.6%, but no stop decision was tested."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Use the design-score sensitivity ranking to choose the intervention: in this run the predicted reduction for boosting the measured product species matched the real gain, so trust the ranking when the top option is a boost of a measured species.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The top-ranked option, a 10x boost of the measured species Z, cut error from 0.246 to 0.135, consistent with the predicted gain."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Small, cheap targeted runs (about 5 points on one measured species) late in the budget can still cut error noticeably. Save roughly 10-15 budget units for a final refinement run instead of spending everything on 35-cost runs.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The final 16-point single-species run (cost 21) still cut error from 0.135 to 0.081, so cheap targeted late runs paid off."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Each 15-point, two-species run costs about 35 units, so five such runs exhaust a 150 budget quickly. Prefer fewer full runs and more reduced-point runs aimed at the parameters that still have the largest relative uncertainty.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The run spent 149 of 150 with five runs of 35, 35, 29, 29 and 21 units. Cost tracked the stated formula and the budget was used fully."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "A plain reference run can make the fit worse before interventions help, so do not treat the baseline's refit error as progress. Move to interventions quickly.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 11,
+   "text": "Alternate interventions across different hidden or measured source species instead of repeating one type. Each new source gave a fresh drop in error.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 12,
+   "text": "A rising chi2 per point after an intervention is not by itself a sign of a bad run. Judge the run by parameter error after refit, not by chi2.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 0,
+    "why": "The baseline was run as advised, but after its refit parameter error rose (0.336 to 0.441) and max relative change was 63%. It set up the later interventions but did not reduce error by itself."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Interventions on hidden source species (Rho boost, Z boost) drove most of the error reduction, from 0.441 down to 0.135 over steps 1 and 3."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "The 10x Rho boost lowered error from 0.441 to 0.308. The Rho knockdown gave a smaller gain and pushed chi2 up to 2.16, so boosts were the more useful choice here."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Refitting after each run and tracking parameter error caught the baseline's worsening and confirmed that each later run helped."
+   },
+   {
+    "id": 6,
+    "vote": 0,
+    "why": "The early-stop rule never triggered because the budget ran out first. Max relative change fell from 63% to 0.6%, but no stop decision was tested."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "The top-ranked option, a 10x boost of the measured species Z, cut error from 0.246 to 0.135, consistent with the predicted gain."
+   },
+   {
+    "id": 8,
+    "vote": 1,
+    "why": "The final 16-point single-species run (cost 21) still cut error from 0.135 to 0.081, so cheap targeted late runs paid off."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "The run spent 149 of 150 with five runs of 35, 35, 29, 29 and 21 units. Cost tracked the stated formula and the budget was used fully."
+   }
+  ],
+  "new_lessons": [
+   "A plain reference run can make the fit worse before interventions help, so do not treat the baseline's refit error as progress. Move to interventions quickly.",
+   "Alternate interventions across different hidden or measured source species instead of repeating one type. Each new source gave a fresh drop in error.",
+   "A rising chi2 per point after an intervention is not by itself a sign of a bad run. Judge the run by parameter error after refit, not by chi2."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001344,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1725,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3850,
+    "usd": 0.001344
+   }
+  }
+ }
+}

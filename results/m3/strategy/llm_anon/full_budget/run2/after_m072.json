@@ -1,0 +1,312 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Before spending budget, consider whether a plain run from default starts is informative. If the default state is near zero or idle, start from reference-like amounts instead, since a quiet system reveals little about rate constants.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The run skipped a plain default-start run because several species started at zero, and went straight to reference-like amounts. The baseline gave a usable fit (chi2 0.38), so the advice held."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The default start was not idle here: sp2 and sp4 rose clearly, so the plain baseline was informative. The advice to check first is sound but did not change the outcome."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Default start was not idle here, so the baseline gave some information, but the run did not test whether a reference-like start would have been better."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Plain baseline run from the default state, refit, then interventions. The baseline gave a usable first fit (error 0.65), so starting with one plain run was a reasonable first step."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Interventions that change the system work better than repeated plain runs. Knock down each species (to about 0.1x) and raise each species' starting amount (about 2-3x), measuring the observable species. Each intervention exposes parameters that a single trajectory cannot separate, and this cut parameter error from about 0.5 to under 0.02 in one run.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Interventions were the main source of improvement. Parameter error fell from 0.56 after the baseline to 0.05 at the end, with most of the drop coming from raised-start and knockdown runs. Plain runs were not used after the baseline."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Interventions helped only partly. Error went from 0.587 to 0.359, not under 0.02. The sp4 knockdown gave the largest single gain, but the sp2 and sp3 raises made the error worse or flat. The specific numeric claim does not hold for this model, so it should be softened."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Knockdowns and raised starts drove parameter error from 0.44 to 0.16 over the first four runs. The claimed drop to under 0.02 did not happen (final error 0.234), so the wording should be softer."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Knockdowns and raised starts drove error from 0.51 down to 0.054 over six runs. Each intervention cut error or prediction error on new conditions."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Refit after every experiment and aim the next run at the least-constrained parameter, chosen from a sensitivity or uncertainty ranking rather than a fixed list. Use early spacing for fast transients (it helped after a large starting-amount change) and even spacing for slow approach to steady state. Keep a real reserve (at least one run's cost) for a final confirmation run; do not spend it on extra exploration, and stop once the fit stabilizes within noise.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Refitting after each run and targeting the least-constrained parameters reduced error steadily. The budget was fully spent, so the planned reserve for a confirmation run was not kept. The reserve advice should be enforced, not just planned."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Refitting and ranking by sensitivity were used. But the final 25 was spent on exploration with no reserve, which contradicts the reserve rule. The stopping rule also did not apply. Split this lesson so the sound parts survive and the reserve is stated as a hard rule."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Refitting after every run and targeting the least-constrained parameters by a sensitivity ranking steadily reduced error. The agent spent the final run as data, which broke the reserve part of this lesson."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Ranking the next run by a sensitivity or A-optimal score worked well and was used after every refit. The planned reserve was not kept, though: the last run was spent on fitting data, so the reserve part of this lesson was not followed."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Raising a starting amount strongly (about 3x to 10x) and sampling early in the run exposed fast production and early-chain rates that even-spaced later samples missed; after the baseline, prefer early-spaced intervention runs when the ranking shows fast-timescale parameters are poorly constrained.",
+   "score": 0,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Early-spaced, strongly raised runs did not consistently help. Error rose after the sp2 3x raise (0.396 to 0.483) and stayed flat after sp3 3x. Early spacing alone did not expose the missing rates."
+    }
+   ],
+   "removed": "m043",
+   "why": "Early-spaced, strongly raised runs did not consistently help. Error rose after the sp2 3x raise (0.396 to 0.483) and stayed flat after sp3 3x. Early spacing alone did not expose the missing rates."
+  },
+  {
+   "id": 5,
+   "text": "Use a model-based sensitivity or uncertainty score to rank candidate interventions before buying them; in this run the predicted drop in total uncertainty matched the observed gains reasonably well, so re-rank after each refit rather than following a pre-written priority list.",
+   "score": 0,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The predicted drop in total uncertainty did not track the real change in parameter error. Predicted scores fell sharply in the first two runs, but actual error rose. Rank by the refit error, not just the predicted score."
+    }
+   ],
+   "removed": "m043",
+   "why": "The predicted drop in total uncertainty did not track the real change in parameter error. Predicted scores fell sharply in the first two runs, but actual error rose. Rank by the refit error, not just the predicted score."
+  },
+  {
+   "id": 6,
+   "text": "Measure only the species that are cheap to observe and spend budget on interventions for hidden upstream species: a knockdown or raised start of a hidden species changed the measured downstream trajectories enough to pin several rates at once, while a fixed-budget baseline alone left about half the parameter error unresolved.",
+   "score": 0,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Hidden-species interventions gave little gain here. The sp3 raise barely changed error, and the one clear improvement came from knocking down a measured species. The claim is not supported by this run, so it is set aside rather than reinforced."
+    },
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "A raised hidden sp3 start made parameter error worse (0.166 to 0.237). Hidden-species interventions were not clearly helpful in this run."
+    }
+   ],
+   "removed": "m184",
+   "why": "A raised hidden sp3 start made parameter error worse (0.166 to 0.237). Hidden-species interventions were not clearly helpful in this run."
+  },
+  {
+   "id": 7,
+   "text": "Track chi-squared per point after each refit. If it rises well above 1 as data accumulates, the model may be mismatched or the fit may be stuck in a local minimum. Check with multiple starts or a sensitivity check before buying more runs of the same type.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Chi-squared per point stayed near 0.5 to 1.0 throughout, so the rising-chi2 check never triggered."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Chi-squared per point stayed between 0.65 and 0.98 throughout, so the model did not look mismatched and this check was never triggered."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Once a run leaves the parameter estimates almost unchanged, further runs of the same kind add little. Switch to a different perturbation type, or stop early and keep the budget.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Max relative change fell to 0.059 on the last run, but the agent had no budget left to act on that signal."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Parameter error kept falling across all six runs, so the stop-when-unchanged rule never applied."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Hard rule: keep at least one run's cost unspent as a confirmation reserve. Do not spend the final run on exploration. Stop early if consecutive refits agree within noise.",
+   "score": 0,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "The agent spent its final 25 on a data run and held no confirmation reserve, contradicting this rule. The run ended with only a small gain on the last step, so the reserve is still worth keeping."
+    }
+   ],
+   "removed": "m184",
+   "why": "The agent spent its final 25 on a data run and held no confirmation reserve, contradicting this rule. The run ended with only a small gain on the last step, so the reserve is still worth keeping."
+  },
+  {
+   "id": 10,
+   "text": "Interventions on measured species (a 3x raised start or a 0.1x knockdown) gave the largest and most reliable error drops. Prefer them over interventions on hidden species unless a sensitivity ranking clearly favors the hidden one.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The measured-species start raise (sp7 at 3x) gave the largest single drop in error (0.28 to 0.065). Interventions on measured species were the most useful here."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Do not rely on max relative parameter change as a stopping signal; it can spike to very large values even while the true error falls. Track the fit's uncertainty or a held-out prediction error instead.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "The max relative parameter change was erratic (values like 99, 10000, 9660) and did not track the real error drop, so it is not a reliable stopping signal."
+    }
+   ],
+   "removed": "m072",
+   "why": "The max relative parameter change was erratic (values like 99, 10000, 9660) and did not track the real error drop, so it is not a reliable stopping signal."
+  },
+  {
+   "id": 12,
+   "text": "Make the last run a held-out check on a new condition, not extra fitting data. Predict it before the run and compare afterwards; if the prediction is within noise, stop.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The final run used a new condition (3x sp5 start), and prediction error on new experiments fell from 0.52 to 0.006. Checking on a new condition worked, but that run was meant as a reserve and was spent on fitting data."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Use a sensitivity or A-optimal score over candidate interventions to choose each next run. In this run it picked informative knockdowns and raised starts that a single plain trajectory could not separate.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 14,
+   "text": "Raising a measured species' start by about 3x with early spacing gives a sharp transient that constrains its production and decay rates. It was among the best single runs in this case.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 15,
+   "text": "Plan the budget so a true reserve run remains (at least one run's cost). Spending every run on fitting leaves no independent check of the fit, and the final error can't be confirmed.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Plain baseline run from the default state, refit, then interventions. The baseline gave a usable first fit (error 0.65), so starting with one plain run was a reasonable first step."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Knockdowns and raised starts drove error from 0.51 down to 0.054 over six runs. Each intervention cut error or prediction error on new conditions."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Ranking the next run by a sensitivity or A-optimal score worked well and was used after every refit. The planned reserve was not kept, though: the last run was spent on fitting data, so the reserve part of this lesson was not followed."
+   },
+   {
+    "id": 7,
+    "vote": 0,
+    "why": "Chi-squared per point stayed between 0.65 and 0.98 throughout, so the model did not look mismatched and this check was never triggered."
+   },
+   {
+    "id": 8,
+    "vote": 0,
+    "why": "Parameter error kept falling across all six runs, so the stop-when-unchanged rule never applied."
+   },
+   {
+    "id": 10,
+    "vote": 1,
+    "why": "The measured-species start raise (sp7 at 3x) gave the largest single drop in error (0.28 to 0.065). Interventions on measured species were the most useful here."
+   },
+   {
+    "id": 11,
+    "vote": -1,
+    "why": "The max relative parameter change was erratic (values like 99, 10000, 9660) and did not track the real error drop, so it is not a reliable stopping signal.",
+    "new_text": "Do not rely on max relative parameter change as a stopping signal; it can spike to very large values even while the true error falls. Track the fit's uncertainty or a held-out prediction error instead."
+   },
+   {
+    "id": 12,
+    "vote": 1,
+    "why": "The final run used a new condition (3x sp5 start), and prediction error on new experiments fell from 0.52 to 0.006. Checking on a new condition worked, but that run was meant as a reserve and was spent on fitting data.",
+    "new_text": "Make the last run a held-out check on a new condition, not extra fitting data. Predict it before the run and compare afterwards; if the prediction is within noise, stop."
+   }
+  ],
+  "new_lessons": [
+   "Use a sensitivity or A-optimal score over candidate interventions to choose each next run. In this run it picked informative knockdowns and raised starts that a single plain trajectory could not separate.",
+   "Raising a measured species' start by about 3x with early spacing gives a sharp transient that constrains its production and decay rates. It was among the best single runs in this case.",
+   "Plan the budget so a true reserve run remains (at least one run's cost). Spending every run on fitting leaves no independent check of the fit, and the final error can't be confirmed."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001507,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1890,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4493,
+    "usd": 0.001507
+   }
+  }
+ }
+}

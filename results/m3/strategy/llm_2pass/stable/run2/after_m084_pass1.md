@@ -1,0 +1,8 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 2] Do not rely on plain baseline trajectories alone. Interventions that change the starting amount of a species (raise it about 10x or knock it down to about 0.1x) expose parameters that a reference run cannot separate, and they reduced parameter error far more per unit cost in this run.
+- [id 2, score 2] Before each purchase, compare candidate interventions by how much they shrink the predicted uncertainty of the least-identified parameters, and re-fit after every run. Let the next experiment target whichever parameter is still least certain, rather than following a fixed plan.
+- [id 3, score 2] Use early-weighted or dense time spacing for runs that probe fast transients, and measure every observable species in every run. Keep runs at a moderate point count (about 10) and shorten them only once the fit stops changing.
+- [id 4, score 1] Among raise interventions, try raising the most upstream or most-consuming species (the one that feeds many reactions) by about 10x first; in this run that single run cut parameter error more than any other, ahead of knockdowns.
+- [id 5, score 1] Track the mean parameter error after each run. When two consecutive interventions change it by less than about 0.01, further runs of the same type add little, so consider shortening the remaining runs or switching to a different species rather than spending the full budget.
+- [id 6, score 1] Spread interventions across different species rather than repeating knockdowns of one species: each intervention should target a different group of weakly identified parameters, and downstream knockdowns gave small gains after the first few runs.

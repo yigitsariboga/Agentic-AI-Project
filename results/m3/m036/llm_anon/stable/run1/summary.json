@@ -1,0 +1,169 @@
+{
+  "model": "m036",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.4901593299138516,
+    0.3919936989496171,
+    28.058616187441714,
+    0.1563211421564872,
+    0.058458817567993454,
+    0.07337655630122057,
+    12.138972889291512,
+    0.009540384878915958,
+    0.02373515108817609,
+    158.65251898026673
+  ],
+  "estimate": [
+    0.9669054157026741,
+    0.09790104247901067,
+    2776.3477389953077,
+    0.5051792756000665,
+    0.10063941779131794,
+    0.10040024061542052,
+    34.72994924421034,
+    0.02499196569055847,
+    0.05378318750953646,
+    2383.505311886309
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.3090427859029696,
+  "param_error_final": 0.1956327478543842,
+  "param_error_all_initial": 0.36343488203798213,
+  "param_error_all_final": 0.29031385958243866,
+  "heldout_error_initial": 1.3312364006882027,
+  "heldout_error_final": 0.13588246785620084,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.00816199,
+  "llm_usage": {
+    "total_usd": 0.008162,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1237,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1991,
+        "usd": 0.000868
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 3765,
+        "cache_read_input_tokens": 27969,
+        "cache_creation_input_tokens": 41029,
+        "usd": 0.007294
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Prefer intervention experiments (raising a starting amount by roughly 5-10x, or knocking a species down to about 0.1x) over repeated reference-condition runs. In past runs, the baseline alone did little to pin parameters, while raising a measured or upstream species gave the largest error reduction. Start with one baseline, then spend the rest on interventions.\n- (score 4) Before each purchase, compare how much each candidate intervention changes the simulated measured trajectories relative to the noise (about 10%). Interventions that barely move the measured species will not constrain anything, whatever a ranking says.\n- (score 3) Interventions on a species with a default of zero do nothing when scaled by a factor. Before planning around an absolute-level setting, confirm the tool actually supports it; if it only scales amounts, choose a non-zero species to perturb instead.\n- (score 3) Dense early sampling after a large intervention on a non-zero species captured fast transients and gave the biggest single gain. Use early spacing for interventions expected to produce fast dynamics, and even spacing for slower knockdowns.\n- (score 2) Not every purchase helps. The last experiment (a knockdown) raised parameter error from 0.068 to 0.115 after refit. When the error is already low, prefer experiments that probe a different species or a different regime, and compare the refit error after each purchase so a bad refit can be spotted and the next choice adjusted.\n- (score 2) Pick interventions on different branches of the pathway (one upstream raise, one measured-species raise). Complementary branches constrained more parameters together than two runs on the same branch would likely have.\n- (score 2) Use the sensitivity or design score only as a ranking. Confirm the top pick with a simulated change in the measured species before buying, and skip any candidate whose predicted change is below the noise level.\n- (score 1) Watch chi2 per point after each refit. If it climbs well above 1 while the fit stalls, suspect a local minimum or structural mismatch. Refit from several starting points, or buy an experiment that probes the mismatched species, rather than repeating similar runs.\n- (score 1) Design-score rankings can overrate an intervention. A top-ranked raise of an upstream pool (sp2) cut error only from 0.89 to 0.82, while a modest-looking raise of a mid-pathway species with early sampling cut it to 0.12. Prefer candidates that show large simulated changes in the measured species, and test a second intervention on a different pathway branch before concluding one is best.\n- (score 1) Stop buying once parameter error and prediction error on candidate experiments are both low and the refit has stabilized across two or more consecutive purchases. Unused budget is fine; extra runs risk making the fit worse.\n- (score 1) A knockdown of a mid-pathway species, sampled densely early, was the most informative single purchase. Rank knockdowns of intermediate species high when the sensitivity score suggests they constrain parameters that are otherwise unidentifiable.\n- (score 1) Cost is roughly fixed overhead plus a per-point charge for each measured species. Plan the number of runs from that formula, and prefer fewer, well-chosen 10-point runs over many small ones.\n- (score 1) If an intervention makes parameter error worse after refit, do not repeat it. Switch to an intervention on a different species or branch, and check whether the fit needs restarts from several initial guesses.",
+  "plan": "**Experiment plan (budget 150; each 10-point run on both species costs 25, so six runs use the full budget)**\n\n1. **Baseline (25):** run at reference amounts (sp1 = 1, sp2 = 1), both species measured, 10 even points over 0\u201360. This anchors the fit and checks the model's basic scale.\n2. **Raise sp1 about 8x (25):** start sp1 at 8, measure both species, early spacing to catch fast transients. This probes the upstream branch and should be the largest single gain.\n3. **Knock sp2 down to 0.1x (25):** early spacing, both species. This tests whether sp2 loss changes sp1 and feeds back into the sp2 dynamics.\n4. **Raise sp2 about 8x (25):** early spacing, both species. This covers the second branch and a different regime from the sp1 raise.\n5. **Knock sp1 down to 0.1x (25):** even spacing, both species. Use this only if sp1 terms still look poorly constrained after steps 2\u20134.\n6. **Reserve (25):** choose the most informative remaining intervention, or a mixed-amount run, based on the parameter sensitivity and the refit.\n\n**Checks before and after each purchase:**\n- Before buying, simulate each candidate with the current parameters. Skip any candidate whose predicted change in measured species is below about 10% noise.\n- After each refit, compare chi2 per point and parameter error. If an experiment makes the error worse, do not repeat that intervention. Switch to a different species or branch and refit from several starting points.\n- Stop early if the error is low and the estimates stay stable across two consecutive purchases. Unused budget is acceptable.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.9669054157026741,
+      "ci95_low": 0.6100760734552766,
+      "ci95_high": 1.5324418111009512,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.09790104247901067,
+      "ci95_low": 0.06177138178439918,
+      "ci95_high": 0.15516269575983033,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 2776.3477389953077,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.5051792756000665,
+      "ci95_low": 0.3187465742190456,
+      "ci95_high": 0.800655194870982,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.10063941779131794,
+      "ci95_low": 0.06349917979964269,
+      "ci95_high": 0.15950272815070968,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.10040024061542052,
+      "ci95_low": 0.06334826920387819,
+      "ci95_high": 0.1591236578728378,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 34.72994924421034,
+      "ci95_low": 13.826241827079144,
+      "ci95_high": 55.04326013166897,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.02499196569055847,
+      "ci95_low": null,
+      "ci95_high": 0.15768864305454874,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.05378318750953646,
+      "ci95_low": 0.03393489716869743,
+      "ci95_high": 0.08524060775272391,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 2383.505311886309,
+      "ci95_low": 1503.8901821422203,
+      "ci95_high": null,
+      "identifiable": false
+    }
+  }
+}

@@ -1,0 +1,547 @@
+{
+ "plan": "1. **Budget:** Each run costs 5 + 3 measured species \u00d7 points. Twelve points per run costs 41, so five runs total 205 and leave 5 unspent. This keeps the plan flexible without wasting budget.\n2. **Run 1 (baseline, reference state):** 12 points, even spacing to t = 4000, measuring MKKK_P, MKK_PP and MAPK_PP. Use it only to set time scales and check which couplings are poorly identified.\n3. **Run 2 (first intervention):** Raise MKKK 10x (90 \u2192 900). MKKK is intervenable, nonzero at start, and upstream, so it drives the J0 and downstream fluxes and should separate V1, Ki and K1. Use even spacing, or early spacing if the response is fast. Refit all 21 parameters.\n4. **Run 3 (targeted):** Choose from the Run 2 refit. If the largest error drop came from the upstream raise, the next most useful lever is a 5x raise of MKK (280, nonzero) to isolate the J1 and J2 terms. If J8/J9 (MAPK_PP-related) still move most, knock MAPK_PP or MAPK down to 0.1x so the decay terms dominate.\n5. **Run 4 (targeted):** Pick the parameter group still moving most after Run 3, using a different species or intervention type from the previous run (avoid repeating raises). Good candidates are a knockdown of MKK_PP to 0.1x for the J4/J5 couplings or a raise of MAPK to 5x for J5/J6.\n6. **Run 5 (optional, final):** Spend the last affordable run only if the refit still moves a parameter by more than the noise level. Use the most-moving coupling's species and a late-weighted even spacing so plateaus are covered.\n7. **Stop rule:** Stop early if two consecutive refits fail to reduce parameter error. Track parameter error, not just chi-squared or prediction error.\n8. **Coverage:** Make sure MKKK, MKK, MAPK and their phosphorylated forms each get at least one intervention across the runs. Z-type terminal species (MAPK_PP) appear in the readout, but their upstream couplings (J6\u2013J9) need targeted knockdowns or raises to be identified.\n9. **Measurement:** Measure all three observable species at every run. The marginal cost is small and it improves identifiability for every intervention.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline from the reference state to set time scales and see which couplings are poorly identified; cost 41 of 210.",
+   "cost": 41.0,
+   "remaining_budget": 169.0,
+   "fit": {
+    "max_relative_change": 92.71,
+    "chi2_per_point": 0.6167,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      56.7,
+      242.0,
+      353.0
+     ],
+     [
+      16.8,
+      211.0,
+      263.0
+     ],
+     [
+      3.15,
+      30.2,
+      262.0
+     ],
+     [
+      6.85,
+      0.539,
+      132.0
+     ],
+     [
+      40.7,
+      13.0,
+      34.6
+     ],
+     [
+      28.9,
+      108.0,
+      297.0
+     ],
+     [
+      4.12,
+      16.1,
+      317.0
+     ],
+     [
+      6.48,
+      0.637,
+      117.0
+     ],
+     [
+      45.3,
+      25.1,
+      37.4
+     ],
+     [
+      25.6,
+      128.0,
+      343.0
+     ],
+     [
+      3.97,
+      9.78,
+      305.0
+     ],
+     [
+      7.87,
+      0.774,
+      135.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "MKKK is nonzero at start and upstream of all couplings; a 10x raise should separate the J0 parameters and propagate downstream. Measuring all three observables keeps marginal cost low.",
+   "cost": 41.0,
+   "remaining_budget": 128.0,
+   "fit": {
+    "max_relative_change": 46.15,
+    "chi2_per_point": 0.5792,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      77.3,
+      321.0,
+      281.0
+     ],
+     [
+      35.2,
+      282.0,
+      349.0
+     ],
+     [
+      5.27,
+      130.0,
+      275.0
+     ],
+     [
+      4.12,
+      1.7,
+      251.0
+     ],
+     [
+      13.1,
+      1.65,
+      89.5
+     ],
+     [
+      55.2,
+      77.9,
+      122.0
+     ],
+     [
+      14.2,
+      111.0,
+      292.0
+     ],
+     [
+      3.59,
+      2.82,
+      256.0
+     ],
+     [
+      11.6,
+      1.56,
+      103.0
+     ],
+     [
+      50.9,
+      70.7,
+      106.0
+     ],
+     [
+      17.8,
+      106.0,
+      272.0
+     ],
+     [
+      4.36,
+      3.04,
+      267.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "The MKKK raise gave a clear error drop; a 5x raise of nonzero-start MKK probes the J1 and J2 couplings through a different species, avoiding a repeat of the same lever.",
+   "cost": 41.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 73.45,
+    "chi2_per_point": 0.7033,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      58.8,
+      286.0,
+      330.0
+     ],
+     [
+      16.3,
+      276.0,
+      332.0
+     ],
+     [
+      3.19,
+      101.0,
+      277.0
+     ],
+     [
+      3.46,
+      1.38,
+      253.0
+     ],
+     [
+      15.0,
+      2.24,
+      73.4
+     ],
+     [
+      46.1,
+      76.0,
+      124.0
+     ],
+     [
+      8.62,
+      72.9,
+      296.0
+     ],
+     [
+      4.35,
+      1.25,
+      224.0
+     ],
+     [
+      20.8,
+      3.06,
+      53.8
+     ],
+     [
+      47.2,
+      111.0,
+      198.0
+     ],
+     [
+      8.28,
+      55.8,
+      280.0
+     ],
+     [
+      4.64,
+      1.47,
+      183.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_PP",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "J9_V10 and J9_KK10 are still poorly fit (V10 moved from 0.061 to 0.0016), and no run has yet perturbed MAPK_PP, which is nonzero at start and directly drives the J9 dephosphorylation term; a 5x raise is a different lever from the previous raises.",
+   "cost": 41.0,
+   "remaining_budget": 46.0,
+   "fit": {
+    "max_relative_change": 297.0,
+    "chi2_per_point": 0.7067,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      53.8,
+      145.0,
+      274.0
+     ],
+     [
+      11.0,
+      124.0,
+      336.0
+     ],
+     [
+      2.77,
+      1.52,
+      283.0
+     ],
+     [
+      6.53,
+      0.698,
+      109.0
+     ],
+     [
+      52.9,
+      29.6,
+      39.1
+     ],
+     [
+      22.6,
+      110.0,
+      305.0
+     ],
+     [
+      3.3,
+      2.79,
+      394.0
+     ],
+     [
+      6.12,
+      0.568,
+      124.0
+     ],
+     [
+      43.1,
+      23.8,
+      39.5
+     ],
+     [
+      24.1,
+      84.2,
+      314.0
+     ],
+     [
+      3.15,
+      4.64,
+      311.0
+     ],
+     [
+      6.87,
+      0.481,
+      157.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKK_PP"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Remaining budget (46) covers one full run. The last refit still moves J4/J5 and the J9 terms; holding MKK_PP near 0.1x tests the MKK_PP-driven couplings through a lever not used before (knockdown rather than raise).",
+   "cost": 41.0,
+   "remaining_budget": 5.0,
+   "fit": {
+    "max_relative_change": 2.759,
+    "chi2_per_point": 0.698,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      93.9,
+      0.884,
+      0.0358
+     ],
+     [
+      107.0,
+      0.976,
+      0.0344
+     ],
+     [
+      83.6,
+      1.04,
+      0.0292
+     ],
+     [
+      99.5,
+      1.03,
+      0.035
+     ],
+     [
+      92.7,
+      1.07,
+      0.0379
+     ],
+     [
+      103.0,
+      0.897,
+      0.0406
+     ],
+     [
+      99.0,
+      1.02,
+      0.0399
+     ],
+     [
+      89.7,
+      1.15,
+      0.0392
+     ],
+     [
+      121.0,
+      0.902,
+      0.0344
+     ],
+     [
+      79.9,
+      1.09,
+      0.0308
+     ],
+     [
+      91.6,
+      1.06,
+      0.0322
+     ],
+     [
+      112.0,
+      1.16,
+      0.0257
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00611,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1647,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2574,
+    "usd": 0.001146
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 20,
+    "output_tokens": 2589,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 29340,
+    "usd": 0.004964
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1647,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2574,
+    "usd": 0.0011457,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

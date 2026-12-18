@@ -1,0 +1,5 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 1] Run one baseline experiment from the reference state first, then expect its refit to be poorly identified (large relative jumps in some couplings). Use it only to set time scales, not as the main source of parameter estimates.
+- [id 2, score 1] Design interventions that isolate one term at a time: raise a single species by about 5-10x with the others zeroed (or knock a species down toward 0.1x), so that its decay and production terms dominate the measured trajectory. Each such run cut the parameter error substantially in this run, while the early-spacing runs gave the fastest gains.
+- [id 3, score 1] Measure every species you can afford at each run (the marginal cost is small), and refit after each experiment. Stop once refit changes fall well below the noise level or the parameter error stops improving; spend a late, cheap check on whichever coupling still moves most, using even spacing so late-time plateaus are covered.

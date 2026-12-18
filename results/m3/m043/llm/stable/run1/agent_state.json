@@ -1,0 +1,492 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 2 per time point, since only Z and Y are measurable)**\n\n1. **Baseline (cost 29):** Default initial amounts, measure Z and Y at 12 points over t = 0\u20135 with early spacing, so more than half the points fall in the fast-transient window (roughly t < 1.5). This gives the reference trajectories for all later fits.\n2. **Raise Y about 8x (start ~2.9; cost 29):** Y is measured and is upstream of several rate terms (v3 via Ky, and the v6 pathway). This should sharpen v3_Vm3, v3_Ky, and the vin terms. Use the same 12-point early spacing.\n3. **Set Rho to its reference value 0.891 (cost 29):** Rho defaults to 0, so it cannot be knocked down. Starting it high probes the hidden-species coupling (v4, v5, v7) and the Fraction_Inactive_Channels dynamics, which are otherwise unobservable.\n4. **Knock Y down to 0.1x (~0.036; cost 29):** Use this to constrain parameters coupled to Y that the first three runs leave loose, especially v2 and v5. Expect this run to correct the earlier fit as much as it confirms it.\n5. **After each refit:** Compare every parameter to its value in earlier fits, not just the change since the last fit. Re-check any parameter that moved by more than about 20% after a run. A small reported change does not guarantee accuracy.\n6. **Final run (cost \u2264 25, about 10 points):** Target the worst-determined parameters from the covariance or sensitivity estimates, likely a Z-start or Rho-start variant. Do not spend the last budget on a run that only confirms a stable fit. Keep a reserve of about 5 for a possible fix.\n7. **Budget split:** 29 + 29 + 29 + 29 = 116 for four runs, leaving 34. Commit about 25 to the final run and hold the rest in reserve.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default initial amounts to get reference trajectories of the measurable species Z and Y, with early-weighted sampling to capture the fast transient.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 13.38,
+    "chi2_per_point": 1.099,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.0125,
+      0.354
+     ],
+     [
+      0.0181,
+      0.403
+     ],
+     [
+      0.0289,
+      0.345
+     ],
+     [
+      0.0489,
+      0.344
+     ],
+     [
+      0.0571,
+      0.426
+     ],
+     [
+      0.0647,
+      0.579
+     ],
+     [
+      0.0683,
+      0.594
+     ],
+     [
+      0.0928,
+      0.909
+     ],
+     [
+      0.246,
+      0.75
+     ],
+     [
+      0.245,
+      0.392
+     ],
+     [
+      0.203,
+      0.716
+     ],
+     [
+      0.28,
+      0.652
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 8
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising the starting Y 8x gives the largest predicted reduction in the a-optimal score (20 vs 248 now), mainly constraining v3 and vin terms. Y knockdown barely helps.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 31.59,
+    "chi2_per_point": 2.254,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.0233,
+      3.11
+     ],
+     [
+      0.0372,
+      2.43
+     ],
+     [
+      0.0659,
+      3.08
+     ],
+     [
+      0.0906,
+      2.79
+     ],
+     [
+      0.118,
+      2.82
+     ],
+     [
+      0.285,
+      2.29
+     ],
+     [
+      0.266,
+      2.46
+     ],
+     [
+      0.279,
+      2.56
+     ],
+     [
+      0.314,
+      2.27
+     ],
+     [
+      0.294,
+      1.46
+     ],
+     [
+      0.261,
+      0.622
+     ],
+     [
+      0.201,
+      0.252
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising Rho 10x gives the largest drop in the a-optimal score (1820 to 163), constraining v4, v5, v2, and vin terms that are currently poorly determined.",
+   "cost": 29.0,
+   "remaining_budget": 63.0,
+   "fit": {
+    "max_relative_change": 6.819,
+    "chi2_per_point": 2.075,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.0102,
+      0.339
+     ],
+     [
+      0.0199,
+      0.342
+     ],
+     [
+      0.0386,
+      0.308
+     ],
+     [
+      0.0483,
+      0.312
+     ],
+     [
+      0.391,
+      0.0415
+     ],
+     [
+      0.225,
+      0.162
+     ],
+     [
+      0.0674,
+      0.396
+     ],
+     [
+      0.0712,
+      0.705
+     ],
+     [
+      0.283,
+      0.618
+     ],
+     [
+      0.212,
+      0.551
+     ],
+     [
+      0.105,
+      1.03
+     ],
+     [
+      0.224,
+      0.809
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the largest remaining score drop from Y knockdown (0.108 to 0.099), and it cross-checks the Y-coupled parameters (v2, v3, v5) after the Y-start and Rho-start fits moved several parameters.",
+   "cost": 29.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 0.0904,
+    "chi2_per_point": 1.66,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.0104,
+      0.0412
+     ],
+     [
+      0.0147,
+      0.0364
+     ],
+     [
+      0.0283,
+      0.0333
+     ],
+     [
+      0.0406,
+      0.035
+     ],
+     [
+      0.0549,
+      0.0425
+     ],
+     [
+      0.0466,
+      0.0403
+     ],
+     [
+      0.0502,
+      0.0348
+     ],
+     [
+      0.0523,
+      0.0358
+     ],
+     [
+      0.0411,
+      0.0364
+     ],
+     [
+      0.0466,
+      0.0406
+     ],
+     [
+      0.0489,
+      0.0346
+     ],
+     [
+      0.0581,
+      0.0331
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 14,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 10x Z start (even spacing) gives the largest drop in the a-optimal score (39.8 to 1.25), constraining vin_v0, v2, v3, v5 and a, the worst-determined parameters. Uses the remaining budget (5+2*14=33 of 34).",
+   "cost": 33.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 24.5,
+    "chi2_per_point": 5.361,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.357,
+     0.714,
+     1.07,
+     1.43,
+     1.79,
+     2.14,
+     2.5,
+     2.86,
+     3.21,
+     3.57,
+     3.93,
+     4.29,
+     4.64,
+     5.0
+    ],
+    "values": [
+     [
+      0.279,
+      1.32
+     ],
+     [
+      0.268,
+      1.13
+     ],
+     [
+      0.26,
+      0.753
+     ],
+     [
+      0.225,
+      0.696
+     ],
+     [
+      0.271,
+      0.526
+     ],
+     [
+      0.208,
+      0.35
+     ],
+     [
+      0.227,
+      0.317
+     ],
+     [
+      0.196,
+      0.251
+     ],
+     [
+      0.217,
+      0.301
+     ],
+     [
+      0.203,
+      0.229
+     ],
+     [
+      0.219,
+      0.338
+     ],
+     [
+      0.147,
+      0.299
+     ],
+     [
+      0.0668,
+      0.529
+     ],
+     [
+      0.151,
+      0.799
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008123,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1553,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1455,
+    "usd": 0.000959
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 28,
+    "output_tokens": 3822,
+    "cache_read_input_tokens": 20776,
+    "cache_creation_input_tokens": 40342,
+    "usd": 0.007164
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1553,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1455,
+    "usd": 0.0009588,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,188 @@
+{
+  "model": "m184",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.03344348619968905,
+    0.050372139827413114,
+    31.22382793296587,
+    0.19984201997628498,
+    0.20164259978790186,
+    0.016788147285626196,
+    39.4825439053092,
+    0.06895536924327456,
+    0.9880751860878926,
+    0.22730867359928256,
+    0.15435441603307123,
+    0.27969864375636394
+  ],
+  "estimate": [
+    0.04890407067595733,
+    0.5077519308075659,
+    34.327055829050146,
+    0.14022273210518868,
+    0.14038287719743958,
+    0.0910222636877825,
+    13.18465409082705,
+    0.0922260718263503,
+    0.4893670088110872,
+    0.058090201017664496,
+    0.3218578704511795,
+    0.07884600168074186
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.4793166261955293,
+  "param_error_final": 0.028849903476104846,
+  "param_error_all_initial": 0.38954250525117695,
+  "param_error_all_final": 0.032010210042857645,
+  "heldout_error_initial": 0.639278336505717,
+  "heldout_error_final": 0.025961017889791087,
+  "not_identifiable_fim": [
+    "vM3",
+    "k_CaA",
+    "k_CaI"
+  ],
+  "n_identifiable_learned": 9,
+  "n_params": 12,
+  "llm_cost_usd": 0.008738685,
+  "llm_usage": {
+    "total_usd": 0.008739,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1384,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1484,
+        "usd": 0.000878
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 4046,
+        "cache_read_input_tokens": 26426,
+        "cache_creation_input_tokens": 44561,
+        "usd": 0.007861
+      }
+    }
+  },
+  "strategy_used": "- (score 2) Start with one baseline run from reference starting amounts, measuring the observable species with dense early time points to capture fast transients. Then spend the next runs on interventions (knocking a species down to about 0.1x, or raising one several-fold) because plain runs confound production and degradation terms that interventions separate.\n- (score 2) Rank candidate experiments by predicted reduction in parameter uncertainty (an A-optimal-style score) before buying, and prefer interventions on species that feed into the poorly constrained parameters. Refit after every run and check how much the estimates moved.\n- (score 1) Stop buying experiments when predictions for new candidate experiments agree with the data and the parameter error stops improving across two consecutive refits. Do not rely on max relative change alone: weakly identified parameters can keep moving by tens of percent even after the rest have converged. Unspent budget costs nothing, so stopping early is fine.\n- (score 1) Diversify interventions across different species rather than repeating the same species at several magnitudes. In this run, sp5 at 5x, 10x and sp4 at 10x gave small gains each, while a knockdown of an upstream species gave the largest gain.\n- (score 1) Prioritize knockdowns (to about 0.1x) of species that feed the weakest parameters. A knockdown exposes production and degradation terms that raising a starting amount can leave confounded, and it produced the biggest error reduction in this run.\n- (score 1) Spacing choice (early vs even) mattered little for the measured species in this run, so spend effort on which intervention to run rather than on time-grid tuning. Keep the same 10-point grid across runs to keep fits comparable.",
+  "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so about 6 runs fit)**\n\n1. **Baseline (25):** Run from reference amounts (sp1=0.1, sp2=1.5, sp3=0.1) to t_end=460 on a 10-point grid, measuring sp1 and sp2. Use early spacing so the fast transients are captured. Fit all 12 parameters and record the spread of each estimate.\n2. **Knockdown of sp1 to 0.1x (25):** sp1 is the likely upstream species, so this should expose production and degradation terms for sp2 and sp3 that the baseline confounds. Refit and check which parameters moved most.\n3. **Raise sp2 to about 5x, sp2=7.5 (25):** This separates sp2's own production and degradation terms, which the baseline cannot. Refit and compare the parameter movement with step 2.\n4. **Knockdown or raise sp3 (25):** sp3 is unmeasured, so probe it only through its effect on sp1/sp2. Choose a knockdown to 0.1x if the refit still shows weak constraint on the sp3-related parameters (par3, par7 are large and likely sensitive). Otherwise raise sp3 to 10x.\n5. **Targeted follow-up (25) only if needed:** Pick the intervention that feeds the parameters with the largest remaining A-optimal uncertainty. This is likely a second species knockdown (sp2 to 0.1x) or an sp1 raise to 5x. Keep the same 10-point grid for comparability.\n6. **Stopping rule:** After each refit, compare the parameter error across the last two refits. Stop when predicted outputs for candidate experiments match the data and the estimates stop improving. Do not stop on max relative change alone, since weakly identified parameters can keep drifting. Unspent budget is free, so stopping early (about 50 to 75 units left) is acceptable.\n7. **Intervention priority:** Knockdowns of upstream species come first, because they gave the largest gains in earlier runs. Spread interventions across different species rather than repeating one species at several magnitudes.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.04890407067595733,
+      "ci95_low": 0.030856382567973736,
+      "ci95_high": 0.07750772869796194,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.5077519308075659,
+      "ci95_low": 0.32036980991703257,
+      "ci95_high": 0.8047325785958975,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 34.327055829050146,
+      "ci95_low": 8.62256657706629,
+      "ci95_high": 136.65847069535096,
+      "identifiable": true
+    },
+    "k_CaA": {
+      "estimate": 0.14022273210518868,
+      "ci95_low": 0.05582367512567771,
+      "ci95_high": 0.3522235781642262,
+      "identifiable": true
+    },
+    "k_CaI": {
+      "estimate": 0.14038287719743958,
+      "ci95_low": 0.05588743003523173,
+      "ci95_high": 0.35262584444852413,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.0910222636877825,
+      "ci95_low": 0.05743116578501918,
+      "ci95_high": 0.1442605660811669,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 13.18465409082705,
+      "ci95_low": 8.318954333038153,
+      "ci95_high": 20.89626851350636,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.0922260718263503,
+      "ci95_low": 0.058190717371393565,
+      "ci95_high": 0.1461684734050123,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.4893670088110872,
+      "ci95_low": 0.30876970835565887,
+      "ci95_high": 0.7755944408797498,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.058090201017664496,
+      "ci95_low": 0.01459159877399355,
+      "ci95_high": 0.09206676414159409,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.3218578704511795,
+      "ci95_low": 0.1281339261256931,
+      "ci95_high": 0.5101103478181054,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.07884600168074186,
+      "ci95_low": 0.04974846384336175,
+      "ci95_high": 0.12496249131658528,
+      "identifiable": true
+    }
+  }
+}

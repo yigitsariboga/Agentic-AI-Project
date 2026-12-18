@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each run = 5 + 2 species \u00d7 10 points = 25, so six runs)**\n\n1. **Run 1, baseline:** default initial amounts, even spacing, 10 points on Z and Y over t \u2208 (0, 5]. Fit all 11 parameters and record the parameter change.\n2. **Run 2, baseline with early spacing:** same conditions, dense early points to catch fast transients in Z and Y. Refit, since this pair of baselines shows how much timing alone helps.\n3. **Run 3, knock down Rho to 0.1\u00d7 (even spacing):** Rho is intervenable but not measurable, so this tests whether its downstream effects reveal the v6/v7 terms. Rank candidates by A-optimal score before buying, and refit.\n4. **Run 4, raise Y to about 10\u00d7 (3.6, even spacing):** a larger Y pushes the v3 saturation term (Vm3, Ky) into a regime the baseline never visits.\n5. **Run 5, knock down Y to 0.1\u00d7 (early spacing):** probes the v2 and v5 kinetics at low substrate. Use this run to target whichever parameter is still the most uncertain.\n6. **Run 6, raise Z (about 10\u00d7, early spacing) or knock down Z:** spend the final budget on the parameter with the largest remaining predicted error, typically one of the a, vin_v0, or v4 terms.\n\n**Rules during the plan:**\n- Refit after every purchase and track the largest relative parameter change. If it falls below about 1% and predicted errors on candidate experiments are small, stop buying early and keep the leftover budget.\n- Fit in log-space. Parameters span several orders of magnitude (a \u2248 2\u00d710\u2074, v6_Kd \u2248 4\u00d710\u00b3), and the initial guesses may be off by up to 10\u00d7.\n- Keep the even and early spacings alternating, with about 10 points per measured species.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run with default initial amounts to see the default trajectory of the measurable species Z and Y.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 11.36,
+    "chi2_per_point": 1.568,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.104,
+      0.901
+     ],
+     [
+      0.236,
+      0.657
+     ],
+     [
+      0.205,
+      0.388
+     ],
+     [
+      0.216,
+      0.288
+     ],
+     [
+      0.0913,
+      0.969
+     ],
+     [
+      0.269,
+      0.718
+     ],
+     [
+      0.233,
+      0.402
+     ],
+     [
+      0.245,
+      0.338
+     ],
+     [
+      0.107,
+      0.882
+     ],
+     [
+      0.287,
+      0.523
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising Z 10x (early spacing) as the largest A-optimal improvement (score 5940 -> 123), beating Y raise and Rho knockdown, and it probes the most uncertain parameters vin_v0, v2, v4.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 8.148,
+    "chi2_per_point": 1.959,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      4.17,
+      0.424
+     ],
+     [
+      3.59,
+      0.362
+     ],
+     [
+      3.48,
+      0.542
+     ],
+     [
+      2.52,
+      0.648
+     ],
+     [
+      1.26,
+      0.979
+     ],
+     [
+      0.307,
+      1.23
+     ],
+     [
+      0.253,
+      1.22
+     ],
+     [
+      0.249,
+      0.961
+     ],
+     [
+      0.245,
+      0.39
+     ],
+     [
+      0.241,
+      0.79
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising Y 10x gives the largest A-optimal improvement (76.5 to 1.6), and it probes the poorly identified vin_v1 and v3_Ky terms.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 1.111,
+    "chi2_per_point": 1.925,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.275,
+      2.75
+     ],
+     [
+      0.289,
+      2.32
+     ],
+     [
+      0.323,
+      1.7
+     ],
+     [
+      0.244,
+      1.36
+     ],
+     [
+      0.274,
+      1.24
+     ],
+     [
+      0.27,
+      0.923
+     ],
+     [
+      0.239,
+      0.643
+     ],
+     [
+      0.229,
+      0.466
+     ],
+     [
+      0.189,
+      0.303
+     ],
+     [
+      0.189,
+      0.318
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Among candidates, a Z knockdown gives the largest A-optimal improvement (88.8 to 74.0), and it probes the v2, v3 and v4 terms in a regime the baselines never reached.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 17.7,
+    "chi2_per_point": 3.119,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0463,
+      0.416
+     ],
+     [
+      0.0367,
+      0.372
+     ],
+     [
+      0.0421,
+      0.348
+     ],
+     [
+      0.0414,
+      0.382
+     ],
+     [
+      0.0463,
+      0.506
+     ],
+     [
+      0.0375,
+      0.556
+     ],
+     [
+      0.0403,
+      0.593
+     ],
+     [
+      0.042,
+      0.771
+     ],
+     [
+      0.033,
+      0.929
+     ],
+     [
+      0.0374,
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks Rho knockdown (even spacing) as the best remaining A-optimal improvement (score 0.747 -> 0.064), targeting v6/v7 and v3 terms.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 27.64,
+    "chi2_per_point": 3.948,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0721,
+      0.934
+     ],
+     [
+      0.0858,
+      1.56
+     ],
+     [
+      0.0984,
+      1.74
+     ],
+     [
+      0.0995,
+      2.54
+     ],
+     [
+      0.141,
+      2.94
+     ],
+     [
+      0.13,
+      2.84
+     ],
+     [
+      0.172,
+      3.33
+     ],
+     [
+      0.179,
+      2.99
+     ],
+     [
+      0.23,
+      3.7
+     ],
+     [
+      0.214,
+      2.8
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Among the affordable candidates (budget 25 allows one run), raising Rho 10x with early spacing gives the largest predicted A-optimal reduction (0.195 to 0.132), mainly on v6_Kd and v7_Kr.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 12.51,
+    "chi2_per_point": 5.054,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0117,
+      0.334
+     ],
+     [
+      0.0237,
+      0.403
+     ],
+     [
+      0.0456,
+      0.337
+     ],
+     [
+      0.128,
+      0.328
+     ],
+     [
+      0.219,
+      0.157
+     ],
+     [
+      0.0666,
+      0.428
+     ],
+     [
+      0.0708,
+      0.752
+     ],
+     [
+      0.191,
+      0.627
+     ],
+     [
+      0.0625,
+      0.472
+     ],
+     [
+      0.245,
+      0.635
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009767,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1302,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1425,
+    "usd": 0.00083
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4516,
+    "cache_read_input_tokens": 25907,
+    "cache_creation_input_tokens": 51334,
+    "usd": 0.008937
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1302,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1425,
+    "usd": 0.0008295,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,620 @@
+{
+ "plan": "1. **Run 1 (baseline, early spacing):** 8 time points over 0\u201330, with dense sampling at the start to catch the fast transient. Measure Ca_cyt, CaER, and CaM. Cost is 5 + 24 = 29. Use this only as the reference fit.\n2. **Run 2 (hidden-species high start):** Raise CaPr to about 10x (\u2248855), keeping the same 8-point early design. CaPr carries the largest unexplained dynamics, so this should constrain the v9 and v11/v12 couplings most. Cost 29.\n3. **Refit after Run 2.** Check the change in parameter error before continuing.\n4. **Run 3 (second hidden high start):** Raise Pr to about 10x (\u2248345) with the same design. Cost 29. Refit.\n5. **Run 4 (ER/cytosolic high start):** Raise CaER to about 5\u201310x to probe the v1, v3, and v7 pump and leak terms. Cost 29. Refit.\n6. **Run 5 (CaM high start):** Raise CaM to about 5\u201310x (a measured species, so it is cheap to probe) to pin down the CaM binding terms. Cost 29. Refit.\n7. **Runs 6\u20137 (low-level starts):** Only after the high-start runs are refit, use 0.1x starts of CaPr or Pr to pin down the Michaelis-type constants (v9_K2, v7_Km). Use 8-point runs (cost 29 each) so the total stays under budget.\n8. **Budget split:** Five 8-point runs cost 145. Two more cost 58, for a total of 203 out of 210. Keep 7 in reserve. Shorter 8-point runs are preferred over 12-point runs because they give comparable gains per unit cost.\n9. **Knockdowns:** Avoid them unless a refit shows a specific parameter is still unconstrained. Judge every run by the refit error, not by the design alone.\n10. **Stopping rule:** If parameter error is flat for two consecutive refits, stop and bank the remaining budget. If error is still falling near the end, spend the reserve on one more hidden-species high start (CaPr or Pr).",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaPr",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a CaPr 10x start is the most informative candidate for the v9, v11, v12 couplings, which the unperturbed baseline cannot pin down.",
+   "cost": 29.0,
+   "remaining_budget": 181.0,
+   "fit": {
+    "max_relative_change": 97.7,
+    "chi2_per_point": 0.7176,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.481,
+      0.717,
+      0.37
+     ],
+     [
+      0.615,
+      0.763,
+      0.351
+     ],
+     [
+      0.516,
+      0.753,
+      0.575
+     ],
+     [
+      0.595,
+      0.83,
+      1.07
+     ],
+     [
+      0.572,
+      0.657,
+      2.64
+     ],
+     [
+      0.505,
+      0.719,
+      6.37
+     ],
+     [
+      0.568,
+      0.778,
+      15.0
+     ],
+     [
+      0.614,
+      0.864,
+      17.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 5
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the lowest post-experiment score for a CaER 5x start among candidates tested (31600 vs 41600 for Pr 10x), and it constrains the ER pump/leak and v9 terms that remain unidentified.",
+   "cost": 29.0,
+   "remaining_budget": 152.0,
+   "fit": {
+    "max_relative_change": 176.0,
+    "chi2_per_point": 0.727,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.723,
+      2.09,
+      1.93
+     ],
+     [
+      0.614,
+      1.35,
+      3.16
+     ],
+     [
+      0.481,
+      0.826,
+      2.87
+     ],
+     [
+      0.472,
+      0.617,
+      3.32
+     ],
+     [
+      0.47,
+      0.683,
+      2.89
+     ],
+     [
+      0.426,
+      0.74,
+      2.95
+     ],
+     [
+      0.334,
+      0.706,
+      2.01
+     ],
+     [
+      0.337,
+      0.722,
+      1.35
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Pr",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Pr 10x has the lowest post-experiment score among candidates (43900, vs 46100 for CaPr 0.1x and 81400 for CaM 10x), and Pr is a hidden species with unconstrained v9/v7 terms.",
+   "cost": 29.0,
+   "remaining_budget": 123.0,
+   "fit": {
+    "max_relative_change": 53.73,
+    "chi2_per_point": 0.8004,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.14,
+      0.787,
+      0.32
+     ],
+     [
+      0.0359,
+      0.725,
+      0.321
+     ],
+     [
+      0.0182,
+      0.756,
+      0.271
+     ],
+     [
+      0.0152,
+      0.618,
+      0.34
+     ],
+     [
+      0.0189,
+      0.858,
+      0.28
+     ],
+     [
+      0.0161,
+      0.925,
+      0.254
+     ],
+     [
+      0.0145,
+      1.39,
+      0.285
+     ],
+     [
+      0.0194,
+      1.96,
+      0.302
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaPr",
+     "factor": 0.1
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a CaPr 0.1x start gives the largest drop in the A-optimal score (18500 vs 25500 now), probing the Michaelis-type constants v9_K2 and v7 terms that high starts saturate.",
+   "cost": 29.0,
+   "remaining_budget": 94.0,
+   "fit": {
+    "max_relative_change": 3.077,
+    "chi2_per_point": 0.8205,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.336,
+      0.792,
+      0.313
+     ],
+     [
+      0.345,
+      0.74,
+      0.292
+     ],
+     [
+      0.233,
+      0.743,
+      0.3
+     ],
+     [
+      0.00618,
+      0.786,
+      0.255
+     ],
+     [
+      0.00611,
+      0.72,
+      0.266
+     ],
+     [
+      0.00566,
+      0.844,
+      0.262
+     ],
+     [
+      0.00613,
+      0.971,
+      0.39
+     ],
+     [
+      0.00556,
+      1.26,
+      0.249
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaM",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows CaM 10x gives the largest drop in the A-optimal score (26100 to 20300) among remaining candidates, and it constrains the poorly known v1, v7 and v9 terms.",
+   "cost": 29.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 194.7,
+    "chi2_per_point": 0.7937,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.39,
+      0.664,
+      2.7
+     ],
+     [
+      0.48,
+      0.722,
+      2.77
+     ],
+     [
+      0.37,
+      0.754,
+      2.35
+     ],
+     [
+      0.431,
+      0.736,
+      2.77
+     ],
+     [
+      0.397,
+      0.766,
+      2.85
+     ],
+     [
+      0.431,
+      0.638,
+      2.68
+     ],
+     [
+      0.397,
+      0.722,
+      1.94
+     ],
+     [
+      0.337,
+      0.809,
+      1.14
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 0.1
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the largest drop in the A-optimal score (1810 to 997) for a CaER 0.1x start, constraining the ER pump/leak and v1/v7 terms that remain unidentified. Cost 29 leaves 36.",
+   "cost": 29.0,
+   "remaining_budget": 36.0,
+   "fit": {
+    "max_relative_change": 0.3465,
+    "chi2_per_point": 0.9822,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.153,
+      0.119,
+      0.271
+     ],
+     [
+      0.0949,
+      0.136,
+      0.307
+     ],
+     [
+      0.0424,
+      0.224,
+      0.291
+     ],
+     [
+      0.0399,
+      0.278,
+      0.357
+     ],
+     [
+      0.0405,
+      0.413,
+      0.279
+     ],
+     [
+      0.047,
+      0.823,
+      0.323
+     ],
+     [
+      0.352,
+      0.707,
+      0.691
+     ],
+     [
+      0.322,
+      0.801,
+      0.981
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Pr",
+     "factor": 0.1
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Pr 0.1x gives the largest drop in the A-optimal score (12.4 to 9.4), mainly constraining v1_K1, v1_Kch and v7_Kout, which are still the least certain after the earlier runs.",
+   "cost": 29.0,
+   "remaining_budget": 7.0,
+   "fit": {
+    "max_relative_change": 0.0,
+    "chi2_per_point": 0.9897,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.399,
+      0.736,
+      0.322
+     ],
+     [
+      0.388,
+      0.806,
+      0.286
+     ],
+     [
+      0.37,
+      0.785,
+      0.298
+     ],
+     [
+      0.432,
+      0.846,
+      0.319
+     ],
+     [
+      0.389,
+      0.785,
+      0.602
+     ],
+     [
+      0.399,
+      0.624,
+      1.01
+     ],
+     [
+      0.47,
+      0.772,
+      1.85
+     ],
+     [
+      0.405,
+      0.685,
+      3.32
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "CaM"
+    ],
+    "n_points": 2,
+    "spacing": "even"
+   },
+   "reason": "Only 7 budget remains, which buys one 2-point single-species run. The sensitivity check predicts it lowers the A-optimal score from 12.0 to 10.2, mainly tightening v1_K1 and v1_Kch.",
+   "cost": 7.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 76.29,
+    "chi2_per_point": 1.189,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     15.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.637
+     ],
+     [
+      0.427
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.014066,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1372,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2026,
+    "usd": 0.00094
+   },
+   "executor": {
+    "calls": 16,
+    "input_tokens": 48,
+    "output_tokens": 6126,
+    "cache_read_input_tokens": 48697,
+    "cache_creation_input_tokens": 76569,
+    "usd": 0.013126
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1372,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2026,
+    "usd": 0.0009397,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

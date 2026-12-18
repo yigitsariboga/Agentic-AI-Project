@@ -1,0 +1,554 @@
+{
+ "plan": "1. **Budget:** 210 total. Each run costs 5 + (3 measured species \u00d7 points). Plan five runs of 12 and 12, 12, 12, then 13 points: 41 \u00d7 4 + 44 = 208, leaving 2 unused. Keep every run within the 20-point cap.\n2. **Run 1 (baseline, early spacing, 12 pts):** Measure Ca_cyt, CaER, CaM over 0\u201330 with dense early points to capture fast Ca transients. This constrains the channel, leak, pump, and ER-release parameters (v1, v3, v5, v7).\n3. **Refit after Run 1** and rank parameters by remaining relative uncertainty, using the sensitivity ranking only as a prediction.\n4. **Run 2 (knockdown of the upstream Ca driver, Ca_cyt start \u00d70.1, even spacing, 12 pts):** Tests whether the cascade's input dominates the information gain. Keep it only if refit error falls.\n5. **Run 3 (hidden-intermediate raise, CaPr start \u00d73\u20135, even spacing, 12 pts):** Probes the CaPr-related steps (v11_Kminus, v12_Kplus) that plain runs cannot separate. Judge it on refit error, not its sensitivity score.\n6. **Run 4 (Pr start raise or knockdown, 12 pts):** Targets the v9 pair (Kin, K2) and Pr-dependent dynamics. Run this only if Run 3 lowered error; otherwise repeat the knockdown type on the top-uncertainty species.\n7. **Decision rule after each refit:** If error did not fall, do not repeat that intervention type. Switch to a different hidden species or a measured-species knockdown.\n8. **Stop rule:** If error is \u22640.05 and two refits in a row show no gain, skip the remaining runs and save budget. Do not buy a late plain run with even spacing.\n9. **Run 5 (final, 13 pts, 44 cost):** Spend it on the intervention that most reduces the widest-uncertainty parameter (usually a starting-amount raise or knockdown of a hidden species), with even spacing to use the exact remaining budget.\n10. **Noise handling:** With 10% noise, judge each intervention over at least two refits before discarding it.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with dense early sampling to capture fast Ca transients and constrain the channel, leak, pump and ER-release parameters before any intervention.",
+   "cost": 41.0,
+   "remaining_budget": 169.0,
+   "fit": {
+    "max_relative_change": 58.06,
+    "chi2_per_point": 1.821,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0562,
+     0.105,
+     0.197,
+     0.37,
+     0.693,
+     1.3,
+     2.43,
+     4.56,
+     8.54,
+     16.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.369,
+      0.638,
+      0.334
+     ],
+     [
+      0.374,
+      0.662,
+      0.331
+     ],
+     [
+      0.408,
+      0.635,
+      0.336
+     ],
+     [
+      0.334,
+      0.653,
+      0.332
+     ],
+     [
+      0.301,
+      0.612,
+      0.296
+     ],
+     [
+      0.263,
+      0.706,
+      0.288
+     ],
+     [
+      0.175,
+      0.778,
+      0.301
+     ],
+     [
+      0.0605,
+      0.735,
+      0.305
+     ],
+     [
+      0.266,
+      0.598,
+      0.524
+     ],
+     [
+      0.227,
+      0.722,
+      0.502
+     ],
+     [
+      0.336,
+      0.686,
+      0.469
+     ],
+     [
+      0.277,
+      0.685,
+      0.53
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 3
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising the hidden-free CaER start x3 most reduces the a-optimal score (1.7e6 to 4.5e3) and pins down the poorly constrained v7 and v9 parameters.",
+   "cost": 41.0,
+   "remaining_budget": 128.0,
+   "fit": {
+    "max_relative_change": 164.9,
+    "chi2_per_point": 1.654,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.5,
+     5.0,
+     7.5,
+     10.0,
+     12.5,
+     15.0,
+     17.5,
+     20.0,
+     22.5,
+     25.0,
+     27.5,
+     30.0
+    ],
+    "values": [
+     [
+      0.359,
+      0.727,
+      1.5
+     ],
+     [
+      0.387,
+      0.775,
+      1.36
+     ],
+     [
+      0.325,
+      0.894,
+      0.97
+     ],
+     [
+      0.368,
+      0.607,
+      1.12
+     ],
+     [
+      0.356,
+      0.723,
+      0.806
+     ],
+     [
+      0.371,
+      0.618,
+      0.77
+     ],
+     [
+      0.361,
+      0.686,
+      0.676
+     ],
+     [
+      0.316,
+      0.691,
+      0.622
+     ],
+     [
+      0.355,
+      0.828,
+      0.544
+     ],
+     [
+      0.361,
+      0.724,
+      0.501
+     ],
+     [
+      0.363,
+      0.682,
+      0.701
+     ],
+     [
+      0.346,
+      0.826,
+      0.607
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaPr",
+     "factor": 3
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity says a CaPr x3 start raise gives the largest a-optimal score drop (150 to 21), targeting v11/v12 which are still uncertain.",
+   "cost": 41.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.1257,
+    "chi2_per_point": 1.728,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.5,
+     5.0,
+     7.5,
+     10.0,
+     12.5,
+     15.0,
+     17.5,
+     20.0,
+     22.5,
+     25.0,
+     27.5,
+     30.0
+    ],
+    "values": [
+     [
+      0.338,
+      0.609,
+      0.874
+     ],
+     [
+      0.445,
+      0.647,
+      1.42
+     ],
+     [
+      0.43,
+      0.719,
+      2.33
+     ],
+     [
+      0.363,
+      0.711,
+      2.44
+     ],
+     [
+      0.561,
+      0.569,
+      3.29
+     ],
+     [
+      0.457,
+      0.799,
+      2.78
+     ],
+     [
+      0.458,
+      0.626,
+      3.56
+     ],
+     [
+      0.5,
+      0.811,
+      3.63
+     ],
+     [
+      0.52,
+      0.603,
+      3.64
+     ],
+     [
+      0.432,
+      0.816,
+      3.8
+     ],
+     [
+      0.462,
+      0.579,
+      3.53
+     ],
+     [
+      0.523,
+      0.768,
+      3.82
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Pr",
+     "factor": 3
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks a Pr x3 raise best (score 14 to 0.42), and it constrains v3_Kleak and v7_Km, the two least-identified parameters; a Ca_cyt knockdown scored worse (0.70).",
+   "cost": 41.0,
+   "remaining_budget": 46.0,
+   "fit": {
+    "max_relative_change": 2.377,
+    "chi2_per_point": 1.609,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.5,
+     5.0,
+     7.5,
+     10.0,
+     12.5,
+     15.0,
+     17.5,
+     20.0,
+     22.5,
+     25.0,
+     27.5,
+     30.0
+    ],
+    "values": [
+     [
+      0.0378,
+      1.29,
+      0.259
+     ],
+     [
+      0.0441,
+      1.25,
+      0.296
+     ],
+     [
+      0.0532,
+      1.55,
+      0.27
+     ],
+     [
+      0.641,
+      1.18,
+      0.571
+     ],
+     [
+      0.0328,
+      1.1,
+      0.621
+     ],
+     [
+      0.0447,
+      1.07,
+      0.65
+     ],
+     [
+      0.0436,
+      1.46,
+      0.766
+     ],
+     [
+      0.0569,
+      1.72,
+      0.724
+     ],
+     [
+      0.035,
+      0.818,
+      1.35
+     ],
+     [
+      0.0395,
+      1.26,
+      1.01
+     ],
+     [
+      0.0504,
+      1.59,
+      1.15
+     ],
+     [
+      0.0469,
+      1.53,
+      1.09
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaM",
+     "factor": 3
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 13,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity predicts the CaM x3 raise gives the largest drop in the overall uncertainty score (0.103 to 0.085) among the candidates checked, and it uses the remaining budget (44 of 46).",
+   "cost": 44.0,
+   "remaining_budget": 2.0,
+   "fit": {
+    "max_relative_change": 47.13,
+    "chi2_per_point": 1.396,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.31,
+     4.62,
+     6.92,
+     9.23,
+     11.5,
+     13.8,
+     16.2,
+     18.5,
+     20.8,
+     23.1,
+     25.4,
+     27.7,
+     30.0
+    ],
+    "values": [
+     [
+      0.307,
+      0.808,
+      0.736
+     ],
+     [
+      0.343,
+      0.706,
+      0.549
+     ],
+     [
+      0.369,
+      0.652,
+      0.578
+     ],
+     [
+      0.277,
+      0.641,
+      0.467
+     ],
+     [
+      0.277,
+      0.798,
+      0.411
+     ],
+     [
+      0.315,
+      0.792,
+      0.458
+     ],
+     [
+      0.307,
+      0.762,
+      0.347
+     ],
+     [
+      0.282,
+      0.703,
+      0.322
+     ],
+     [
+      0.281,
+      0.805,
+      0.334
+     ],
+     [
+      0.293,
+      0.695,
+      0.298
+     ],
+     [
+      0.267,
+      0.812,
+      0.276
+     ],
+     [
+      0.291,
+      0.914,
+      0.209
+     ],
+     [
+      0.302,
+      0.551,
+      0.241
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009851,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1835,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2104,
+    "usd": 0.001181
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 4373,
+    "cache_read_input_tokens": 34661,
+    "cache_creation_input_tokens": 49074,
+    "usd": 0.008671
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1835,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2104,
+    "usd": 0.0011809,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

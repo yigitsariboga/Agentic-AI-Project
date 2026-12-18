@@ -1,0 +1,492 @@
+{
+ "plan": "1. **Baseline (about 35 cost):** no intervention, x and y both measured, 15 evenly spaced points over 0 to 17.5. Fit from several starting points and record parameter error as the reference. Don't judge it by chi2 alone.\n2. **Raise x to the reference level (0.977), early spacing, 12 points (about 29 cost):** x is the input that feeds the beta_x and x-driven y terms, so this should constrain beta_x and the coupling into y. Refit and compare parameter error against the baseline.\n3. **Raise y 5\u201310x (to about 4\u20138), early spacing, 12 points (about 29 cost):** y carries the main decay terms (beta_y, alpha_y). Expect the largest error drop here. Check chi2 per point stays near 1.\n4. **Re-check the weakest group:** after runs 2\u20133, identify which of alpha_0, k, alpha_k is still poorly constrained. If the fit shows it is still wide, use the next run on it.\n5. **Hidden y0 raise (10x, about 1.0), early spacing, only if a clear gap remains (about 29 cost):** this targets the alpha_0/k/alpha_k terms that y-measurements alone may not see. It is risky, so compare parameter error before keeping it, and refit from several starts.\n6. **Reserve:** keep roughly 25\u201330 for one last intervention aimed at the weakest parameter group. Skip any unperturbed tail run.\n7. **Stopping rule:** stop when a run lowers parameter error by about 0.01 or less, or when the remaining budget can't buy a useful run.\n8. **Measurement:** always measure both x and y, since the extra cost per value is small and each run constrains several groups.\n9. **Split summary:** baseline 35, then runs 2\u20133 about 58, leaving about 57 for steps 4\u20136 (one intervention plus reserve).",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "Baseline run with both measurable species over the full time range, as the reference for later interventions.",
+   "cost": 35.0,
+   "remaining_budget": 115.0,
+   "fit": {
+    "max_relative_change": 6.213,
+    "chi2_per_point": 0.8193,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.17,
+     2.33,
+     3.5,
+     4.67,
+     5.83,
+     7.0,
+     8.17,
+     9.33,
+     10.5,
+     11.7,
+     12.8,
+     14.0,
+     15.2,
+     16.3,
+     17.5
+    ],
+    "values": [
+     [
+      0.1,
+      0.301
+     ],
+     [
+      0.692,
+      0.255
+     ],
+     [
+      0.863,
+      0.542
+     ],
+     [
+      0.799,
+      0.699
+     ],
+     [
+      0.054,
+      0.815
+     ],
+     [
+      0.000655,
+      0.647
+     ],
+     [
+      0.143,
+      0.3
+     ],
+     [
+      0.573,
+      0.287
+     ],
+     [
+      0.882,
+      0.474
+     ],
+     [
+      0.645,
+      0.807
+     ],
+     [
+      0.0528,
+      0.8
+     ],
+     [
+      0.00143,
+      0.562
+     ],
+     [
+      0.193,
+      0.275
+     ],
+     [
+      0.659,
+      0.269
+     ],
+     [
+      0.889,
+      0.666
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline fit is poorly identified; raising x (the input feeding beta_x and the y coupling) with early sampling should constrain beta_x and the x-driven terms.",
+   "cost": 29.0,
+   "remaining_budget": 86.0,
+   "fit": {
+    "max_relative_change": 0.56,
+    "chi2_per_point": 0.7514,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0328,
+     0.0614,
+     0.115,
+     0.216,
+     0.404,
+     0.758,
+     1.42,
+     2.66,
+     4.98,
+     9.34,
+     17.5
+    ],
+    "values": [
+     [
+      9.33,
+      0.82
+     ],
+     [
+      9.5,
+      0.83
+     ],
+     [
+      10.8,
+      0.805
+     ],
+     [
+      8.78,
+      1.01
+     ],
+     [
+      8.15,
+      0.904
+     ],
+     [
+      8.26,
+      1.3
+     ],
+     [
+      9.11,
+      2.17
+     ],
+     [
+      5.34,
+      4.54
+     ],
+     [
+      9.77e-06,
+      5.13
+     ],
+     [
+      3.81e-05,
+      1.97
+     ],
+     [
+      0.688,
+      0.283
+     ],
+     [
+      0.856,
+      0.568
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "y carries the main decay terms (beta_y, alpha_y); raising y 10x with early sampling should constrain them and the y-driven x terms.",
+   "cost": 29.0,
+   "remaining_budget": 57.0,
+   "fit": {
+    "max_relative_change": 0.138,
+    "chi2_per_point": 0.7376,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0328,
+     0.0614,
+     0.115,
+     0.216,
+     0.404,
+     0.758,
+     1.42,
+     2.66,
+     4.98,
+     9.34,
+     17.5
+    ],
+    "values": [
+     [
+      5.74e-06,
+      6.74
+     ],
+     [
+      6.53e-06,
+      8.0
+     ],
+     [
+      6.74e-06,
+      7.1
+     ],
+     [
+      7.59e-06,
+      7.3
+     ],
+     [
+      1e-05,
+      5.45
+     ],
+     [
+      9.87e-06,
+      6.01
+     ],
+     [
+      1.69e-05,
+      3.45
+     ],
+     [
+      3.14e-05,
+      2.6
+     ],
+     [
+      0.00013,
+      0.925
+     ],
+     [
+      0.544,
+      0.198
+     ],
+     [
+      0.000293,
+      0.788
+     ],
+     [
+      0.0797,
+      0.438
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "The alpha_0, k, alpha_k group is still the weakest and y0 is the source feeding that production term; a 10x raise of the hidden y0 should expose it. Compare parameter error afterward and keep it only if it helps.",
+   "cost": 29.0,
+   "remaining_budget": 28.0,
+   "fit": {
+    "max_relative_change": 0.1236,
+    "chi2_per_point": 0.6965,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0328,
+     0.0614,
+     0.115,
+     0.216,
+     0.404,
+     0.758,
+     1.42,
+     2.66,
+     4.98,
+     9.34,
+     17.5
+    ],
+    "values": [
+     [
+      0.000198,
+      0.983
+     ],
+     [
+      0.000174,
+      0.862
+     ],
+     [
+      0.00018,
+      0.842
+     ],
+     [
+      0.000207,
+      0.814
+     ],
+     [
+      0.000176,
+      0.949
+     ],
+     [
+      0.000195,
+      0.78
+     ],
+     [
+      0.000204,
+      0.819
+     ],
+     [
+      0.000459,
+      0.705
+     ],
+     [
+      0.116,
+      0.305
+     ],
+     [
+      0.852,
+      0.475
+     ],
+     [
+      0.104,
+      0.364
+     ],
+     [
+      0.608,
+      0.293
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 11,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (28) only allows one more run. The alpha_0, k, alpha_k group is still weakest; a y0 knockdown changes the production term feeding x differently from the y0 raise, giving a complementary constraint. Both species measured, early spacing.",
+   "cost": 27.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.395,
+    "chi2_per_point": 0.695,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0349,
+     0.0697,
+     0.139,
+     0.277,
+     0.553,
+     1.1,
+     2.2,
+     4.4,
+     8.77,
+     17.5
+    ],
+    "values": [
+     [
+      0.000198,
+      0.908
+     ],
+     [
+      0.000201,
+      0.863
+     ],
+     [
+      0.000233,
+      0.625
+     ],
+     [
+      0.000342,
+      0.663
+     ],
+     [
+      0.000462,
+      0.595
+     ],
+     [
+      0.00353,
+      0.479
+     ],
+     [
+      0.101,
+      0.38
+     ],
+     [
+      0.62,
+      0.156
+     ],
+     [
+      2.65,
+      0.0385
+     ],
+     [
+      6.52,
+      0.0115
+     ],
+     [
+      13.4,
+      0.00973
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00482,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1226,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1816,
+    "usd": 0.00084
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 20,
+    "output_tokens": 2176,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 23115,
+    "usd": 0.003979
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1226,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1816,
+    "usd": 0.0008404,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

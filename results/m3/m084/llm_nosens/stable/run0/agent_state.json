@@ -1,0 +1,578 @@
+{
+ "plan": "**Experiment plan (budget 210; each run = 5 + 3 species \u00d7 10 points = 35, so six runs use 210 exactly)**\n\n1. **Reference run:** default initial amounts, measure x1p, x2p, x3p at 10 evenly spaced points over 0\u201340. This gives the baseline dynamics and shows which parameters are weakly constrained.\n2. **Hidden-species raise, Rin ~10x (0.5 \u2192 5), early-dense spacing:** Rin is not measurable, so its effect shows up only through the measured products. Notes say hidden-species raises tend to be more informative than knockdowns, so test this early.\n3. **x1 raise ~5x, early-dense spacing:** excites the fast x1 \u2192 x1p transient, which constrains v1 and v3 (small Km values, fast k3).\n4. **x3p raise ~5x, early-dense spacing:** measurable product raise isolates the decay term v8 (Vm8, Km8), which the reference run likely constrains poorly.\n5. **x2 knockdown to 0.1x, even spacing:** isolates x2's own production and loss (v2, v4). Use this only if the refit still shows large uncertainty in the x2 parameters; otherwise replace it with a raise.\n6. **Final run, chosen after refit 5:** target whichever parameter still has the largest relative uncertainty (for example R or Rin). If a 5x raise worsens the fit, as a 5x Z raise did in an earlier model, repeat with a milder 2\u20133x factor.\n\n**Rules during the run:**\n- Refit after every experiment and re-rank the remaining candidates by the error each would actually reduce.\n- Do not stop early. Declare convergence only when the max relative change is below a few percent across two consecutive refits.\n- Do not leave budget unspent. Each remaining run is 35, so check that the last slot is still worth buying.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Unperturbed reference run gives baseline dynamics of the measurable products over the full horizon.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.4789,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.057,
+      0.191,
+      0.402
+     ],
+     [
+      0.0247,
+      0.148,
+      0.492
+     ],
+     [
+      0.00815,
+      0.0758,
+      0.451
+     ],
+     [
+      0.0049,
+      0.0395,
+      0.283
+     ],
+     [
+      0.00333,
+      0.0159,
+      0.171
+     ],
+     [
+      0.00247,
+      0.0108,
+      0.0925
+     ],
+     [
+      0.00248,
+      0.00885,
+      0.0589
+     ],
+     [
+      0.00249,
+      0.00861,
+      0.0297
+     ],
+     [
+      0.00261,
+      0.00852,
+      0.0284
+     ],
+     [
+      0.00241,
+      0.00871,
+      0.0295
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rin",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Rin is hidden and upstream of the chain; a 10x raise tests whether its production/consumption parameters (v1, v6-type terms) are identifiable through the measured products, per the notes that hidden-species raises are more informative than knockdowns.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 9998.0,
+    "chi2_per_point": 0.6082,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.016,
+      0.000354,
+      3.67e-06
+     ],
+     [
+      0.0357,
+      0.00152,
+      4.42e-05
+     ],
+     [
+      0.0653,
+      0.00589,
+      0.000328
+     ],
+     [
+      0.123,
+      0.0201,
+      0.00319
+     ],
+     [
+      0.146,
+      0.0693,
+      0.0206
+     ],
+     [
+      0.105,
+      0.155,
+      0.118
+     ],
+     [
+      0.0484,
+      0.202,
+      0.337
+     ],
+     [
+      0.0156,
+      0.139,
+      0.594
+     ],
+     [
+      0.00384,
+      0.0246,
+      0.242
+     ],
+     [
+      0.00276,
+      0.00949,
+      0.0326
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 5
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising x1 5x excites the fast x1 to x1p transient, which constrains v1 and v3 parameters that are still poorly identified (max relative change remains very large after two fits).",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 18.46,
+    "chi2_per_point": 0.7224,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0191,
+      0.000358,
+      4.65e-06
+     ],
+     [
+      0.047,
+      0.00146,
+      4.53e-05
+     ],
+     [
+      0.0798,
+      0.00646,
+      0.000358
+     ],
+     [
+      0.112,
+      0.0199,
+      0.00389
+     ],
+     [
+      0.16,
+      0.0779,
+      0.0229
+     ],
+     [
+      0.106,
+      0.145,
+      0.104
+     ],
+     [
+      0.0524,
+      0.214,
+      0.374
+     ],
+     [
+      0.0194,
+      0.13,
+      0.687
+     ],
+     [
+      0.00438,
+      0.0236,
+      0.222
+     ],
+     [
+      0.00282,
+      0.00953,
+      0.0284
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 5
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "v4 (Vm4 19.5, Km4 69) and v2 are the least constrained after the fit; raising x2 5x probes x2's conversion to x2p and whether v4 is saturating, which the x1 raise did not test.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 22.02,
+    "chi2_per_point": 0.7944,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0171,
+      0.000364,
+      4.52e-06
+     ],
+     [
+      0.0378,
+      0.00155,
+      4.07e-05
+     ],
+     [
+      0.065,
+      0.00675,
+      0.000392
+     ],
+     [
+      0.102,
+      0.0262,
+      0.00289
+     ],
+     [
+      0.145,
+      0.0716,
+      0.0216
+     ],
+     [
+      0.104,
+      0.164,
+      0.106
+     ],
+     [
+      0.0624,
+      0.226,
+      0.509
+     ],
+     [
+      0.0162,
+      0.155,
+      0.561
+     ],
+     [
+      0.00328,
+      0.0271,
+      0.278
+     ],
+     [
+      0.00229,
+      0.00632,
+      0.0259
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3p",
+     "factor": 5
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "x3p is measurable and its raise isolates the x3p decay term (v8 Vm8/Km8), which the runs so far have not constrained well.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 0.6296,
+    "chi2_per_point": 0.8185,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0166,
+      0.000283,
+      2.62
+     ],
+     [
+      0.0387,
+      0.0014,
+      2.68
+     ],
+     [
+      0.0586,
+      0.00638,
+      2.26
+     ],
+     [
+      0.117,
+      0.0245,
+      2.66
+     ],
+     [
+      0.126,
+      0.0779,
+      2.8
+     ],
+     [
+      0.108,
+      0.133,
+      2.88
+     ],
+     [
+      0.0588,
+      0.206,
+      2.73
+     ],
+     [
+      0.0157,
+      0.154,
+      2.44
+     ],
+     [
+      0.00406,
+      0.0206,
+      0.957
+     ],
+     [
+      0.00206,
+      0.00857,
+      0.0283
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 5
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (35) buys exactly one more 10-point run. R is the hidden upstream species that the runs so far have not perturbed; a 5x raise tests the v6/v1 production-consumption terms that are still weakly constrained.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 78.37,
+    "chi2_per_point": 0.7529,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0827,
+      0.00157,
+      1.85e-05
+     ],
+     [
+      0.231,
+      0.0067,
+      0.000206
+     ],
+     [
+      0.41,
+      0.0404,
+      0.00188
+     ],
+     [
+      0.764,
+      0.156,
+      0.0212
+     ],
+     [
+      0.972,
+      0.471,
+      0.132
+     ],
+     [
+      0.902,
+      0.921,
+      0.796
+     ],
+     [
+      0.839,
+      0.978,
+      0.871
+     ],
+     [
+      0.325,
+      1.05,
+      1.07
+     ],
+     [
+      0.0262,
+      0.424,
+      0.874
+     ],
+     [
+      0.0029,
+      0.0108,
+      0.0836
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006433,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1493,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2292,
+    "usd": 0.001033
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2645,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 32595,
+    "usd": 0.005399
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1493,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2292,
+    "usd": 0.0010334,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

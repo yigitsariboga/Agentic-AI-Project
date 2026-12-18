@@ -1,0 +1,448 @@
+{
+ "plan": "**Experiment plan (budget 90; cost = 5 + measured values per run; only Z is measured)**\n\n1. **Run 1: short baseline, reference amounts (Z=0.15, Y=1.6).** Measure Z at 8 early-spaced points, covering the fast transient (cost 13). This anchors the fit but is not relied on alone.\n2. **Run 2: high hidden-species start, Y \u00d710 (Y=16).** Measure Z at 10 early-spaced points (cost 15). Y has the unexplained production and consumption terms (Vm3, k, Ka, Kr), so this is the most informative intervention. Refit and check the change in parameter error.\n3. **Run 3: low hidden-species start, Y \u00d70.1 (Y=0.16).** Measure Z at 10 points (cost 15). This probes the Michaelis-type constants (K2, Kr) that the high start saturates. Run it only after Run 2 is refit.\n4. **Run 4: high measured-species start, Z \u00d710 (Z=1.5).** Measure Z at 10 points, early-spaced (cost 15). This tests the v0/v1 and kf couplings. Use it only if Run 3 still leaves error high.\n5. **Run 5: knock Z down to 0.1x, or start Z at 0.1x.** Measure Z at 10 points (cost 15). Judge it by refit error. Knockdowns can worsen the fit before a refit recovers it, so do not assume they help.\n6. **Spacing:** use \"early\" spacing throughout, dense in the first ~0.5 time units and sparse toward t=5, so the fast transient is captured.\n7. **Stopping rule:** refit after every run. If error is flat for two consecutive runs, stop and bank the rest. If error is still falling near the end, spend the remaining ~17 on one more Y-start intervention (10 points, cost 15).",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a Y x10 start cuts the parameter uncertainty far more than a plain baseline run, and Y carries the unexplained production/consumption terms.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 3.927,
+    "chi2_per_point": 0.07401,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.223
+     ],
+     [
+      0.309
+     ],
+     [
+      1.67
+     ],
+     [
+      13.1
+     ],
+     [
+      8.09
+     ],
+     [
+      2.25
+     ],
+     [
+      0.242
+     ],
+     [
+      0.239
+     ],
+     [
+      0.379
+     ],
+     [
+      0.261
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Z x10 gives the largest predicted drop in the design score (5960 -> 246) among candidates, and it probes v0, Vm2, K2 which are currently unidentified.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 0.38,
+    "chi2_per_point": 0.3438,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.75
+     ],
+     [
+      2.27
+     ],
+     [
+      1.87
+     ],
+     [
+      1.63
+     ],
+     [
+      1.13
+     ],
+     [
+      0.331
+     ],
+     [
+      0.204
+     ],
+     [
+      0.242
+     ],
+     [
+      0.243
+     ],
+     [
+      0.25
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity predicts a Z x0.1 start gives the largest drop in the design score (after=75, versus 653 for Y x0.1), and it constrains v0, v1 and Vm2, which are still unidentified.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 8.774,
+    "chi2_per_point": 1.095,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0379
+     ],
+     [
+      0.0635
+     ],
+     [
+      0.115
+     ],
+     [
+      0.2
+     ],
+     [
+      0.202
+     ],
+     [
+      0.261
+     ],
+     [
+      0.268
+     ],
+     [
+      0.288
+     ],
+     [
+      0.221
+     ],
+     [
+      0.246
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Y x10 gives the largest predicted reduction in Vm2, K2, Kr, Ka uncertainty (a-optimal 315000 -> 209000), better than Y x0.1 or a knockdown; even spacing adds slow-phase coverage.",
+   "cost": 17.0,
+   "remaining_budget": 28.0,
+   "fit": {
+    "max_relative_change": 18.57,
+    "chi2_per_point": 2.423,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.417,
+     0.833,
+     1.25,
+     1.67,
+     2.08,
+     2.5,
+     2.92,
+     3.33,
+     3.75,
+     4.17,
+     4.58,
+     5.0
+    ],
+    "values": [
+     [
+      0.517
+     ],
+     [
+      0.235
+     ],
+     [
+      0.267
+     ],
+     [
+      0.293
+     ],
+     [
+      0.319
+     ],
+     [
+      0.494
+     ],
+     [
+      0.209
+     ],
+     [
+      0.253
+     ],
+     [
+      0.286
+     ],
+     [
+      0.282
+     ],
+     [
+      0.471
+     ],
+     [
+      0.196
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Y x0.1 gives the largest a-optimal improvement among affordable candidates and probes the Michaelis-type constants (K2, Kr, Ka) that high Y starts saturate; 8 points keeps cost at 13 so a final run remains affordable.",
+   "cost": 13.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 9.995,
+    "chi2_per_point": 0.595,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.144
+     ],
+     [
+      0.137
+     ],
+     [
+      0.15
+     ],
+     [
+      0.18
+     ],
+     [
+      0.172
+     ],
+     [
+      0.192
+     ],
+     [
+      0.23
+     ],
+     [
+      0.22
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Parameter estimates are still unstable (max relative change ~10), and the remaining 15 budget buys exactly one 10-point run. A high Y start is the best-supported intervention for the hidden-species terms (Vm3, k, Ka, Kr).",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.316,
+    "chi2_per_point": 0.6208,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.213
+     ],
+     [
+      0.313
+     ],
+     [
+      1.32
+     ],
+     [
+      13.1
+     ],
+     [
+      7.2
+     ],
+     [
+      2.71
+     ],
+     [
+      0.25
+     ],
+     [
+      0.291
+     ],
+     [
+      0.416
+     ],
+     [
+      0.229
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00832,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1053,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1749,
+    "usd": 0.000746
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4370,
+    "cache_read_input_tokens": 32298,
+    "cache_creation_input_tokens": 40507,
+    "usd": 0.007575
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1053,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1749,
+    "usd": 0.0007455,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

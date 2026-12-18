@@ -1,0 +1,123 @@
+{
+  "model": "m157",
+  "agent": "llm_nostrategy",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.6019827515944028,
+    0.11081870762030886,
+    0.6244765586593175,
+    1.0658241065401866,
+    0.00013442839985860125,
+    0.2853985038556453
+  ],
+  "estimate": [
+    0.8917842284795129,
+    1.0919150537731395,
+    0.7942691368360059,
+    0.8281970185815937,
+    1.758803456614889e-06,
+    1.671617584395117
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.38451595372295255,
+  "param_error_final": 0.297907868164996,
+  "param_error_all_initial": 0.38451595372295255,
+  "param_error_all_final": 0.297907868164996,
+  "heldout_error_initial": 0.9483191218721234,
+  "heldout_error_final": 0.06178249085756166,
+  "not_identifiable_fim": [
+    "k"
+  ],
+  "n_identifiable_learned": 5,
+  "n_params": 6,
+  "llm_cost_usd": 0.00757554,
+  "llm_usage": {
+    "total_usd": 0.007576,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1332,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 832,
+        "usd": 0.00077
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 4488,
+        "cache_read_input_tokens": 28754,
+        "cache_creation_input_tokens": 34160,
+        "usd": 0.006805
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline run** (default x=0, y=0.8, y0=0.1). Measure x and y at 8 even time points (cost 21). This gives the unperturbed trajectory and first estimates of beta_x, beta_y and alpha_y.\n2. **Reference start** (x=0.977, y=0.8, y0=0.1). Measure x and y at 8 points with \"early\" spacing (cost 21). This shows x decay and its coupling into y, which constrains beta_y.\n3. **Raise y0 to 10x** (about 1.0, with x=0). Measure x and y at 8 early-spaced points (cost 21). This targets alpha_0 and the y0-driven terms, which a plain run cannot separate.\n4. **Knock y down to 0.1 (knockdown)** with x=0 and y0=0.1. Measure x and y at 8 even points (cost 21). This isolates y's own production and decay (alpha_y, beta_y) from the feedback.\n5. **Knock x down or raise it, combined with high y0** (for example x=0.977, y0 at 10x). Measure x and y at 8 points (cost 21). This probes the nonlinear k and alpha_k terms, which only matter when x and y0 are both active.\n6. **Repeat the most informative regime** (whichever experiment leaves the largest parameter uncertainty after refitting, likely 3 or 5). Measure x and y at 8 points (cost 21).\n7. **Final check** with remaining budget (24): one run with 9 points across x and y (cost 23), placed where the fit is least certain.\n\n**Rules:** Refit after each experiment and pick the next intervention by which parameter has the widest uncertainty. Use early spacing for fast transients and even spacing for slow decay. Keep at most 20 points per run and avoid measuring species that add no information.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8917842284795129,
+      "ci95_low": 0.5626778086507513,
+      "ci95_high": 1.4133827528613663,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.0919150537731395,
+      "ci95_low": 0.6889518227266475,
+      "ci95_high": 1.7305687354708594,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.7942691368360059,
+      "ci95_low": 0.5011499453806215,
+      "ci95_high": 1.2588317479533504,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8281970185815937,
+      "ci95_low": 0.5225569915506556,
+      "ci95_high": 1.3126038167665581,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 1.758803456614889e-06,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "alpha_k": {
+      "estimate": 1.671617584395117,
+      "ci95_low": 1.0547193920363382,
+      "ci95_high": 2.649335329906112,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Raise or knock down starting amounts (about 10x up, or near zero for knockdown) of the species that drive the unidentified parameters. Plain default-start runs often leave rate constants flat and unidentifiable, while these interventions moved parameter error the most.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Raising starting amounts of the upstream and driving species (x1, R, x2, x3) cut mean parameter error from about 0.61 to 0.17 over the first few runs. Default-start data alone left the error high."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Raising Z 10x was the intervention that cut parameter error the most (about 0.46 to 0.19), and the Y and Z raises then gave good prediction checks. Raising starts worked well here."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Raising X 10x gave the largest first drop in parameter error (0.526 to 0.203), and the later raises and knockdowns kept lowering error overall."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Refit after every experiment and pick the next intervention from the parameter with the largest remaining relative uncertainty or the largest predicted drop in a sensitivity-based score. Stop early only when refits no longer move the estimates and the score is low; otherwise spend the budget.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Refitting after every run and choosing the next intervention from the largest remaining uncertainty or sensitivity score drove steady error reduction. The run used the full budget (209 of 210), so the early-stop advice did not apply here."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after each run and choosing the next intervention from the sensitivity ranking worked. The run stopped once estimates stayed stable, with budget left over, and the score held."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Refitting after every run and choosing the next intervention from the sensitivity score steadily reduced error from 0.203 to 0.106 across the seven runs."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use about 8 points per run and cost-efficient settings: early-weighted spacing for fast transients, even spacing for slow trends. Measure only the species that the target parameter affects when possible, because each measured value adds cost.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Eight points per run with early spacing for intervention transients kept each run near cost 29 and gave informative fits. The one 10-point run was affordable but offered little extra."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Eight points per run on two measured species kept each run at 21 units and the fits converged. Early spacing for raised-start runs matched the fast transients."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Eight points per run with early or even spacing gave usable fits each time. The run measured both species every time, so the advice to measure only affected species was not tested here."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Knocking a species down to near zero gave a smaller error gain than raising it 10x in this run, so prefer raising starting amounts first and use knockdowns mainly to isolate a step that a raise cannot separate.",
+   "score": 0,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "No knockdown was run in this model, so the comparison between knockdowns and raises could not be tested here."
+    },
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "Knocking X down to near zero cut error from 0.273 to 0.152, a larger gain than some raises. The claim that raises always beat knockdowns did not hold in this run."
+    }
+   ],
+   "removed": "m184",
+   "why": "Knocking X down to near zero cut error from 0.273 to 0.152, a larger gain than some raises. The claim that raises always beat knockdowns did not hold in this run."
+  },
+  {
+   "id": 5,
+   "text": "Before running, compute cost per run (points x measured species) and divide the budget to get the number of runs; plan a sequence only loosely and let the refit ranking choose each intervention.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Computing cost per run (21) and dividing the 150 budget gave a clear plan of about 7 runs. The plan was loose and the refit choices changed it, which is what the lesson intends."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Dividing the budget by per-run cost (21) gave 7 runs, and the plan used that ceiling exactly with 3 units left over."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Measuring all observable species in every run cost no extra per species beyond the per-point cost here, and it let each refit constrain several downstream steps at once.",
+   "score": 1,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Measuring both Z and Y in every run kept cost down and let each refit constrain several downstream steps. Prediction error fell to about 0.13."
+    },
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "Each measured species adds its own cost (8 points x 1 species each), so measuring both X and Y doubled the per-run cost. The claim of no extra per-species cost is wrong for this setup."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "When error stops changing across two or three consecutive refits, spend one more run on a new intervention type (a different species raised) as a prediction check before stopping; a flat fit can hide a parameter that no run has yet excited.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Error never flattened across consecutive refits in this run, so the untried-intervention check before stopping was never needed."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Prefer raising the species that feeds the most reactions first: in this run the species with the broadest downstream role gave the largest error drop, while raising a species with only one or two reactions added little.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Raising X, the species with the broadest downstream role, gave the largest early drop, while raising Y increased error on the first try (0.203 to 0.273)."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Treat the planned run count as a ceiling, not a target: the run stopped at 5 of 7 planned runs once estimates were stable, which saved budget and avoided pointless runs.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "This run used all 7 planned runs and stopped on budget, not early, so the 5-of-7 stopping example did not occur. The ceiling idea itself is still reasonable."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "A single refit can get worse after a run (error rose from 0.203 to 0.273 after one raise). Do not stop or drop an intervention type on one bad refit; check whether the next run of a different type recovers it.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 11,
+   "text": "Alternate intervention types across runs (raise one species, knock another down, raise a third) rather than repeating the same type. Mixing types excited different parameters and gave the largest combined error drop.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 12,
+   "text": "Measuring two species doubles run cost at fixed points per run. When budget is tight, measure only the species whose values the next intervention is meant to constrain.",
+   "score": 1,
+   "added": "m184"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Raising X 10x gave the largest first drop in parameter error (0.526 to 0.203), and the later raises and knockdowns kept lowering error overall."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Refitting after every run and choosing the next intervention from the sensitivity score steadily reduced error from 0.203 to 0.106 across the seven runs."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Eight points per run with early or even spacing gave usable fits each time. The run measured both species every time, so the advice to measure only affected species was not tested here."
+   },
+   {
+    "id": 4,
+    "vote": -1,
+    "why": "Knocking X down to near zero cut error from 0.273 to 0.152, a larger gain than some raises. The claim that raises always beat knockdowns did not hold in this run."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Dividing the budget by per-run cost (21) gave 7 runs, and the plan used that ceiling exactly with 3 units left over."
+   },
+   {
+    "id": 6,
+    "vote": -1,
+    "why": "Each measured species adds its own cost (8 points x 1 species each), so measuring both X and Y doubled the per-run cost. The claim of no extra per-species cost is wrong for this setup."
+   },
+   {
+    "id": 7,
+    "vote": 0,
+    "why": "Error never flattened across consecutive refits in this run, so the untried-intervention check before stopping was never needed."
+   },
+   {
+    "id": 8,
+    "vote": 1,
+    "why": "Raising X, the species with the broadest downstream role, gave the largest early drop, while raising Y increased error on the first try (0.203 to 0.273)."
+   },
+   {
+    "id": 9,
+    "vote": 0,
+    "why": "This run used all 7 planned runs and stopped on budget, not early, so the 5-of-7 stopping example did not occur. The ceiling idea itself is still reasonable."
+   }
+  ],
+  "new_lessons": [
+   "A single refit can get worse after a run (error rose from 0.203 to 0.273 after one raise). Do not stop or drop an intervention type on one bad refit; check whether the next run of a different type recovers it.",
+   "Alternate intervention types across runs (raise one species, knock another down, raise a third) rather than repeating the same type. Mixing types excited different parameters and gave the largest combined error drop.",
+   "Measuring two species doubles run cost at fixed points per run. When budget is tight, measure only the species whose values the next intervention is meant to constrain."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001582,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2023,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4559,
+    "usd": 0.001582
+   }
+  }
+ }
+}

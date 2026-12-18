@@ -1,0 +1,625 @@
+{
+ "plan": "1. Budget: each run costs 5 + (3 measured species \u00d7 6 time points) = 23, so 9 runs fit in 210 (207 spent). Measure MKKK_P, MKK_PP, and MAPK_PP in every run, with 6 time points (18 values, under the 20-point cap).\n2. Run 1: baseline at reference amounts, even spacing over 0\u20134000.\n3. Run 2: baseline with early-dense spacing (e.g., 0, 10, 50, 200, 1000, 4000) to catch the fast MKKK activation transient and separate J0 parameters from slow downstream behavior.\n4. Fit all 21 parameters in log space after each purchase. Rank candidates by A-optimal predicted error and track mean |log10 error| on held-out candidate experiments.\n5. Runs 3\u20134: knock down hidden intermediates to 10% of reference (MKK_P \u2248 1, MAPK_P \u2248 1). These isolate the outflow rates J3 and J7 and the Michaelis constants J3_KK4 and J7_KK8, which cannot be measured directly.\n6. Run 5: knock down MKKK to about 9 to isolate the J0 kinetics (J0_V1, J0_Ki, J0_K1), which set the entry rate into the cascade.\n7. Run 6 or 7: raise MKK or MAPK 10x only if the refit shows the upstream stages (J1, J5) still have the largest predicted error. Reject a raise if its predicted gain is small, since raising a well-identified species can worsen the fit.\n8. Refit after every purchase. Judge each purchase by held-out prediction error after the refit, not by the immediate change in fit, which can worsen temporarily.\n9. Last 1\u20132 runs: target the worst-identified parameter group, likely the large-guess Michaelis constants (J2_KK3 = 18.2, J6_KK7 = 73.9, J8_KK9 = 69.8). Spend the final run there rather than on the best-scoring candidate.\n10. Stop early if the parameter change between refits is small and candidate prediction errors are near zero. Leftover budget is acceptable.\n11. Watch chi-squ",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 6,
+    "spacing": "even"
+   },
+   "reason": "Reference baseline run with even spacing over 0-4000 to anchor the fit on all three measurable species.",
+   "cost": 23.0,
+   "remaining_budget": 187.0,
+   "fit": {
+    "max_relative_change": 98.37,
+    "chi2_per_point": 0.3327,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     667.0,
+     1330.0,
+     2000.0,
+     2670.0,
+     3330.0,
+     4000.0
+    ],
+    "values": [
+     [
+      15.1,
+      205.0,
+      267.0
+     ],
+     [
+      6.64,
+      0.419,
+      146.0
+     ],
+     [
+      31.8,
+      109.0,
+      287.0
+     ],
+     [
+      7.13,
+      0.617,
+      169.0
+     ],
+     [
+      26.7,
+      114.0,
+      334.0
+     ],
+     [
+      8.48,
+      0.856,
+      119.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "Early-dense baseline to capture the fast MKKK activation transient and separate J0 parameters from slow downstream behavior.",
+   "cost": 23.0,
+   "remaining_budget": 164.0,
+   "fit": {
+    "max_relative_change": 21.78,
+    "chi2_per_point": 0.3396,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     15.9,
+     63.4,
+     252.0,
+     1000.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.8,
+      10.1,
+      8.86
+     ],
+     [
+      21.1,
+      8.77,
+      9.17
+     ],
+     [
+      69.0,
+      24.3,
+      8.59
+     ],
+     [
+      71.6,
+      246.0,
+      250.0
+     ],
+     [
+      2.85,
+      26.9,
+      271.0
+     ],
+     [
+      8.21,
+      0.816,
+      134.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 6,
+    "spacing": "even"
+   },
+   "reason": "Knocking down MKKK (hidden, intervenable) gives the largest predicted A-optimal reduction (3.9M to 0.39M), mainly for J0 and downstream rates.",
+   "cost": 23.0,
+   "remaining_budget": 141.0,
+   "fit": {
+    "max_relative_change": 48.03,
+    "chi2_per_point": 0.4519,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     667.0,
+     1330.0,
+     2000.0,
+     2670.0,
+     3330.0,
+     4000.0
+    ],
+    "values": [
+     [
+      2.86,
+      73.1,
+      289.0
+     ],
+     [
+      8.21,
+      0.848,
+      39.0
+     ],
+     [
+      4.47,
+      42.0,
+      295.0
+     ],
+     [
+      13.1,
+      1.57,
+      30.8
+     ],
+     [
+      2.81,
+      28.8,
+      279.0
+     ],
+     [
+      23.4,
+      3.13,
+      16.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKK_P"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "MKK_P knockdown gives the largest predicted A-optimal reduction (346 to 160) among candidates, targeting J2/J3 rates that are poorly identified.",
+   "cost": 23.0,
+   "remaining_budget": 118.0,
+   "fit": {
+    "max_relative_change": 136.3,
+    "chi2_per_point": 0.5098,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     15.9,
+     63.4,
+     252.0,
+     1000.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.5,
+      10.2,
+      8.02
+     ],
+     [
+      25.2,
+      6.05,
+      7.7
+     ],
+     [
+      70.4,
+      2.71,
+      3.9
+     ],
+     [
+      117.0,
+      3.33,
+      0.737
+     ],
+     [
+      91.0,
+      3.76,
+      0.538
+     ],
+     [
+      98.5,
+      2.93,
+      0.568
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 6,
+    "spacing": "even"
+   },
+   "reason": "Predicted A-optimal score drops most (47.5 to 21.3) for a 10x MAPK raise, which mainly constrains J6_KK7 and J2_KK3, the worst-identified parameters.",
+   "cost": 23.0,
+   "remaining_budget": 95.0,
+   "fit": {
+    "max_relative_change": 3.277,
+    "chi2_per_point": 0.5083,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     667.0,
+     1330.0,
+     2000.0,
+     2670.0,
+     3330.0,
+     4000.0
+    ],
+    "values": [
+     [
+      2.81,
+      159.0,
+      2420.0
+     ],
+     [
+      0.26,
+      0.00105,
+      2160.0
+     ],
+     [
+      0.263,
+      0.0014,
+      2480.0
+     ],
+     [
+      0.354,
+      0.00174,
+      1690.0
+     ],
+     [
+      0.449,
+      0.00277,
+      1500.0
+     ],
+     [
+      0.464,
+      0.00495,
+      1330.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 6,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows MKK knockdown gives the largest A-optimal reduction (53.6 to 4.35), targeting J2_KK3 and J3 which are poorly identified.",
+   "cost": 23.0,
+   "remaining_budget": 72.0,
+   "fit": {
+    "max_relative_change": 2.141,
+    "chi2_per_point": 0.5319,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     667.0,
+     1330.0,
+     2000.0,
+     2670.0,
+     3330.0,
+     4000.0
+    ],
+    "values": [
+     [
+      17.0,
+      204.0,
+      308.0
+     ],
+     [
+      6.03,
+      0.335,
+      154.0
+     ],
+     [
+      56.5,
+      120.0,
+      270.0
+     ],
+     [
+      5.44,
+      0.295,
+      193.0
+     ],
+     [
+      47.1,
+      115.0,
+      230.0
+     ],
+     [
+      4.03,
+      0.336,
+      178.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MAPK_P"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 6,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks MAPK_P knockdown highest (A-optimal 3.54 to 2.02), targeting J7 and J9 which are least identified.",
+   "cost": 23.0,
+   "remaining_budget": 49.0,
+   "fit": {
+    "max_relative_change": 0.9695,
+    "chi2_per_point": 0.6189,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     667.0,
+     1330.0,
+     2000.0,
+     2670.0,
+     3330.0,
+     4000.0
+    ],
+    "values": [
+     [
+      84.7,
+      340.0,
+      67.3
+     ],
+     [
+      67.9,
+      305.0,
+      98.3
+     ],
+     [
+      47.3,
+      246.0,
+      72.0
+     ],
+     [
+      43.2,
+      241.0,
+      69.8
+     ],
+     [
+      51.7,
+      257.0,
+      67.5
+     ],
+     [
+      53.6,
+      283.0,
+      99.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_PP",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "A 10x MAPK_PP raise gives the largest predicted A-optimal drop (1.33 to 0.98) and mainly constrains J9_KK10, the least-identified parameter (relative uncertainty 0.62). Early spacing captures the fast transient from the raised starting amount.",
+   "cost": 23.0,
+   "remaining_budget": 26.0,
+   "fit": {
+    "max_relative_change": 0.5473,
+    "chi2_per_point": 0.6251,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     15.9,
+     63.4,
+     252.0,
+     1000.0,
+     4000.0
+    ],
+    "values": [
+     [
+      10.1,
+      9.32,
+      105.0
+     ],
+     [
+      11.9,
+      7.39,
+      97.2
+     ],
+     [
+      13.0,
+      4.55,
+      81.1
+     ],
+     [
+      42.4,
+      19.6,
+      45.6
+     ],
+     [
+      2.71,
+      1.06,
+      327.0
+     ],
+     [
+      2.9,
+      0.409,
+      273.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MAPK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 6,
+    "spacing": "even"
+   },
+   "reason": "MAPK knockdown has the largest predicted A-optimal reduction (0.874 to 0.477), mainly tightening J6_KK7, the worst-identified parameter. This is the last affordable run (23 of 26 left).",
+   "cost": 23.0,
+   "remaining_budget": 3.0,
+   "fit": {
+    "max_relative_change": 1.473,
+    "chi2_per_point": 0.663,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     667.0,
+     1330.0,
+     2000.0,
+     2670.0,
+     3330.0,
+     4000.0
+    ],
+    "values": [
+     [
+      5.3,
+      205.0,
+      2090.0
+     ],
+     [
+      0.329,
+      0.00179,
+      1860.0
+     ],
+     [
+      0.471,
+      0.00265,
+      1650.0
+     ],
+     [
+      0.722,
+      0.00374,
+      1360.0
+     ],
+     [
+      0.624,
+      0.00669,
+      1060.0
+     ],
+     [
+      1.04,
+      0.017,
+      609.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.023945,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2000,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2760,
+    "usd": 0.001345
+   },
+   "executor": {
+    "calls": 18,
+    "input_tokens": 56,
+    "output_tokens": 9138,
+    "cache_read_input_tokens": 83124,
+    "cache_creation_input_tokens": 137547,
+    "usd": 0.022599
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 2000,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2760,
+    "usd": 0.0013454,
+    "stop_reason": "max_tokens"
+   }
+  ]
+ }
+}

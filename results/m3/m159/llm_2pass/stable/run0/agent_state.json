@@ -1,0 +1,353 @@
+{
+ "plan": "1. Do not run the default amounts. x, y, and y0 all start at 0, so every species stays at zero and the run carries no information. Use the reference amounts (x=0.919, y=0.807, y0=1.3) as the baseline.\n2. Buy run 1 as the baseline: x=0.919, y=0.807, y0=1.3, measure x and y at 10 points with \"early\" spacing, which captures the fast initial decay. Cost is 5 + 2\u00d710 = 25.\n3. Refit after run 1 and check the scale of each parameter's uncertainty before choosing the next run.\n4. Run 2: knock y0 (hidden source) to 0.1x with x and y at reference levels, 10 points, even spacing. This isolates alpha_0 and the y0-to-y production term, which the baseline cannot separate. Cost 25.\n5. Run 3: raise x to 3x (about 2.76) with y and y0 at reference, 10 points. This separates beta_x from alpha_xy. Use 3x rather than 10x to avoid an unstable fit.\n6. Run 4: knock y down to 0.3x (about 0.24), 10 points. This separates beta_y and alpha_y, since y appears in both its own decay and its production terms.\n7. Refit after each run. Pick the next run by the least-identified parameter: a y0 raise at 3x if alpha_0 is still uncertain, or an x knockdown at 0.3x if beta_x or alpha_xy is still weak.\n8. Run 5 (targeted, 10 points, cost 25): whichever perturbation the refit ranks highest. Stop early if the well-identified estimates no longer move.\n9. Run 6 (final, cost 25): a confirmation or remaining-uncertainty run, then a final refit. Total 6 \u00d7 25 = 150, exactly the budget. Stop if a refit's max relative change exceeds about 100 (unstable) and buy a confirming run before trusting it.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default state to get a first fit and check the scale of x and y; the simulation shows informative nonzero dynamics.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 9.967,
+    "chi2_per_point": 0.4705,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.016,
+      3.17e-07
+     ],
+     [
+      0.0421,
+      4.03e-06
+     ],
+     [
+      0.0778,
+      2.9e-05
+     ],
+     [
+      0.168,
+      0.000325
+     ],
+     [
+      0.325,
+      0.00365
+     ],
+     [
+      0.806,
+      0.0253
+     ],
+     [
+      0.798,
+      0.192
+     ],
+     [
+      0.134,
+      0.633
+     ],
+     [
+      0.115,
+      0.754
+     ],
+     [
+      0.148,
+      0.586
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 3
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows alpha_0 is the least identified parameter (rel. unc 0.56), and a 3x y0 raise cuts its uncertainty most (0.56 -> 0.035), with a large A-optimal gain.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.4935,
+    "chi2_per_point": 0.5908,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0151,
+      0.0235
+     ],
+     [
+      0.0332,
+      0.0454
+     ],
+     [
+      0.0791,
+      0.113
+     ],
+     [
+      0.137,
+      0.194
+     ],
+     [
+      0.198,
+      0.434
+     ],
+     [
+      0.12,
+      0.819
+     ],
+     [
+      0.0801,
+      1.23
+     ],
+     [
+      0.0573,
+      1.54
+     ],
+     [
+      0.096,
+      1.09
+     ],
+     [
+      0.129,
+      0.591
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "All parameters now have relative uncertainty under 7%, but the x knockdown gives the lowest A-optimal score after (0.0103 vs 0.0125 now), mainly tightening beta_y and alpha_y.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.02095,
+    "chi2_per_point": 0.7208,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.093,
+      5.74e-06
+     ],
+     [
+      0.101,
+      3.1e-05
+     ],
+     [
+      0.0866,
+      0.000131
+     ],
+     [
+      0.0976,
+      0.000521
+     ],
+     [
+      0.086,
+      0.00212
+     ],
+     [
+      0.0707,
+      0.0119
+     ],
+     [
+      0.101,
+      0.0384
+     ],
+     [
+      0.0892,
+      0.113
+     ],
+     [
+      0.0823,
+      0.235
+     ],
+     [
+      0.0747,
+      0.347
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 3
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising x 3x gives the lowest A-optimal score after (0.0077 vs 0.0103 now), tightening alpha_xy and alpha_0 most among candidates.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.02534,
+    "chi2_per_point": 0.6339,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.126,
+      0.874
+     ],
+     [
+      0.0831,
+      1.29
+     ],
+     [
+      0.0786,
+      1.18
+     ],
+     [
+      0.0852,
+      1.04
+     ],
+     [
+      0.112,
+      0.748
+     ],
+     [
+      0.131,
+      0.63
+     ],
+     [
+      0.156,
+      0.584
+     ],
+     [
+      0.142,
+      0.6
+     ],
+     [
+      0.159,
+      0.54
+     ],
+     [
+      0.167,
+      0.611
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.006785,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1473,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1923,
+    "usd": 0.000977
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 28,
+    "output_tokens": 4048,
+    "cache_read_input_tokens": 32732,
+    "cache_creation_input_tokens": 27628,
+    "usd": 0.005808
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1473,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1923,
+    "usd": 0.0009773,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

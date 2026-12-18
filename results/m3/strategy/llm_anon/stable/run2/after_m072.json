@@ -1,0 +1,351 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start the first experiment from the reference (non-zero) initial amounts rather than zeros, so the dynamics excite most rate parameters in a single run.",
+   "score": 5,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Starting from reference non-zero amounts gave a informative baseline; parameter error fell from 0.497 to 0.252 over the run with no sign of unexcited parameters from that start."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Baseline from reference amounts reduced parameter error from 0.587 to 0.396 in one run, so the plain start did excite several rates."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline from reference nonzero amounts gave a usable fit (error 0.443) and excited the dynamics; the plan followed it."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Reference-start baseline gave a usable first fit and the later runs built on it; no sign it misled."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Compare sampling schedules cheaply: a dense-early time grid often sharpens fast initial rates more than another even-spaced run, so try one early-dense run after a baseline before buying interventions.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The early-dense run (sp1 elevated, dense early sampling) produced the largest single drop in parameter error (0.577 to 0.253). The plain early-dense comparison was skipped, so the grid effect is not isolated, but early sampling clearly helped fast-rate identification."
+    },
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The early-dense control run raised parameter error from 0.396 to 0.455 and did not sharpen the rate constants; early spacing was not better than even spacing here."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The early-dense run was the single largest gain (parameter error 0.443 to 0.166), so an early-dense comparison right after the baseline paid off."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Early-dense schedule cut parameter error from 0.651 to 0.29, the largest single gain of the baseline-stage runs."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use single-species interventions on hidden species (elevate to about 3-5x or knock down to about 0.1x) when a plain run cannot separate parameters. After each one, refit and check that parameter error actually dropped; a predicted sensitivity gain can fail to materialize. Stop when parameter error and prediction error stop changing.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Single-species interventions helped mainly when the species was elevated early. The sp3 knockdown slightly worsened parameter error (0.253 to 0.261) despite a sensitivity-score gain, and the run never used the stopping rule because it spent the full budget, so the stopping part was not tested."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Verifying after each refit was essential: the sp2 elevation and the sp4 knockdown left error flat, and only the sp3 elevation and sp4 elevation gave real drops. Stopping rule and refit checks worked."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Hidden-species elevation (sp3 4x) cut error (0.166 to 0.091). The sp2 knockdown did not help (0.091 to 0.094), so verifying after refit was necessary."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Hidden-species elevations were refit and checked: sp2 and sp4 at 3x cut error sharply, while sp3 at 3x raised it. Verification caught the bad one."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Rank candidate interventions by a sensitivity score, but verify each one after refitting: a knockdown that was predicted to help can leave parameter error flat or slightly worse, so do not assume every planned run is worth its cost.",
+   "score": 4,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Predicted sensitivity gains did not always materialize (the sp4 knockdown left error unchanged), so treating sensitivity rankings as hypotheses to verify was correct."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Sensitivity ranking predicted the sp2 knockdown would be best, but measured error stayed flat or rose slightly, and the later early-spaced knockdown also worsened error (0.085 to 0.113)."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Sensitivity ranking pointed to sp2 and sp4, which both worked, but the ranking was not reliable for sp3 and sp5, so verifying after refit was needed."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Upstream hidden-species elevations can be the most informative runs, but which species helps is not predictable from ranking alone; test the top-ranked one, verify after refit, and move to the next candidate if it does not help.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Upstream sp3 elevation at 5x gave the largest error drop (0.455 to 0.296), but the sp2 elevation was flat, so the lesson holds only partially."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Upstream elevations helped: the sp3 elevation and the sp1 3x elevation each reduced error. The predicted rankings were only partly reliable, so verification was still needed."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "This run tested 3x elevations only, and the upstream sp2 at 3x helped while sp3 at 3x hurt. The 5x-sp3 claim was not tested here; reworded to be general."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Judge stabilization by change in overall parameter error and prediction error, not by max relative change, which was erratic (0.0005 then 60) because of poorly identified parameters. Keep budget only if the overall error is still falling.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The agent spent the full budget; the max-relative-change metric swung wildly, so it was not a reliable stopping signal, though overall error kept dropping slowly at the end."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Using overall parameter error and prediction error rather than max relative change gave a stable stopping signal; max relative change swung from 0.187 to 0.554 with no real meaning."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Max relative change was erratic again (values like 9990 and 10000) while overall parameter error fell steadily; tracking overall error was the right signal."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Expect some runs to worsen the fit: after each run, check whether overall parameter error and chi2 per point moved in the right direction. A run that increases error or chi2 signals a model-data mismatch or a poorly chosen intervention, so do not keep buying the same type.",
+   "score": 3,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Two runs (sp2 knockdown, early knockdown) increased error. Checking direction after each run caught these and showed that knockdowns were not worth repeating."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "sp3 at 3x raised parameter error from 0.041 to 0.3; catching this and not repeating that intervention was correct."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Large elevations of a hidden species (around 5x) can cause big fit swings and high chi2 (chi2 per point rose to 6.4 in one refit). Prefer moderate factors (about 3x) first, and refit with a check that the new data are consistent with prior data before trusting the estimates.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Elevations of 3x and 4x gave chi2 per point around 0.95 to 0.98 with no big swings, so the high-chi2 warning did not apply here."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "No 5x elevation was run in this training model, so the claim could not be tested; 3x runs gave moderate chi2 rises only (about 1.1)."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Spend the first run as a baseline, then compare interventions by their measured drop in parameter error rather than by predicted scores. Reserve a final run for the parameter group that remains worst after the refit.",
+   "score": 3,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The baseline plus comparison of measured error drops guided choices. Predicted scores disagreed with outcomes, so measured drops were the better criterion."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Comparing interventions by measured error drop and using the final run on the worst group (sp4 elevation) cut error from 0.287 to 0.025."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Knockdowns of a species to 0.1x were unreliable in this run (two of two gave flat or worse error), so prefer elevations of hidden or upstream species over knockdowns unless the sensitivity gain is large and clearly verified.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "No knockdowns were tested in this run, so the lesson neither helped nor misled."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Use the early-dense sampling comparison as a cheap test right after the baseline. Keep it if it lowers overall parameter error; in this run it was the biggest single improvement.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Early-dense comparison was the biggest early improvement, again confirming it as a cheap test right after baseline."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Finish with a run only if the last refit still shows falling error. Do not spend the final budget on an intervention type that has already worsened the fit once; a late run that worsens error is wasted budget.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The final run was kept because error was still falling, and it gave the largest late gain; no repeated worsening intervention was bought."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Do not judge an intervention type by one run: the same kind of elevation (hidden species at 3x) helped a lot for one species and hurt for another, so test different hidden species before concluding a whole class is useless.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 14,
+   "text": "Spend the first two runs on a reference-start baseline and an early-dense schedule at equal cost; the denser early grid gave a large error drop for little extra cost, so keep it if it wins.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 15,
+   "text": "When a run worsens overall parameter error after refit, drop that specific species and move to the next-ranked hidden species rather than stopping; in this run the next candidate gave the largest gain.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Reference-start baseline gave a usable first fit and the later runs built on it; no sign it misled."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Early-dense schedule cut parameter error from 0.651 to 0.29, the largest single gain of the baseline-stage runs."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Hidden-species elevations were refit and checked: sp2 and sp4 at 3x cut error sharply, while sp3 at 3x raised it. Verification caught the bad one."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "Sensitivity ranking pointed to sp2 and sp4, which both worked, but the ranking was not reliable for sp3 and sp5, so verifying after refit was needed."
+   },
+   {
+    "id": 5,
+    "vote": 0,
+    "why": "This run tested 3x elevations only, and the upstream sp2 at 3x helped while sp3 at 3x hurt. The 5x-sp3 claim was not tested here; reworded to be general.",
+    "new_text": "Upstream hidden-species elevations can be the most informative runs, but which species helps is not predictable from ranking alone; test the top-ranked one, verify after refit, and move to the next candidate if it does not help."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Max relative change was erratic again (values like 9990 and 10000) while overall parameter error fell steadily; tracking overall error was the right signal."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "sp3 at 3x raised parameter error from 0.041 to 0.3; catching this and not repeating that intervention was correct."
+   },
+   {
+    "id": 8,
+    "vote": 0,
+    "why": "No 5x elevation was run in this training model, so the claim could not be tested; 3x runs gave moderate chi2 rises only (about 1.1)."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "Comparing interventions by measured error drop and using the final run on the worst group (sp4 elevation) cut error from 0.287 to 0.025."
+   },
+   {
+    "id": 10,
+    "vote": 0,
+    "why": "No knockdowns were tested in this run, so the lesson neither helped nor misled."
+   },
+   {
+    "id": 11,
+    "vote": 1,
+    "why": "Early-dense comparison was the biggest early improvement, again confirming it as a cheap test right after baseline."
+   },
+   {
+    "id": 12,
+    "vote": 1,
+    "why": "The final run was kept because error was still falling, and it gave the largest late gain; no repeated worsening intervention was bought."
+   }
+  ],
+  "new_lessons": [
+   "Do not judge an intervention type by one run: the same kind of elevation (hidden species at 3x) helped a lot for one species and hurt for another, so test different hidden species before concluding a whole class is useless.",
+   "Spend the first two runs on a reference-start baseline and an early-dense schedule at equal cost; the denser early grid gave a large error drop for little extra cost, so keep it if it wins.",
+   "When a run worsens overall parameter error after refit, drop that specific species and move to the next-ranked hidden species rather than stopping; in this run the next candidate gave the largest gain."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001695,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2253,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4545,
+    "usd": 0.001695
+   }
+  }
+ }
+}

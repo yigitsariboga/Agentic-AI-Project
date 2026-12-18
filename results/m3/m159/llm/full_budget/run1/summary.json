@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.14704779897415546,
+    12.543798366387747,
+    0.05611723237488343,
+    0.03126422843129744,
+    0.058458817567993454
+  ],
+  "estimate": [
+    0.29423518095266876,
+    3.214885965581798,
+    0.42074506130461586,
+    0.10096360456807078,
+    0.09754039255399158
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.4988015635511574,
+  "param_error_final": 0.009476326786178452,
+  "param_error_all_initial": 0.4988015635511574,
+  "param_error_all_final": 0.009476326786178452,
+  "heldout_error_initial": 0.6484187510356415,
+  "heldout_error_final": 0.008823934352487118,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.008615685,
+  "llm_usage": {
+    "total_usd": 0.008616,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1327,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1584,
+        "usd": 0.000862
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 4594,
+        "cache_read_input_tokens": 30131,
+        "cache_creation_input_tokens": 41215,
+        "usd": 0.007754
+      }
+    }
+  },
+  "strategy_used": "- (score 3) Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most.\n- (score 2) Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit.\n- (score 2) Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.\n- (score 2) Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.\n- (score 2) Keep the final budget slot for the run that best reduces the widest remaining parameter intervals, even if its chi2 looks worse. The final purchase here raised chi2 per point to 10.6 yet gave the lowest parameter error of the run.\n- (score 1) Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result.\n- (score 1) Sampling spacing is a design variable: the same knockdown with early-dense sampling gave a far larger parameter-error drop than with even spacing. When re-buying a species, try a different spacing as well as a different direction.\n- (score 1) Parameter error can rise for several purchases in a row before a single run sharply lowers it. Do not abandon a species after one or two non-improving refits, but do stop if the same intervention shows no gain on two tries.\n- (score 1) Watch the fit diagnostics for blow-up: very large max_relative_change values (hundreds to thousands) signal parameters that are unidentified or unstable. Prioritise interventions that pin those parameters, and check them against the truth-proxy.",
+  "plan": "1. Budget: 150 total. With 10 time points on both measured species (x, y), each run costs 5 + 20 = 25, so plan for six runs total.\n2. Run 1 (reference): default-amount-free baseline at reference amounts, early-dense spacing, 10 points on x and y. Use it only as a reference for fitting.\n3. Run 2 (main lever): knock y0 down to 0.1x, early-dense spacing, 10 points on x and y. Since y0 likely feeds y through alpha_0, this should separate alpha_0 and alpha_y.\n4. Run 3: raise x 10x (to about 9.2), even spacing. The larger x drive should expose alpha_xy and beta_x. Check the fit diagnostics for blow-up after this run.\n5. Run 4: knock y down to 0.1x, early-dense spacing. This isolates the y decay term beta_y and tests whether a low-start y pins it.\n6. After each refit, compare parameter error against the truth-proxy and rank the remaining interventions by A-optimal sensitivity. Do not repeat any intervention that failed to lower error.\n7. Runs 5 and 6: choose the next interventions from the ranking, varying species and direction (raise vs. 0.1x knockdown) and alternating spacing. Do not buy a 10x raise of a species already raised without gain.\n8. Keep the final purchase for whichever run most reduces the widest remaining parameter interval, even if chi2 per point rises.\n9. Stop early only if two consecutive purchases on the same intervention show no gain; otherwise spend the full 150.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.29423518095266876,
+      "ci95_low": 0.185649848426545,
+      "ci95_high": 0.4663313352744486,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.214885965581798,
+      "ci95_low": 2.028455911650133,
+      "ci95_high": 5.095250881389365,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.42074506130461586,
+      "ci95_low": 0.2654721865839165,
+      "ci95_high": 0.6668359834233195,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.10096360456807078,
+      "ci95_low": 0.06370372782741826,
+      "ci95_high": 0.1600165295662712,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.09754039255399158,
+      "ci95_low": 0.06154382706542215,
+      "ci95_high": 0.15459110414880595,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,861 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Prefer perturbation experiments over repeated plain baselines. After one or two baseline runs, spend the remaining budget on starting-amount changes (raise or knock down a species, including hidden ones that can be intervened on but not measured). These expose parameters a default trajectory cannot. Knockdowns of intervenable hidden species were the largest single improvements in the last run.",
+   "score": 10,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Perturbations drove most of the gain. Parameter error fell from 0.315 to 0.222 after the Z knockdown and from 0.222 to 0.126 after the Rho knockdown, while plain baselines contributed little. The Rho knockdown on a hidden species was the single biggest improvement."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Only one plain baseline was bought; the remaining runs were starting-amount changes and knockdowns (including hidden Gbg and Gd), and mean parameter error fell from 0.412 to 0.054 with prediction error at 0.012."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Two baselines, then knockdowns of hidden y0 and x. Mean parameter error fell from 0.038 to 0.005 after the perturbation runs, and the knockdowns gave the largest drops."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Perturbations drove nearly all the improvement: the x1 raise cut parameter error from 0.575 to 0.219, and later knockdowns and raises kept it falling to 0.12."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Perturbations (raised X, knocked down Y, raised Y, knocked down Z, raised Z) drove parameter error from 0.402 to 0.071 and prediction error to 0.014, far better than the two plain baselines would have done."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Perturbation runs drove most of the improvement; the single baseline was only a starting point."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Perturbations drove nearly all the gain: error fell from 0.535 to 0.201 after the R raise and from 0.201 to 0.044 after the G knockdown, while repeated plain baselines added little."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "One baseline followed by perturbations drove the error from 0.499 to 0.007 with budget to spare. The first knockdown of a hidden species gave the biggest drop."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Only one baseline was bought; the remaining five runs were hidden-species knockdowns, and mean parameter error fell from 0.522 to 0.185."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Rank candidate experiments by a predicted-uncertainty score (for example, A-optimal) before buying, and refit after every purchase. Track parameter error or prediction error on held-out candidate experiments rather than relying only on the max parameter change, which can stay large (over 10%) even when predictions are good. Stop early only if predicted errors on candidates are small and the most recent purchases no longer reduce them.",
+   "score": 10,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Ranking candidates by an A-optimal score and refitting after each purchase worked well; the score tracked real improvements. But the stop rule never triggered: max relative parameter change stayed between 1% and 28% through all six runs, so it is a noisy criterion in log-space and the agent used the full budget."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The agent ranked candidates by A-optimal score and refit after each purchase. The max relative change stayed huge (up to 9550%) and was misleading, while the mean log error and prediction error tracked the real improvement."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The agent refit after every purchase and stopped once the fit was stable, at 100 of 150 budget. Held-out prediction error ended at 0.007, so stopping early was justified."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "A-optimal ranking with a refit after every purchase worked. Held-out prediction error fell from 1.33 to 0.012, which is a better stopping signal than max parameter change (still 5 to 25% at several steps)."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "A-optimal ranking before each purchase with a refit after each run gave a clear ordering; the agent tracked held-out prediction error and used the full budget."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "A-optimal ranking with refit after each purchase worked. Held-out prediction error fell from 0.78 to 0.22."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Refitting after every purchase and tracking held-out prediction error worked: prediction error fell from 0.474 to 0.008 even though parameter error stayed at 0.143."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Ranking by A-optimal score and refitting after each purchase worked. Held-out prediction error fell from 0.648 to 0.009."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "A-optimal ranking with a refit after each purchase worked. Held-out prediction error fell from 1.33 to 0.013."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Vary time spacing across runs (early-dense and even) to catch fast transients and slow behavior. Keep about 10 points per measured species per run. Using the same spacing every run leaves slow dynamics untested.",
+   "score": 7,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The agent alternated early-dense and even spacing with about 10 points per species across six runs of 25 cost each. Early spacing alone gave small gains; the large improvements came from perturbations that the spacing supported, consistent with the lesson."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Alternating early and even spacing across six 10-point runs worked within budget. The early-dense runs were used to catch fast binding dynamics, and the combined design gave the large gain."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Early-dense and even spacing were both used, with 10 points per run over two species. Early spacing caught the fast x transient, though the knockdowns gave most of the gain."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Alternating even and early spacing across six runs of 10 points per species was followed, and the budget was used exactly. The early x1 raise was the biggest gain, so the mix looks sound."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Alternating early-dense and even spacing across six runs of 10 points on two species worked; the budget was split evenly and no run was wasted."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Early spacing gave mixed results. The biggest gain came from an early-spaced Y raise, but other early runs changed little. Early and even spacing both appeared useful, so it is not a clear rule."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Early spacing paired with a raised R start gave a large drop (0.535 to 0.201). The early Ga run worsened the fit, so the benefit depends on the pairing, but the spacing advice held up overall."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Early and even spacing were alternated, but the spacing choice did not drive the result. The six-run split was not used: the run stopped after four purchases."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "All six runs used early-dense spacing; even spacing was never tried, so the alternation advice was not tested."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Watch chi-squared per point after each purchase. Values well above 1 suggest model mismatch or underestimated noise, so check residuals before spending more. Values well below 1 suggest the noise level is overestimated and are not a problem by themselves.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Chi-squared per point stayed between 0.65 and 0.76, below 1, so the warning about mismatch never applied in this run."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Chi-squared per point stayed between 0.65 and 0.81, below 1, so the mismatch warning never triggered."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Chi-squared per point stayed at 0.54 to 0.74, below 1, so the mismatch warning never applied. It may indicate overestimated noise, which the lesson does not cover."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Chi-squared per point stayed between 0.54 and 0.79, below 1, so the mismatch warning never applied in this run."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Chi2 rose from 1.6 to 3.8 across runs, but the agent never checked residuals, so the advice was neither tested nor contradicted."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Chi-squared per point stayed between 0.65 and 0.8, below 1, so the over-1 warning never applied in this run."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Chi-squared per point stayed between 0.6 and 0.8, below 1, so no mismatch signal appeared. The warning applies only when values are well above 1."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Chi-squared per point stayed between 0.36 and 0.70, below 1, so the over-1 warning never applied."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "A raise of a species that is already well identified can add little or even worsen the fit (here a 10x Rho raise increased parameter error slightly). Before buying, prefer interventions that move the parameter with the largest remaining predicted error, and reject candidates whose predicted gain is small.",
+   "score": 4,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The 10x R raise raised mean parameter error from 0.169 to 0.287 at that step, showing that a raise of a sensitive species can hurt the fit. The agent had to recover with later purchases."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No raise of an already well-identified species was bought in this run, so the lesson did not apply."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The x3p raise worsened error temporarily (0.497 to 0.575). Targeting the largest-error parameter still worked overall, so the prefer-largest-error part held."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The raise of Z was chosen because it had the lowest A-optimal score, so this run did not test whether a raise of a well-identified species hurts."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The final Z raise, chosen for a low predicted A-optimal score, increased parameter error from 0.090 to 0.164 and raised chi2 to 3.8. Raises of already-identified species can hurt the fit."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The R raise was not a well-identified species raise that worsened the fit, so this rule was not tested here."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The raise of x did not clearly worsen the fit here, so the evidence is inconclusive."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No raises of well-identified species were bought in this run, so the advice was not tested."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Fit in log-space, since parameters can span several orders of magnitude and initial guesses may be off by up to 10x. Log-space fitting keeps relative errors comparable across parameters and makes the mean |log10 error| a fair summary of how well each parameter is identified.",
+   "score": 5,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Fitting in log space let the mean |log10 error| summary work directly, and the final error of 0.054 corresponds to a few percent per parameter on average."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Fitting in log space and reporting mean |log10 error| gave a clear summary: 0.499 at start, 0.005 at end."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Log-space fitting was not discussed or varied in this run; no evidence either way."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Scoring used mean |log10 error|, which gave a comparable summary across parameters spanning orders of magnitude."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Log-space fitting was presumably used, but the run gives no direct evidence about it."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Log-space fitting with the mean |log10 error| summary gave a clear, comparable error trajectory (0.412 to 0.143) across parameters."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Log-space fitting was not tested in a way that distinguishes it here. The reported log-error score is useful for judging identification."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The run reported log10-based error, but there is no evidence the agent's own fit was done in log space."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Spread interventions across different hidden species, not just the measured ones: knocking down or raising each intervenable hidden species probes different reaction rates, and each new perturbation kind should target the parameter with the largest current predicted error.",
+   "score": 7,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Interventions spanned a hidden species (y0 knockdown) and a measured one (x knockdown). Each targeted a different parameter group, and this gave the largest improvements."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The run spread interventions across Rin, x1, x2, x2p and x3p, both hidden and measured, and every perturbation kind was chosen by its predicted error reduction."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Perturbing different species (X, Y, Z) each reduced error in a different step, supporting spreading interventions across species."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "No hidden species were perturbed. All interventions targeted measured species Y or Z, so this was not tested."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Perturbing several hidden species (Gd, G, Gbg) and measured ones (Ga) spread information across reactions; the G knockdown was the best single step."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Knockdown and raise of hidden y0 were the purchases that most improved the fit, so targeting hidden species worked."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Knockdowns were spread across Rin, R, x1, x2 and x3, and each one lowered the predicted error on a different parameter group."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Measure the same two or more observable species in every run so each purchase contributes to all rate constants. Choose the intervention after refitting, and let the fit's least-identified parameter decide which hidden species to perturb next.",
+   "score": 8,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Both x and y were measured in every run, so each purchase informed all rate constants."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "All three observable species (x1p, x2p, x3p) were measured in every run, and the fit used all of them."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Measuring X and Y in every run let every purchase inform all rate constants."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Both Z and Y were measured in every run, and the fit used all purchases."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Measuring RL and Ga in every run with a shared time grid kept all purchases informative for the same rate constants."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Both x and y were measured in every run, and each intervention was chosen after a refit based on predicted uncertainty."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The same three measured species were used in every run, and the fit converged to low error with that consistent measurement set."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Expect a temporary fit deterioration after some perturbations (error can rise before falling), so judge a purchase by the held-out prediction error after the next refit, not by the immediate change in the fit.",
+   "score": 6,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No clear temporary deterioration was seen; error decreased monotonically across the four purchases."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Error rose after the x3p raise (0.497 to 0.575) and then fell to 0.219 after the next purchase, so judging by the later refit was the right call."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "After the Z knockdown, parameter error rose from 0.047 to 0.092 before falling to 0.071 at the next refit, so judging by the immediate change would have been misleading."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Fit error did not fall monotonically. Chi2 and parameter error rose after some purchases, so judging by held-out prediction was the right call."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The Ga early run raised parameter error from 0.044 to 0.144 before the final run; judging by the next refit and held-out error was the right call."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No temporary deterioration appeared. The fit error improved after every purchase."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "After the R knockdown, parameter error rose from 0.377 to 0.585 and fell again on later refits, so judging by held-out prediction is the right check."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "If the default start is all zeros, the system may sit near zero and reveal little. Begin with nonzero reference amounts for the baseline run.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The default start was not all zeros in this model, so the advice did not apply."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The default start was nonzero (X=0.1, Y=1.5, Z=0.1), so this lesson did not come into play."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The baseline started from nonzero reference amounts, but this run gives no evidence about the all-zero default."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Reference starts were used, but no evidence in this run isolates the effect of a zero versus nonzero default start."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The plan began from reference amounts, so the all-zero case was not tested."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The baseline used nonzero reference amounts, so the zero-start concern did not arise."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Knocking a hidden species down to a low value (about 10% of its reference) isolates the rate of its outflow or source, which cannot be measured directly. Such knockdowns were the main source of identifying information, but not every one helps equally; check each after refitting.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The Rin knockdown, despite the top A-optimal score, did not reduce error (0.493 to 0.497). Knockdowns helped, but the single most informative step was a raise of x1."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The Y knockdown cut max relative change from 4.25 to 1.84 and was a strong step, consistent with knockdowns revealing outflow rates."
+    },
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Knocking down measured species Y and Z barely moved parameter error (0.431 to 0.412, then no change). No hidden species were knocked down, so the claim about hidden knockdowns being most informative was not supported here."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Knocking G down to 0.1x was the most informative single step (error 0.201 to 0.044), consistent with the lesson's claim about isolating hidden rates."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Knocking the hidden y0 down to about 10% of reference gave the largest single drop in parameter error (0.038 to 0.006)."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Hidden-species knockdowns to about 0.1x were the main source of identifying information in this run. The R knockdown was not the single most informative step, however, so the claim should be softened."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Stop once the parameter change between refits is small and held-out prediction error on candidate experiments is near zero. Stopping early with budget left (100 of 150 here) lost no accuracy.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The run used the full budget and still had 4 uncertain parameters, so the early-stop rule was never tested."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Budget was fully spent and no early stop occurred, so this rule was not tested."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The run used the full budget and never tested early stopping."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The run used the full budget because two parameters stayed uncertain, so the early-stop criterion was never tested here."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The run stopped at 100 of 150 when the fit was stable and prediction error was near zero, with no loss of accuracy."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The run used the full budget and did not stop early, so the early-stopping rule was not tested."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Do not rank a raise of a measured species above hidden-species knockdowns on the A-optimal score alone. Check whether the predicted gain holds after refitting.",
+   "score": 1,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Raising Y, a measured species driving several reactions, cut predicted A-optimal score from about 9940 to 2880 and gave the largest error drop (0.155 to 0.047)."
+    },
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The Z raise at high start gave only a small drop (0.442 to 0.431). The largest drop came from a 10x Y raise with early spacing (0.412 to 0.090). The lesson about substrate-like raises was not confirmed."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The 10x R raise, a substrate-like measured species, produced a large A-optimal drop and a clear error reduction."
+    },
+    {
+     "after": "m159",
+     "vote": -1,
+     "why": "Raising the measured substrate-like species x did not reduce error; the parameter error rose slightly (0.006 to 0.007). A high A-optimal score on paper did not translate into gain."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No raise of a measured species was considered or bought in this run."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "Knockdowns of hidden species are not always the top pick. Rank them by predicted error reduction after each refit, and do not assume a knockdown will help just because it has a high score on paper.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The Z knockdown ranked high and helped overall, but the same run showed a temporary worsening, so the lesson is neither clearly confirmed nor refuted."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Knockdowns of measured species did little, while a raise gave the largest gain. Ranking by predicted error reduction, not by assumptions about intervention type, was the right approach."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The final Gbg knockdown gave almost no change (0.144 to 0.143), which fits the caution that a high-scoring knockdown may not help, but it was not a clear test."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "This was consistent with the run but did not directly test the claim."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Knockdowns were ranked by predicted gain and all were bought, so no high-scoring knockdown was rejected."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "When the budget runs out with several parameters still uncertain, spend the last run on the candidate that targets the worst-identified parameter instead of the one that scores best overall. Plan at least one run per remaining uncertain parameter group before the budget ends.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The last run picked the lowest A-optimal candidate rather than the worst-identified parameter group, and the result was still good, so the lesson was neither clearly followed nor tested."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The last run targeted the best A-optimal candidate and made error worse. This run does not clearly test the advice about covering the worst-identified parameter."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The last run targeted a group that was not the worst-identified one (two reactions stayed poor), and the gain was negligible. The lesson was not clearly followed or refuted."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No parameters remained uncertain at the end, so this rule did not apply."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The final run targeted the worst-identified parameter (v7_Km7), and no parameter was left uncertain at the end."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "Check that each executed intervention matches the planned target: in this run the plan called for knocking down a hidden species, but a measured species was knocked down instead. Record the intervened species explicitly for each run so the fit can be attributed correctly.",
+   "score": 1,
+   "added": "m184",
+   "removed": "m184",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 17,
+   "text": "A small set of runs can be enough: six runs of 10 points on two measured species took held-out prediction error from about 0.65 to 0.014 on a 12-parameter model. Plan for about six runs and reserve the last one for whichever experiment the refit shows is still most uncertain.",
+   "score": 1,
+   "added": "m184",
+   "removed": "m184",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 18,
+   "text": "Use the A-optimal score drop as a guide to which single perturbation to buy next, but confirm it with the held-out error after refitting, since the predicted gain and realized gain can differ (for example, a Y raise had a large predicted gain but only moderately reduced the fitted error).",
+   "score": 1,
+   "added": "m184",
+   "removed": "m184",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 19,
+   "text": "Do not spend the final run on the candidate with the lowest predicted A-optimal score alone. Check that its held-out prediction error or parameter error is expected to fall, and avoid repeating the same type of raise, since the same species raised again gave diminishing or negative returns.",
+   "score": 1,
+   "added": "m043",
+   "removed": "m043",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 20,
+   "text": "Raising a measured species early in the run with dense early sampling (10x start, early spacing) gave the largest single error drop when the species feeds a fast, early transient. Try this before knockdowns of measured species, which changed little.",
+   "score": 1,
+   "added": "m043",
+   "removed": "m043",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 21,
+   "text": "Diversify perturbations across runs: alternate which species is raised or knocked down, and do not repeat the same species and factor more than once unless the held-out error is still dropping after the refit.",
+   "score": 1,
+   "added": "m043",
+   "removed": "m043",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 22,
+   "text": "Use a cheap sensitivity or A-optimal scan early to find which parameter pairs stay unidentified after the first two or three purchases. If a parameter group still has large predicted error, plan a purchase aimed at that group before the last two runs, because a late purchase aimed elsewhere may leave it unchanged.",
+   "score": 1,
+   "added": "m072",
+   "removed": "m072",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 23,
+   "text": "Knocking down or lowering an intermediate that feeds the poorly identified reactions (a precursor of the hidden pool) often beats knocking down a terminal hidden species. Check which hidden species sits upstream of the uncertain rates before choosing.",
+   "score": 1,
+   "added": "m072",
+   "removed": "m072",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 24,
+   "text": "Keep the budget plan at about six equal runs, but treat the last run as a check: if the final candidate's predicted gain is small, consider a different perturbation kind before spending it, and report held-out prediction error alongside parameter error.",
+   "score": 1,
+   "added": "m072",
+   "removed": "m072",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 25,
+   "text": "For a model with about five parameters, four to five well-chosen purchases (one baseline plus hidden-species knockdowns and raises) can reach near-perfect identification. Do not spend the full budget by default.",
+   "score": 1,
+   "added": "m159",
+   "removed": "m159",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 26,
+   "text": "Start with one baseline run, then move quickly to interventions on hidden species. Repeated baselines add little once the reference trajectory is known.",
+   "score": 1,
+   "added": "m159",
+   "removed": "m159",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 27,
+   "text": "Spend the full budget when held-out prediction error is still falling after the last refit. In this run, the final purchase still reduced parameter error (0.271 to 0.185) and prediction error reached about 0.01.",
+   "score": 1,
+   "added": "m084",
+   "removed": "m084",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 28,
+   "text": "If the first baseline already gives a reasonable fit, skip the second baseline and buy perturbations. Here one baseline plus five knockdowns beat a plan with two baselines.",
+   "score": 1,
+   "added": "m084",
+   "removed": "m084",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 29,
+   "text": "Use fixed per-run costs to plan an exact number of runs (here 6 runs of 35 each in a 210 budget), and check that the planned runs still fit after each refit.",
+   "score": 1,
+   "added": "m084",
+   "removed": "m084",
+   "why": "over the lesson limit (lowest score)"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Only one baseline was bought; the remaining five runs were hidden-species knockdowns, and mean parameter error fell from 0.522 to 0.185."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "A-optimal ranking with a refit after each purchase worked. Held-out prediction error fell from 1.33 to 0.013."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "All six runs used early-dense spacing; even spacing was never tried, so the alternation advice was not tested.",
+    "new_text": "Vary time spacing across runs (early-dense and even) to catch fast transients and slow behavior. Keep about 10 points per measured species per run. Using the same spacing every run leaves slow dynamics untested."
+   },
+   {
+    "id": 4,
+    "vote": 0,
+    "why": "Chi-squared per point stayed between 0.36 and 0.70, below 1, so the over-1 warning never applied.",
+    "new_text": "Watch chi-squared per point after each purchase. Values well above 1 suggest model mismatch or underestimated noise, so check residuals before spending more. Values well below 1 suggest the noise level is overestimated and are not a problem by themselves."
+   },
+   {
+    "id": 5,
+    "vote": 0,
+    "why": "No raises of well-identified species were bought in this run, so the advice was not tested."
+   },
+   {
+    "id": 6,
+    "vote": 0,
+    "why": "The run reported log10-based error, but there is no evidence the agent's own fit was done in log space."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "Knockdowns were spread across Rin, R, x1, x2 and x3, and each one lowered the predicted error on a different parameter group."
+   },
+   {
+    "id": 8,
+    "vote": 1,
+    "why": "The same three measured species were used in every run, and the fit converged to low error with that consistent measurement set."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "After the R knockdown, parameter error rose from 0.377 to 0.585 and fell again on later refits, so judging by held-out prediction is the right check."
+   },
+   {
+    "id": 10,
+    "vote": 0,
+    "why": "The baseline used nonzero reference amounts, so the zero-start concern did not arise."
+   },
+   {
+    "id": 11,
+    "vote": 1,
+    "why": "Hidden-species knockdowns to about 0.1x were the main source of identifying information in this run. The R knockdown was not the single most informative step, however, so the claim should be softened.",
+    "new_text": "Knocking a hidden species down to a low value (about 10% of its reference) isolates the rate of its outflow or source, which cannot be measured directly. Such knockdowns were the main source of identifying information, but not every one helps equally; check each after refitting."
+   },
+   {
+    "id": 12,
+    "vote": 0,
+    "why": "The run used the full budget and did not stop early, so the early-stopping rule was not tested."
+   },
+   {
+    "id": 13,
+    "vote": 0,
+    "why": "No raise of a measured species was considered or bought in this run."
+   },
+   {
+    "id": 14,
+    "vote": 0,
+    "why": "Knockdowns were ranked by predicted gain and all were bought, so no high-scoring knockdown was rejected."
+   },
+   {
+    "id": 15,
+    "vote": 1,
+    "why": "The final run targeted the worst-identified parameter (v7_Km7), and no parameter was left uncertain at the end."
+   }
+  ],
+  "new_lessons": [
+   "Spend the full budget when held-out prediction error is still falling after the last refit. In this run, the final purchase still reduced parameter error (0.271 to 0.185) and prediction error reached about 0.01.",
+   "If the first baseline already gives a reasonable fit, skip the second baseline and buy perturbations. Here one baseline plus five knockdowns beat a plan with two baselines.",
+   "Use fixed per-run costs to plan an exact number of runs (here 6 runs of 35 each in a 210 budget), and check that the planned runs still fit after each refit."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.00191,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2559,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5038,
+    "usd": 0.00191
+   }
+  }
+ }
+}

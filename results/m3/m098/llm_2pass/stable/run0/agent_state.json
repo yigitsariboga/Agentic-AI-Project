@@ -1,0 +1,445 @@
+{
+ "plan": "1. **Baseline (cost 15):** Run at default amounts (Z=0.15, Y=1.6, both nonzero), measure Z at 10 early-spaced points over t_end=5. Fit all nine parameters and record each parameter's uncertainty and the A-optimal ranking.\n2. **Refit check:** Confirm the scale of Z and that chi2 is near 1. Identify the least-identified parameter and which species (Z or hidden Y) appears in its rate term.\n3. **Y knockdown 0.3x (cost 15):** Set Y=0.48, measure Z at 10 even-spaced points. Y is hidden, so this is the cheapest way to separate the rate terms that consume or feed it. Refit and compare uncertainties.\n4. **Y raise 3x (cost 15):** Set Y=4.8 (moderate, not 10x), 10 even points. Use this to pull apart terms that Y drives, such as the saturating or Michaelis-type parts. Refit.\n5. **Z perturbation (cost 15):** Re-run the A-optimal ranking. If Z drives the least-identified parameter, do Z raise 3x (Z=0.45) or Z knockdown 0.3x (Z=0.045), 10 even points. Refit.\n6. **Final targeted run (cost 15, optional):** Buy one more perturbation aimed at the top-ranked uncertain parameter, again at 3x or 0.3x. Total spend is 90, the full budget.\n7. **Refit after every run:** Track each parameter's relative uncertainty, not chi2 alone. Expect chi2 near 0.6\u20130.8 even when identification is still improving.\n8. **Stop rule:** Stop once all parameters have small relative uncertainty and the top A-optimal score is no longer clearly ahead of the rest. Unspent budget is acceptable; do not buy runs just to use it.\n9. **Instability guard:** If any refit shows max relative change above about 100, treat it as unstable and confirm with a follow-up run before trusting the large moves.\n10. **Spacing:** Use early spacing for the baseline (fast initial decay) and even spacing for perturbation runs that drive a species to a new level.\n11. **Budget economy:** If a run's ranking shows little gain, drop points (fewer than 10) to save cost, since each run costs 5 plus 1 per value.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts (both nonzero) to get a first fit and check scale and parameter uncertainty.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 96.34,
+    "chi2_per_point": 1.109,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.154
+     ],
+     [
+      0.161
+     ],
+     [
+      0.219
+     ],
+     [
+      0.253
+     ],
+     [
+      0.231
+     ],
+     [
+      0.212
+     ],
+     [
+      0.263
+     ],
+     [
+      0.307
+     ],
+     [
+      0.221
+     ],
+     [
+      0.33
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking shows Y knockdown gives the largest A-optimal improvement (1.76M vs 3.67M for Z raise), and it separates the rate terms Y drives.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 51.25,
+    "chi2_per_point": 0.9259,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.151
+     ],
+     [
+      0.182
+     ],
+     [
+      0.155
+     ],
+     [
+      0.164
+     ],
+     [
+      0.175
+     ],
+     [
+      0.192
+     ],
+     [
+      0.155
+     ],
+     [
+      0.157
+     ],
+     [
+      0.152
+     ],
+     [
+      0.173
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 3
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Y raise 3x gave the largest A-optimal improvement among candidates (477k to 267k), and it probes the Y-driven rate terms that are poorly identified.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 327.6,
+    "chi2_per_point": 1.599,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.214
+     ],
+     [
+      0.248
+     ],
+     [
+      0.302
+     ],
+     [
+      0.391
+     ],
+     [
+      0.207
+     ],
+     [
+      0.261
+     ],
+     [
+      0.284
+     ],
+     [
+      0.303
+     ],
+     [
+      0.316
+     ],
+     [
+      0.205
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 3
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z raise 3x gives the largest A-optimal improvement now (128k to 89k), and Z drives several of the poorly identified rate terms (v0, Vm2, K2, Ka).",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 817.1,
+    "chi2_per_point": 2.072,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.213
+     ],
+     [
+      0.262
+     ],
+     [
+      0.305
+     ],
+     [
+      0.374
+     ],
+     [
+      0.214
+     ],
+     [
+      0.243
+     ],
+     [
+      0.26
+     ],
+     [
+      0.339
+     ],
+     [
+      0.217
+     ],
+     [
+      0.21
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.3
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Y at 0.3x gives the largest A-optimal drop (943 to 327) among remaining candidates, and Z knockdown gives no gain.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 7.882,
+    "chi2_per_point": 2.48,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.191
+     ],
+     [
+      0.203
+     ],
+     [
+      0.244
+     ],
+     [
+      0.326
+     ],
+     [
+      0.896
+     ],
+     [
+      0.216
+     ],
+     [
+      0.216
+     ],
+     [
+      0.306
+     ],
+     [
+      0.667
+     ],
+     [
+      0.221
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 3
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z raise 3x gives the largest A-optimal improvement (17.2 to 13.3) of the remaining candidates, and it targets v0, Vm2 and K2, which are the least identified. This uses the last 15 of budget.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.00396,
+    "chi2_per_point": 1.991,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.202
+     ],
+     [
+      0.24
+     ],
+     [
+      0.266
+     ],
+     [
+      0.433
+     ],
+     [
+      0.193
+     ],
+     [
+      0.258
+     ],
+     [
+      0.293
+     ],
+     [
+      0.407
+     ],
+     [
+      0.213
+     ],
+     [
+      0.244
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008433,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1384,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2063,
+    "usd": 0.00095
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 38,
+    "output_tokens": 3719,
+    "cache_read_input_tokens": 42420,
+    "cache_creation_input_tokens": 41559,
+    "usd": 0.007482
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1384,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2063,
+    "usd": 0.0009503,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

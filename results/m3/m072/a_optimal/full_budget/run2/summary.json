@@ -1,0 +1,121 @@
+{
+  "model": "m072",
+  "agent": "a_optimal",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 13,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    4.5850538889079455e-19,
+    0.019167120496798785,
+    1.3413258639059922,
+    7.751453448680768e-05,
+    0.5628541232468072,
+    5.126744274878701e-06,
+    0.0006562905693873001,
+    0.04762892739922666
+  ],
+  "estimate": [
+    3.402450514429412e-18,
+    0.009245441696529062,
+    4.491086644467345,
+    6.9722156566887665e-06,
+    0.15746313524366382,
+    9.530616169103826e-06,
+    0.004283290915847259,
+    0.10315233125736524
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.5092533768761246,
+  "param_error_final": 0.028921291855893993,
+  "param_error_all_initial": 0.5022251571818435,
+  "param_error_all_final": 0.3418797545369617,
+  "heldout_error_initial": 0.5193059191116749,
+  "heldout_error_final": 0.015159561237724516,
+  "not_identifiable_fim": [
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 8,
+  "llm_cost_usd": 0.0,
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.402450514429412e-18,
+      "ci95_low": 2.1468011413096534e-18,
+      "ci95_high": 5.392520658004978e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.009245441696529062,
+      "ci95_low": 0.0058334793413884305,
+      "ci95_high": 0.014653037606125036,
+      "identifiable": true
+    },
+    "reaction_1_v": {
+      "estimate": 4.491086644467345,
+      "ci95_low": 2.833684103023578,
+      "ci95_high": 7.117892649569322,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 6.9722156566887665e-06,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.15746313524366382,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 9.530616169103826e-06,
+      "ci95_low": 6.013412269317743e-06,
+      "ci95_high": 1.5105008686372468e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.004283290915847259,
+      "ci95_low": 0.0027025738618991217,
+      "ci95_high": 0.006788558613856847,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.10315233125736524,
+      "ci95_low": 0.06508472100708841,
+      "ci95_high": 0.16348542759629192,
+      "identifiable": true
+    }
+  }
+}

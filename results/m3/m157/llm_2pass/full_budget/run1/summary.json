@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_2pass",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.44114339692246646,
+    4.311930688445789,
+    0.11223446474976687,
+    0.2501138274503795,
+    5.845881756799345e-05,
+    1.2474014571207497
+  ],
+  "estimate": [
+    0.9224856357550936,
+    1.0767185925171157,
+    0.7796435575759829,
+    0.8039142307192809,
+    0.00014225731262668503,
+    1.7385079259268457
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.4380750820180728,
+  "param_error_final": 0.03268725858219455,
+  "param_error_all_initial": 0.4380750820180728,
+  "param_error_all_final": 0.03268725858219455,
+  "heldout_error_initial": 1.1853826564599441,
+  "heldout_error_final": 0.10411917524521326,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.009721819999999999,
+  "llm_usage": {
+    "total_usd": 0.009722,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1440,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2024,
+        "usd": 0.000973
+      },
+      "executor": {
+        "calls": 14,
+        "input_tokens": 42,
+        "output_tokens": 5016,
+        "cache_read_input_tokens": 52047,
+        "cache_creation_input_tokens": 45726,
+        "usd": 0.008748
+      }
+    }
+  },
+  "strategy_used": "- (score 10) Include at least one intervention on a hidden (unmeasured) species. Its effect shows up only through measured species, and it was the main handle on the parameters that were otherwise unidentifiable.\n- (score 9) Do not rely on a plain baseline run alone. Perturbation experiments (raising a species 10x or knocking it down to about 0.1x) expose parameters the reference trajectory cannot. Check parameter error after each run: a perturbation can also destabilise the fit, so keep it only if the refit stays consistent.\n- (score 9) Prefer knockdowns of hidden species that feed measured ones over large raises of measured species. In this run, the hidden-species knockdown gave the biggest improvement while the 10x raises of measured species mostly increased error.\n- (score 8) Before each run, refit all parameters and use a sensitivity or uncertainty estimate to rank candidate interventions. Treat the predicted gain as a guess: verify it against the refit afterward, and if a run worsens the fit, do not repeat that kind of intervention. Keep about 10 points per measured species per run and mix early and even spacing.\n- (score 7) Chi2 per point near 0.7-0.8 with about 10% noise means the model fits within noise. Use it as a sanity check, not as a trigger for extra refits, unless it rises well above 1.\n- (score 7) Track parameter error (or a proxy such as refit spread) after every run and report the best fit seen, not the last one. Late runs can nudge the estimate away from the truth once error is already near 0.01.\n- (score 7) Use early-spaced time points for knockdown runs, where the fast transient is informative, and even spacing for raises. Keep the total runs to about 10 points per measured species.\n- (score 6) Reserve budget for verification: if the final planned run is predicted to help but the fit after it degrades, the last spend is wasted. Consider a smaller final run or a repeat of the best earlier intervention instead of a new one.\n- (score 6) Start with one baseline run to anchor the fit. Then try knockdowns of hidden species that feed measured outputs, but expect that some will not help; judge each by the refit error, not by the predicted gain.\n- (score 5) Once parameter error is already small (here about 0.03 after the first two or three perturbations), later runs bring only marginal gains. Spend the last run on a verification or a repeat of the best intervention rather than a new type.\n- (score 5) Rank candidate knockdowns by the refit error reduction you actually observe, not only by predicted a-optimal scores. In this run the top-ranked knockdowns of two hidden species raised error, while lower-ranked ones lowered it.\n- (score 3) If an intervention on a hidden species does not reduce parameter error, move on to a different hidden species rather than repeating or raising the same one. Hidden-species knockdowns that sit next to saturating (Km-type) terms were the most informative here.\n- (score 2) When every run is an intervention, keep one budget slot for a repeat of the best-performing intervention only if the last run's refit worsened error. If the final run improved error, spend the whole budget on new information.\n- (score 2) After the first large win (a hidden-species knockdown), error plateaued. Further runs of the same type, or of measured-species raises, gave flat or worse results. When error stops improving across two runs, switch to a different hidden species rather than repeating.\n- (score 1) Watch the fit quality after each run. A chi2 per point well above 1 (here 4 to 9) signals model misfit or a stuck optimizer, so refit from several starting points before choosing the next experiment.",
+  "plan": "**Experiment plan (budget 150; each run of 10 time points \u00d7 2 measured species costs 25, so six runs fit exactly)**\n\n1. **Run 1, baseline:** default amounts (x=0, y=0.8, y0=0.1), measure x and y at 10 evenly spaced points on [0, 17.5]. Cost 25. This anchors the fit and gives a reference chi2 (expect about 0.7\u20130.8 if the model is right).\n2. **Refit and check error:** refit all six parameters, record the refit spread for each, and rank candidate interventions by sensitivity. Do not trust the predicted gain alone.\n3. **Run 2, hidden-species knockdown:** knock y0 down to 0.1\u00d7 (0.01), since it is hidden and likely feeds y through alpha_0 and the saturating k/alpha_k term. Measure x and y with early spacing to catch the fast transient. Cost 25.\n4. **Run 3, raise of x:** set x to the reference value 0.977 with even spacing. This isolates beta_x and the x-to-y coupling. Cost 25.\n5. **Run 4, knockdown of y:** knock y to 0.1\u00d7 with early spacing to isolate alpha_y and the y decay. Cost 25.\n6. **After each run:** refit from several starting points, compare parameter error to the best fit so far, and keep the best estimate rather than the last one. If a run worsens error or chi2 rises well above 1, do not repeat that intervention type.\n7. **Runs 5 and 6 (remaining 50):** if the best intervention so far is a hidden-species knockdown that helped, repeat it at a different time grid for verification. If nothing helped, try the other hidden-species knockdown (x at 0.1\u00d7, which may hit the beta_x term) instead. Use the final run as a check: if it degrades the fit, report the earlier best estimate.\n8. **Reporting:** give the best-fit parameters, their refit spread, and the chi2 per point for the chosen estimate.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.9224856357550936,
+      "ci95_low": 0.5820490870571566,
+      "ci95_high": 1.4620412042514102,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.0767185925171157,
+      "ci95_low": 0.6793635038870506,
+      "ci95_high": 1.7064839674766883,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.7796435575759829,
+      "ci95_low": 0.4919218287292328,
+      "ci95_high": 1.2356517669483396,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8039142307192809,
+      "ci95_low": 0.5072355882044748,
+      "ci95_high": 1.2741181915896014,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00014225731262668503,
+      "ci95_low": 3.573342133699867e-05,
+      "ci95_high": 0.00035733421336998645,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.7385079259268457,
+      "ci95_low": 1.096924344300571,
+      "ci95_high": 2.755349376841148,
+      "identifiable": true
+    }
+  }
+}

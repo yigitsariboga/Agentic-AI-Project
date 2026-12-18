@@ -1,0 +1,521 @@
+{
+ "plan": "Plan (budget 150; cost = 5 per run + 1 per measured value):\n\n1. Run 1, reference (no intervention): measure species_2 and species_5, 15 points, early spacing, t_end 20. Cost about 35. Gives the baseline and a fit to the measured complex.\n2. Run 2, boost species_0 (hidden source) 10x, measure species_2 and species_5, 15 points, even spacing. Cost about 35. Boosts are preferred because the measured signal is small and a knockdown could push it toward the noise floor. Refit after this run.\n3. Run 3, boost species_4 (or whichever source the design-score ranking ranks highest after refit) 10x, measure species_2 and species_5, 12 points. Cost about 29. Alternate source species rather than repeating the same type.\n4. Run 4, knock down species_1 to 0.1x, measure species_5 only (downstream of the source), 10 points, early spacing. Cost about 15. Use a knockdown here only if the measured species stays well above the noise floor; otherwise switch to a boost.\n5. After each run, refit all parameters and compare parameter error, not chi2. Keep a record of the largest relative uncertainty per parameter.\n6. Run 5, boost species_3 10x or the next top-ranked source, measuring species_2, 10 points. Cost about 15.\n7. Run 6, targeted run on the parameter with the largest remaining relative uncertainty, using a boost or knockdown of its upstream source, measuring only the affected species, 5 to 8 points. Cost about 10 to 13.\n8. Reserve about 10 to 15 units for a final cheap refinement run on the weakest parameter.\n9. Budget split: about 35% to the first two full runs, about 35% to the middle interventions (runs 3 to 5), about 20% to targeted runs, and about 10% held in reserve.\n10. Stop rule: stop when the largest relative change in any parameter across the last refit is a few percent or less. If any parameter still shows tens of percent change, spend the next run on it.\n11. If a run makes the fit worse, do not discard it; check whether the parameter estimate moved toward a plausible value before deciding the next intervention.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Baseline reference run to anchor the fit before interventions.",
+   "cost": 35.0,
+   "remaining_budget": 115.0,
+   "fit": {
+    "max_relative_change": 90.65,
+    "chi2_per_point": 0.768,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0328,
+     0.0537,
+     0.0879,
+     0.144,
+     0.236,
+     0.386,
+     0.632,
+     1.04,
+     1.7,
+     2.78,
+     4.55,
+     7.46,
+     12.2,
+     20.0
+    ],
+    "values": [
+     [
+      6.07,
+      8.87
+     ],
+     [
+      7.42,
+      11.3
+     ],
+     [
+      6.37,
+      8.21
+     ],
+     [
+      6.4,
+      9.35
+     ],
+     [
+      5.74,
+      10.9
+     ],
+     [
+      6.93,
+      8.09
+     ],
+     [
+      6.85,
+      8.07
+     ],
+     [
+      6.01,
+      8.52
+     ],
+     [
+      5.82,
+      9.31
+     ],
+     [
+      5.98,
+      9.02
+     ],
+     [
+      7.15,
+      9.04
+     ],
+     [
+      6.54,
+      7.99
+     ],
+     [
+      6.39,
+      9.98
+     ],
+     [
+      6.35,
+      8.78
+     ],
+     [
+      6.97,
+      10.8
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_0",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "Boost the hidden upstream source species_0 10x; sensitivity ranks it among the most informative and boosts avoid the noise floor.",
+   "cost": 35.0,
+   "remaining_budget": 80.0,
+   "fit": {
+    "max_relative_change": 1221.0,
+    "chi2_per_point": 0.6771,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     1.33,
+     2.67,
+     4.0,
+     5.33,
+     6.67,
+     8.0,
+     9.33,
+     10.7,
+     12.0,
+     13.3,
+     14.7,
+     16.0,
+     17.3,
+     18.7,
+     20.0
+    ],
+    "values": [
+     [
+      7.94,
+      9.88
+     ],
+     [
+      8.04,
+      8.76
+     ],
+     [
+      9.01,
+      10.1
+     ],
+     [
+      7.96,
+      8.18
+     ],
+     [
+      7.85,
+      8.88
+     ],
+     [
+      7.18,
+      8.67
+     ],
+     [
+      9.26,
+      7.8
+     ],
+     [
+      8.19,
+      8.02
+     ],
+     [
+      9.05,
+      8.6
+     ],
+     [
+      7.19,
+      7.66
+     ],
+     [
+      8.8,
+      6.49
+     ],
+     [
+      9.27,
+      7.5
+     ],
+     [
+      9.27,
+      6.88
+     ],
+     [
+      9.56,
+      5.95
+     ],
+     [
+      9.54,
+      6.62
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_4",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows boosting species_4 gives the largest predicted reduction in the design score (7.7e6 to 7.1e5), so it is the best next run.",
+   "cost": 29.0,
+   "remaining_budget": 51.0,
+   "fit": {
+    "max_relative_change": 2358.0,
+    "chi2_per_point": 0.7996,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.67,
+     3.33,
+     5.0,
+     6.67,
+     8.33,
+     10.0,
+     11.7,
+     13.3,
+     15.0,
+     16.7,
+     18.3,
+     20.0
+    ],
+    "values": [
+     [
+      6.22,
+      9.77
+     ],
+     [
+      6.71,
+      11.4
+     ],
+     [
+      5.71,
+      10.4
+     ],
+     [
+      6.43,
+      9.1
+     ],
+     [
+      5.67,
+      8.32
+     ],
+     [
+      4.67,
+      11.0
+     ],
+     [
+      6.67,
+      9.25
+     ],
+     [
+      5.92,
+      8.67
+     ],
+     [
+      5.48,
+      8.27
+     ],
+     [
+      4.99,
+      9.07
+     ],
+     [
+      6.17,
+      9.54
+     ],
+     [
+      5.37,
+      10.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_1",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows boosting species_1 gives the largest design-score reduction among remaining sources (508e9 -> 394e9); it is cheaper at 10 points and keeps budget for a later targeted run.",
+   "cost": 25.0,
+   "remaining_budget": 26.0,
+   "fit": {
+    "max_relative_change": 276.2,
+    "chi2_per_point": 0.6915,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      8.83,
+      9.2
+     ],
+     [
+      9.58,
+      8.88
+     ],
+     [
+      8.87,
+      8.06
+     ],
+     [
+      8.36,
+      7.87
+     ],
+     [
+      9.27,
+      6.46
+     ],
+     [
+      9.31,
+      6.01
+     ],
+     [
+      9.99,
+      5.75
+     ],
+     [
+      8.59,
+      5.69
+     ],
+     [
+      9.57,
+      4.7
+     ],
+     [
+      10.1,
+      4.82
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_3",
+     "factor": 10
+    },
+    "measure": [
+     "species_2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows species_3 boost is the top remaining source for the high-uncertainty parameters (parameter_3, 15-17); a cheap species_2-only run fits the remaining budget.",
+   "cost": 15.0,
+   "remaining_budget": 11.0,
+   "fit": {
+    "max_relative_change": 71.82,
+    "chi2_per_point": 0.7031,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      5.86
+     ],
+     [
+      5.42
+     ],
+     [
+      5.72
+     ],
+     [
+      6.62
+     ],
+     [
+      5.99
+     ],
+     [
+      5.91
+     ],
+     [
+      5.2
+     ],
+     [
+      6.4
+     ],
+     [
+      5.04
+     ],
+     [
+      6.22
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_3",
+     "factor": 10
+    },
+    "measure": [
+     "species_5"
+    ],
+    "n_points": 6,
+    "spacing": "even"
+   },
+   "reason": "Remaining budget of 11 buys one 6-value run; species_3 boost measured on species_5 gives the largest predicted design-score reduction among the affordable options.",
+   "cost": 11.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.6162,
+    "chi2_per_point": 0.7247,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     3.33,
+     6.67,
+     10.0,
+     13.3,
+     16.7,
+     20.0
+    ],
+    "values": [
+     [
+      8.7
+     ],
+     [
+      9.03
+     ],
+     [
+      8.75
+     ],
+     [
+      11.4
+     ],
+     [
+      8.43
+     ],
+     [
+      9.9
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011508,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 731,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2190,
+    "usd": 0.00064
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4483,
+    "cache_read_input_tokens": 35688,
+    "cache_creation_input_tokens": 66127,
+    "usd": 0.010868
+   }
+  }
+ }
+}

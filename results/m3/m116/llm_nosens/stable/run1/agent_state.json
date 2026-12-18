@@ -1,0 +1,509 @@
+{
+ "plan": "**Experiment plan (budget 150; measured species = species_2 and species_5, so cost is 5 + 2 per time point)**\n\n1. **Baseline, 10 points, even spacing (cost 25; remaining 125).** Anchors the dynamics of the two measured species and gives the first fit.\n2. **Refit after run 1.** Check the cost formula against the actual charge before planning point counts. Track parameter error and held-out prediction error, not only the fit change.\n3. **Knockdown species_0 to 0.1x, 10 points, early spacing (cost 25; remaining 100).** species_0 is an upstream feeder, so this isolates production and binding parameters that raises cannot reach.\n4. **Raise species_4 about 3x (8.23 \u2192 ~25), 10 points, early spacing (cost 25; remaining 75).** Targets its production and self-loss terms, which are both fast-changing.\n5. **Knockdown species_1 to 0.1x, 10 points, early spacing (cost 25; remaining 50).** Another feeder knockdown to separate its effects from species_0's.\n6. **Raise species_3 about 3x (3.2 \u2192 ~10), 10 points, even spacing (cost 25; remaining 25).** Covers the last unraised species. If a refit shows species_2 or species_5 binding terms are still poorly constrained, swap this run for a knockdown of that species to 0.1x.\n7. **Refit and name the 2\u20133 parameters still flagged as uncertain.** Do not spend on coverage runs for species already tested.\n8. **Final run, 10 points (cost 25; total 150), aimed at the single worst-constrained parameter.** Choose the intervention that isolates it, such as a knockdown of its feeder or a raise of the species that carries it.\n9. **Stop early** if parameter error and held-out prediction error on a new intervention are both low; the remaining budget then adds little.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor for the measured species, needed for the first fit and to check the cost formula.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.99,
+    "chi2_per_point": 0.4695,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.88,
+      9.19
+     ],
+     [
+      5.62,
+      10.5
+     ],
+     [
+      5.39,
+      8.98
+     ],
+     [
+      6.33,
+      8.71
+     ],
+     [
+      6.08,
+      9.94
+     ],
+     [
+      6.34,
+      11.5
+     ],
+     [
+      6.16,
+      9.26
+     ],
+     [
+      7.06,
+      10.3
+     ],
+     [
+      7.18,
+      9.07
+     ],
+     [
+      6.7,
+      8.38
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_0"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "species_0 is an upstream feeder; knocking it down to 0.1x isolates production and binding parameters that raises cannot reach. Cost confirmed at 25 for 10 points.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 9996.0,
+    "chi2_per_point": 0.5682,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.29,
+      10.1
+     ],
+     [
+      5.77,
+      7.91
+     ],
+     [
+      6.35,
+      10.1
+     ],
+     [
+      5.92,
+      9.17
+     ],
+     [
+      4.95,
+      9.36
+     ],
+     [
+      2.44,
+      8.14
+     ],
+     [
+      0.107,
+      9.56
+     ],
+     [
+      0.107,
+      10.7
+     ],
+     [
+      0.123,
+      11.0
+     ],
+     [
+      0.12,
+      9.5
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_4",
+     "factor": 3
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raise species_4 about 3x to probe its production and self-loss terms, which the baseline and species_0 knockdown do not isolate. Early spacing captures the fast dynamics.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 3252.0,
+    "chi2_per_point": 0.5527,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.65,
+      8.98
+     ],
+     [
+      6.14,
+      9.18
+     ],
+     [
+      7.06,
+      8.33
+     ],
+     [
+      5.47,
+      8.3
+     ],
+     [
+      6.29,
+      9.65
+     ],
+     [
+      6.38,
+      9.79
+     ],
+     [
+      5.85,
+      9.88
+     ],
+     [
+      6.0,
+      10.6
+     ],
+     [
+      5.43,
+      8.97
+     ],
+     [
+      5.73,
+      10.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_1"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "species_1 is an upstream feeder not yet knocked down; isolating its production/binding parameters with a 0.1x knockdown. Cost 25 leaves 50.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 32.9,
+    "chi2_per_point": 0.6101,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.48,
+      10.7
+     ],
+     [
+      4.99,
+      9.43
+     ],
+     [
+      5.4,
+      8.65
+     ],
+     [
+      4.61,
+      9.12
+     ],
+     [
+      3.61,
+      11.3
+     ],
+     [
+      0.906,
+      11.0
+     ],
+     [
+      0.246,
+      9.64
+     ],
+     [
+      0.255,
+      9.93
+     ],
+     [
+      0.2,
+      10.1
+     ],
+     [
+      0.227,
+      11.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_3",
+     "factor": 3
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "species_3 is the only species not yet raised; a 3x raise probes its production and binding terms. Cost 25 leaves 25 for one targeted final run.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 444.1,
+    "chi2_per_point": 0.6539,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.14,
+      9.04
+     ],
+     [
+      6.18,
+      9.34
+     ],
+     [
+      6.14,
+      7.82
+     ],
+     [
+      5.45,
+      9.35
+     ],
+     [
+      6.85,
+      9.39
+     ],
+     [
+      5.57,
+      8.23
+     ],
+     [
+      6.51,
+      9.04
+     ],
+     [
+      5.89,
+      7.92
+     ],
+     [
+      6.68,
+      9.9
+     ],
+     [
+      6.3,
+      7.67
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_5"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "species_5 is a measured species that has never been knocked down; it likely feeds binding/production steps for species_2. A 0.1x knockdown isolates those parameters, and 10 points at cost 25 uses the remaining budget exactly.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 25.1,
+    "chi2_per_point": 0.6499,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.63,
+      0.868
+     ],
+     [
+      6.78,
+      1.05
+     ],
+     [
+      7.44,
+      0.875
+     ],
+     [
+      9.03,
+      0.922
+     ],
+     [
+      7.83,
+      1.05
+     ],
+     [
+      9.46,
+      0.996
+     ],
+     [
+      8.91,
+      0.952
+     ],
+     [
+      9.11,
+      0.86
+     ],
+     [
+      8.1,
+      0.839
+     ],
+     [
+      9.2,
+      0.902
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006022,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1289,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2236,
+    "usd": 0.000924
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2293,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 31586,
+    "usd": 0.005097
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1289,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2236,
+    "usd": 0.0009244,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,188 @@
+{
+  "model": "m184",
+  "agent": "llm_2pass_pass1",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.02450796649569258,
+    1.9599684947480855,
+    5.611723237488343,
+    0.046896342646946164,
+    0.08768822635199017,
+    0.07337655630122057,
+    18.20845933393727,
+    0.031801282929719864,
+    0.2373515108817609,
+    0.03966312974506669,
+    0.03686328925588498,
+    0.3717348234575978
+  ],
+  "estimate": [
+    0.04811897161236984,
+    0.47134887648805435,
+    38.734338119348344,
+    0.14712231968943454,
+    0.14452602735855613,
+    0.08860185760565396,
+    14.120685909414224,
+    0.08751721756666869,
+    0.5804477221976913,
+    0.04355797022111326,
+    0.2833470866718763,
+    0.0819172388700969
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.40232813841008336,
+  "param_error_final": 0.03764040349736969,
+  "param_error_all_initial": 0.434334937582368,
+  "param_error_all_final": 0.031440447714661306,
+  "heldout_error_initial": 0.6495838177330538,
+  "heldout_error_final": 0.015493961395862012,
+  "not_identifiable_fim": [
+    "vM3",
+    "k_CaA",
+    "k_CaI"
+  ],
+  "n_identifiable_learned": 9,
+  "n_params": 12,
+  "llm_cost_usd": 0.008271075000000001,
+  "llm_usage": {
+    "total_usd": 0.008271,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1269,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 943,
+        "usd": 0.000753
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 4066,
+        "cache_read_input_tokens": 27095,
+        "cache_creation_input_tokens": 41686,
+        "usd": 0.007518
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Plan: 6 experiments \u00d7 25 budget units = 150** (each uses 10 time points \u00d7 2 measured species (X, Y) + 5 fixed cost)\n\n1. **Baseline (default amounts, even spacing, t 0\u2013460):** Measure X and Y at 10 points. This gives the overall trajectory and a first fit that shows which parameters are sensitive.\n2. **Early-spaced baseline (default amounts, \"early\" spacing):** Same cost, but dense at the start. This catches fast transients that the even grid misses, mainly the fast rates (kf, kp, k2, vin).\n3. **Z knockdown (Z set to 0.1\u00d7 reference, even spacing):** Z is hidden, so intervening on it is the only way to isolate its coupling to X and Y. This should pin down the Z-dependent terms (kf, vp, kp, kdeg).\n4. **Y elevated start (Y \u00d710 or \u00d75, even spacing):** Pushes the Y-driven fluxes (vM2, k2, kip3, k_CaI) into a regime the baseline never reaches, so they are identifiable separately from the other terms.\n5. **X knockdown (X set to 0.1\u00d7 reference, early or even spacing):** Isolates the input/output terms (vin, kout, vM3, k_CaA), since X's own production and loss become visible when X starts low.\n6. **Final discriminating run:** Use whichever starting condition (e.g., X or Z raised \u00d75\u201310) has the largest predicted parameter sensitivity after refitting. Keep it as the last purchase so it targets the parameters still uncertain. Reserve no leftover budget; 6 \u00d7 25 = 150 exactly.\n\n**Rules:** Refit after each experiment and check which parameter estimates are still moving. Prefer interventions over repeated baselines, because repeated baselines add little new identifiability. Keep all runs to 10 points per measured species unless a run is clearly under-sampling a transient.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.04811897161236984,
+      "ci95_low": 0.03036101854765868,
+      "ci95_high": 0.07626343053667452,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.47134887648805435,
+      "ci95_low": 0.29740103543262536,
+      "ci95_high": 0.7470376256201116,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 38.734338119348344,
+      "ci95_low": 9.729625835549541,
+      "ci95_high": 97.29625835549543,
+      "identifiable": true
+    },
+    "k_CaA": {
+      "estimate": 0.14712231968943454,
+      "ci95_low": 0.09282790814501167,
+      "ci95_high": 0.23317316293487245,
+      "identifiable": true
+    },
+    "k_CaI": {
+      "estimate": 0.14452602735855613,
+      "ci95_low": 0.0575368478230521,
+      "ci95_high": 0.22905831689402426,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.08860185760565396,
+      "ci95_low": 0.05590399279087564,
+      "ci95_high": 0.1404244809586099,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 14.120685909414224,
+      "ci95_low": 5.621546313671533,
+      "ci95_high": 22.37977897071217,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.08751721756666869,
+      "ci95_low": 0.055219631192160605,
+      "ci95_high": 0.1387054423445514,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.5804477221976913,
+      "ci95_low": 0.3662377534074322,
+      "ci95_high": 0.9199476434906805,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.04355797022111326,
+      "ci95_low": 0.027483221221660966,
+      "ci95_high": 0.06903473048086631,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.2833470866718763,
+      "ci95_low": 0.17877992537268622,
+      "ci95_high": 0.4490748687699459,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.0819172388700969,
+      "ci95_low": 0.051686283504626014,
+      "ci95_high": 0.12983007423042747,
+      "identifiable": true
+    }
+  }
+}

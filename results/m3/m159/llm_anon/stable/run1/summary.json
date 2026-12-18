@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "stable",
+  "n_experiments": 3,
+  "budget_used": 75.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.14704779897415546,
+    12.543798366387747,
+    0.05611723237488343,
+    0.03126422843129744,
+    0.058458817567993454
+  ],
+  "estimate": [
+    0.29986372507565,
+    3.134788314915077,
+    0.40636669804512404,
+    0.09847213938490636,
+    0.09777053976643355
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.4988015635511574,
+  "param_error_final": 0.006495162915405209,
+  "param_error_all_initial": 0.4988015635511574,
+  "param_error_all_final": 0.006495162915405209,
+  "heldout_error_initial": 0.6484187510356415,
+  "heldout_error_final": 0.007710415936266153,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.0041404400000000004,
+  "llm_usage": {
+    "total_usd": 0.00414,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1187,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1510,
+        "usd": 0.000783
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 20,
+        "output_tokens": 1960,
+        "cache_read_input_tokens": 18479,
+        "cache_creation_input_tokens": 17528,
+        "usd": 0.003358
+      }
+    }
+  },
+  "strategy_used": "- (score 3) Prefer intervention experiments (raising a starting amount by roughly 5-10x, or knocking a species down to about 0.1x) over repeated reference-condition runs. In past runs, the baseline alone did little to pin parameters, while raising a measured or upstream species gave the largest error reduction. Start with one baseline, then spend the rest on interventions.\n- (score 2) Interventions on a species with a default of zero do nothing when scaled by a factor. Before planning around an absolute-level setting, confirm the tool actually supports it; if it only scales amounts, choose a non-zero species to perturb instead.\n- (score 2) Before each purchase, compare how much each candidate intervention changes the simulated measured trajectories relative to the noise (about 10%). Interventions that barely move the measured species will not constrain anything, whatever a ranking says.\n- (score 1) Watch chi2 per point after each refit. If it climbs well above 1 while the fit stalls, suspect a local minimum or structural mismatch. Refit from several starting points, or buy an experiment that probes the mismatched species, rather than repeating similar runs.\n- (score 1) Design-score rankings can overrate an intervention. A top-ranked raise of an upstream pool (sp2) cut error only from 0.89 to 0.82, while a modest-looking raise of a mid-pathway species with early sampling cut it to 0.12. Prefer candidates that show large simulated changes in the measured species, and test a second intervention on a different pathway branch before concluding one is best.\n- (score 1) Not every purchase helps. The last experiment (a knockdown) raised parameter error from 0.068 to 0.115 after refit. When the error is already low, prefer experiments that probe a different species or a different regime, and compare the refit error after each purchase so a bad refit can be spotted and the next choice adjusted.\n- (score 1) Dense early sampling after a large intervention on a non-zero species captured fast transients and gave the biggest single gain. Use early spacing for interventions expected to produce fast dynamics, and even spacing for slower knockdowns.",
+  "plan": "**Experiment plan (budget 150; each run with 2 measured species and 10 points costs 25, so about 6 runs)**\n\n1. **Baseline (25):** Run at reference amounts (sp1 0.919, sp2 0.807, sp3 1.3), measure sp1 and sp2, 10 evenly spaced points to t=55. This anchors the fit and checks the model structure.\n2. **Raise sp1 about 10x (25):** Measured species, nonzero default-reference, so the factor is meaningful. Use early spacing to capture fast transients that drive par1 and par2.\n3. **Raise sp2 about 5-10x (25):** Second measured pool, probing the other branch. Use early spacing, since a large upstream change should produce fast dynamics. Refit after each run and compare error.\n4. **Knock sp3 down to 0.1x (25):** sp3 is hidden, so this only shows up through sp1/sp2 changes. Use even spacing, since a knockdown is likely slower. This targets par3-par5, which the baseline is least likely to constrain.\n5. **Check the reference and sp3 fit (25):** Pick whichever of the two earlier interventions had the larger simulated effect on the measured species, or a second sp2 level (for example, 0.1x knockdown) if sp2 is the weakest. Use a different regime than run 2 or 3.\n6. **Reserve (about 25):** Spend only if chi2 per point stays well above 1 or parameter error rose after a refit. Then refit from several starting points, or probe the mismatched species.\n\nBefore each purchase, simulate the candidate and skip it if the measured sp1/sp2 change is under about 10% noise. Default-zero species (all three in the default list) cannot be scaled, so perturb only the nonzero reference amounts.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.29986372507565,
+      "ci95_low": 0.18920121967967082,
+      "ci95_high": 0.4752519765384286,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.134788314915077,
+      "ci95_low": 1.9779177106863566,
+      "ci95_high": 4.968304660115551,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.40636669804512404,
+      "ci95_low": 0.256400052683736,
+      "ci95_high": 0.644047813374618,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09847213938490636,
+      "ci95_low": 0.06213171957158397,
+      "ci95_high": 0.15606782335822,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.09777053976643355,
+      "ci95_low": 0.06168904013942405,
+      "ci95_high": 0.15495586289906912,
+      "identifiable": true
+    }
+  }
+}

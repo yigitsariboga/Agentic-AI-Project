@@ -1,0 +1,511 @@
+{
+ "plan": "**Plan: 150 budget, 6 experiments of 10 time points \u00d7 2 measured species (X, Y), 25 each**\n\n1. **Baseline (even, 10 pts, X+Y, defaults):** Cost 25. Gives the reference trajectory and a first fit that shows which parameters are sensitive.\n2. **Raise Y \u00d710 (even, 10 pts, X+Y):** Cost 25. Pushes Y-driven fluxes (vM3, kip3, k_CaI, vp) into the regime where they matter, and separates them from the baseline-weak terms.\n3. **Raise X \u00d710 (even, 10 pts, X+Y):** Cost 25. Probes X-dependent terms (vM2, k2, kout, k_CaA) that a plain run barely excites.\n4. **Knock Z down to 0.1\u00d7 (even, 10 pts, X+Y):** Cost 25. Z is not measurable, so this reveals Z-linked parameters (kf, kp, kdeg) through their effect on X and Y.\n5. **Early-spacing run with the most informative perturbation so far (10 pts, X+Y):** Cost 25. Dense early samples capture fast transients that set vin, vM3 and kip3 timescales.\n6. **Refit, then a targeted final run (10 pts, X+Y):** Cost 25. Choose the knockdown or raised-start case that the fit's largest remaining parameter uncertainty points to (for example, a low-Y or low-X start if vin or kout is still poorly fixed).\n\nNotes:\n- Use 10 points per run; this keeps each run at 25 and the total at exactly 150. Do not exceed the 20-point cap.\n- Refit after each experiment, and use the fit's sensitivity or uncertainty to pick the next intervention.\n- Initial guesses may be off by up to 10\u00d7, so the first perturbations should be large (\u00d710 or \u00d70.1) to avoid missing parameters that only matter in extreme regimes.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference trajectory for X and Y at default amounts; needed before any perturbation to fit parameters.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.827,
+    "chi2_per_point": 0.5286,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0253,
+      0.858
+     ],
+     [
+      0.0367,
+      2.7
+     ],
+     [
+      0.0391,
+      4.6
+     ],
+     [
+      0.315,
+      0.7
+     ],
+     [
+      0.0275,
+      0.971
+     ],
+     [
+      0.0292,
+      2.9
+     ],
+     [
+      0.041,
+      3.55
+     ],
+     [
+      0.257,
+      0.735
+     ],
+     [
+      0.0243,
+      0.972
+     ],
+     [
+      0.033,
+      2.8
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising Y x10 gives the largest reduction in parameter uncertainty (score 37000 -> 94.5).",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 24.31,
+    "chi2_per_point": 0.5041,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.128,
+      0.415
+     ],
+     [
+      0.0236,
+      1.46
+     ],
+     [
+      0.038,
+      3.09
+     ],
+     [
+      0.0434,
+      5.57
+     ],
+     [
+      0.123,
+      0.451
+     ],
+     [
+      0.0211,
+      1.56
+     ],
+     [
+      0.0354,
+      3.12
+     ],
+     [
+      0.0436,
+      4.74
+     ],
+     [
+      0.125,
+      0.408
+     ],
+     [
+      0.026,
+      1.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising X x10 gives the largest predicted reduction in the parameter uncertainty score (598 -> 225), and it probes the X-dependent terms (vM2, k2, kp) that the Y perturbation did not excite.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 1.341,
+    "chi2_per_point": 0.9408,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.027,
+      0.628
+     ],
+     [
+      0.0273,
+      2.49
+     ],
+     [
+      0.0376,
+      3.63
+     ],
+     [
+      0.459,
+      1.63
+     ],
+     [
+      0.0378,
+      0.611
+     ],
+     [
+      0.0301,
+      2.53
+     ],
+     [
+      0.0516,
+      3.07
+     ],
+     [
+      0.561,
+      1.54
+     ],
+     [
+      0.0339,
+      0.735
+     ],
+     [
+      0.0304,
+      2.12
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Low-Y start with early sampling gives the largest predicted reduction in the uncertainty score (306 -> 193) among candidates checked, and Z knockdown barely helps.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 4.527,
+    "chi2_per_point": 0.9669,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0154,
+      0.31
+     ],
+     [
+      0.0144,
+      0.295
+     ],
+     [
+      0.0165,
+      0.335
+     ],
+     [
+      0.0218,
+      0.419
+     ],
+     [
+      0.0198,
+      0.73
+     ],
+     [
+      0.0225,
+      1.04
+     ],
+     [
+      0.0252,
+      2.14
+     ],
+     [
+      0.0326,
+      4.26
+     ],
+     [
+      0.0201,
+      1.22
+     ],
+     [
+      0.0376,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z knockdown gives the largest predicted reduction in the parameter uncertainty score (106 -> 29.5), targeting the Z-linked parameters kf, k2, and kp that are still poorly fixed.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.3143,
+    "chi2_per_point": 0.9625,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0353,
+      3.63
+     ],
+     [
+      0.0434,
+      4.99
+     ],
+     [
+      0.0541,
+      4.66
+     ],
+     [
+      0.0743,
+      6.11
+     ],
+     [
+      0.0679,
+      6.87
+     ],
+     [
+      0.0667,
+      7.49
+     ],
+     [
+      0.0734,
+      9.74
+     ],
+     [
+      0.0763,
+      9.73
+     ],
+     [
+      0.0966,
+      10.8
+     ],
+     [
+      0.0942,
+      10.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 0.1
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks low-X start with early sampling as the best remaining candidate (score 29.1 -> 22.5), probing X-dependent terms like vM2, k2 and k_CaA.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.3391,
+    "chi2_per_point": 0.9453,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.28,
+      1.0
+     ],
+     [
+      0.267,
+      0.974
+     ],
+     [
+      0.303,
+      1.13
+     ],
+     [
+      0.256,
+      0.747
+     ],
+     [
+      0.18,
+      0.601
+     ],
+     [
+      0.112,
+      0.422
+     ],
+     [
+      0.0269,
+      0.949
+     ],
+     [
+      0.0327,
+      2.8
+     ],
+     [
+      0.0736,
+      0.507
+     ],
+     [
+      0.0359,
+      2.86
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00798,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1152,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 942,
+    "usd": 0.000694
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 3849,
+    "cache_read_input_tokens": 27134,
+    "cache_creation_input_tokens": 40688,
+    "usd": 0.007285
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1152,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 942,
+    "usd": 0.0006941,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

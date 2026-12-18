@@ -1,0 +1,492 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 2 measured species \u00d7 12 points = 29 per run)**\n\n1. Budget: 5 runs \u00d7 29 = 145, leaving 5 unused. Measure Z and Y only, at 12 time points over t = 0 to 5. Fixed overhead is large, so use the full point count in each run.\n2. Run 1 (baseline, default starts, even spacing): gets the overall dynamics of Z and Y. Refit and record the per-parameter uncertainty and the mean log-error.\n3. Run 2 (raise Rho from 0 to the reference 0.891, early spacing): Rho defaults to 0, so a 10x raise would be a no-op. Setting it to a nonzero reference value exposes the Rho-dependent parameters (v6/v7 and the Rho-driven terms) that the baseline leaves poorly determined.\n4. Run 3 (knock Z down to 0.1x, early spacing): Z is measured and intervenable, so the knockdown isolates Z-driven rates such as v2 and v3 and separates them from the Rho effects.\n5. Run 4 (raise Y 10x, from 0.36 to 3.6, early spacing): tests the Y-dependent terms (v3_Ky, v5_K) at a strongly different operating point.\n6. Before each run, rank candidate perturbations (raise or knock down Z, Rho, or Y) by predicted uncertainty reduction under the current fit. Do not repeat the same perturbation on the same species.\n7. Run 5 (last slot, early spacing): use the top-ranked candidate from the refit after Run 4. Record the choice explicitly in the plan so the executed run matches it. Typically this is a knockdown of Rho or a second Z perturbation if Z or Rho remains flagged.\n8. Use early spacing for all interventions (dense early, sparse later) to catch fast transients. Use even spacing only for the baseline.\n9. After each refit, track the max relative parameter change and per-parameter uncertainty. Do not stop early because of one large swing in an early fit (early fits can move over 3000x). Judge progress by the drop in mean log-error and prediction error.\n10. Expect diminishing returns. The first intervention should give the largest gain; later steps will be smaller. Still spend the full budget.\n11. Monitor chi2 per point as a fit-quality check. It may rise gradually, so use it together with parameter and prediction error, not as a sole stopping rule.\n12. Stop after Run 5 once the budget is spent (145 of 150 used).",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default starts gives overall Z and Y dynamics before any perturbation. Cost 5 + 2x12 = 29.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 86.75,
+    "chi2_per_point": 0.6844,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.417,
+     0.833,
+     1.25,
+     1.67,
+     2.08,
+     2.5,
+     2.92,
+     3.33,
+     3.75,
+     4.17,
+     4.58,
+     5.0
+    ],
+    "values": [
+     [
+      0.0809,
+      0.792
+     ],
+     [
+      0.314,
+      0.799
+     ],
+     [
+      0.238,
+      0.441
+     ],
+     [
+      0.228,
+      0.371
+     ],
+     [
+      0.146,
+      0.435
+     ],
+     [
+      0.104,
+      0.789
+     ],
+     [
+      0.243,
+      0.585
+     ],
+     [
+      0.237,
+      0.414
+     ],
+     [
+      0.214,
+      0.339
+     ],
+     [
+      0.08,
+      0.496
+     ],
+     [
+      0.249,
+      0.827
+     ],
+     [
+      0.28,
+      0.498
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking: raising Y 10x gives the lowest predicted a-optimal score (18300) among candidates; Rho raise is a no-op at default 0, so Y raise is chosen.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 30.0,
+    "chi2_per_point": 1.695,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.0244,
+      3.96
+     ],
+     [
+      0.0431,
+      3.55
+     ],
+     [
+      0.0769,
+      4.15
+     ],
+     [
+      0.0963,
+      3.39
+     ],
+     [
+      0.131,
+      3.71
+     ],
+     [
+      0.308,
+      3.42
+     ],
+     [
+      0.332,
+      3.06
+     ],
+     [
+      0.29,
+      2.99
+     ],
+     [
+      0.31,
+      2.89
+     ],
+     [
+      0.234,
+      2.03
+     ],
+     [
+      0.264,
+      0.955
+     ],
+     [
+      0.209,
+      0.299
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks Rho raise best (a-optimal score 2550 -> 1840, vs ~2520 for Z or Y knockdowns); simulation confirms Rho raise produces informative dynamics, so the plan's Run 2 is executed as Rho x10 early.",
+   "cost": 29.0,
+   "remaining_budget": 63.0,
+   "fit": {
+    "max_relative_change": 1.223,
+    "chi2_per_point": 4.576,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.0115,
+      0.371
+     ],
+     [
+      0.0224,
+      0.433
+     ],
+     [
+      0.0323,
+      0.397
+     ],
+     [
+      0.0584,
+      0.35
+     ],
+     [
+      0.361,
+      0.0361
+     ],
+     [
+      0.168,
+      0.183
+     ],
+     [
+      0.0776,
+      0.373
+     ],
+     [
+      0.0705,
+      0.579
+     ],
+     [
+      0.286,
+      0.57
+     ],
+     [
+      0.186,
+      0.482
+     ],
+     [
+      0.0978,
+      0.944
+     ],
+     [
+      0.23,
+      0.725
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks Z raise 10x best (a-optimal score after 2.02, vs 2.25-2.29 for the other candidates); it targets Z-driven terms such as v2, v5 and vin_v1 that are still poorly determined.",
+   "cost": 29.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 0.374,
+    "chi2_per_point": 4.949,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      4.05,
+      0.412
+     ],
+     [
+      4.25,
+      0.44
+     ],
+     [
+      3.61,
+      0.465
+     ],
+     [
+      2.85,
+      0.568
+     ],
+     [
+      2.24,
+      0.64
+     ],
+     [
+      1.15,
+      0.9
+     ],
+     [
+      0.315,
+      1.32
+     ],
+     [
+      0.246,
+      1.34
+     ],
+     [
+      0.271,
+      0.996
+     ],
+     [
+      0.271,
+      0.712
+     ],
+     [
+      0.288,
+      0.288
+     ],
+     [
+      0.235,
+      0.746
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 14,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks Z knockdown best (a-optimal score after 0.0699, lowest of candidates); it targets Z-driven terms (vin_v1, v5_K, a) and is a different perturbation from the earlier Z raise. Cost 5+2*14=33 fits the remaining 34.",
+   "cost": 33.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 7.032,
+    "chi2_per_point": 3.846,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00851,
+     0.0145,
+     0.0246,
+     0.0419,
+     0.0713,
+     0.121,
+     0.206,
+     0.351,
+     0.597,
+     1.02,
+     1.73,
+     2.94,
+     5.0
+    ],
+    "values": [
+     [
+      0.0416,
+      0.321
+     ],
+     [
+      0.0409,
+      0.395
+     ],
+     [
+      0.0428,
+      0.356
+     ],
+     [
+      0.037,
+      0.391
+     ],
+     [
+      0.0357,
+      0.39
+     ],
+     [
+      0.0451,
+      0.397
+     ],
+     [
+      0.041,
+      0.469
+     ],
+     [
+      0.0464,
+      0.501
+     ],
+     [
+      0.0393,
+      0.628
+     ],
+     [
+      0.0438,
+      0.663
+     ],
+     [
+      0.0489,
+      0.69
+     ],
+     [
+      0.0506,
+      0.954
+     ],
+     [
+      0.0536,
+      0.853
+     ],
+     [
+      0.0422,
+      0.785
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010148,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1705,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2314,
+    "usd": 0.001142
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 30,
+    "output_tokens": 4800,
+    "cache_read_input_tokens": 34844,
+    "cache_creation_input_tokens": 50037,
+    "usd": 0.009006
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1705,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2314,
+    "usd": 0.0011422,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

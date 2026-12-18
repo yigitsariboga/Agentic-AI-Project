@@ -1,0 +1,509 @@
+{
+ "plan": "1. **Budget:** Each run measuring RL and Ga at 10 points costs 5 + 20 = 25, so the budget covers six runs exactly.\n2. **Run 1, baseline (25):** Default amounts, measure RL and Ga, 10 points, early spacing to catch the fast initial binding. Both RL and Ga start at zero, so this run only shows their rise, not their decay from a nonzero level.\n3. **Run 2, R at 3x (25):** Set R to 30000 with even spacing. R feeds the RL binding term (reaction_0), which is the main link to the L-scale parameters, so this separates k1 from k2.\n4. **Run 3, RL set to 9840 (25):** RL starts at zero, so a factor does nothing. Set the explicit reference level 9840, measure RL and Ga, 10 points even. This exposes the RL dissociation and the reaction_1 rate.\n5. **Run 4, Gd or Gbg at 0.3x (25):** Pick whichever feeds the least-identified G-cycle rate after refitting (reaction_4 or reaction_5). Knock down to 0.3x, not 0.1x, to keep the fit stable.\n6. **Run 5, Ga set to 4540 (25):** Use the reference level since Ga starts at zero. This isolates the Ga decay rate (reaction_6) and the G-cycle feedback.\n7. **Refit after every run:** Track relative uncertainty for each parameter, not just chi2 (which stays near 1 even when parameters are poorly identified).\n8. **Run 6, reserve (25):** Spend only if a parameter's relative uncertainty is still above about 10%. Target the top A-optimal parameter with a knockdown of its feeding species at 0.3x.\n9. **Avoid extremes:** Skip 10x raises and 0.1x knockdowns unless everything else is exhausted. A 10x raise on an observed species caused huge max relative changes last time.\n10. **Stop rule:** Stop when every parameter's relative uncertainty is a few percent and the next best A-optimal score isn't clearly ahead. Unspent budget is acceptable; don't buy runs just to use it.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to get a first fit and check the scale of RL and Ga.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.8677,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8900.0,
+      721.0
+     ],
+     [
+      11600.0,
+      2200.0
+     ],
+     [
+      9910.0,
+      2850.0
+     ],
+     [
+      9710.0,
+      4340.0
+     ],
+     [
+      8260.0,
+      5280.0
+     ],
+     [
+      8890.0,
+      3710.0
+     ],
+     [
+      6930.0,
+      3210.0
+     ],
+     [
+      3770.0,
+      2450.0
+     ],
+     [
+      1680.0,
+      1430.0
+     ],
+     [
+      1000.0,
+      845.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 3.0
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "R feeds the RL binding term (reaction_0), the main route to the poorly identified k1/k2 parameters; a 3x raise is a moderate perturbation that should separate them.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 374.2,
+    "chi2_per_point": 0.8056,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      16700.0,
+      6930.0
+     ],
+     [
+      10600.0,
+      5080.0
+     ],
+     [
+      7540.0,
+      4640.0
+     ],
+     [
+      4360.0,
+      2880.0
+     ],
+     [
+      2930.0,
+      2390.0
+     ],
+     [
+      1930.0,
+      1820.0
+     ],
+     [
+      1910.0,
+      1340.0
+     ],
+     [
+      1380.0,
+      1180.0
+     ],
+     [
+      1320.0,
+      1140.0
+     ],
+     [
+      946.0,
+      956.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gd"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Gd knockdown most reduces uncertainty in reaction_3_k1 (36 to 7.8) and it is the largest A-optimal gain available.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 1404.0,
+    "chi2_per_point": 0.8607,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6420.0,
+      6160.0
+     ],
+     [
+      4620.0,
+      4740.0
+     ],
+     [
+      2730.0,
+      2990.0
+     ],
+     [
+      2260.0,
+      1920.0
+     ],
+     [
+      1570.0,
+      1370.0
+     ],
+     [
+      1080.0,
+      1510.0
+     ],
+     [
+      1360.0,
+      1120.0
+     ],
+     [
+      1110.0,
+      967.0
+     ],
+     [
+      972.0,
+      875.0
+     ],
+     [
+      854.0,
+      929.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity with the candidate shows R knockdown gives the largest A-optimal gain (8920 to 3620), mainly by pinning reaction_0_k2 (relative uncertainty 71 to 4.4), which is the most poorly identified parameter along with reaction_2_k1 and reaction_3_k1.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 77.45,
+    "chi2_per_point": 0.7177,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      117000.0,
+      9650.0
+     ],
+     [
+      149000.0,
+      9780.0
+     ],
+     [
+      142000.0,
+      9260.0
+     ],
+     [
+      134000.0,
+      9450.0
+     ],
+     [
+      147000.0,
+      8170.0
+     ],
+     [
+      145000.0,
+      8130.0
+     ],
+     [
+      154000.0,
+      8460.0
+     ],
+     [
+      131000.0,
+      9220.0
+     ],
+     [
+      144000.0,
+      8430.0
+     ],
+     [
+      151000.0,
+      9490.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gd",
+     "factor": 3.0
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Gd is the only species feeding reaction_2 and reaction_3, the two unidentified parameters; a 3x Gd raise gives the largest A-optimal gain (2580 to 1500) and is moderate.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 9786.0,
+    "chi2_per_point": 0.6978,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6020.0,
+      5220.0
+     ],
+     [
+      3910.0,
+      4220.0
+     ],
+     [
+      2830.0,
+      2590.0
+     ],
+     [
+      1800.0,
+      2050.0
+     ],
+     [
+      1360.0,
+      1550.0
+     ],
+     [
+      1440.0,
+      1260.0
+     ],
+     [
+      1160.0,
+      1220.0
+     ],
+     [
+      1210.0,
+      1080.0
+     ],
+     [
+      973.0,
+      1120.0
+     ],
+     [
+      1050.0,
+      979.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "G"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Among the candidates I checked, G knockdown gives the lowest A-optimal score after the experiment (4330 to 2830), and reaction_2_k1 (relative uncertainty about 66) is still the least identified. The remaining 25 budget covers exactly this run.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 161.3,
+    "chi2_per_point": 0.7217,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5880.0,
+      402.0
+     ],
+     [
+      3920.0,
+      335.0
+     ],
+     [
+      2620.0,
+      200.0
+     ],
+     [
+      2250.0,
+      169.0
+     ],
+     [
+      1680.0,
+      111.0
+     ],
+     [
+      1560.0,
+      111.0
+     ],
+     [
+      1220.0,
+      77.8
+     ],
+     [
+      1110.0,
+      67.2
+     ],
+     [
+      1040.0,
+      78.6
+     ],
+     [
+      1150.0,
+      67.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.013556,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1710,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2263,
+    "usd": 0.001138
+   },
+   "executor": {
+    "calls": 15,
+    "input_tokens": 46,
+    "output_tokens": 6845,
+    "cache_read_input_tokens": 74782,
+    "cache_creation_input_tokens": 65946,
+    "usd": 0.012418
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1710,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2263,
+    "usd": 0.0011383,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,526 @@
+{
+ "plan": "**Experiment plan (budget 150; each experiment = 5 + 1 per measured value)**\n\n1. **Buy 0.1x knockdown of M, early-dense spacing, 8 time points, both M and P measured.** Cost 21. M is the upstream driver, so this is the first test of a knockdown. Refit and record parameter error against the truth-proxy.\n2. **Buy 0.1x knockdown of P, early-dense spacing, 8 points, both species.** Cost 21. This covers the other driver in the knockdown direction before any raises.\n3. **Refit, then rank the four remaining interventions (M/P \u00d7 raise 10x / knockdown 0.1x) by A-optimal sensitivity.** Confirm each candidate against the truth-proxy error, not the chi2.\n4. **Buy the top-ranked intervention not yet tried, with even spacing, 8 points.** Cost 21. If one of the two knockdowns already gave the largest drop, prefer the raise of the other species.\n5. **Buy the remaining untried direction on the other species, with early-dense spacing, 8 points.** Cost 21. This completes the raise/knockdown coverage of both species.\n6. **Refit and track the best parameter error seen across all refits.** Report that fit, not necessarily the last one.\n7. **Buy one more experiment only if the sensitivity ranking still predicts a material gain.** Use the species and direction that have lowered error so far, with a different spacing (e.g., even instead of early). Cost 21. Stop if the error plateaus or rises.\n\n**Budget split:** 7 experiments \u00d7 21 = 147 of 150, so 8 points per species per experiment (16 values). Early-dense spacing gets the most weight, since it helped the most in earlier runs.\n\n**Rules:** Do not repeat an intervention that failed to lower error on two tries. Watch max_relative_change for blow-up (values of several units or more), and prioritise whatever intervention pins those parameters. Ignore chi2 when judging purchases.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows M knockdown with early sampling makes the most parameters identifiable among the candidates tested, and it is the upstream driver, so buy it first.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.4758,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.11,
+      0.954
+     ],
+     [
+      0.0896,
+      1.03
+     ],
+     [
+      0.0859,
+      0.732
+     ],
+     [
+      0.101,
+      0.272
+     ],
+     [
+      0.0969,
+      0.000294
+     ],
+     [
+      0.101,
+      0.00034
+     ],
+     [
+      0.0983,
+      0.000274
+     ],
+     [
+      0.112,
+      0.000306
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising P 10x as the largest reduction in A-optimal score among candidates (score ~4e8 vs ~3e12 for P knockdown), and it covers a direction not yet tried on P.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 257.7,
+    "chi2_per_point": 0.4059,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.998,
+      10.8
+     ],
+     [
+      0.908,
+      8.4
+     ],
+     [
+      0.985,
+      10.5
+     ],
+     [
+      0.897,
+      9.06
+     ],
+     [
+      0.746,
+      7.9
+     ],
+     [
+      0.517,
+      4.13
+     ],
+     [
+      2.32,
+      0.933
+     ],
+     [
+      0.665,
+      2.59
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows M raise 10x gives the lowest predicted A-optimal score (~1.7e3, vs ~1.5e4 for P knockdown), and it is the untried direction on M.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 182.4,
+    "chi2_per_point": 0.5922,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      8.96,
+      1.2
+     ],
+     [
+      9.65,
+      1.63
+     ],
+     [
+      10.8,
+      2.47
+     ],
+     [
+      7.82,
+      4.94
+     ],
+     [
+      7.43,
+      11.7
+     ],
+     [
+      4.48,
+      18.3
+     ],
+     [
+      1.02,
+      11.1
+     ],
+     [
+      0.624,
+      2.44
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "P knockdown (0.1x) is the only untried direction on the P driver and was planned as the next step; early sampling has worked best so far.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 8.057,
+    "chi2_per_point": 0.6035,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      1.1,
+      0.114
+     ],
+     [
+      0.936,
+      0.101
+     ],
+     [
+      1.26,
+      0.0926
+     ],
+     [
+      1.72,
+      0.0971
+     ],
+     [
+      3.16,
+      0.118
+     ],
+     [
+      4.47,
+      0.112
+     ],
+     [
+      7.05,
+      0.0967
+     ],
+     [
+      8.08,
+      0.0995
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks M raise 10x with even spacing as the largest predicted score drop (about 2.9e3 vs 3.4e4 now); it differs from the earlier early-spaced M raise in spacing.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 30.14,
+    "chi2_per_point": 0.6198,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      4.67,
+      16.6
+     ],
+     [
+      2.23,
+      15.7
+     ],
+     [
+      1.05,
+      8.8
+     ],
+     [
+      0.443,
+      5.75
+     ],
+     [
+      0.287,
+      2.09
+     ],
+     [
+      2.33,
+      0.571
+     ],
+     [
+      1.35,
+      3.14
+     ],
+     [
+      0.603,
+      1.83
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows P raise 10x with even spacing gives the largest predicted A-optimal drop (24200 to 9270) among untried options; P raise was tried only with early spacing.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 330.6,
+    "chi2_per_point": 0.6316,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      0.493,
+      5.01
+     ],
+     [
+      0.26,
+      2.03
+     ],
+     [
+      2.68,
+      0.999
+     ],
+     [
+      1.46,
+      3.21
+     ],
+     [
+      0.557,
+      2.25
+     ],
+     [
+      2.44,
+      0.117
+     ],
+     [
+      1.28,
+      3.25
+     ],
+     [
+      0.643,
+      2.23
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 0.1x starting-M lowering is the only untried candidate that clearly cuts the A-optimal score (15900 to 9540); the other candidates barely move it. This uses the remaining 23 of 24 budget.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 2.412,
+    "chi2_per_point": 0.7168,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.142,
+     0.337,
+     0.8,
+     1.9,
+     4.5,
+     10.7,
+     25.3,
+     60.0
+    ],
+    "values": [
+     [
+      0.101,
+      1.13
+     ],
+     [
+      0.125,
+      0.953
+     ],
+     [
+      0.122,
+      0.975
+     ],
+     [
+      0.15,
+      0.494
+     ],
+     [
+      0.637,
+      0.00379
+     ],
+     [
+      2.48,
+      0.276
+     ],
+     [
+      1.59,
+      2.91
+     ],
+     [
+      0.479,
+      0.538
+     ],
+     [
+      1.47,
+      3.94
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010595,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1101,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2049,
+    "usd": 0.000807
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 40,
+    "output_tokens": 5074,
+    "cache_read_input_tokens": 34511,
+    "cache_creation_input_tokens": 55217,
+    "usd": 0.009788
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1101,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2049,
+    "usd": 0.000807,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

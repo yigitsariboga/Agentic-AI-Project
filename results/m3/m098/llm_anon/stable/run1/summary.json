@@ -1,0 +1,155 @@
+{
+  "model": "m098",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 5,
+  "budget_used": 90.0,
+  "budget": 90.0,
+  "param_ids": [
+    "v0",
+    "v1",
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "true_params": [
+    1.0,
+    7.3,
+    65.0,
+    1.0,
+    500.0,
+    2.0,
+    0.9,
+    1.0,
+    10.0
+  ],
+  "initial_guess": [
+    0.4901593299138516,
+    28.615540023322048,
+    9.119050260918558,
+    0.3126422843129744,
+    292.29408783996723,
+    1.4675311260244115,
+    1.0925075600362362,
+    0.3180128292971986,
+    4.747030217635218
+  ],
+  "estimate": [
+    2.166879331255556,
+    2.44384126797402,
+    135.250535098998,
+    1.7605639792941823,
+    579.6063876353651,
+    1.9329254048550426,
+    1.0012998481106314,
+    1.0495230813731702,
+    10.319485365849962
+  ],
+  "scored_params": [
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "param_error_initial": 0.3758319977415443,
+  "param_error_final": 0.1034038831617464,
+  "param_error_all_initial": 0.39264064407210336,
+  "param_error_all_final": 0.17054575278748452,
+  "heldout_error_initial": 0.6947748764650091,
+  "heldout_error_final": 0.07606194388954889,
+  "not_identifiable_fim": [
+    "v0",
+    "v1"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 9,
+  "llm_cost_usd": 0.008513509999999998,
+  "llm_usage": {
+    "total_usd": 0.008514,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1147,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1963,
+        "usd": 0.000819
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 5251,
+        "cache_read_input_tokens": 45226,
+        "cache_creation_input_tokens": 36903,
+        "usd": 0.007694
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Prefer intervention experiments (raising a starting amount by roughly 5-10x, or knocking a species down to about 0.1x) over repeated reference-condition runs. In past runs, the baseline alone did little to pin parameters, while raising a measured or upstream species gave the largest error reduction. Start with one baseline, then spend the rest on interventions.\n- (score 4) Before each purchase, compare how much each candidate intervention changes the simulated measured trajectories relative to the noise (about 10%). Interventions that barely move the measured species will not constrain anything, whatever a ranking says.\n- (score 3) Interventions on a species with a default of zero do nothing when scaled by a factor. Before planning around an absolute-level setting, confirm the tool actually supports it; if it only scales amounts, choose a non-zero species to perturb instead.\n- (score 3) Dense early sampling after a large intervention on a non-zero species captured fast transients and gave the biggest single gain. Use early spacing for interventions expected to produce fast dynamics, and even spacing for slower knockdowns.\n- (score 2) Not every purchase helps. The last experiment (a knockdown) raised parameter error from 0.068 to 0.115 after refit. When the error is already low, prefer experiments that probe a different species or a different regime, and compare the refit error after each purchase so a bad refit can be spotted and the next choice adjusted.\n- (score 2) Pick interventions on different branches of the pathway (one upstream raise, one measured-species raise). Complementary branches constrained more parameters together than two runs on the same branch would likely have.\n- (score 2) Use the sensitivity or design score only as a ranking. Confirm the top pick with a simulated change in the measured species before buying, and skip any candidate whose predicted change is below the noise level.\n- (score 1) Watch chi2 per point after each refit. If it climbs well above 1 while the fit stalls, suspect a local minimum or structural mismatch. Refit from several starting points, or buy an experiment that probes the mismatched species, rather than repeating similar runs.\n- (score 1) Design-score rankings can overrate an intervention. A top-ranked raise of an upstream pool (sp2) cut error only from 0.89 to 0.82, while a modest-looking raise of a mid-pathway species with early sampling cut it to 0.12. Prefer candidates that show large simulated changes in the measured species, and test a second intervention on a different pathway branch before concluding one is best.\n- (score 1) Stop buying once parameter error and prediction error on candidate experiments are both low and the refit has stabilized across two or more consecutive purchases. Unused budget is fine; extra runs risk making the fit worse.\n- (score 1) A knockdown of a mid-pathway species, sampled densely early, was the most informative single purchase. Rank knockdowns of intermediate species high when the sensitivity score suggests they constrain parameters that are otherwise unidentifiable.\n- (score 1) Cost is roughly fixed overhead plus a per-point charge for each measured species. Plan the number of runs from that formula, and prefer fewer, well-chosen 10-point runs over many small ones.\n- (score 1) If an intervention makes parameter error worse after refit, do not repeat it. Switch to an intervention on a different species or branch, and check whether the fit needs restarts from several initial guesses.",
+  "plan": "**Experiment plan (budget 90; cost = 5 + 1 per measured point, sp1 is the only measured species)**\n\n1. **Baseline, 10 points, even spacing over t=0\u20135 (cost 15).** Fit all nine parameters and record chi2 per point and the parameter error. This is the reference for judging later purchases.\n2. **Raise sp2 about 10x (1.6 \u2192 16), 15 points, early spacing (cost 20).** sp2 is upstream and on a different branch from sp1, so this should constrain parameters the baseline cannot. Dense early sampling should capture fast transients. Before buying, simulate the sp1 change to confirm it is well above the 10% noise.\n3. **Knock sp1 down to 0.1x (0.15 \u2192 0.015), 10 points, even spacing (cost 15).** This probes sp1's own loss and feedback terms, which are likely weakly identified by the baseline. Refit and compare error with the previous fit.\n4. **Raise sp1 about 5\u201310x (to ~1.0\u20131.5), 15 points, early spacing (cost 20).** Pick this if the knockdown barely moves sp1; otherwise choose the sp2 knockdown (1.6 \u2192 0.16) as a different-regime probe.\n5. **Final run, 10 points (cost 15), only if the error is still falling.** Use the remaining budget (about 15) on whichever candidate has the largest simulated change in sp1 and probes a parameter group that is still poorly constrained.\n\n**Checks after each purchase:** compare refit parameter error and chi2 per point with the previous step. If an intervention makes error worse, do not repeat it. Refit from several starting points if chi2 stays well above 1. Stop once two consecutive refits agree and prediction error on candidate runs is low. Unused budget is acceptable.",
+  "profile_likelihood": {
+    "v0": {
+      "estimate": 2.166879331255556,
+      "ci95_low": null,
+      "ci95_high": 3.4342723009916214,
+      "identifiable": false
+    },
+    "v1": {
+      "estimate": 2.44384126797402,
+      "ci95_low": null,
+      "ci95_high": 9.72910732475008,
+      "identifiable": false
+    },
+    "Vm2": {
+      "estimate": 135.250535098998,
+      "ci95_low": 21.435765235512477,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "K2": {
+      "estimate": 1.7605639792941823,
+      "ci95_low": 0.7008931443752128,
+      "ci95_high": 4.42233677139357,
+      "identifiable": true
+    },
+    "Vm3": {
+      "estimate": 579.6063876353651,
+      "ci95_low": 230.7454590162488,
+      "ci95_high": 1455.9054207175552,
+      "identifiable": true
+    },
+    "Kr": {
+      "estimate": 1.9329254048550426,
+      "ci95_low": 1.21959348052564,
+      "ci95_high": 3.063480315689899,
+      "identifiable": true
+    },
+    "Ka": {
+      "estimate": 1.0012998481106314,
+      "ci95_low": 0.6317774931923048,
+      "ci95_high": 1.5869533128828868,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 1.0495230813731702,
+      "ci95_low": null,
+      "ci95_high": 1.6633819869991486,
+      "identifiable": false
+    },
+    "k": {
+      "estimate": 10.319485365849962,
+      "ci95_low": 6.511155082838908,
+      "ci95_high": 16.355282106037688,
+      "identifiable": true
+    }
+  }
+}

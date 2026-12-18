@@ -1,0 +1,144 @@
+{
+  "model": "m072",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    2.220647483659353e-18,
+    0.0010074427965482623,
+    3.122382793296587,
+    0.0005329120532700933,
+    1.3442839985860124,
+    1.6788147285626196e-06,
+    0.01052867837474912,
+    0.07585090616760201
+  ],
+  "estimate": [
+    3.519051483332055e-18,
+    0.011866443642192036,
+    4.207239982945845,
+    7.35322077602498e-06,
+    0.019045015045452755,
+    9.881938758870184e-06,
+    0.00410012325055594,
+    0.11214999937541505
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4392924868295467,
+  "param_error_final": 0.02430779406158295,
+  "param_error_all_initial": 0.3611051877363297,
+  "param_error_all_final": 0.45020597875155843,
+  "heldout_error_initial": 0.9287615404112313,
+  "heldout_error_final": 0.011020800575842576,
+  "not_identifiable_fim": [
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 8,
+  "llm_cost_usd": 0.011893545,
+  "llm_usage": {
+    "total_usd": 0.011894,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1333,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1329,
+        "usd": 0.000833
+      },
+      "executor": {
+        "calls": 16,
+        "input_tokens": 50,
+        "output_tokens": 6944,
+        "cache_read_input_tokens": 67077,
+        "cache_creation_input_tokens": 55302,
+        "usd": 0.011061
+      }
+    }
+  },
+  "strategy_used": "- (score 1) Start with one baseline run from reference starting amounts, measuring the observable species with dense early time points to capture fast transients. Then spend the next runs on interventions (knocking a species down to about 0.1x, or raising one several-fold) because plain runs confound production and degradation terms that interventions separate.\n- (score 1) Rank candidate experiments by predicted reduction in parameter uncertainty (an A-optimal-style score) before buying, and prefer interventions on species that feed into the poorly constrained parameters. Refit after every run and check how much the estimates moved.\n- (score 1) Stop buying experiments once a refit barely changes the estimates (relative change of a few percent or less) and predictions for new candidate experiments agree with the data. Unspent budget costs nothing, so stopping early is fine; a 4-run plan at about two-thirds of budget reached near-perfect parameter error.",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline (about 25):** Run from default initial amounts, measuring sp6 and sp7 at 10 points with \"early\" spacing (dense near t=0, sparse out to t=1300). Cost: 5 + 2\u00d710 = 25.\n2. **Reference-start run (about 25):** Repeat with reference amounts (sp6=4540, sp7=9840), same measured species and spacing. Starting sp6 and sp7 nonzero exposes their degradation terms, which the baseline confounds with production.\n3. **Refit and rank:** Refit all 8 parameters after runs 1\u20132. Score the candidate interventions by A-optimal predicted uncertainty reduction, and check which parameters are still poorly constrained (likely par1 and par6, given their tiny magnitudes relative to the rest).\n4. **Intervention A (about 25):** Knock down the species that feeds the weakest parameter, most likely sp3 at 0.1x, with the same 10-point early spacing on sp6 and sp7.\n5. **Intervention B (about 25):** Raise sp4 or sp5 about 5x, or knock down sp2 to 0.1x, depending on the ranking from step 3. This separates the production and degradation terms for the remaining weak parameters.\n6. **Refit after each run:** Track the relative change in every estimate. Stop when changes are a few percent or less and predictions for new candidate interventions match the data.\n7. **Optional final run (about 25):** Buy only if a parameter is still moving noticeably after step 5. Keep at least about 25 in reserve, and do not exceed 150 in total.\n8. **Spacing and points:** Use 10 points per run (max 20 allowed). Use early spacing for every intervention, since perturbed transients are fast, and keep the measured set to sp6 and sp7 because those are the only measurable species.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.519051483332055e-18,
+      "ci95_low": 2.220371379012283e-18,
+      "ci95_high": 5.577320739853147e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.011866443642192036,
+      "ci95_low": 0.007487219768901361,
+      "ci95_high": 0.018807045747233617,
+      "identifiable": true
+    },
+    "reaction_1_v": {
+      "estimate": 4.207239982945845,
+      "ci95_low": 2.6545889672304037,
+      "ci95_high": 6.668026008021082,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 7.35322077602498e-06,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.019045015045452755,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 9.881938758870184e-06,
+      "ci95_low": 6.235081837612628e-06,
+      "ci95_high": 1.5661817467250976e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.00410012325055594,
+      "ci95_low": 0.0025870028782122743,
+      "ci95_high": 0.006498257428057641,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.11214999937541505,
+      "ci95_low": 0.07076186578936722,
+      "ci95_high": 0.17774577054461346,
+      "identifiable": true
+    }
+  }
+}

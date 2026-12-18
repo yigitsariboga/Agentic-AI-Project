@@ -1,0 +1,43 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run at reference amounts, then pick interventions that each excite a different pathway: raise an unmeasured or weakly-driven starting species (about 10x), knock down a measured species (about 0.1x), and raise a measured species (about 10x). Each intervention should target the parameters the previous fit left most uncertain.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 2,
+   "text": "Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every species that is measurable, since each run is cheap per value.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 3,
+   "text": "Track the per-step parameter error and the fit's max relative change after each run. Once successive runs stop reducing them substantially (for example, after 3-4 diverse interventions), a final run at a different intervention level (e.g. 0.1x or 3x of a starting species) is a good check for nonlinearity; a run that changes nothing new is not worth buying.",
+   "score": 1,
+   "added": "m159"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [],
+  "new_lessons": [
+   "Start with one baseline run at reference amounts, then pick interventions that each excite a different pathway: raise an unmeasured or weakly-driven starting species (about 10x), knock down a measured species (about 0.1x), and raise a measured species (about 10x). Each intervention should target the parameters the previous fit left most uncertain.",
+   "Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every species that is measurable, since each run is cheap per value.",
+   "Track the per-step parameter error and the fit's max relative change after each run. Once successive runs stop reducing them substantially (for example, after 3-4 diverse interventions), a final run at a different intervention level (e.g. 0.1x or 3x of a starting species) is a good check for nonlinearity; a run that changes nothing new is not worth buying."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.000737,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 600,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3489,
+    "usd": 0.000737
+   }
+  }
+ }
+}

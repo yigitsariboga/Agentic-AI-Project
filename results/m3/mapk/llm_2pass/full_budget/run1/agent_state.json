@@ -1,0 +1,573 @@
+{
+ "plan": "**Experiment plan (budget 210; each run of 10 time points \u00d7 3 measured species costs 35, so six runs use the full budget)**\n\n1. **Run 1, baseline:** Reference amounts, even spacing over 0\u20134000, 10 points, measure MKKK_P, MKK_PP, MAPK_PP. Cost 35. This anchors the fit and gives a first chi2 check (expect about 0.7\u20131.0).\n2. **Run 2, hidden-species knockdown of MKKK** (set to 0.1x, early spacing, 10 points). MKKK feeds the saturating J0 term (Ki, K1), so this should expose J0_V1 and J0_K1, which the baseline cannot identify. Cost 35.\n3. **Run 3, knockdown of MKK** (0.1x, early spacing). MKK feeds J1 (KK2 saturation), which controls the MKK_PP readout. Cost 35.\n4. **Run 4, knockdown of MAPK** (0.1x, early spacing). MAPK sits in the Km-type J5 term (KK6) and feeds MAPK_PP. Cost 35.\n5. **Before Run 5, refit and rank:** For each knockdown, compare the refit parameter error with the previous best. Keep the interventions that lowered error. Drop any that raised it, and do not repeat them.\n6. **Run 5, next hidden species:** If the MKK or MAPK knockdown helped, try the MKK_P knockdown (feeds J2/J3 saturating terms, KK3 and KK4), using early spacing. If no knockdown helped, try the MKKK knockdown with even spacing. Cost 35.\n7. **Run 6, verification or repeat:** If Run 5 improved error, spend the last run on a new hidden-species knockdown with even spacing. If it worsened error, repeat the best earlier knockdown instead. Cost 35.\n8. **After every run:** Refit all 21 parameters from several starting points. Track error (or refit spread) and chi2 per point. Keep the best fit seen, not the last one. Stop early if error is already about 0.01 or below.\n9. **Caution:** Chi2 well above 1 (4\u20139) signals misfit or a stuck optimizer. Refit before choosing the next run, and do not spend on raises of measured species unless the knockdown options are exhausted.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run to anchor the fit and check chi2 at the reference state.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 42.89,
+    "chi2_per_point": 0.4006,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      52.8,
+      262.0,
+      268.0
+     ],
+     [
+      6.04,
+      119.0,
+      287.0
+     ],
+     [
+      4.0,
+      0.888,
+      205.0
+     ],
+     [
+      25.4,
+      5.99,
+      58.6
+     ],
+     [
+      31.0,
+      116.0,
+      334.0
+     ],
+     [
+      4.15,
+      4.52,
+      248.0
+     ],
+     [
+      13.4,
+      1.61,
+      78.7
+     ],
+     [
+      42.7,
+      107.0,
+      242.0
+     ],
+     [
+      4.96,
+      28.0,
+      314.0
+     ],
+     [
+      7.19,
+      0.851,
+      102.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "MKKK is a hidden-adjacent upstream species feeding the saturating J0 term (Ki, K1), which the baseline cannot identify; a 0.1x knockdown with early sampling captures the fast transient.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 8.128,
+    "chi2_per_point": 0.5106,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      11.7,
+      10.1,
+      8.86
+     ],
+     [
+      11.6,
+      8.83,
+      9.9
+     ],
+     [
+      18.1,
+      7.59,
+      8.31
+     ],
+     [
+      27.9,
+      9.68,
+      5.47
+     ],
+     [
+      47.2,
+      18.8,
+      6.5
+     ],
+     [
+      73.0,
+      90.3,
+      64.7
+     ],
+     [
+      36.0,
+      161.0,
+      303.0
+     ],
+     [
+      1.3,
+      1.93,
+      228.0
+     ],
+     [
+      22.3,
+      99.8,
+      254.0
+     ],
+     [
+      18.4,
+      3.18,
+      17.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MAPK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks MAPK knockdown best (a-optimal score after 11, vs 12 for MKK_P and 36 for MKK), and it targets the Km-type J5 terms that are still poorly identified.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 2.436,
+    "chi2_per_point": 0.6234,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      12.3,
+      8.82,
+      9.41
+     ],
+     [
+      17.2,
+      9.91,
+      7.87
+     ],
+     [
+      24.0,
+      7.46,
+      8.31
+     ],
+     [
+      49.2,
+      13.2,
+      7.22
+     ],
+     [
+      79.2,
+      46.0,
+      12.1
+     ],
+     [
+      97.0,
+      136.0,
+      122.0
+     ],
+     [
+      44.0,
+      301.0,
+      940.0
+     ],
+     [
+      0.388,
+      52.2,
+      2650.0
+     ],
+     [
+      0.369,
+      0.00228,
+      1740.0
+     ],
+     [
+      1.02,
+      0.0183,
+      573.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKK_P"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the MKK_P knockdown best (a-optimal after 2.9 vs 8.7 for MKK), and it feeds the poorly identified J2/J3 saturating terms.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 0.9272,
+    "chi2_per_point": 0.6965,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.5,
+      10.2,
+      8.02
+     ],
+     [
+      18.2,
+      7.49,
+      8.44
+     ],
+     [
+      25.9,
+      5.66,
+      8.47
+     ],
+     [
+      58.1,
+      2.95,
+      6.39
+     ],
+     [
+      86.3,
+      2.96,
+      2.32
+     ],
+     [
+      98.4,
+      2.9,
+      0.866
+     ],
+     [
+      84.3,
+      4.39,
+      0.51
+     ],
+     [
+      94.9,
+      4.14,
+      0.515
+     ],
+     [
+      103.0,
+      3.37,
+      0.593
+     ],
+     [
+      108.0,
+      4.51,
+      0.523
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks MKK knockdown best (a-optimal after 1.51 vs 1.72 for MAPK_P, 2.33 for MKK_P-type options); it affects the J1 and J0 terms that remain most uncertain, and it is the untested hidden-adjacent species.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 1.834,
+    "chi2_per_point": 0.7095,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.5,
+      8.98,
+      9.58
+     ],
+     [
+      18.0,
+      8.68,
+      7.66
+     ],
+     [
+      24.1,
+      8.46,
+      9.1
+     ],
+     [
+      48.4,
+      10.3,
+      6.16
+     ],
+     [
+      87.5,
+      34.0,
+      11.1
+     ],
+     [
+      73.9,
+      129.0,
+      123.0
+     ],
+     [
+      53.0,
+      197.0,
+      326.0
+     ],
+     [
+      5.37,
+      96.6,
+      295.0
+     ],
+     [
+      61.2,
+      66.7,
+      99.8
+     ],
+     [
+      3.82,
+      0.377,
+      205.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Final budget slot. Sensitivity says an even-spaced MKKK knockdown gives the largest a-optimal improvement (1.31 to 1.01), and it targets the J0 and J7 parameters that remain most uncertain.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2772,
+    "chi2_per_point": 0.7481,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      35.1,
+      158.0,
+      307.0
+     ],
+     [
+      1.65,
+      13.4,
+      259.0
+     ],
+     [
+      4.64,
+      0.18,
+      91.2
+     ],
+     [
+      63.4,
+      55.9,
+      49.6
+     ],
+     [
+      4.58,
+      49.7,
+      268.0
+     ],
+     [
+      2.52,
+      0.0845,
+      123.0
+     ],
+     [
+      42.5,
+      18.2,
+      12.5
+     ],
+     [
+      13.5,
+      90.5,
+      370.0
+     ],
+     [
+      2.32,
+      0.164,
+      183.0
+     ],
+     [
+      21.2,
+      4.2,
+      15.8
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.01239,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1518,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2703,
+    "usd": 0.001097
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 4397,
+    "cache_read_input_tokens": 27907,
+    "cache_creation_input_tokens": 70496,
+    "usd": 0.011293
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1518,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2703,
+    "usd": 0.0010973,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

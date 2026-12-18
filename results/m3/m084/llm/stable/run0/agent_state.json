@@ -1,0 +1,591 @@
+{
+ "plan": "**Experiment plan (budget 210; each 15-point, 3-species run costs 50)**\n\n1. **Baseline run:** default amounts, no intervention, 15 points with \"early\" spacing, measuring x1p, x2p, x3p (cost 50). Refit and record the per-parameter relative uncertainty.\n2. **Intervention 1 (10x boost of x1, default otherwise):** this measured-product feed is the strongest candidate from the sensitivity ranking. Use 15 points, \"early\" spacing, 3 species (cost 50). Refit.\n3. **Intervention 2 (10x boost of Rin or R, the hidden source):** choose the one the design-score ranking favors. Use a boost, not a knockdown, because the measured signal is small. 15 points, early spacing (cost 50). Refit.\n4. **Intervention 3 (10x boost of x2 or x3, whichever has the larger remaining relative uncertainty):** alternate sources so each run adds a new information path. 15 points, even spacing so late-time behaviour is covered (cost 50). Refit.\n5. **Decide after each refit:** judge runs by parameter error, not chi2. If a run worsens the fit, note it and move on to the next source.\n6. **Final refinement (cost 10):** a 5-point run on the measured species tied to the weakest parameter (largest relative uncertainty), for example x3p if v6/v8 remain poorly determined. Use early spacing.\n7. **Stop rule:** stop early only if the largest relative change across the last refit is a few percent or less. Otherwise, spend the reserved final run on the weakest parameter.\n8. **Budget check:** 50 + 50 + 50 + 50 + 10 = 210. Do not buy full 20-point runs (cost 65), since they leave too little for later interventions.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Baseline reference run with dense early points on all three measured species to anchor the fit.",
+   "cost": 50.0,
+   "remaining_budget": 160.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.5053,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0655,
+     0.107,
+     0.176,
+     0.288,
+     0.472,
+     0.772,
+     1.26,
+     2.07,
+     3.39,
+     5.56,
+     9.1,
+     14.9,
+     24.4,
+     40.0
+    ],
+    "values": [
+     [
+      0.0169,
+      0.000305,
+      4.62e-06
+     ],
+     [
+      0.0339,
+      0.000856,
+      1.49e-05
+     ],
+     [
+      0.0446,
+      0.0022,
+      6.6e-05
+     ],
+     [
+      0.0774,
+      0.00614,
+      0.000263
+     ],
+     [
+      0.105,
+      0.0118,
+      0.00118
+     ],
+     [
+      0.114,
+      0.0289,
+      0.00475
+     ],
+     [
+      0.13,
+      0.0614,
+      0.0191
+     ],
+     [
+      0.118,
+      0.114,
+      0.0438
+     ],
+     [
+      0.101,
+      0.171,
+      0.132
+     ],
+     [
+      0.0653,
+      0.218,
+      0.321
+     ],
+     [
+      0.0392,
+      0.223,
+      0.534
+     ],
+     [
+      0.0158,
+      0.129,
+      0.619
+     ],
+     [
+      0.00515,
+      0.0394,
+      0.366
+     ],
+     [
+      0.00303,
+      0.00976,
+      0.0863
+     ],
+     [
+      0.00237,
+      0.00814,
+      0.0276
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rin",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a Rin 10x boost gives the lowest predicted a-optimal score (1.26e9 vs 9.5e9 for x1 and 1e12 for x3), so it best reduces the uncertainty of the poorly determined parameters.",
+   "cost": 50.0,
+   "remaining_budget": 110.0,
+   "fit": {
+    "max_relative_change": 235.4,
+    "chi2_per_point": 0.5555,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0655,
+     0.107,
+     0.176,
+     0.288,
+     0.472,
+     0.772,
+     1.26,
+     2.07,
+     3.39,
+     5.56,
+     9.1,
+     14.9,
+     24.4,
+     40.0
+    ],
+    "values": [
+     [
+      0.016,
+      0.000354,
+      3.67e-06
+     ],
+     [
+      0.0277,
+      0.000894,
+      1.97e-05
+     ],
+     [
+      0.041,
+      0.00209,
+      6.67e-05
+     ],
+     [
+      0.07,
+      0.00469,
+      0.000315
+     ],
+     [
+      0.104,
+      0.013,
+      0.00117
+     ],
+     [
+      0.125,
+      0.0323,
+      0.00519
+     ],
+     [
+      0.111,
+      0.0633,
+      0.0165
+     ],
+     [
+      0.107,
+      0.112,
+      0.0536
+     ],
+     [
+      0.101,
+      0.161,
+      0.136
+     ],
+     [
+      0.064,
+      0.203,
+      0.301
+     ],
+     [
+      0.0374,
+      0.177,
+      0.432
+     ],
+     [
+      0.0169,
+      0.116,
+      0.606
+     ],
+     [
+      0.00481,
+      0.05,
+      0.459
+     ],
+     [
+      0.0031,
+      0.0108,
+      0.0899
+     ],
+     [
+      0.00343,
+      0.00789,
+      0.0283
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x boost of R as the best next run (predicted a-optimal score 6.3e3, versus 2.5e4 for x1), and R drives the unidentified v1/v2 parameters.",
+   "cost": 50.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 1421.0,
+    "chi2_per_point": 0.6863,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0655,
+     0.107,
+     0.176,
+     0.288,
+     0.472,
+     0.772,
+     1.26,
+     2.07,
+     3.39,
+     5.56,
+     9.1,
+     14.9,
+     24.4,
+     40.0
+    ],
+    "values": [
+     [
+      0.181,
+      0.00337,
+      4.36e-05
+     ],
+     [
+      0.35,
+      0.00814,
+      0.000191
+     ],
+     [
+      0.491,
+      0.0221,
+      0.000694
+     ],
+     [
+      0.64,
+      0.0453,
+      0.00372
+     ],
+     [
+      1.07,
+      0.142,
+      0.0127
+     ],
+     [
+      0.925,
+      0.265,
+      0.0427
+     ],
+     [
+      0.811,
+      0.51,
+      0.153
+     ],
+     [
+      1.02,
+      0.726,
+      0.461
+     ],
+     [
+      1.21,
+      0.912,
+      0.758
+     ],
+     [
+      1.01,
+      1.11,
+      1.01
+     ],
+     [
+      0.917,
+      0.896,
+      0.937
+     ],
+     [
+      0.485,
+      1.18,
+      0.96
+     ],
+     [
+      0.121,
+      0.915,
+      0.866
+     ],
+     [
+      0.0103,
+      0.192,
+      0.792
+     ],
+     [
+      0.00253,
+      0.0133,
+      0.132
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x boost of x2 best (a-optimal score 2.78 vs 4.02 for x1), and it reduces uncertainty in v2, v4, v5, v6 and v8. Cost is 35, leaving 25 for a final refinement.",
+   "cost": 35.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.8181,
+    "chi2_per_point": 0.7136,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0171,
+      0.000368,
+      4.57e-06
+     ],
+     [
+      0.0378,
+      0.00156,
+      4.11e-05
+     ],
+     [
+      0.065,
+      0.00682,
+      0.000396
+     ],
+     [
+      0.102,
+      0.0264,
+      0.00291
+     ],
+     [
+      0.145,
+      0.0723,
+      0.0218
+     ],
+     [
+      0.104,
+      0.165,
+      0.107
+     ],
+     [
+      0.0624,
+      0.229,
+      0.514
+     ],
+     [
+      0.0162,
+      0.156,
+      0.567
+     ],
+     [
+      0.00328,
+      0.0275,
+      0.283
+     ],
+     [
+      0.00229,
+      0.00639,
+      0.0262
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 10
+    },
+    "measure": [
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x x3 boost measuring x3p best for the remaining budget (a-optimal 2.1 -> 1.47), and it is cheap (cost 13).",
+   "cost": 13.0,
+   "remaining_budget": 12.0,
+   "fit": {
+    "max_relative_change": 1.834,
+    "chi2_per_point": 0.7107,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      4.04e-06
+     ],
+     [
+      6.94e-05
+     ],
+     [
+      0.00125
+     ],
+     [
+      0.0197
+     ],
+     [
+      0.14
+     ],
+     [
+      0.518
+     ],
+     [
+      0.403
+     ],
+     [
+      0.0293
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 10
+    },
+    "measure": [
+     "x1p"
+    ],
+    "n_points": 7,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget 12 allows one 7-point single-species run; the x1 boost measuring x1p gives the largest predicted a-optimal improvement (1.74 -> 1.33), mainly for v1, v3 and v4.",
+   "cost": 12.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.711,
+    "chi2_per_point": 0.7224,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.126,
+     0.4,
+     1.26,
+     4.0,
+     12.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0176
+     ],
+     [
+      0.0532
+     ],
+     [
+      0.119
+     ],
+     [
+      0.164
+     ],
+     [
+      0.0589
+     ],
+     [
+      0.00826
+     ],
+     [
+      0.00293
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.012841,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1331,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2092,
+    "usd": 0.000927
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4507,
+    "cache_read_input_tokens": 35259,
+    "cache_creation_input_tokens": 74428,
+    "usd": 0.011913
+   }
+  }
+ }
+}

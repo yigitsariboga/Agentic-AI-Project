@@ -1,0 +1,352 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run from reference starting amounts, measuring the observable species with dense early time points to capture fast transients. Then spend the next runs on interventions (knocking a species down to about 0.1x, or raising one several-fold) because plain runs confound production and degradation terms that interventions separate.",
+   "score": 5,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Baseline first, then interventions worked. The baseline plus a reference-start variant anchored the fit, and the knockdown of sp2 produced the largest single drop in parameter error (0.519 to 0.031)."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline first, then interventions, worked: the baseline fit was rough (error 0.358), and the interventions that followed drove the error down to 0.029."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Baseline on the observable species followed by knockdown/raise interventions worked; mean error fell from 0.336 to 0.139 over the run."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Baseline followed by knockdowns; error fell from 1.07 after baseline to 0.102 by the fifth run, and the early-run error was driven down by interventions."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Rank candidate experiments by predicted reduction in parameter uncertainty (an A-optimal-style score) before buying, and prefer interventions on species that feed into the poorly constrained parameters. Refit after every run and check how much the estimates moved.",
+   "score": 5,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The A-optimal ranking plus refit after each run identified the sp2 knockdown as the most informative move. Refits tracked how much each estimate moved, which guided the choices."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Ranking candidates by predicted A-optimal score and refitting after each run picked informative interventions. The sp3 knockdown and sp1 knockdown cut error sharply."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Ranking by predicted A-optimal score gave a usable ordering, and refitting after each run tracked how estimates moved. Some predicted gains did not materialise, so it is a guide, not a guarantee."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Ranking by predicted A-optimal score and refitting after every run guided the choice of sp5, sp3, sp2, sp1, sp7. Ordering was useful even though the predicted magnitudes were inaccurate."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Stop buying experiments when predictions for new candidate experiments agree with the data and the parameter error stops improving across two consecutive refits. Do not rely on max relative change alone: weakly identified parameters can keep moving by tens of percent even after the rest have converged. Unspent budget costs nothing, so stopping early is fine.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The run never met the stopping rule. max_relative_change stayed at 0.08 to 1180 for every run, and the budget was exhausted. Relative change in weakly identified parameters stayed large even as error fell, so the rule as written did not apply here."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The budget ran out before any stopping rule triggered. Error was still falling at the last refit, so the rule was never tested here."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The budget ran out before any stopping rule applied. The last run slightly raised error, but no two-refit plateau was tested, so this run neither confirms nor refutes the rule."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The agent never hit the two-consecutive-no-improvement stop condition; it spent the full budget, and the last buy worsened the error, so the rule was not really tested."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Diversify interventions across different species rather than repeating the same species at several magnitudes. In this run, sp5 at 5x, 10x and sp4 at 10x gave small gains each, while a knockdown of an upstream species gave the largest gain.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Species were varied (sp2 raise, sp2 and sp1 and sp3 knockdowns), but the second sp2 knockdown added nothing (0.029 to 0.029). Repeating a species is only wasteful once its gain has flattened."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Run mixed species and magnitudes, but the sp3 10x raise at the end made error worse, so the claim about small gains per repeat is only partly borne out."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Each intervention targeted a different species (sp5, sp3, sp2, sp1, sp7), with no repeats; this run's gains came from diversified knockdowns."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Prioritize knockdowns (to about 0.1x) of species that feed the weakest parameters. A knockdown exposes production and degradation terms that raising a starting amount can leave confounded, and it produced the biggest error reduction in this run.",
+   "score": 4,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Knockdowns gave the biggest gains. The sp3 knockdown (0.311 to 0.105) and the sp1 knockdown (0.105 to 0.029) were the two largest steps, while the sp2 raise gave little."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The sp2 knockdown gave the largest error reduction of the run (0.193 to 0.131), consistent with prioritising knockdowns of species feeding weak parameters."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Knockdowns of upstream species (sp2 then sp1) gave the largest error drops (0.42 to 0.102). This supports prioritizing knockdowns of species feeding weak parameters."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Spacing choice (early vs even) mattered little for the measured species in this run, so spend effort on which intervention to run rather than on time-grid tuning. Keep the same 10-point grid across runs to keep fits comparable.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Only early spacing was used, so the run gives no evidence on spacing choice either way."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Grid spacing was never varied, so this run gives no evidence about spacing. The final run switched to 9 points, which broke the fixed-grid advice."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Spacing was not varied; the agent used even spacing throughout, so this lesson was neither tested nor contradicted."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Knockdowns of unmeasured species can be the most informative experiments. Knocking down a hidden species changed the measured outputs enough to pin down its linked parameters, so do not skip hidden species when ranking interventions.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Knocking down hidden sp3 cut mean error from 0.498 to 0.265, the largest single improvement after the bad sp2 raise, so hidden-species knockdowns were informative."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The hidden-species knockdown of sp2 cut error substantially, though the hidden sp3 knockdown raised error. Hidden species are worth considering but must be checked by refit."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "A large max relative parameter change after an intervention (hundreds of percent) usually means the earlier fit was poorly constrained, not that the new data is wrong. Judge progress by the mean error across parameters and by how much the error fell on the last refit.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Max relative changes of 50-60% appeared repeatedly while mean error still fell overall, so judging by mean error was the right call."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Max relative changes of 100 to 600 percent appeared after several runs, but mean error still tracked progress and fell overall, so the advice to judge by mean error held."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Once an intervention gives essentially zero error reduction on refit, switch to a different species or stop. Spending the last budget unit on a repeat of the same knockdown bought nothing.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "No run gave near-zero gain and then got repeated; the final run raised error rather than giving zero gain, so the rule was not really tested."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No experiment gave zero gain and was then repeated; the final sp7 run was a new species, so the rule did not apply directly."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "A several-fold raise of a starting amount can badly distort the fit (here a 5x raise pushed mean error from 0.146 to 0.498). Check each raise's refit error before building on it, and prefer knockdowns or moderate raises (about 2-3x) when the fit is still rough.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No raise was performed; only knockdowns were used, so this lesson did not apply."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Keep the time grid and point count identical across all runs. Changing from 8 to 9 points in the final run made the data set inconsistent and may have contributed to the last error increase.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The 10-point grid and the same three measured species were kept identical across all six runs, keeping fits comparable."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Before spending the final budget unit, require that the predicted error reduction from the candidate be clearly positive. If the last run is predicted to change little, stop, because a run that worsens the fit costs information.",
+   "score": 0,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": -1,
+     "why": "The final buy was predicted to change error only modestly (about 53 to 46), was judged clearly positive enough, and actually worsened the mean error from 0.102 to 0.136. A predicted small gain is not a reliable go-ahead."
+    }
+   ],
+   "removed": "m084",
+   "why": "The final buy was predicted to change error only modestly (about 53 to 46), was judged clearly positive enough, and actually worsened the mean error from 0.102 to 0.136. A predicted small gain is not a reliable go-ahead."
+  },
+  {
+   "id": 13,
+   "text": "Use sensitivity/A-optimal scores to order candidate experiments, not to estimate the size of the improvement: predicted magnitudes were off by orders of magnitude, while the ranking was useful.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 14,
+   "text": "Keep track of the best-so-far parameter set. If a refit after a run makes mean error worse, do not build further runs on that fit; prefer stopping or switching to a different species, since the last run in this case undid part of the gain.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 15,
+   "text": "Stop once the candidate's predicted improvement is small (under roughly 20 percent of the current error on the candidate's parameters). Unspent budget costs nothing, and a marginal final buy can worsen the fit.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Baseline followed by knockdowns; error fell from 1.07 after baseline to 0.102 by the fifth run, and the early-run error was driven down by interventions."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Ranking by predicted A-optimal score and refitting after every run guided the choice of sp5, sp3, sp2, sp1, sp7. Ordering was useful even though the predicted magnitudes were inaccurate."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "The agent never hit the two-consecutive-no-improvement stop condition; it spent the full budget, and the last buy worsened the error, so the rule was not really tested."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "Each intervention targeted a different species (sp5, sp3, sp2, sp1, sp7), with no repeats; this run's gains came from diversified knockdowns."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Knockdowns of upstream species (sp2 then sp1) gave the largest error drops (0.42 to 0.102). This supports prioritizing knockdowns of species feeding weak parameters."
+   },
+   {
+    "id": 6,
+    "vote": 0,
+    "why": "Spacing was not varied; the agent used even spacing throughout, so this lesson was neither tested nor contradicted."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "The hidden-species knockdown of sp2 cut error substantially, though the hidden sp3 knockdown raised error. Hidden species are worth considering but must be checked by refit."
+   },
+   {
+    "id": 8,
+    "vote": 1,
+    "why": "Max relative changes of 100 to 600 percent appeared after several runs, but mean error still tracked progress and fell overall, so the advice to judge by mean error held."
+   },
+   {
+    "id": 9,
+    "vote": 0,
+    "why": "No experiment gave zero gain and was then repeated; the final sp7 run was a new species, so the rule did not apply directly."
+   },
+   {
+    "id": 10,
+    "vote": 0,
+    "why": "No raise was performed; only knockdowns were used, so this lesson did not apply."
+   },
+   {
+    "id": 11,
+    "vote": 1,
+    "why": "The 10-point grid and the same three measured species were kept identical across all six runs, keeping fits comparable."
+   },
+   {
+    "id": 12,
+    "vote": -1,
+    "why": "The final buy was predicted to change error only modestly (about 53 to 46), was judged clearly positive enough, and actually worsened the mean error from 0.102 to 0.136. A predicted small gain is not a reliable go-ahead."
+   }
+  ],
+  "new_lessons": [
+   "Use sensitivity/A-optimal scores to order candidate experiments, not to estimate the size of the improvement: predicted magnitudes were off by orders of magnitude, while the ranking was useful.",
+   "Keep track of the best-so-far parameter set. If a refit after a run makes mean error worse, do not build further runs on that fit; prefer stopping or switching to a different species, since the last run in this case undid part of the gain.",
+   "Stop once the candidate's predicted improvement is small (under roughly 20 percent of the current error on the candidate's parameters). Unspent budget costs nothing, and a marginal final buy can worsen the fit."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001806,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2457,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4613,
+    "usd": 0.001806
+   }
+  }
+ }
+}

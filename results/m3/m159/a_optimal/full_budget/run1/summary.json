@@ -1,0 +1,87 @@
+{
+  "model": "m159",
+  "agent": "a_optimal",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 12,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.14704779897415546,
+    12.543798366387747,
+    0.05611723237488343,
+    0.03126422843129744,
+    0.058458817567993454
+  ],
+  "estimate": [
+    0.29936605932075716,
+    3.1536135848309006,
+    0.3856482587334456,
+    0.09843631332006392,
+    0.10077156159916603
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.4988015635511574,
+  "param_error_final": 0.006662291983751356,
+  "param_error_all_initial": 0.4988015635511574,
+  "param_error_all_final": 0.006662291983751356,
+  "heldout_error_initial": 0.6484187510356415,
+  "heldout_error_final": 0.004807946906954846,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.0,
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.29936605932075716,
+      "ci95_low": 0.18888721381652493,
+      "ci95_high": 0.474463229471378,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.1536135848309006,
+      "ci95_low": 1.9897956530015675,
+      "ci95_high": 4.9981407022513835,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.3856482587334456,
+      "ci95_low": 0.24332760123386532,
+      "ci95_high": 0.6112112999511201,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09843631332006392,
+      "ci95_low": 0.06210911485284781,
+      "ci95_high": 0.15601104287193854,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.10077156159916603,
+      "ci95_low": 0.06358255690573203,
+      "ci95_high": 0.15971216197219404,
+      "identifiable": true
+    }
+  }
+}

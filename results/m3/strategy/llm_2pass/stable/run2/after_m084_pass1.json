@@ -1,0 +1,99 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not rely on plain baseline trajectories alone. Interventions that change the starting amount of a species (raise it about 10x or knock it down to about 0.1x) expose parameters that a reference run cannot separate, and they reduced parameter error far more per unit cost in this run.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Intervention runs (x1 knockdown, R raise, x2 and x3 knockdowns) cut parameter error from 0.73 to 0.10 and prediction error from 1.16 to 0.01, while the baseline alone could not separate parameters."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Before each purchase, compare candidate interventions by how much they shrink the predicted uncertainty of the least-identified parameters, and re-fit after every run. Let the next experiment target whichever parameter is still least certain, rather than following a fixed plan.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Choosing each run by sensitivity-based uncertainty reduction and refitting after every purchase worked; the R raise was picked this way and was the largest single gain."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use early-weighted or dense time spacing for runs that probe fast transients, and measure every observable species in every run. Keep runs at a moderate point count (about 10) and shorten them only once the fit stops changing.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Early-weighted 10-point runs measuring every species were used throughout and the fit kept improving; the specific cost numbers depend on the model, so the wording is generalized."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Among raise interventions, try raising the most upstream or most-consuming species (the one that feeds many reactions) by about 10x first; in this run that single run cut parameter error more than any other, ahead of knockdowns.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 5,
+   "text": "Track the mean parameter error after each run. When two consecutive interventions change it by less than about 0.01, further runs of the same type add little, so consider shortening the remaining runs or switching to a different species rather than spending the full budget.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 6,
+   "text": "Spread interventions across different species rather than repeating knockdowns of one species: each intervention should target a different group of weakly identified parameters, and downstream knockdowns gave small gains after the first few runs.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Intervention runs (x1 knockdown, R raise, x2 and x3 knockdowns) cut parameter error from 0.73 to 0.10 and prediction error from 1.16 to 0.01, while the baseline alone could not separate parameters."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Choosing each run by sensitivity-based uncertainty reduction and refitting after every purchase worked; the R raise was picked this way and was the largest single gain."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Early-weighted 10-point runs measuring every species were used throughout and the fit kept improving; the specific cost numbers depend on the model, so the wording is generalized.",
+    "new_text": "Use early-weighted or dense time spacing for runs that probe fast transients, and measure every observable species in every run. Keep runs at a moderate point count (about 10) and shorten them only once the fit stops changing."
+   }
+  ],
+  "new_lessons": [
+   "Among raise interventions, try raising the most upstream or most-consuming species (the one that feeds many reactions) by about 10x first; in this run that single run cut parameter error more than any other, ahead of knockdowns.",
+   "Track the mean parameter error after each run. When two consecutive interventions change it by less than about 0.01, further runs of the same type add little, so consider shortening the remaining runs or switching to a different species rather than spending the full budget.",
+   "Spread interventions across different species rather than repeating knockdowns of one species: each intervention should target a different group of weakly identified parameters, and downstream knockdowns gave small gains after the first few runs."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001166,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1391,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3764,
+    "usd": 0.001166
+   }
+  }
+ }
+}

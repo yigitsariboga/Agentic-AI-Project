@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm_2pass",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.04143120983952962,
+    6.133478558975611,
+    0.13413258639059922,
+    0.01937863362170192,
+    0.05628541232468072
+  ],
+  "estimate": [
+    0.2832796977721237,
+    3.0772722864347313,
+    0.4127073156830468,
+    0.10451410524072982,
+    0.09663588482004816
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.5158314402175912,
+  "param_error_final": 0.017901702458510582,
+  "param_error_all_initial": 0.5158314402175912,
+  "param_error_all_final": 0.017901702458510582,
+  "heldout_error_initial": 0.7999000998040514,
+  "heldout_error_final": 0.007996395511835104,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.007332864999999999,
+  "llm_usage": {
+    "total_usd": 0.007333,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1686,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1774,
+        "usd": 0.001065
+      },
+      "executor": {
+        "calls": 9,
+        "input_tokens": 30,
+        "output_tokens": 3055,
+        "cache_read_input_tokens": 16734,
+        "cache_creation_input_tokens": 36559,
+        "usd": 0.006268
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Open with one baseline run at reference starting amounts, measuring two species with even time spacing, so the fit has a common anchor before any intervention is chosen.\n- (score 5) Spend the rest of the budget on interventions that change the system: knock each species down (to about 0.1) and raise each key starting amount 10x. Each intervention isolates that species' own decay and the production it drives, which a plain run mixes together. This works even for hidden species.\n- (score 5) Refit after every run and let the largest remaining confidence interval pick the next experiment. Use early time spacing for fast responses (knockdowns, decay) and even spacing for slower or saturating behavior. With a tight budget, keep a fixed run format (for example 10 points x 2 species) so the final run can be bought exactly.\n- (score 4) Rank candidate interventions by a predicted sensitivity or optimal-design score before buying them; in practice this tracked realized error reduction reasonably well.\n- (score 4) A run that temporarily raises the fit's max relative change or chi2 can still be valuable. Judge each experiment by how much it shrinks the widest remaining confidence intervals, not by whether the fit looks smoother.\n- (score 4) Measure every observable species in every run when the per-point cost is the same. The extra species add constraints at no extra budget, and the cost stays predictable for the final purchase.\n- (score 3) Hidden species are constrained only indirectly, through the measured species they feed. Choose interventions that move the measured outputs strongly, so that hidden-state parameters are pinned by their effect on visible species.\n- (score 2) Prefer knockdowns of measured species (to about 0.1) with early spacing as the first interventions. In this run they gave larger error drops than 10x raises, because they isolate each species' own decay.\n- (score 2) Keep the per-run cost fixed and plan the budget so the final run is affordable. Reserve the last purchase for the candidate with the lowest predicted design score after a refit, even if it is a small targeted knockdown.\n- (score 1) Do not repeat the same intervention on the same species back to back. The second raise of one species gave a much smaller gain than the first, so after one intervention on a species, prefer a different species or a knockdown until the remaining score gains are compared.\n- (score 1) Knocking down the species at the top of a binding or production chain (the one that feeds the most hidden pools) gave the largest single error reduction; rank knockdowns of measured species first when the fit is still poor.\n- (score 1) Large starting-amount raises can be useful even with high max relative change; use the fit's CI-based score rather than the jump size to decide whether to keep raising a species.\n- (score 1) Plan the whole budget as a fixed number of identical runs up front; the diminishing returns after the third or fourth run were small, so reserve the last 1-2 runs for targeted checks of the widest remaining interval.",
+  "plan": "**Budget:** 150 total. Use a fixed run format of 10 time points \u00d7 2 measured species (x, y), costing 5 + 20 = 25 per run. That gives exactly six runs (150), so the last purchase is always affordable.\n\n1. **Run 1 (anchor):** Baseline at reference amounts (x = 0.919, y = 0.807, y0 = 1.3), even spacing over 0\u201355, measuring x and y. This gives the common anchor for the fit.\n2. **Run 2 (knock down y to 0.1):** Early spacing, dense at the start and sparse later. This isolates y's own decay (beta_y) and the production it drives into x (alpha_xy). It is likely the largest error reducer, since y feeds the most pools.\n3. **Run 3 (knock down x to 0.1):** Early spacing. This isolates x's decay (beta_x) and its feedback on y, and it tests whether alpha_xy is correct.\n4. **Run 4 (knock down y0 to 0.1):** Even spacing. y0 is hidden and not measurable, so alpha_0 is constrained only through its effect on the visible y. If the signal in y is weak, swap this for a 10x raise of y0.\n5. **Run 5 (targeted):** Refit, then choose the parameter with the widest CI (alpha_y is a likely candidate, since its guess of 0.0194 is small and its relative uncertainty is large). Use a 10x raise of y or x, or a knockdown, whichever moves that parameter's output most. Do not repeat the same intervention on the same species back to back.\n6. **Run 6 (final):** Reserve for the candidate with the lowest predicted design score after a refit, even if it is a small targeted intervention. Rank candidates by predicted sensitivity before buying.\n7. Refit after every run. Judge each experiment by how much it shrinks the widest CIs, not by whether the fit looks smoother or how large the max relative change is.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.2832796977721237,
+      "ci95_low": 0.17873740585145087,
+      "ci95_high": 0.44896806456148053,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.0772722864347313,
+      "ci95_low": 1.9416275500913505,
+      "ci95_high": 4.877147898119651,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.4127073156830468,
+      "ci95_low": 0.260400711950924,
+      "ci95_high": 0.6540970151049607,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.10451410524072982,
+      "ci95_low": 0.06594394230341434,
+      "ci95_high": 0.16564369391219708,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.09663588482004816,
+      "ci95_low": 0.06097312126755142,
+      "ci95_high": 0.1531575559987506,
+      "identifiable": true
+    }
+  }
+}

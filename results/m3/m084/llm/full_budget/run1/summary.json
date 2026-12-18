@@ -1,0 +1,231 @@
+{
+  "model": "m084",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 9,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    0.01,
+    0.1,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "initial_guess": [
+    0.4901593299138516,
+    0.3919936989496171,
+    0.0014029308093720858,
+    0.03126422843129744,
+    0.5845881756799345,
+    0.07337655630122057,
+    0.36416918667874537,
+    0.3180128292971986,
+    0.4747030217635218,
+    0.07932625949013337,
+    0.03686328925588498,
+    4.6466852932199725,
+    0.1003336890442578,
+    0.29456313764750447,
+    1.47818886883257,
+    0.10423124201555972
+  ],
+  "estimate": [
+    1.329099000965562,
+    0.21088906872757635,
+    0.006793901528914156,
+    0.14304611992608945,
+    1.0267161818123942,
+    0.10448273795911084,
+    0.21615613867681305,
+    0.7048170271222546,
+    0.9964952706082427,
+    0.10696815197993445,
+    0.48186305520077327,
+    1.6251656312343894,
+    1.009238763542492,
+    0.11627385426554587,
+    0.32920805925634944,
+    1.188267371036389
+  ],
+  "scored_params": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "param_error_initial": 0.5221476017308067,
+  "param_error_final": 0.10799744393803959,
+  "param_error_all_initial": 0.5221476017308067,
+  "param_error_all_final": 0.10799744393803959,
+  "heldout_error_initial": 1.329995080724753,
+  "heldout_error_final": 0.015904508066158306,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 16,
+  "n_params": 16,
+  "llm_cost_usd": 0.01987794,
+  "llm_usage": {
+    "total_usd": 0.019878,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1293,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2278,
+        "usd": 0.000932
+      },
+      "executor": {
+        "calls": 17,
+        "input_tokens": 52,
+        "output_tokens": 7159,
+        "cache_read_input_tokens": 50959,
+        "cache_creation_input_tokens": 118816,
+        "usd": 0.018946
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most.\n- (score 3) Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit.\n- (score 3) Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.\n- (score 3) Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.\n- (score 2) Watch fit diagnostics for blow-up: very large max_relative_change values (several units or more) signal unstable or unidentified parameters. Prioritise the intervention that pins them, and confirm against the truth-proxy that the change actually lowers error.\n- (score 1) Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result.\n- (score 1) Use the final budget slot on a species and direction you have not yet tried. Repeating a raise that already failed to lower error gave a slightly worse result in this run.\n- (score 1) Sampling spacing is a design variable: the same knockdown with early-dense sampling gave a far larger parameter-error drop than with even spacing. When re-buying a species, try a different spacing as well as a different direction.\n- (score 1) Parameter error can rise for several purchases in a row before a single run sharply lowers it. Do not abandon a species after one or two non-improving refits, but do stop if the same intervention shows no gain on two tries.\n- (score 1) After the first two or three informative purchases, parameter error can plateau at a low level. Once it stops improving, further interventions on the same species or direction add little, so use the remaining budget to test a species or direction not yet tried.\n- (score 1) Cover each measured-or-hidden driver species in both directions (raise and 0.1x knockdown) early in the budget. One knockdown of an upstream species can outperform several raises, so test the knockdowns early rather than leaving them for later.\n- (score 1) Do not assume the last purchase will help. Compare the parameter error after each refit and be prepared to accept a purchase that makes no gain, since the final refit can slightly worsen the estimate.",
+  "plan": "1. Budget: 210 total. With 3 measured species and 6 time points, each experiment costs 5 + 18 = 23, so plan 9 experiments (207 total, 3 spare).\n2. Experiment 1 (reference): default amounts, even spacing, 6 points on x1p, x2p, x3p. This is the only baseline run; it anchors the fit.\n3. Experiments 2-3: knock down the upstream hidden species R and Rin to 0.1x, using early spacing (dense at start) to catch fast transients.\n4. Experiment 4: knock down x1 to 0.1x, early spacing, to probe the v3/v5 branch.\n5. Experiment 5: raise Rin 10x, even spacing, to test whether the knockdown gain carries over in the other direction.\n6. Experiment 6: raise x2 10x, early spacing, to constrain v2 and v4 (small Vm2 and large Km6 are likely poorly identified).\n7. Experiment 7: knock down x3 to 0.1x, early spacing, to pin v6/v8.\n8. Experiment 8: raise x3 10x, or x1 10x if x1 has not yet been tested in the raise direction.\n9. After each purchase, refit all parameters and compare error against the truth-proxy, not chi2. Watch max_relative_change; values of several units or more mean that parameter is unidentified, so prioritise the next intervention that pins it.\n10. Rank candidates by A-optimal sensitivity before each buy, but skip any intervention that has already failed to lower error. Do not repeat the same species and direction twice without changing spacing.\n11. If error plateaus after 3-4 informative purchases, move the remaining budget to an untried species or direction (for example, a knockdown of a species not yet knocked down). Use the final slot on an untried species/direction.\n12. Accept a final purchase even if it shows no gain, but keep the best-error fit as the reported result.",
+  "profile_likelihood": {
+    "v1_Vm1": {
+      "estimate": 1.329099000965562,
+      "ci95_low": 0.8386047762005089,
+      "ci95_high": 3.338545746658334,
+      "identifiable": true
+    },
+    "v1_Km1": {
+      "estimate": 0.21088906872757635,
+      "ci95_low": 0.033423664939079965,
+      "ci95_high": 0.8395645045179744,
+      "identifiable": true
+    },
+    "v2_Vm2": {
+      "estimate": 0.006793901528914156,
+      "ci95_low": 0.004286662067343601,
+      "ci95_high": 0.027047009146950938,
+      "identifiable": true
+    },
+    "v2_Km2": {
+      "estimate": 0.14304611992608945,
+      "ci95_low": 0.09025599996676066,
+      "ci95_high": 0.22671282167883525,
+      "identifiable": true
+    },
+    "v3_k3": {
+      "estimate": 1.0267161818123942,
+      "ci95_low": 0.6478141156111915,
+      "ci95_high": 1.6272354871441306,
+      "identifiable": true
+    },
+    "v3_Km3": {
+      "estimate": 0.10448273795911084,
+      "ci95_low": 0.06592415088670046,
+      "ci95_high": 0.16559398012109317,
+      "identifiable": true
+    },
+    "v4_Vm4": {
+      "estimate": 0.21615613867681305,
+      "ci95_low": 0.13638530325261436,
+      "ci95_high": 0.5429596718297899,
+      "identifiable": true
+    },
+    "v4_Km4": {
+      "estimate": 0.7048170271222546,
+      "ci95_low": 0.4447094797774821,
+      "ci95_high": 1.7704203271253112,
+      "identifiable": true
+    },
+    "v5_k5": {
+      "estimate": 0.9964952706082427,
+      "ci95_low": 0.6287460097300483,
+      "ci95_high": 1.5793385707066991,
+      "identifiable": true
+    },
+    "v5_Km5": {
+      "estimate": 0.10696815197993445,
+      "ci95_low": 0.06749234111721317,
+      "ci95_high": 0.16953309588314389,
+      "identifiable": true
+    },
+    "v6_Vm6": {
+      "estimate": 0.48186305520077327,
+      "ci95_low": 0.1918331375002435,
+      "ci95_high": 1.9183313750024351,
+      "identifiable": true
+    },
+    "v6_Km6": {
+      "estimate": 1.6251656312343894,
+      "ci95_low": 0.6469900911315111,
+      "ci95_high": 6.4699009113151105,
+      "identifiable": true
+    },
+    "v7_k7": {
+      "estimate": 1.009238763542492,
+      "ci95_low": 0.6367866101912444,
+      "ci95_high": 1.599535645906367,
+      "identifiable": true
+    },
+    "v7_Km7": {
+      "estimate": 0.11627385426554587,
+      "ci95_low": 0.07336384231986583,
+      "ci95_high": 0.18428164008667927,
+      "identifiable": true
+    },
+    "v8_Vm8": {
+      "estimate": 0.32920805925634944,
+      "ci95_low": 0.2077162428498643,
+      "ci95_high": 0.826933257189626,
+      "identifiable": true
+    },
+    "v8_Km8": {
+      "estimate": 1.188267371036389,
+      "ci95_low": 0.7497460249615804,
+      "ci95_high": 2.9847926863118652,
+      "identifiable": true
+    }
+  }
+}

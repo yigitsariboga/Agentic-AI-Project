@@ -1,0 +1,231 @@
+{
+  "model": "m084",
+  "agent": "llm_nostrategy",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    0.01,
+    0.1,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "initial_guess": [
+    0.4901593299138516,
+    0.3919936989496171,
+    0.0014029308093720858,
+    0.03126422843129744,
+    0.5845881756799345,
+    0.07337655630122057,
+    0.36416918667874537,
+    0.3180128292971986,
+    0.4747030217635218,
+    0.07932625949013337,
+    0.03686328925588498,
+    4.6466852932199725,
+    0.1003336890442578,
+    0.29456313764750447,
+    1.47818886883257,
+    0.10423124201555972
+  ],
+  "estimate": [
+    1.179049835767832,
+    0.16585725023088912,
+    0.006858826821272259,
+    0.07849257300232451,
+    0.9906106631689514,
+    0.09378856667692133,
+    0.25210375137781227,
+    0.8401935196556322,
+    0.9917382560055678,
+    0.09811357079619959,
+    0.28643793544645224,
+    0.9252236497454113,
+    1.0483969115481218,
+    0.11217322559084425,
+    0.2768156192594628,
+    0.8882814192408892
+  ],
+  "scored_params": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "param_error_initial": 0.5221476017308067,
+  "param_error_final": 0.06036317592282026,
+  "param_error_all_initial": 0.5221476017308067,
+  "param_error_all_final": 0.06036317592282026,
+  "heldout_error_initial": 1.329995080724753,
+  "heldout_error_final": 0.013172519761780159,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 16,
+  "n_params": 16,
+  "llm_cost_usd": 0.011850864999999999,
+  "llm_usage": {
+    "total_usd": 0.011851,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1881,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1315,
+        "usd": 0.001105
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 4274,
+        "cache_read_input_tokens": 31324,
+        "cache_creation_input_tokens": 66334,
+        "usd": 0.010746
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 210; each run costs 5 + 3 per time point with 3 measured species)**\n\n1. **Baseline run, default amounts, \"early\" spacing, 10 points (cost 35).** Captures the fast initial x1p/x2p/x3p rise, which constrains the early-phase rate constants.\n2. **Baseline run, default amounts, \"even\" spacing, 10 points (cost 35).** Covers the full 0\u201340 window, including the slow Rin/R-driven behavior that the reference amounts reflect.\n3. **Raise R to about 5 (10x), 10 points, even (cost 35).** Tests saturation of the R-dependent step (v1 Vm1/Km1), which a plain run cannot separate.\n4. **Knock down x1 to 0.1, 10 points, early (cost 35).** Changes the x1 pool so that v3 (k3/Km3) and the x1-dependent terms become identifiable.\n5. **Raise x3 to about 10 (10x), 10 points, early (cost 35).** Probes v8 (Vm8/Km8) and the x3 processing step at a level where it is clearly saturated or non-saturated.\n6. **Knock down x2 to 0.1 or raise x2 to about 10 (whichever the post-fit uncertainty points to), 7 points, even (cost 26).** Pins down the v4/v5 and v6/v7 parameters that remain poorly determined.\n7. **Reserve (about 9 left).** Not enough for another run of 10 points, so use it only if a short run is needed, or leave it unspent.\n8. **After each run, refit and check parameter sensitivity.** Pick the next intervention on the parameter with the widest uncertainty (relative error), not in fixed order.\n9. **Spacing rule:** use \"early\" when the question is about fast kinetics or Km values near zero, and \"even\" when slow accumulation or Rin-driven behavior matters.\n10. **Intervention rule:** when raising a starting amount, go up to about 10x (within the 10x range), and when knocking down, use 0.1 to make a species' contribution clearly visible.\n11. **Stay within 20 points per experiment and keep all runs at 10 points or fewer to stay in budget.**\n12. **Expected total spend:** 5 \u00d7 35 + 26 = 201, leaving about 9 unspent as a safety margin.",
+  "profile_likelihood": {
+    "v1_Vm1": {
+      "estimate": 1.179049835767832,
+      "ci95_low": 0.7439301533858793,
+      "ci95_high": 1.8686680582808308,
+      "identifiable": true
+    },
+    "v1_Km1": {
+      "estimate": 0.16585725023088912,
+      "ci95_low": 0.04166145764224594,
+      "ci95_high": 0.4166145764224596,
+      "identifiable": true
+    },
+    "v2_Vm2": {
+      "estimate": 0.006858826821272259,
+      "ci95_low": 0.00432762715739947,
+      "ci95_high": 0.017228594028427767,
+      "identifiable": true
+    },
+    "v2_Km2": {
+      "estimate": 0.07849257300232451,
+      "ci95_low": null,
+      "ci95_high": 0.19716442909881418,
+      "identifiable": false
+    },
+    "v3_k3": {
+      "estimate": 0.9906106631689514,
+      "ci95_low": 0.6250330734468448,
+      "ci95_high": 1.5700120964358601,
+      "identifiable": true
+    },
+    "v3_Km3": {
+      "estimate": 0.09378856667692133,
+      "ci95_low": 0.03733790091001716,
+      "ci95_high": 0.14864486085693787,
+      "identifiable": true
+    },
+    "v4_Vm4": {
+      "estimate": 0.25210375137781227,
+      "ci95_low": 0.1590667135028393,
+      "ci95_high": 0.6332559924185913,
+      "identifiable": true
+    },
+    "v4_Km4": {
+      "estimate": 0.8401935196556322,
+      "ci95_low": 0.5301262720113847,
+      "ci95_high": 2.1104707018652604,
+      "identifiable": true
+    },
+    "v5_k5": {
+      "estimate": 0.9917382560055678,
+      "ci95_low": 0.6257445364286911,
+      "ci95_high": 1.5717992106464813,
+      "identifiable": true
+    },
+    "v5_Km5": {
+      "estimate": 0.09811357079619959,
+      "ci95_low": 0.06190547808703954,
+      "ci95_high": 0.15549953044294826,
+      "identifiable": true
+    },
+    "v6_Vm6": {
+      "estimate": 0.28643793544645224,
+      "ci95_low": 0.18073011910768252,
+      "ci95_high": 0.4539735339516981,
+      "identifiable": true
+    },
+    "v6_Km6": {
+      "estimate": 0.9252236497454113,
+      "ci95_low": 0.5837766570936371,
+      "ci95_high": 1.466380663985528,
+      "identifiable": true
+    },
+    "v7_k7": {
+      "estimate": 1.0483969115481218,
+      "ci95_low": 0.6614937312716389,
+      "ci95_high": 1.6615971281098745,
+      "identifiable": true
+    },
+    "v7_Km7": {
+      "estimate": 0.11217322559084425,
+      "ci95_low": 0.04465696545183015,
+      "ci95_high": 0.17778258161533383,
+      "identifiable": true
+    },
+    "v8_Vm8": {
+      "estimate": 0.2768156192594628,
+      "ci95_low": 0.17465884803859086,
+      "ci95_high": 0.4387231905312301,
+      "identifiable": true
+    },
+    "v8_Km8": {
+      "estimate": 0.8882814192408892,
+      "ci95_low": 0.5604676854353287,
+      "ci95_high": 1.4078311743445817,
+      "identifiable": true
+    }
+  }
+}

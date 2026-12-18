@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.44114339692246646,
+    4.311930688445789,
+    0.11223446474976687,
+    0.2501138274503795,
+    5.845881756799345e-05,
+    1.2474014571207497
+  ],
+  "estimate": [
+    0.9262282383459696,
+    1.081088776390839,
+    0.7881101761852886,
+    0.7880402317638713,
+    0.00016882028266393685,
+    1.7751298617634241
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.4380750820180728,
+  "param_error_final": 0.046542885800365454,
+  "param_error_all_initial": 0.4380750820180728,
+  "param_error_all_final": 0.046542885800365454,
+  "heldout_error_initial": 1.1853826564599441,
+  "heldout_error_final": 0.10594197417936467,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.010467085000000001,
+  "llm_usage": {
+    "total_usd": 0.010467,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1731,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1954,
+        "usd": 0.00111
+      },
+      "executor": {
+        "calls": 13,
+        "input_tokens": 38,
+        "output_tokens": 6191,
+        "cache_read_input_tokens": 41626,
+        "cache_creation_input_tokens": 46731,
+        "usd": 0.009357
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most.\n- (score 4) Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit.\n- (score 4) Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.\n- (score 4) Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.\n- (score 3) Watch fit diagnostics for blow-up: very large max_relative_change values (several units or more) signal unstable or unidentified parameters. Prioritise the intervention that pins them, and confirm against the truth-proxy that the change actually lowers error.\n- (score 2) Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result.\n- (score 2) After the first two or three informative purchases, parameter error can plateau at a low level. Once it stops improving, further interventions on the same species or direction add little, so use the remaining budget to test a species or direction not yet tried.\n- (score 2) Cover each measured-or-hidden driver species in both directions (raise and 0.1x knockdown) early in the budget. One knockdown of an upstream species can outperform several raises, so test the knockdowns early rather than leaving them for later.\n- (score 2) Do not assume the last purchase will help. Compare the parameter error after each refit and be prepared to accept a purchase that makes no gain, since the final refit can slightly worsen the estimate.\n- (score 1) Sampling spacing is a design variable: the same knockdown with early-dense sampling gave a far larger parameter-error drop than with even spacing. When re-buying a species, try a different spacing as well as a different direction.\n- (score 1) Parameter error can rise for several purchases in a row before a single run sharply lowers it. Do not abandon a species after one or two non-improving refits, but do stop if the same intervention shows no gain on two tries.\n- (score 1) Early in the budget, buy 0.1x knockdowns of upstream or hidden driver species first (typically 2-3 of them). In this run, parameter error dropped from 0.77 to about 0.15 within the first four purchases.\n- (score 1) Track the best parameter error seen across refits and report that fit, not the last one. Stop buying when the predicted gain is marginal, because the final purchase can make the estimate worse.\n- (score 1) Compare budget use against measured points: with a fixed per-experiment overhead, a larger final experiment costs more but adds little, so plan the number of experiments and points up front to use the budget efficiently.",
+  "plan": "1. **Budget math:** 150 = 5 per experiment + 1 per value. Use 6 experiments with 10 time points \u00d7 2 measured species (x, y) = 20 values each, costing 25 apiece, for exactly 150.\n2. **Experiment 1 (y0 knockdown, 0.1x):** Hidden upstream driver, and the notes say early knockdowns of these give the largest early drops. Use early spacing (dense at t\u22480\u20133, sparse to t=17.5) and measure x and y.\n3. **Experiment 2 (y knockdown, 0.1x):** Test the y-decay and feedback pathway (beta_y, alpha_y) in the opposite direction to the y0 test. Use early spacing again, since spacing changes the error drop.\n4. **Experiment 3 (x at reference 0.977):** Default x0 is 0.0, so x cannot be knocked down or scaled by a factor. Setting x to 0.977 is the only way to probe the x-driven terms (beta_x, k, alpha_k). Use even spacing.\n5. **Experiment 4 (y0 raise, 10x):** Directly tests alpha_0 and the y0 production pathway from the other side. Buy only if Experiment 1 gave a clear drop.\n6. **Refit after each purchase:** Log parameter error against the truth-proxy, and track max_relative_change. Values of several units or more mean unidentified parameters, so prioritise the experiment that pins them.\n7. **Experiment 5 (adaptive):** Repeat the single best-performing direction with the other spacing (even if early was best, or vice versa), or test the remaining untried direction on y. Do not repeat any intervention that failed twice.\n8. **Experiment 6 (final, optional):** Buy only if the predicted gain is still meaningful. Keep the best fit seen across refits, not necessarily the last one.\n9. **Stopping rule:** Stop once error plateaus or two consecutive purchases give no gain. Report the best fit observed.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.9262282383459696,
+      "ci95_low": 0.5844105096493405,
+      "ci95_high": 1.467972829619777,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.081088776390839,
+      "ci95_low": 0.6821209034989052,
+      "ci95_high": 1.7134102421479558,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.7881101761852886,
+      "ci95_low": 0.4972639039236869,
+      "ci95_high": 1.2490704531453927,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.7880402317638713,
+      "ci95_low": 0.4972197719772882,
+      "ci95_high": 1.2489595987080377,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00016882028266393685,
+      "ci95_low": 4.240573773871551e-05,
+      "ci95_high": 0.0004240573773871548,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.7751298617634241,
+      "ci95_low": 1.1200312236857426,
+      "ci95_high": 2.8133912336432885,
+      "identifiable": true
+    }
+  }
+}

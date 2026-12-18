@@ -1,0 +1,511 @@
+{
+ "plan": "1. Budget: each 10-point, two-species run costs 5 + 20 = 25, so the 150 budget buys six such runs. Use 10 points per run and keep 1 run in reserve for the final pick.\n2. Run 1 (baseline): reference amounts (sp1 0.977, sp2 0.8, sp3 0.1), even spacing over 0\u201317.5, measure sp1 and sp2 at 10 points. This is the only plain run.\n3. Refit after run 1, then rank parameters by sensitivity and identifiability to choose the next interventions.\n4. Run 2: raise sp1 about 10x (absolute start near 1 if using the zero default), early spacing. sp1 is the upstream feeder, so this should identify the production and conversion rates.\n5. Run 3: knock sp2 down to 0.1x, early spacing, measuring sp1 and sp2. This probes sp2 turnover and its feedback on sp1.\n6. Run 4: knock sp3 down to 0.1x, early spacing. sp3 is hidden, so it is sampled only through its effects on sp1 and sp2.\n7. Run 5: raise sp3 about 5\u201310x, or knock sp1 to 0.1x, whichever the refreshed ranking flags as more uncertain. Vary the species and the intervention type rather than repeating one kind.\n8. Refit after each run and check the change in log10 parameter values. If any move more than about 0.1, keep buying perturbations.\n9. Run 6 (final): spend the last run on the top-ranked still-uncertain parameter, using an intervention that targets its reaction. Use early spacing for fast transients.\n10. Stop early if the last two refits barely move the estimates and the ranking points to one hard-to-identify parameter. In that case, leave the remaining budget unspent rather than running similar raises.\n11. Judge each run by the refit error after it, not by its predicted score; some runs may temporarily worsen the fit.\n12. Do not spend extra runs on plain baselines; each intervention should cut more error than a repeat would.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor at reference conditions with both measurable species, as the first cheap reference point before perturbations.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.428,
+    "chi2_per_point": 0.5857,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.359,
+      0.255
+     ],
+     [
+      0.87,
+      0.545
+     ],
+     [
+      0.345,
+      0.856
+     ],
+     [
+      0.000728,
+      0.562
+     ],
+     [
+      0.358,
+      0.308
+     ],
+     [
+      0.895,
+      0.635
+     ],
+     [
+      0.342,
+      0.832
+     ],
+     [
+      0.00208,
+      0.611
+     ],
+     [
+      0.506,
+      0.279
+     ],
+     [
+      0.937,
+      0.503
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking predicts the 10x sp3 raise gives the largest drop in uncertainty (score 0.165 to 0.041), better than the sp2 knockdown or sp1 raise.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.2633,
+    "chi2_per_point": 0.583,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000195,
+      0.872
+     ],
+     [
+      0.000177,
+      0.684
+     ],
+     [
+      0.000194,
+      0.877
+     ],
+     [
+      0.000185,
+      0.804
+     ],
+     [
+      0.000188,
+      0.81
+     ],
+     [
+      0.000273,
+      0.634
+     ],
+     [
+      0.00214,
+      0.519
+     ],
+     [
+      0.537,
+      0.317
+     ],
+     [
+      0.000476,
+      0.713
+     ],
+     [
+      0.637,
+      0.286
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking predicts the sp3 knockdown gives the largest drop in a-optimal score (0.041 to 0.023) among candidates, and sp3 is hidden so this probes it through sp1 and sp2.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.3662,
+    "chi2_per_point": 0.5307,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000183,
+      0.747
+     ],
+     [
+      0.00021,
+      0.744
+     ],
+     [
+      0.00027,
+      0.647
+     ],
+     [
+      0.000276,
+      0.602
+     ],
+     [
+      0.000787,
+      0.607
+     ],
+     [
+      0.0338,
+      0.44
+     ],
+     [
+      0.379,
+      0.215
+     ],
+     [
+      1.81,
+      0.055
+     ],
+     [
+      4.97,
+      0.0107
+     ],
+     [
+      12.9,
+      0.0111
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking shows par5 is the only poorly identified parameter (rel. unc. 0.74), and the sp1 raise gives the largest predicted drop in the a-optimal score (0.55 to 0.47).",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.03722,
+    "chi2_per_point": 0.6104,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      10.3,
+      0.906
+     ],
+     [
+      8.16,
+      0.794
+     ],
+     [
+      9.36,
+      0.725
+     ],
+     [
+      9.16,
+      0.804
+     ],
+     [
+      10.1,
+      1.31
+     ],
+     [
+      7.46,
+      2.54
+     ],
+     [
+      3.33,
+      4.82
+     ],
+     [
+      1.61e-05,
+      3.67
+     ],
+     [
+      0.152,
+      0.308
+     ],
+     [
+      0.739,
+      0.681
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 5
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking: the sp2 5x raise gives the lowest predicted a-optimal score (0.427) and improves the poorly identified par5 more than the sp2 knockdown or sp1 knockdown options.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.1297,
+    "chi2_per_point": 0.6137,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      1.53e-05,
+      3.81
+     ],
+     [
+      1.57e-05,
+      3.88
+     ],
+     [
+      1.63e-05,
+      3.15
+     ],
+     [
+      1.57e-05,
+      3.5
+     ],
+     [
+      2.39e-05,
+      3.0
+     ],
+     [
+      2.98e-05,
+      1.87
+     ],
+     [
+      0.000113,
+      0.99
+     ],
+     [
+      0.34,
+      0.205
+     ],
+     [
+      0.000193,
+      0.875
+     ],
+     [
+      0.35,
+      0.241
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 5
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows the 5x sp3 raise gives the lowest a-optimal score after (0.412 vs 0.489 now), with the largest predicted drop in the poorly identified par5. This is the last affordable run (25 of 25 budget).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.05002,
+    "chi2_per_point": 0.5922,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000205,
+      0.742
+     ],
+     [
+      0.000209,
+      0.892
+     ],
+     [
+      0.000228,
+      0.733
+     ],
+     [
+      0.000281,
+      0.749
+     ],
+     [
+      0.00028,
+      0.795
+     ],
+     [
+      0.000863,
+      0.628
+     ],
+     [
+      0.0951,
+      0.383
+     ],
+     [
+      0.761,
+      0.371
+     ],
+     [
+      0.018,
+      0.419
+     ],
+     [
+      0.777,
+      0.409
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008463,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1563,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1882,
+    "usd": 0.001017
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4138,
+    "cache_read_input_tokens": 28089,
+    "cache_creation_input_tokens": 40739,
+    "usd": 0.007446
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1563,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1882,
+    "usd": 0.0010172,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

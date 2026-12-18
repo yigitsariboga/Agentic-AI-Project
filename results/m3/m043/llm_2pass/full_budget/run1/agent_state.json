@@ -1,0 +1,522 @@
+{
+ "plan": "1. **Baseline (cost ~21):** Measure Z and Y, 8 evenly spaced points over 0\u20135, from the default initial state. This anchors the fit and gives the reference error.\n2. **Refit and check:** After each run, refit all 11 parameters from several starting points. Record parameter error or refit spread and chi2 per point. Report the best fit seen, not the last.\n3. **Hidden-species knockdown, first choice (cost ~21):** Knock Rho down to 0.1x, since it is hidden, intervenable, and feeds measured outputs. Use early spacing (dense at the start, sparse later) to capture the fast transient. Measure Z and Y at 8 points.\n4. **Second intervention (cost ~21):** Knock Z down to 0.1x with early spacing. Z is measured and intervenable, and its knockdown probes the Km-type saturating terms near Z. Keep it only if chi2 stays near 1 and error drops.\n5. **Optional third intervention (cost ~21):** Try a moderate Y change (about 0.1x or 3x, not 10x, because large raises increased error earlier). Drop this type at once if error rises.\n6. **Decision rule:** Do not repeat any intervention type that raised error. Move to a different species or spacing if a run worsens the fit.\n7. **Reserve (~42 left after runs 1\u20135):** Keep about 21 for a repeat of the best intervention with even spacing, as a verification run. If the last run improved error, spend the remainder on new information instead.\n8. **Final run (cost ~21 or less):** Use a smaller final run if error is already near 0.03 or below, since later runs add only marginal gains.\n9. **Points budget:** Stay at about 8 points per measured species per run, which is about 10 points per species across runs. Never exceed 20 points per experiment.\n10. **Sanity checks:** Chi2 per point near 0.7\u20130.8 means the fit is within noise. Chi2 well above 1 signals misfit, so refit from new starts before choosing the next run.\n11. **Final answer:** Submit the best-error parameter set seen across all refits, not necessarily the one from the last run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline run to anchor the fit before any perturbation.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 7.836,
+    "chi2_per_point": 10.44,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.33,
+      0.681
+     ],
+     [
+      0.21,
+      0.565
+     ],
+     [
+      0.178,
+      0.332
+     ],
+     [
+      0.095,
+      0.849
+     ],
+     [
+      0.245,
+      0.578
+     ],
+     [
+      0.233,
+      0.419
+     ],
+     [
+      0.078,
+      0.773
+     ],
+     [
+      0.302,
+      0.644
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Rho is hidden, intervenable and feeds measured outputs; a knockdown exposes parameters the baseline cannot, and early spacing captures the fast transient.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 10.26,
+    "chi2_per_point": 3.324,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.0114,
+      0.389
+     ],
+     [
+      0.0253,
+      0.304
+     ],
+     [
+      0.0518,
+      0.401
+     ],
+     [
+      0.0623,
+      0.437
+     ],
+     [
+      0.0677,
+      0.656
+     ],
+     [
+      0.0918,
+      1.01
+     ],
+     [
+      0.101,
+      2.32
+     ],
+     [
+      0.201,
+      3.65
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks a 0.1x Y starting-amount change as the largest predicted reduction in parameter uncertainty (a-optimal score 6080 -> 1930), and Y is measured and intervenable.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.4102,
+    "chi2_per_point": 5.575,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.0773,
+      0.753
+     ],
+     [
+      0.415,
+      0.745
+     ],
+     [
+      0.28,
+      0.505
+     ],
+     [
+      0.199,
+      0.315
+     ],
+     [
+      0.2,
+      0.318
+     ],
+     [
+      0.0999,
+      0.947
+     ],
+     [
+      0.244,
+      0.558
+     ],
+     [
+      0.225,
+      0.379
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks a 10x Rho start (hidden species) as the largest predicted reduction in parameter uncertainty (a-optimal 20.4 -> 14.6); the Rho knockdown already lowered chi2, so I try the opposite direction on the same hidden species.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 0.6195,
+    "chi2_per_point": 6.549,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.0972,
+      0.992
+     ],
+     [
+      0.189,
+      0.584
+     ],
+     [
+      0.223,
+      0.324
+     ],
+     [
+      0.0731,
+      0.729
+     ],
+     [
+      0.292,
+      0.7
+     ],
+     [
+      0.192,
+      0.43
+     ],
+     [
+      0.0668,
+      0.565
+     ],
+     [
+      0.253,
+      0.652
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Z knockdown is a new intervention type (Z is measured and intervenable) with the largest predicted reduction in a-optimal score among candidates; it probes the saturating Z terms that drive v2, v5 and vin parameters.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.002914,
+    "chi2_per_point": 5.456,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.0433,
+      0.351
+     ],
+     [
+      0.0437,
+      0.369
+     ],
+     [
+      0.0435,
+      0.322
+     ],
+     [
+      0.0386,
+      0.423
+     ],
+     [
+      0.0484,
+      0.514
+     ],
+     [
+      0.0393,
+      0.599
+     ],
+     [
+      0.0459,
+      0.859
+     ],
+     [
+      0.0415,
+      0.827
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the lowest a-optimal score for a Y knockdown (86.9 -> 83.0), and it probes the Y-dependent terms that the other runs leave poorly constrained; early spacing captures the transient.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 0.01012,
+    "chi2_per_point": 4.876,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.0102,
+      0.0336
+     ],
+     [
+      0.0246,
+      0.0406
+     ],
+     [
+      0.0482,
+      0.0338
+     ],
+     [
+      0.0654,
+      0.0356
+     ],
+     [
+      0.0504,
+      0.0407
+     ],
+     [
+      0.0537,
+      0.0385
+     ],
+     [
+      0.0491,
+      0.0368
+     ],
+     [
+      0.0502,
+      0.0332
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "Rho knockdown was the only intervention that clearly lowered chi2 (10.4 baseline to 3.3). With 24 budget left, a 9-point early run (cost 23) repeats this best-performing intervention to verify and tighten the estimate.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.04174,
+    "chi2_per_point": 4.411,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0119,
+     0.0281,
+     0.0667,
+     0.158,
+     0.375,
+     0.889,
+     2.11,
+     5.0
+    ],
+    "values": [
+     [
+      0.0112,
+      0.419
+     ],
+     [
+      0.0295,
+      0.369
+     ],
+     [
+      0.0481,
+      0.436
+     ],
+     [
+      0.0594,
+      0.368
+     ],
+     [
+      0.0519,
+      0.532
+     ],
+     [
+      0.0653,
+      0.718
+     ],
+     [
+      0.0856,
+      1.35
+     ],
+     [
+      0.104,
+      2.83
+     ],
+     [
+      0.22,
+      4.2
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010947,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1359,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2176,
+    "usd": 0.000952
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 36,
+    "output_tokens": 5319,
+    "cache_read_input_tokens": 24278,
+    "cache_creation_input_tokens": 56714,
+    "usd": 0.009995
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1359,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2176,
+    "usd": 0.0009519,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

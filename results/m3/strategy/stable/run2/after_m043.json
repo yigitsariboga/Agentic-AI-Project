@@ -1,0 +1,167 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Raise or knock down starting amounts (about 10x up, or near zero for knockdown) of the species that drive the unidentified parameters. Plain default-start runs often leave rate constants flat and unidentifiable, while these interventions moved parameter error the most.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Raising starting amounts of the upstream and driving species (x1, R, x2, x3) cut mean parameter error from about 0.61 to 0.17 over the first few runs. Default-start data alone left the error high."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Raising Z 10x was the intervention that cut parameter error the most (about 0.46 to 0.19), and the Y and Z raises then gave good prediction checks. Raising starts worked well here."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Refit after every experiment and pick the next intervention from the parameter with the largest remaining relative uncertainty or the largest predicted drop in a sensitivity-based score. Stop early only when refits no longer move the estimates and the score is low; otherwise spend the budget.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Refitting after every run and choosing the next intervention from the largest remaining uncertainty or sensitivity score drove steady error reduction. The run used the full budget (209 of 210), so the early-stop advice did not apply here."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after each run and choosing the next intervention from the sensitivity ranking worked. The run stopped once estimates stayed stable, with budget left over, and the score held."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use about 8 points per run and cost-efficient settings: early-weighted spacing for fast transients, even spacing for slow trends. Measure only the species that the target parameter affects when possible, because each measured value adds cost.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Eight points per run with early spacing for intervention transients kept each run near cost 29 and gave informative fits. The one 10-point run was affordable but offered little extra."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Eight points per run on two measured species kept each run at 21 units and the fits converged. Early spacing for raised-start runs matched the fast transients."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Knocking a species down to near zero gave a smaller error gain than raising it 10x in this run, so prefer raising starting amounts first and use knockdowns mainly to isolate a step that a raise cannot separate.",
+   "score": 1,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "No knockdown was run in this model, so the comparison between knockdowns and raises could not be tested here."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Before running, compute cost per run (points x measured species) and divide the budget to get the number of runs; plan a sequence only loosely and let the refit ranking choose each intervention.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Computing cost per run (21) and dividing the 150 budget gave a clear plan of about 7 runs. The plan was loose and the refit choices changed it, which is what the lesson intends."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Measuring all observable species in every run cost no extra per species beyond the per-point cost here, and it let each refit constrain several downstream steps at once.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Measuring both Z and Y in every run kept cost down and let each refit constrain several downstream steps. Prediction error fell to about 0.13."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "When error stops changing across two or three consecutive refits, spend one more run on a new intervention type (a different species raised) as a prediction check before stopping; a flat fit can hide a parameter that no run has yet excited.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 8,
+   "text": "Prefer raising the species that feeds the most reactions first: in this run the species with the broadest downstream role gave the largest error drop, while raising a species with only one or two reactions added little.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 9,
+   "text": "Treat the planned run count as a ceiling, not a target: the run stopped at 5 of 7 planned runs once estimates were stable, which saved budget and avoided pointless runs.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Raising Z 10x was the intervention that cut parameter error the most (about 0.46 to 0.19), and the Y and Z raises then gave good prediction checks. Raising starts worked well here."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Refitting after each run and choosing the next intervention from the sensitivity ranking worked. The run stopped once estimates stayed stable, with budget left over, and the score held."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Eight points per run on two measured species kept each run at 21 units and the fits converged. Early spacing for raised-start runs matched the fast transients."
+   },
+   {
+    "id": 4,
+    "vote": 0,
+    "why": "No knockdown was run in this model, so the comparison between knockdowns and raises could not be tested here."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Computing cost per run (21) and dividing the 150 budget gave a clear plan of about 7 runs. The plan was loose and the refit choices changed it, which is what the lesson intends."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Measuring both Z and Y in every run kept cost down and let each refit constrain several downstream steps. Prediction error fell to about 0.13."
+   }
+  ],
+  "new_lessons": [
+   "When error stops changing across two or three consecutive refits, spend one more run on a new intervention type (a different species raised) as a prediction check before stopping; a flat fit can hide a parameter that no run has yet excited.",
+   "Prefer raising the species that feeds the most reactions first: in this run the species with the broadest downstream role gave the largest error drop, while raising a species with only one or two reactions added little.",
+   "Treat the planned run count as a ceiling, not a target: the run stopped at 5 of 7 planned runs once estimates were stable, which saved budget and avoided pointless runs."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001251,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1585,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3667,
+    "usd": 0.001251
+   }
+  }
+ }
+}

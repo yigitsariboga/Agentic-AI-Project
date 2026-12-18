@@ -1,0 +1,594 @@
+{
+ "plan": "**Experiment plan (budget 210; each run costs 5 + 1 per measured value)**\n\n1. **Baseline (default amounts), measure MKKK_P, MKK_PP, MAPK_PP, 8 points, \"early\" spacing (~29 cost).** Dense early sampling captures the fast activation of the cascade, which is most informative for J0 (V1, Ki, K1) and the first steps.\n2. **Baseline, same species, 8 points, \"even\" spacing to t=4000 (~29).** This pins down the slow, late-time approach to steady state, which constrains the deactivation rates (k4, k7, k8) and the later Michaelis constants.\n3. **Raise MKK and MKK_P starting amounts (~3x) with early spacing (~29).** Higher substrate levels push J1 and J2 toward saturation, which separates V2/KK2 and k3/KK3 that are confounded in the baseline.\n4. **Knock down MKK_PP to 0.1x of reference (intervention on a hidden-to-us species), even spacing (~29).** Removing the upstream feed-forward isolates J3/J4 (k4, KK4, V5, KK5) and shows how MAPK_PP responds without the MKK_PP signal.\n5. **Raise MAPK starting amount (~3x), early spacing (~29).** Increased enzyme substrate tests J5 and J8 (V6, KK6, V9, KK9), which are otherwise weakly identified.\n6. **Knock down MAPK_P to 0.1x, even spacing (~29).** Isolates the second phosphorylation step (J6, J7: k7, KK7, k8, KK8) and the phosphatase J9 (V10, KK10).\n7. **Adaptive reserve (~45\u201350 left).** After each fit, check which parameters still have wide confidence intervals and spend the remainder on the run that targets them (e.g., a 3-species, 6-point run at a rescaled starting amount). Keep at least ~5 cost in reserve for a final check.\n\n**Split:** about 175 on six structured experiments (\u22488 points each, 3 measured species), about 35 on adaptive follow-up. Use the measurable species (MKKK_P, MKK_PP, MAPK_PP) in every run, since they are the only readouts. Refit after each experiment and let the fit residuals decide the last runs.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with dense early sampling captures the fast cascade activation and constrains J0 parameters, starting the plan.",
+   "cost": 29.0,
+   "remaining_budget": 181.0,
+   "fit": {
+    "max_relative_change": 85.02,
+    "chi2_per_point": 0.1187,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      15.0,
+      9.18,
+      8.6
+     ],
+     [
+      22.5,
+      7.42,
+      8.62
+     ],
+     [
+      37.5,
+      9.2,
+      7.3
+     ],
+     [
+      82.7,
+      35.5,
+      14.0
+     ],
+     [
+      78.3,
+      169.0,
+      240.0
+     ],
+     [
+      28.9,
+      282.0,
+      291.0
+     ],
+     [
+      12.7,
+      1.47,
+      82.0
+     ],
+     [
+      7.2,
+      0.78,
+      137.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline with even spacing to t=4000 constrains the slow approach to steady state and the late-time deactivation rates, complementing the early-sampled run.",
+   "cost": 29.0,
+   "remaining_budget": 152.0,
+   "fit": {
+    "max_relative_change": 290.0,
+    "chi2_per_point": 0.3481,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     500.0,
+     1000.0,
+     1500.0,
+     2000.0,
+     2500.0,
+     3000.0,
+     3500.0,
+     4000.0
+    ],
+    "values": [
+     [
+      33.6,
+      281.0,
+      276.0
+     ],
+     [
+      2.62,
+      31.0,
+      310.0
+     ],
+     [
+      12.6,
+      1.76,
+      82.2
+     ],
+     [
+      31.4,
+      137.0,
+      248.0
+     ],
+     [
+      3.78,
+      1.23,
+      201.0
+     ],
+     [
+      47.7,
+      25.6,
+      40.5
+     ],
+     [
+      10.5,
+      66.4,
+      299.0
+     ],
+     [
+      6.67,
+      0.749,
+      111.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 3
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising the MKK substrate pool tests saturation of J1 and J2 (V2, KK2, k3, KK3), which the baseline runs confound.",
+   "cost": 29.0,
+   "remaining_budget": 123.0,
+   "fit": {
+    "max_relative_change": 24.68,
+    "chi2_per_point": 0.5553,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      12.3,
+      8.82,
+      9.41
+     ],
+     [
+      19.1,
+      9.75,
+      7.71
+     ],
+     [
+      32.6,
+      8.56,
+      7.63
+     ],
+     [
+      79.0,
+      36.9,
+      12.0
+     ],
+     [
+      75.3,
+      184.0,
+      215.0
+     ],
+     [
+      29.1,
+      285.0,
+      287.0
+     ],
+     [
+      5.73,
+      1.45,
+      158.0
+     ],
+     [
+      5.17,
+      0.969,
+      230.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 3
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Raising the MAPK substrate pool tests J5 and J8 (V6, KK6, V9, KK9), which are weakly identified so far.",
+   "cost": 29.0,
+   "remaining_budget": 94.0,
+   "fit": {
+    "max_relative_change": 4.336,
+    "chi2_per_point": 0.7149,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     500.0,
+     1000.0,
+     1500.0,
+     2000.0,
+     2500.0,
+     3000.0,
+     3500.0,
+     4000.0
+    ],
+    "values": [
+     [
+      26.7,
+      282.0,
+      718.0
+     ],
+     [
+      0.879,
+      1.81,
+      752.0
+     ],
+     [
+      1.2,
+      0.0234,
+      601.0
+     ],
+     [
+      2.77,
+      0.068,
+      366.0
+     ],
+     [
+      9.04,
+      1.11,
+      95.0
+     ],
+     [
+      35.2,
+      76.9,
+      315.0
+     ],
+     [
+      1.04,
+      0.234,
+      531.0
+     ],
+     [
+      2.08,
+      0.0721,
+      323.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 3
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows MKKK x3 gives the largest reduction in the aggregate uncertainty (score 2020 -> 1420), mainly for J0 and J2/J3 parameters.",
+   "cost": 29.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 15.92,
+    "chi2_per_point": 0.7324,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.8,
+      8.99,
+      9.58
+     ],
+     [
+      20.8,
+      8.61,
+      7.5
+     ],
+     [
+      35.2,
+      10.3,
+      8.36
+     ],
+     [
+      89.6,
+      36.7,
+      11.3
+     ],
+     [
+      106.0,
+      218.0,
+      265.0
+     ],
+     [
+      40.3,
+      298.0,
+      317.0
+     ],
+     [
+      6.24,
+      0.465,
+      172.0
+     ],
+     [
+      4.97,
+      1.62,
+      233.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MAPK_P",
+     "factor": 1
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Knocking MAPK_P down to 0.1x isolates the second phosphorylation step (J6, J7) and the phosphatase J9, which are still poorly constrained; this costs 29 of the remaining 65.",
+   "cost": 29.0,
+   "remaining_budget": 36.0,
+   "fit": {
+    "max_relative_change": 11.91,
+    "chi2_per_point": 0.7402,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     500.0,
+     1000.0,
+     1500.0,
+     2000.0,
+     2500.0,
+     3000.0,
+     3500.0,
+     4000.0
+    ],
+    "values": [
+     [
+      93.5,
+      272.0,
+      46.5
+     ],
+     [
+      85.8,
+      312.0,
+      67.8
+     ],
+     [
+      73.0,
+      280.0,
+      78.7
+     ],
+     [
+      53.5,
+      267.0,
+      94.9
+     ],
+     [
+      37.8,
+      264.0,
+      75.4
+     ],
+     [
+      43.1,
+      215.0,
+      67.2
+     ],
+     [
+      47.3,
+      265.0,
+      74.9
+     ],
+     [
+      51.4,
+      288.0,
+      101.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_P",
+     "factor": 3
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Of the affordable candidates (cost 35 of 36 left), raising MKK_P x3 gives the largest predicted reduction in aggregate uncertainty (118 -> 96.8), mainly for J1, J2 and J5 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 3.075,
+    "chi2_per_point": 0.7458,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.5,
+      11.2,
+      11.4
+     ],
+     [
+      18.6,
+      10.1,
+      11.0
+     ],
+     [
+      27.3,
+      9.28,
+      6.82
+     ],
+     [
+      47.9,
+      15.2,
+      6.96
+     ],
+     [
+      80.5,
+      44.9,
+      15.7
+     ],
+     [
+      85.3,
+      153.0,
+      200.0
+     ],
+     [
+      44.4,
+      259.0,
+      282.0
+     ],
+     [
+      3.81,
+      110.0,
+      298.0
+     ],
+     [
+      52.5,
+      79.7,
+      185.0
+     ],
+     [
+      7.75,
+      0.858,
+      116.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009695,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1698,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1513,
+    "usd": 0.001039
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 32,
+    "output_tokens": 3608,
+    "cache_read_input_tokens": 12159,
+    "cache_creation_input_tokens": 53821,
+    "usd": 0.008656
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1698,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1513,
+    "usd": 0.0010385,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

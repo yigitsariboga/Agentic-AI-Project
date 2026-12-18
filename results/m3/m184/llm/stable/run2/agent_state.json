@@ -1,0 +1,522 @@
+{
+ "plan": "**Experiment plan (budget 150; cost per run = 5 + 8 points \u00d7 2 measured species = 21, so at most 7 runs, 147 total)**\n\n1. **Run 1, baseline:** default amounts (X 0.1, Y 1.5, Z 0.1), 8 points evenly spaced over 0\u2013460, measure X and Y. Refit all 12 parameters and record the relative uncertainty of each.\n2. **Run 2, raise X 10\u00d7 (X = 1.0):** early spacing to catch the fast transient, measure X and Y. This should constrain the X-driven reactions (vin, kout, k2 and the vM2 pathway). Refit.\n3. **Run 3, raise Y 10\u00d7 (Y = 15):** even spacing, measure X and Y. This targets the Y-consuming and Y-producing steps (kp, vp, kdeg, kip3). Refit.\n4. **Run 4, raise Z 10\u00d7 (Z = 1.0):** early spacing. Z is not measurable, so its effect shows only through X and Y. This targets kf and the Z-dependent calcium terms (k_CaA, k_CaI, vM3). Refit.\n5. **Runs 5\u20137, chosen by the refit ranking:** pick the parameter with the largest remaining relative uncertainty or the largest predicted drop in sensitivity score. Candidate moves: knock Z down to 0.1\u00d7 to isolate the Z step, knock X down to near zero to separate vin from kout, or combine raises (X and Y together) to separate vM2 from vM3. Keep 8 points and measure X and Y every time.\n6. **Stopping rule:** stop early if two consecutive refits move the estimates by less than about 5% and the predicted sensitivity score is low. Before stopping, spend one run on an untried intervention type as a prediction check, since a flat fit can hide an unexcited parameter.\n7. **Budget use:** 7 runs is a ceiling, not a target. Any unspent budget (about 3) is left over and is not worth spending on a run with no clear target.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising X 10x gives the largest predicted drop in parameter uncertainty among the candidates, and the initial-state sensitivities are poorly determined at baseline.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 16.48,
+    "chi2_per_point": 0.6127,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.43,
+      1.69
+     ],
+     [
+      0.495,
+      1.87
+     ],
+     [
+      0.371,
+      1.72
+     ],
+     [
+      0.336,
+      0.791
+     ],
+     [
+      0.134,
+      0.385
+     ],
+     [
+      0.022,
+      1.52
+     ],
+     [
+      0.102,
+      4.01
+     ],
+     [
+      0.0289,
+      2.36
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "The X-raised run is done; raising Y 10x probes the Y-consuming and Y-producing steps (kp, vp, kdeg, kip3) that the first run did not excite. Cost is 21 of 129 remaining.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 3.636,
+    "chi2_per_point": 0.7321,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     57.5,
+     115.0,
+     172.0,
+     230.0,
+     288.0,
+     345.0,
+     402.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0885,
+      0.403
+     ],
+     [
+      0.0283,
+      2.35
+     ],
+     [
+      0.048,
+      4.17
+     ],
+     [
+      0.132,
+      0.552
+     ],
+     [
+      0.0224,
+      1.91
+     ],
+     [
+      0.0348,
+      4.15
+     ],
+     [
+      0.318,
+      0.927
+     ],
+     [
+      0.022,
+      1.55
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising Z 10x gives the largest predicted drop in the score (72 to 17.7) and targets kf, k_CaA, vM3 and vM2, which are not yet identifiable.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 41.72,
+    "chi2_per_point": 0.9542,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.307,
+      0.982
+     ],
+     [
+      0.326,
+      1.09
+     ],
+     [
+      0.282,
+      0.811
+     ],
+     [
+      0.2,
+      0.544
+     ],
+     [
+      0.123,
+      0.283
+     ],
+     [
+      0.0235,
+      1.28
+     ],
+     [
+      0.0738,
+      3.63
+     ],
+     [
+      0.0365,
+      2.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows holding X low drops the a-optimal score from 1160 to about 43, the largest gain, and it excites vM3, vM2, k_CaI and kf, which are still unidentifiable.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 41.46,
+    "chi2_per_point": 1.011,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0102,
+      1.33
+     ],
+     [
+      0.00903,
+      0.717
+     ],
+     [
+      0.00947,
+      0.312
+     ],
+     [
+      0.0111,
+      0.242
+     ],
+     [
+      0.00959,
+      0.346
+     ],
+     [
+      0.0104,
+      0.295
+     ],
+     [
+      0.00918,
+      0.328
+     ],
+     [
+      0.00811,
+      0.348
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows lowering Y to 0.1x gives the largest predicted drop in the a-optimal score (1.88 to 0.9), exciting vM3, k_CaA, kip3 and vp that remain poorly constrained.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 1.451,
+    "chi2_per_point": 1.064,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0146,
+      0.292
+     ],
+     [
+      0.0154,
+      0.316
+     ],
+     [
+      0.0188,
+      0.304
+     ],
+     [
+      0.0251,
+      0.544
+     ],
+     [
+      0.0221,
+      1.09
+     ],
+     [
+      0.0288,
+      2.44
+     ],
+     [
+      0.11,
+      0.442
+     ],
+     [
+      0.0357,
+      3.84
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 10x X raise with even spacing gives the largest predicted drop in the a-optimal score (1.49 to 0.90), better than the Z knockdown (1.20), and it reduces vM3, k_CaA, and kip3 uncertainty.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 0.5428,
+    "chi2_per_point": 0.998,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     57.5,
+     115.0,
+     172.0,
+     230.0,
+     288.0,
+     345.0,
+     402.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0236,
+      0.985
+     ],
+     [
+      0.0333,
+      2.74
+     ],
+     [
+      0.243,
+      4.94
+     ],
+     [
+      0.0318,
+      0.669
+     ],
+     [
+      0.0314,
+      2.92
+     ],
+     [
+      0.0556,
+      4.36
+     ],
+     [
+      0.0841,
+      0.418
+     ],
+     [
+      0.0295,
+      2.35
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Final affordable run (21 of 24 left). Sensitivity predicts raising Y 10x with early spacing gives the largest remaining drop in the a-optimal score (0.608 to 0.324), mainly for vp, kp, and k_CaA.",
+   "cost": 21.0,
+   "remaining_budget": 3.0,
+   "fit": {
+    "max_relative_change": 0.1878,
+    "chi2_per_point": 0.9823,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.58,
+      11.5
+     ],
+     [
+      1.78,
+      11.3
+     ],
+     [
+      1.68,
+      11.3
+     ],
+     [
+      1.11,
+      8.0
+     ],
+     [
+      0.556,
+      2.46
+     ],
+     [
+      0.084,
+      0.408
+     ],
+     [
+      0.0532,
+      3.8
+     ],
+     [
+      0.0273,
+      1.65
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010456,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1507,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1598,
+    "usd": 0.000954
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 42,
+    "output_tokens": 5084,
+    "cache_read_input_tokens": 40371,
+    "cache_creation_input_tokens": 52419,
+    "usd": 0.009502
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1507,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1598,
+    "usd": 0.0009537,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

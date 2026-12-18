@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_anon",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.44114339692246646,
+    4.311930688445789,
+    0.11223446474976687,
+    0.2501138274503795,
+    5.845881756799345e-05,
+    1.2474014571207497
+  ],
+  "estimate": [
+    0.8610035117494833,
+    1.1582810602911293,
+    0.796319425243436,
+    0.8039588462512296,
+    7.066436217940112e-05,
+    1.620173043122614
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.4380750820180728,
+  "param_error_final": 0.036248740144019305,
+  "param_error_all_initial": 0.4380750820180728,
+  "param_error_all_final": 0.036248740144019305,
+  "heldout_error_initial": 1.1853826564599441,
+  "heldout_error_final": 0.02803432713653732,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.008462815,
+  "llm_usage": {
+    "total_usd": 0.008463,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1563,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1882,
+        "usd": 0.001017
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 4138,
+        "cache_read_input_tokens": 28089,
+        "cache_creation_input_tokens": 40739,
+        "usd": 0.007446
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Perturbation experiments beat extra baseline points: after one reference-condition run, each intervention (raising a starting amount ~3-10x, or knocking a species down) cut parameter error far more than another plain run. Plan for a baseline plus several varied interventions rather than repeated baselines.\n- (score 5) Pick each next intervention from a sensitivity or identifiability ranking of the still-uncertain parameters, not by intuition. Knockdowns of the most abundant or dominant measured species and of hidden species (sampled through measured ones) were the most informative; re-rank after every refit.\n- (score 5) Do not trust one refit as final: after a new experiment the parameter error can rise before it falls. Keep buying informative perturbations while refits still move parameters substantially (more than about 0.1 in log10). Stop early once the last two refits barely change the estimates and the ranking points only at a single hard-to-identify parameter.\n- (score 4) Use early-spaced sampling after a perturbation to resolve fast transients, and even spacing for the baseline. Early spacing gave the largest information gains in this run.\n- (score 3) Vary both intervention type and target across experiments (knockdowns of different species, raises of different species) rather than repeating one kind; this avoids chasing a single parameter with diminishing returns.\n- (score 2) If a species has default starting amount 0, a multiplicative factor does nothing; set an absolute nonzero starting amount (e.g. ~1) for that intervention instead.\n- (score 2) When the error is already small (below about 0.02) and the last few experiments give only marginal gains, redirect the remaining budget to the top-ranked still-uncertain parameter instead of following a fixed plan; a fixed-order plan can waste runs on already-identified parameters.\n- (score 2) A lone baseline leaves parameters badly identified (huge refit jumps, max relative change above 5), so plan the second experiment immediately rather than spending on more plain runs.\n- (score 2) Late in the budget, returns shrink to a few thousandths per run; if the error is already near 0.01, prefer the one parameter the ranking still flags rather than a fixed sequence of similar raises.\n- (score 1) Do not repeat the same intervention type to chase one stubborn parameter. Repeating the sp3 raise gave only a small gain (error 0.317 vs 0.323), so pick a different species or a knockdown of a different measured species instead.\n- (score 1) Use a baseline at the start only as one cheap anchor; the largest early gains came from knocking down the most abundant species, so schedule that intervention early rather than after several plain runs.\n- (score 1) Do not assume the most abundant species is the most informative knockdown; a raise of an upstream species that feeds the measured outputs (e.g. the 10x raise of sp1) produced the largest error drop, so rank candidates by predicted information, not abundance.\n- (score 1) Predicted gains from a ranking can be wrong in direction: a run predicted to be best (5x raise of sp2) increased refit error. Expect some early runs to worsen the fit, and judge each intervention by the refit error after it, not by the predicted score alone.",
+  "plan": "1. Budget: each 10-point, two-species run costs 5 + 20 = 25, so the 150 budget buys six such runs. Use 10 points per run and keep 1 run in reserve for the final pick.\n2. Run 1 (baseline): reference amounts (sp1 0.977, sp2 0.8, sp3 0.1), even spacing over 0\u201317.5, measure sp1 and sp2 at 10 points. This is the only plain run.\n3. Refit after run 1, then rank parameters by sensitivity and identifiability to choose the next interventions.\n4. Run 2: raise sp1 about 10x (absolute start near 1 if using the zero default), early spacing. sp1 is the upstream feeder, so this should identify the production and conversion rates.\n5. Run 3: knock sp2 down to 0.1x, early spacing, measuring sp1 and sp2. This probes sp2 turnover and its feedback on sp1.\n6. Run 4: knock sp3 down to 0.1x, early spacing. sp3 is hidden, so it is sampled only through its effects on sp1 and sp2.\n7. Run 5: raise sp3 about 5\u201310x, or knock sp1 to 0.1x, whichever the refreshed ranking flags as more uncertain. Vary the species and the intervention type rather than repeating one kind.\n8. Refit after each run and check the change in log10 parameter values. If any move more than about 0.1, keep buying perturbations.\n9. Run 6 (final): spend the last run on the top-ranked still-uncertain parameter, using an intervention that targets its reaction. Use early spacing for fast transients.\n10. Stop early if the last two refits barely move the estimates and the ranking points to one hard-to-identify parameter. In that case, leave the remaining budget unspent rather than running similar raises.\n11. Judge each run by the refit error after it, not by its predicted score; some runs may temporarily worsen the fit.\n12. Do not spend extra runs on plain baselines; each intervention should cut more error than a repeat would.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8610035117494833,
+      "ci95_low": 0.5432564893615749,
+      "ci95_high": 1.3645986044568685,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1582810602911293,
+      "ci95_low": 0.7308259419629936,
+      "ci95_high": 1.8357517674120514,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.796319425243436,
+      "ci95_low": 0.5024435899095921,
+      "ci95_high": 1.2620812360928684,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8039588462512296,
+      "ci95_low": 0.5072637387020358,
+      "ci95_high": 1.2741889024424649,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 7.066436217940112e-05,
+      "ci95_low": null,
+      "ci95_high": 0.0002813198928620893,
+      "identifiable": false
+    },
+    "alpha_k": {
+      "estimate": 1.620173043122614,
+      "ci95_low": 1.0222600808870381,
+      "ci95_high": 2.567801226654037,
+      "identifiable": true
+    }
+  }
+}

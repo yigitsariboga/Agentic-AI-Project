@@ -1,0 +1,20 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 4] Start with one baseline run (no intervention, all measurable species, evenly spaced over the full time range), then refit. A baseline refit can look worse than the starting guess, so judge it by error rather than chi2 and treat it only as a reference for later interventions.
+- [id 3, score 4] Use early spacing for intervention runs to catch fast transients. Keep buying runs while the max relative change in parameters is still above about 0.1 or chi2 per point is well away from 1.
+- [id 6, score 4] Measuring all measurable species in every run costs little extra (1 per value) and each run then constrains several parameter groups at once. Prefer full measurement over narrow measurement when the budget is limited.
+- [id 2, score 3] Use initial-amount raises (about 10x or 5x) on species that drive decay terms; they gave the largest gains among interventions. Knockdowns of a species whose input is weak or already constrained can give no gain, so check the baseline fit before spending on one.
+- [id 5, score 3] Track the drop in parameter error per run. Once a run gives only a small gain (about 0.01 or less in this run's terms), further runs of the same kind are low value. Spend the remaining budget on a species or group that is still poorly constrained rather than repeating a run type.
+- [id 9, score 2] Do not trust a 'max relative change' that is very large (above 1) as a stopping signal; it can reflect poorly identified parameters rather than real progress. Use the drop in parameter error per run instead.
+- [id 10, score 2] A perturbation can make parameter error worse even when chi2 per point stays near 1 (here error rose from 0.352 to 0.717 after a hidden-species raise). After each run, compare parameter error or refit from several starting points, and do not assume a new run type will help.
+- [id 12, score 2] Raising a hidden species is risky when its effects are unknown; prefer raising measured species that feed the poorly constrained terms, and try a hidden-species intervention only if the earlier runs leave a clearly identified gap.
+- [id 4, score 1] If a production input is zero by default, you cannot raise it by a multiplier. Instead, raise or knock down the species that input feeds, or set the input to a fixed nonzero value, and use the response to constrain its term.
+- [id 8, score 1] Check chi2 per point after each run. Values rising well above 1 (e.g. 2 to 4) after an intervention signal model misfit or unstable fitting, so refit or re-examine the data before buying more runs of the same type.
+- [id 13, score 1] Raise the measured species that forms or feeds the complex the loosely constrained parameters act on (early-spaced, 5-10x). It usually gives the largest error drop in one run.
+- [id 14, score 1] Do not spend a tail run on an unperturbed sample once the baseline exists; it adds little. Spend the last budget on one intervention aimed at the weakest parameter group.
+- [id 15, score 1] A hidden-species knockdown can raise parameter error even with chi2 per point near 1. After any intervention, refit from several starts and compare error before keeping it.
+
+# Removed lessons (not shown to the agent)
+
+- [id 7, removed after m072] When an even-spaced baseline leaves the fit poor, repeat an unperturbed run with early spacing; early sampling of fast transients can give a bigger gain than another intervention. (why: The unperturbed early repeat at the end made error slightly worse (0.14 to 0.151). Repeating an unperturbed run gave no new information once the baseline existed.)
+- [id 11, removed after m072] Small targeted runs are worth buying late: a 5-point run on the most loosely constrained measured species gave the biggest error drop of the whole task, so a cheap final run aimed at the weakest group can beat a full-size repeat. (why: The small final run was an unperturbed 3-point sample, not a targeted run, and it worsened error. Small runs help only when aimed at the weakest parameter group with an intervention.)

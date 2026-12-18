@@ -1,0 +1,526 @@
+{
+ "plan": "**Experiment plan (budget 150; each 8-point, two-species run costs 21, so about 7 runs fit)**\n\n1. **Run 1, reference start (M=1, P=1), early spacing, 8 points on M and P, cost 21.** Gives the fast-transient timescale and a first fit. Refit and record the error for each parameter.\n2. **Run 2, M high (M=10x, about 10), early spacing, cost 21.** Tests the mRNA side (TC_Vm, mRNAD_D) and the DBT saturation term. Refit and check that error dropped before continuing.\n3. **Run 3, P high (P=10x), early spacing, cost 21.** Targets the protein side (TL_V, ProteinD_D) and any feedback through TC_Pcrit/TC_Keq. Refit.\n4. **Run 4, M low (0.1x), early spacing, cost 21.** Probes Michaelis-type constants (DBT_J, DBT_Keq) that high starts saturate. Refit.\n5. **Run 5, P low (0.1x) or P knockdown (0.1), cost 21.** Use this only if the DBT or TC_Pcrit parameters are still poorly constrained after Run 4. Judge it by the refit error; a knockdown can make the fit worse before it improves.\n6. **Run 6, optional, cost 21.** Repeat the high-start run on whichever species still has the largest parameter error.\n7. **Reserve about 20.** Spend it on one final run only if error is still falling. If error has been flat for two runs in a row, bank the remaining budget.\n\nSpacing: use \"early\" throughout, with dense points over the first few time units, then sparser points out to t=60. Keep the number of points per run at 8 so that more runs fit the budget. After every run, refit all 10 parameters and compare errors before committing more budget.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Reference run to establish the fast-transient timescale and a first fit before any intervention. Cost 21.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 5.564,
+    "chi2_per_point": 0.5694,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.965,
+      0.947
+     ],
+     [
+      1.17,
+      1.2
+     ],
+     [
+      0.992,
+      0.843
+     ],
+     [
+      0.963,
+      0.87
+     ],
+     [
+      0.855,
+      0.604
+     ],
+     [
+      2.61,
+      1.21
+     ],
+     [
+      0.685,
+      1.83
+     ],
+     [
+      1.66,
+      2.58
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows M-high start gives the largest reduction in the optimal-design score (49600 vs 206000 for P-high), so it is the most informative next run.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 2.734,
+    "chi2_per_point": 0.7218,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      9.13,
+      1.4
+     ],
+     [
+      9.25,
+      1.7
+     ],
+     [
+      10.2,
+      3.35
+     ],
+     [
+      8.37,
+      5.47
+     ],
+     [
+      6.79,
+      12.1
+     ],
+     [
+      3.67,
+      18.3
+     ],
+     [
+      1.16,
+      10.1
+     ],
+     [
+      0.603,
+      2.15
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows M at 0.1x gives the largest drop in the design score (25300 to 756), probing the DBT Michaelis constants that the high-M run saturated.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 53.55,
+    "chi2_per_point": 0.816,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.103,
+      1.0
+     ],
+     [
+      0.117,
+      1.11
+     ],
+     [
+      0.112,
+      0.844
+     ],
+     [
+      0.232,
+      0.307
+     ],
+     [
+      1.72,
+      0.0198
+     ],
+     [
+      1.49,
+      2.89
+     ],
+     [
+      0.583,
+      1.5
+     ],
+     [
+      1.37,
+      2.96
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows P at 0.1x gives the largest drop in the design score (1460 to 101), and it constrains the DBT parameters that are still poorly identified.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 1620.0,
+    "chi2_per_point": 0.6844,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      1.02,
+      0.0734
+     ],
+     [
+      1.22,
+      0.0254
+     ],
+     [
+      1.37,
+      0.0104
+     ],
+     [
+      1.85,
+      0.0291
+     ],
+     [
+      2.64,
+      0.669
+     ],
+     [
+      1.6,
+      2.67
+     ],
+     [
+      0.534,
+      0.748
+     ],
+     [
+      1.05,
+      3.2
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows P-high start roughly halves the design score (883 to 433), the largest gain among options, and constrains the poorly identified DBT and TC_Keq parameters.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.2915,
+    "chi2_per_point": 0.6979,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.943,
+      8.8
+     ],
+     [
+      0.919,
+      10.7
+     ],
+     [
+      0.935,
+      9.33
+     ],
+     [
+      0.752,
+      9.56
+     ],
+     [
+      0.599,
+      7.99
+     ],
+     [
+      0.452,
+      4.82
+     ],
+     [
+      2.34,
+      1.05
+     ],
+     [
+      0.74,
+      2.51
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a low-P start gives the largest predicted drop in DBT_k1, DBT_J and DBT_Keq uncertainty among the remaining options; P at 0.1x was already run once, so this is a repeat at a different sampling design to tighten those parameters.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 0.7556,
+    "chi2_per_point": 0.7082,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.97,
+      0.0673
+     ],
+     [
+      1.06,
+      0.0295
+     ],
+     [
+      1.24,
+      0.0111
+     ],
+     [
+      2.08,
+      0.035
+     ],
+     [
+      2.58,
+      0.777
+     ],
+     [
+      1.76,
+      3.77
+     ],
+     [
+      0.487,
+      0.804
+     ],
+     [
+      1.11,
+      2.97
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a low-M start (0.1x) gives the largest predicted drop in the design score (270 to 77), probing the DBT parameters still poorly identified. Uses the remaining budget (23 of 24).",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 479.5,
+    "chi2_per_point": 0.7224,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.142,
+     0.337,
+     0.8,
+     1.9,
+     4.5,
+     10.7,
+     25.3,
+     60.0
+    ],
+    "values": [
+     [
+      0.103,
+      0.948
+     ],
+     [
+      0.115,
+      0.855
+     ],
+     [
+      0.124,
+      0.753
+     ],
+     [
+      0.136,
+      0.593
+     ],
+     [
+      0.664,
+      0.00408
+     ],
+     [
+      3.16,
+      0.229
+     ],
+     [
+      1.51,
+      3.43
+     ],
+     [
+      0.535,
+      0.487
+     ],
+     [
+      1.24,
+      3.24
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009952,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1432,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1840,
+    "usd": 0.000946
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 42,
+    "output_tokens": 4309,
+    "cache_read_input_tokens": 41423,
+    "cache_creation_input_tokens": 51460,
+    "usd": 0.009005
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1432,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1840,
+    "usd": 0.0009464,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

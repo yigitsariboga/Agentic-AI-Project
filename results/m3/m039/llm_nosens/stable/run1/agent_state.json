@@ -1,0 +1,592 @@
+{
+ "plan": "1. **Cost check:** each run costs 5 + 3 per time point (3 measured species). An 8-point run costs 29, and a 9-point run costs 32. Confirm this from the first run's cost.\n2. **Run 1, baseline:** 8 points, even spacing, to anchor the slow decay and pump behaviour (v5, v7, v11). Cost 29.\n3. **Run 2, Ca_cyt raised \u00d710:** 8 points, early spacing, to probe the fast Ca handling and ER-channel terms (v1_Kch, v1_K1, v3_Kleak). Cost 29.\n4. **Run 3, CaER knocked down \u00d70.1:** 8 points, early spacing, to isolate ER release and the pump/outflow terms (v7_Kout, v7_K3, v7_Km). Cost 29.\n5. **Run 4, Pr knocked down \u00d70.1:** 8 points, early spacing. Pr feeds the CaPr binding step, so this isolates v12_Kplus and the Pr-side production (v9_Kin, v9_K2). Cost 29.\n6. **Run 5, CaM knocked down \u00d70.1:** 8 points. CaM is a binding partner, so this separates v11_Kminus from the binding production terms. Cost 29.\n7. **Run 6, CaPr raised \u00d72:** 8 points, even spacing. CaPr starts high, so a moderate raise tests reverse binding (v11_Kminus) without saturating. Cost 29.\n8. **Refit after each run:** track parameter error and held-out prediction error on a withheld intervention, not just the max_relative_change between fits.\n9. **Budget after six runs:** 174 spent, 36 left. Do not spend on coverage runs for species already tested.\n10. **Final run (9 points, cost 32):** choose the int",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor run to check the cost rule (expect 5 + 3*8 = 29) and see slow Ca/CaM/CaER dynamics before any perturbation.",
+   "cost": 29.0,
+   "remaining_budget": 181.0,
+   "fit": {
+    "max_relative_change": 81.95,
+    "chi2_per_point": 8.729,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     3.75,
+     7.5,
+     11.2,
+     15.0,
+     18.8,
+     22.5,
+     26.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.507,
+      0.817,
+      0.407
+     ],
+     [
+      0.287,
+      0.631,
+      0.429
+     ],
+     [
+      0.182,
+      0.709,
+      0.358
+     ],
+     [
+      0.284,
+      0.722,
+      0.712
+     ],
+     [
+      0.258,
+      0.717,
+      0.508
+     ],
+     [
+      0.267,
+      0.835,
+      0.353
+     ],
+     [
+      0.0732,
+      0.921,
+      0.313
+     ],
+     [
+      0.257,
+      0.744,
+      0.548
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ca_cyt",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline alone leaves the fast Ca handling and ER-channel terms (v1_Kch, v1_K1, v3_Kleak) unconstrained; raising Ca_cyt tests them, with early spacing to catch fast dynamics. Cost should be 29.",
+   "cost": 29.0,
+   "remaining_budget": 152.0,
+   "fit": {
+    "max_relative_change": 1231.0,
+    "chi2_per_point": 7.961,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.553,
+      1.14,
+      0.674
+     ],
+     [
+      0.434,
+      0.947,
+      0.922
+     ],
+     [
+      0.449,
+      0.773,
+      0.992
+     ],
+     [
+      0.37,
+      0.837,
+      0.856
+     ],
+     [
+      0.309,
+      0.67,
+      0.919
+     ],
+     [
+      0.349,
+      0.765,
+      0.891
+     ],
+     [
+      0.327,
+      0.67,
+      0.547
+     ],
+     [
+      0.256,
+      0.711,
+      0.251
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaER"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "CaER is a feeder of the ER release/pump terms (v7_Kout, v7_K3, v7_Km) that the baseline and Ca_cyt raise leave poorly constrained; a 0.1x knockdown isolates them. Cost 29.",
+   "cost": 29.0,
+   "remaining_budget": 123.0,
+   "fit": {
+    "max_relative_change": 26.59,
+    "chi2_per_point": 4.894,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.145,
+      0.072,
+      0.284
+     ],
+     [
+      0.07,
+      0.0858,
+      0.249
+     ],
+     [
+      0.0338,
+      0.0657,
+      0.293
+     ],
+     [
+      0.0376,
+      0.0783,
+      0.301
+     ],
+     [
+      0.0346,
+      0.0799,
+      0.282
+     ],
+     [
+      0.0399,
+      0.0673,
+      0.274
+     ],
+     [
+      0.0303,
+      0.0843,
+      0.302
+     ],
+     [
+      0.0299,
+      0.0645,
+      0.328
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Pr"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Pr feeds the CaPr binding step (v12_Kplus) and the Pr-side production terms (v9_Kin, v9_K2), which the runs so far do not isolate. A 0.1x knockdown should expose them. Cost 29.",
+   "cost": 29.0,
+   "remaining_budget": 94.0,
+   "fit": {
+    "max_relative_change": 0.01598,
+    "chi2_per_point": 4.027,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.416,
+      0.859,
+      0.246
+     ],
+     [
+      0.423,
+      0.71,
+      0.286
+     ],
+     [
+      0.387,
+      0.7,
+      0.372
+     ],
+     [
+      0.469,
+      0.606,
+      0.485
+     ],
+     [
+      0.369,
+      0.683,
+      0.582
+     ],
+     [
+      0.414,
+      0.535,
+      1.06
+     ],
+     [
+      0.38,
+      0.814,
+      1.95
+     ],
+     [
+      0.475,
+      0.79,
+      4.39
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaM"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "CaM has not been perturbed yet and binds Ca in the reverse-binding term (v11_Kminus); a 0.1x knockdown isolates that parameter. Cost should be 29.",
+   "cost": 29.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 119.6,
+    "chi2_per_point": 2.982,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.356,
+      0.725,
+      0.0289
+     ],
+     [
+      0.363,
+      0.733,
+      0.0243
+     ],
+     [
+      0.297,
+      0.721,
+      0.032
+     ],
+     [
+      0.259,
+      0.64,
+      0.0256
+     ],
+     [
+      0.0578,
+      0.843,
+      0.0275
+     ],
+     [
+      0.207,
+      0.769,
+      0.0308
+     ],
+     [
+      0.376,
+      0.609,
+      0.0317
+     ],
+     [
+      0.0556,
+      0.758,
+      0.0288
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaPr",
+     "factor": 3
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "CaPr has not been raised yet, and it sits in the reverse-binding term with CaM and Ca (v11_Kminus, v12_Kplus). Raising it x3 tests that binding link. Cost should be 29, leaving 36.",
+   "cost": 29.0,
+   "remaining_budget": 36.0,
+   "fit": {
+    "max_relative_change": 2.189,
+    "chi2_per_point": 3.335,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     3.75,
+     7.5,
+     11.2,
+     15.0,
+     18.8,
+     22.5,
+     26.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.443,
+      0.666,
+      1.3
+     ],
+     [
+      0.499,
+      0.777,
+      1.86
+     ],
+     [
+      0.545,
+      0.716,
+      2.33
+     ],
+     [
+      0.519,
+      0.714,
+      3.14
+     ],
+     [
+      0.417,
+      0.745,
+      2.99
+     ],
+     [
+      0.432,
+      0.596,
+      3.14
+     ],
+     [
+      0.436,
+      0.709,
+      3.59
+     ],
+     [
+      0.488,
+      0.774,
+      4.77
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Ca_cyt"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Ca_cyt feeds the binding and pump steps and has never been knocked down; a 0.1x knockdown should isolate v3_Kleak, v5_Kpump and v11_Kminus. Cost 5+3*10=35 of the remaining 36.",
+   "cost": 35.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 58.04,
+    "chi2_per_point": 3.047,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.0345,
+      0.893,
+      0.345
+     ],
+     [
+      0.0362,
+      0.821,
+      0.347
+     ],
+     [
+      0.035,
+      0.705,
+      0.235
+     ],
+     [
+      0.0353,
+      0.748,
+      0.257
+     ],
+     [
+      0.0361,
+      0.796,
+      0.26
+     ],
+     [
+      0.0377,
+      0.97,
+      0.356
+     ],
+     [
+      0.0346,
+      1.09,
+      0.271
+     ],
+     [
+      0.0368,
+      1.57,
+      0.286
+     ],
+     [
+      0.0369,
+      1.74,
+      0.332
+     ],
+     [
+      0.0351,
+      2.81,
+      0.253
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007641,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2000,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2118,
+    "usd": 0.001265
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 28,
+    "output_tokens": 3465,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 37121,
+    "usd": 0.006375
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 2000,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2118,
+    "usd": 0.0012652,
+    "stop_reason": "max_tokens"
+   }
+  ]
+ }
+}

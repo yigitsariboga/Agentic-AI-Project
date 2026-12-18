@@ -1,0 +1,190 @@
+{
+  "model": "m184",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.03344348619968905,
+    0.050372139827413114,
+    31.22382793296587,
+    0.19984201997628498,
+    0.20164259978790186,
+    0.016788147285626196,
+    39.4825439053092,
+    0.06895536924327456,
+    0.9880751860878926,
+    0.22730867359928256,
+    0.15435441603307123,
+    0.27969864375636394
+  ],
+  "estimate": [
+    0.05126121275321173,
+    0.5347965781998351,
+    101.13993353331745,
+    0.20486981525006306,
+    0.20965255909179356,
+    0.1218913251795719,
+    60.78328803414083,
+    0.1988830543493696,
+    0.5228223540896288,
+    0.04888244053114289,
+    0.26085987926778764,
+    0.0796606505410507
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.4793166261955293,
+  "param_error_final": 0.12489581882279259,
+  "param_error_all_initial": 0.38954250525117695,
+  "param_error_all_final": 0.150643388964221,
+  "heldout_error_initial": 0.639278336505717,
+  "heldout_error_final": 0.013805429948664648,
+  "not_identifiable_fim": [
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "vM2",
+    "k2"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 12,
+  "llm_cost_usd": 0.005271925,
+  "llm_usage": {
+    "total_usd": 0.005272,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1249,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1427,
+        "usd": 0.000803
+      },
+      "executor": {
+        "calls": 6,
+        "input_tokens": 24,
+        "output_tokens": 2314,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 26474,
+        "usd": 0.004469
+      }
+    }
+  },
+  "strategy_used": "- (score 2) Run one baseline experiment from the reference state first, then expect its refit to be poorly identified (large relative jumps in some couplings). Use it only to set time scales, not as the main source of parameter estimates.\n- (score 2) Design interventions that isolate one term at a time: raise a single species by about 5-10x with the others zeroed (or knock a species down toward 0.1x), so that its decay and production terms dominate the measured trajectory. Each such run cut the parameter error substantially in this run, while the early-spacing runs gave the fastest gains.\n- (score 2) Measure every species you can afford at each run (the marginal cost is small), and refit after each experiment. Stop once refit changes fall well below the noise level or the parameter error stops improving; spend a late, cheap check on whichever coupling still moves most, using even spacing so late-time plateaus are covered.\n- (score 1) Before planning raises, check which species start at zero by default. Raising a zero-start species does nothing, so intervene on species with nonzero starting amounts, or knock down a reactant to test its association term.\n- (score 1) Knocking down an upstream reactant to about 0.1x was the single most informative early intervention. It slowed production of a downstream complex and exposed the association rate that the baseline barely constrained.\n- (score 1) Once error drops to about 0.05 or below and refits barely move, spend leftover budget on a few cheap late-time checks of the least-constrained coupling, rather than running more full-size interventions.",
+  "plan": "1. **Baseline (25 units):** Run the reference state with even spacing, 10 points, measuring X and Y (5 + 20). Use it only to set time scales, since its refit will be poorly identified.\n2. **Refit** all 12 parameters after each experiment.\n3. **Knock down Y to 0.1x (0.15), early spacing, 10 points (25 units):** Y is the main upstream reactant, so this exposes the association and production terms that the baseline barely constrains.\n4. **Raise X 5-10x (about 0.5-1.0), even spacing, 10 points (25 units):** Isolates X production and decay, with Y and Z left at reference.\n5. **Knock down X to 0.1x, early spacing, 10 points (25 units):** Tests the X-dependent couplings (vin, kout, k2) from the other direction.\n6. **Raise Y 5-10x (about 7.5-15), even spacing, 10 points (25 units):** Isolates Y decay (kdeg, kp, vp) and the Z-dependent pathways that Y feeds.\n7. **Raise or knock down Z (Z is intervenable but not measurable, so read its effect through X and Y), even spacing, 10 points (25 units):** Targets the remaining Z-linked couplings (kf, kip3, vM3).\n8. **Stopping rule:** After each refit, check which parameter still moves most. Stop early if refit changes fall well below the 10% noise level. Otherwise, spend the last experiment (about 25 units) as a late-time check of that coupling, with even spacing so the plateau is covered.\n9. **Budget check:** Six experiments of 10 points each use 150 exactly. If an early run shows the error has already dropped to about 0.05 or below with little movement on refit, drop the remaining full-size runs and use short late-time checks (for example, 5 points, 15 units) on the least-constrained coupling.\n10. All species start nonzero (X 0.1, Y 1.5, Z 0.1), so every species is a valid raise target. Avoid wasting budget on zero-start species.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.05126121275321173,
+      "ci95_low": 0.03234363867360069,
+      "ci95_high": 0.08124354712986608,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.5347965781998351,
+      "ci95_low": 0.33743382881806194,
+      "ci95_high": 0.8475954561404161,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 101.13993353331745,
+      "ci95_low": 40.26453276891778,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "k_CaA": {
+      "estimate": 0.20486981525006306,
+      "ci95_low": 0.1292641145943276,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "k_CaI": {
+      "estimate": 0.20965255909179356,
+      "ci95_low": 0.08346418709933383,
+      "ci95_high": 0.332276913686635,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.1218913251795719,
+      "ci95_low": 0.07690822685047441,
+      "ci95_high": 0.19318473149716742,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 60.78328803414083,
+      "ci95_low": 24.198262816210047,
+      "ci95_high": 96.33501942071284,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.1988830543493696,
+      "ci95_low": 0.1254867238343882,
+      "ci95_high": 0.49957164567736395,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.5228223540896288,
+      "ci95_low": 0.3298786041712755,
+      "ci95_high": 0.8286175898631465,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.04888244053114289,
+      "ci95_low": 0.03084273486924089,
+      "ci95_high": 0.07747344722869358,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.26085987926778764,
+      "ci95_low": 0.1645914567042271,
+      "ci95_high": 0.4134350468377446,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.0796606505410507,
+      "ci95_low": 0.050262472524946034,
+      "ci95_high": 0.12625362274953497,
+      "identifiable": true
+    }
+  }
+}

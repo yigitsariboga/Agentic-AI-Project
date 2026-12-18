@@ -1,0 +1,156 @@
+{
+  "model": "m039",
+  "agent": "random",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 205.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "true_params": [
+    4100.0,
+    5.0,
+    0.05,
+    20.0,
+    125.0,
+    5.0,
+    0.00625,
+    300.0,
+    0.8,
+    0.01,
+    0.1
+  ],
+  "initial_guess": [
+    2742.365868374502,
+    0.5037213982741311,
+    0.039029784916207344,
+    26.645602663504665,
+    168.03549982325154,
+    0.8394073642813098,
+    0.0164510599605455,
+    206.86610772982365,
+    1.5809202977406283,
+    0.04546173471985651,
+    0.05145147201102375
+  ],
+  "estimate": [
+    146.09306619260153,
+    0.9359614179301045,
+    0.021252639024141495,
+    17.716035969303665,
+    23.95360718229076,
+    1.6865431230836505,
+    0.0997034127251617,
+    77.05054222479792,
+    0.5825639372155624,
+    0.009366149115710152,
+    0.12144245610478435
+  ],
+  "scored_params": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "param_error_initial": 0.3755372444999955,
+  "param_error_final": 0.5303027237773257,
+  "param_error_all_initial": 0.3755372444999955,
+  "param_error_all_final": 0.5303027237773257,
+  "heldout_error_initial": 0.6496549853004628,
+  "heldout_error_final": 0.16552284838656264,
+  "not_identifiable_fim": [
+    "v7_Kout",
+    "v9_Kin"
+  ],
+  "n_identifiable_learned": 9,
+  "n_params": 11,
+  "llm_cost_usd": 0.0,
+  "profile_likelihood": {
+    "v1_Kch": {
+      "estimate": 146.09306619260153,
+      "ci95_low": 92.17849309185297,
+      "ci95_high": 231.54190607442496,
+      "identifiable": true
+    },
+    "v1_K1": {
+      "estimate": 0.9359614179301045,
+      "ci95_low": 0.590551730793095,
+      "ci95_high": 1.4833988796836737,
+      "identifiable": true
+    },
+    "v3_Kleak": {
+      "estimate": 0.021252639024141495,
+      "ci95_low": null,
+      "ci95_high": 0.0846082798869581,
+      "identifiable": false
+    },
+    "v5_Kpump": {
+      "estimate": 17.716035969303665,
+      "ci95_low": 11.17806300990743,
+      "ci95_high": 28.0780248051456,
+      "identifiable": true
+    },
+    "v7_Kout": {
+      "estimate": 23.95360718229076,
+      "ci95_low": 9.536102779891703,
+      "ci95_high": 239.53607182290767,
+      "identifiable": true
+    },
+    "v7_K3": {
+      "estimate": 1.6865431230836505,
+      "ci95_low": 1.0641367702921918,
+      "ci95_high": 16.865431230836503,
+      "identifiable": true
+    },
+    "v7_Km": {
+      "estimate": 0.0997034127251617,
+      "ci95_low": 0.06290860052868075,
+      "ci95_high": 0.15801926009324954,
+      "identifiable": true
+    },
+    "v9_Kin": {
+      "estimate": 77.05054222479792,
+      "ci95_low": 48.615605512917504,
+      "ci95_high": 122.11687984751978,
+      "identifiable": true
+    },
+    "v9_K2": {
+      "estimate": 0.5825639372155624,
+      "ci95_low": 0.36757299481545724,
+      "ci95_high": 2.319228807113928,
+      "identifiable": true
+    },
+    "v11_Kminus": {
+      "estimate": 0.009366149115710152,
+      "ci95_low": 0.005909640574053988,
+      "ci95_high": 0.014844345973064695,
+      "identifiable": true
+    },
+    "v12_Kplus": {
+      "estimate": 0.12144245610478435,
+      "ci95_low": 0.07662500961102718,
+      "ci95_high": 0.19247332195623035,
+      "identifiable": true
+    }
+  }
+}

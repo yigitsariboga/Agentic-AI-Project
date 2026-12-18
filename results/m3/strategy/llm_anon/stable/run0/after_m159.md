@@ -1,0 +1,5 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 1] Start with one baseline run from reference starting amounts, measuring the observable species with dense early time points to capture fast transients. Then spend the next runs on interventions (knocking a species down to about 0.1x, or raising one several-fold) because plain runs confound production and degradation terms that interventions separate.
+- [id 2, score 1] Rank candidate experiments by predicted reduction in parameter uncertainty (an A-optimal-style score) before buying, and prefer interventions on species that feed into the poorly constrained parameters. Refit after every run and check how much the estimates moved.
+- [id 3, score 1] Stop buying experiments once a refit barely changes the estimates (relative change of a few percent or less) and predictions for new candidate experiments agree with the data. Unspent budget costs nothing, so stopping early is fine; a 4-run plan at about two-thirds of budget reached near-perfect parameter error.

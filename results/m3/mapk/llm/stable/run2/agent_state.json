@@ -1,0 +1,618 @@
+{
+ "plan": "1. **Costs:** each run with 8 time points on the 3 measurable species (MKKK_P, MKK_PP, MAPK_PP) costs 5 + 24 = 29. The 210 budget gives 7 runs (203 spent, 7 left over).\n2. **Run 1 (baseline):** default starts, 8 early-weighted points out to t = 4000, all 3 measured species. This gives the reference fit and shows which transients are fast.\n3. **Run 2:** raise MKKK 10x. This targets the upstream activation parameters (J0_V1, J0_Ki, J0_K1).\n4. **Run 3:** knock MKKK_P down to 0.1x. This isolates J1 (V2, KK2), which depends on the phosphorylated kinase.\n5. **Run 4:** raise MKK 10x. This targets the MKK-phosphorylation parameters (J2 and J3 families).\n6. **Run 5:** raise MAPK_PP 10x, or start it high. This excites the dephosphorylation step J9 (V10, KK10), where KK10 = 101 is the least constrained value.\n7. **Run 6:** knock MAPK down to 0.1x, or raise MAPK_P. This targets J7/J8 (k8, KK8, V9, KK9).\n8. **Refit after every run.** Rank parameters by relative uncertainty and pick the next intervention from that ranking. Alternate intervention types, and check that estimates stay sane after each 10x change.\n9. **Run 7 (reserved):** a prediction check using a new intervention type or a combined perturbation not yet used, such as raising MKK_P while knocking MKKK down. Keep this run even if earlier fits look flat.\n10. **Spacing:** use early spacing for the fast phosphorylation transients after each perturbation. Use even spacing only if a slow trend needs it.\n11. **Measurement:** measure only the species a given intervention is meant to constrain when budget is tight. Keep all 3 species on the baseline and the prediction check.\n12. **Stopping rule:** stop early only if estimates stop moving across consecutive refits and the check run predicts well. Otherwise spend the full budget. Do not drop an intervention type after one worse refit.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default starts to see the fast transients and anchor the fit before any perturbation.",
+   "cost": 29.0,
+   "remaining_budget": 181.0,
+   "fit": {
+    "max_relative_change": 98.99,
+    "chi2_per_point": 0.1584,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.9,
+      7.91,
+      11.0
+     ],
+     [
+      20.1,
+      7.68,
+      10.0
+     ],
+     [
+      41.0,
+      8.51,
+      8.41
+     ],
+     [
+      72.9,
+      31.9,
+      12.2
+     ],
+     [
+      74.0,
+      147.0,
+      201.0
+     ],
+     [
+      25.0,
+      246.0,
+      275.0
+     ],
+     [
+      12.2,
+      1.68,
+      84.1
+     ],
+     [
+      7.62,
+      0.577,
+      125.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising MKKK 10x excites the upstream activation parameters (J0_V1, J0_Ki, J0_K1), which are the least constrained after the baseline fit.",
+   "cost": 29.0,
+   "remaining_budget": 152.0,
+   "fit": {
+    "max_relative_change": 971.7,
+    "chi2_per_point": 1.145,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.5,
+      9.65,
+      9.35
+     ],
+     [
+      22.4,
+      9.64,
+      9.21
+     ],
+     [
+      37.0,
+      13.3,
+      6.39
+     ],
+     [
+      95.5,
+      36.9,
+      14.7
+     ],
+     [
+      107.0,
+      241.0,
+      260.0
+     ],
+     [
+      54.9,
+      247.0,
+      288.0
+     ],
+     [
+      6.23,
+      0.583,
+      159.0
+     ],
+     [
+      3.88,
+      3.26,
+      235.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK_P"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Knocking MKKK_P down to 0.1x isolates the J1 (V2, KK2) step, which depends on the phosphorylated kinase and is not yet constrained by the baseline or MKKK raise.",
+   "cost": 29.0,
+   "remaining_budget": 123.0,
+   "fit": {
+    "max_relative_change": 6425.0,
+    "chi2_per_point": 0.6641,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      0.798,
+      7.59,
+      8.6
+     ],
+     [
+      1.03,
+      6.5,
+      8.27
+     ],
+     [
+      0.971,
+      3.82,
+      8.04
+     ],
+     [
+      0.809,
+      0.535,
+      2.4
+     ],
+     [
+      1.24,
+      0.0146,
+      0.0487
+     ],
+     [
+      0.996,
+      0.0175,
+      8.92e-06
+     ],
+     [
+      0.99,
+      0.0137,
+      1.02e-05
+     ],
+     [
+      1.08,
+      0.0177,
+      9.8e-06
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising MKK 10x targets the MKK phosphorylation parameters (J2, J3), which remain poorly constrained; the planned sequence calls for it next.",
+   "cost": 29.0,
+   "remaining_budget": 94.0,
+   "fit": {
+    "max_relative_change": 836.4,
+    "chi2_per_point": 0.7448,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.0,
+      11.4,
+      8.67
+     ],
+     [
+      21.4,
+      8.19,
+      9.31
+     ],
+     [
+      41.3,
+      9.92,
+      7.23
+     ],
+     [
+      89.7,
+      37.6,
+      11.1
+     ],
+     [
+      72.6,
+      188.0,
+      179.0
+     ],
+     [
+      29.1,
+      267.0,
+      256.0
+     ],
+     [
+      5.92,
+      1.52,
+      151.0
+     ],
+     [
+      4.44,
+      1.24,
+      183.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_P",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising MAPK_P 10x gives the largest predicted drop in the score (29300 to 23), mainly constraining the J7/J9 parameters that are currently unidentifiable.",
+   "cost": 29.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 60.77,
+    "chi2_per_point": 0.759,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.3,
+      10.7,
+      9.52
+     ],
+     [
+      21.8,
+      8.66,
+      8.25
+     ],
+     [
+      42.6,
+      8.86,
+      9.85
+     ],
+     [
+      62.3,
+      27.4,
+      16.2
+     ],
+     [
+      65.8,
+      156.0,
+      184.0
+     ],
+     [
+      17.8,
+      217.0,
+      447.0
+     ],
+     [
+      9.45,
+      1.04,
+      104.0
+     ],
+     [
+      2.71,
+      0.576,
+      283.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_PP",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising MAPK_PP 10x gives the largest predicted drop in the optimal-design score (653 to 227), and it excites the poorly constrained J9 (KK10) and J6 parameters.",
+   "cost": 29.0,
+   "remaining_budget": 36.0,
+   "fit": {
+    "max_relative_change": 7.516,
+    "chi2_per_point": 0.7332,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      10.0,
+      7.8,
+      91.9
+     ],
+     [
+      9.03,
+      8.68,
+      106.0
+     ],
+     [
+      11.4,
+      5.31,
+      85.2
+     ],
+     [
+      15.2,
+      4.57,
+      70.7
+     ],
+     [
+      36.5,
+      11.7,
+      36.9
+     ],
+     [
+      29.9,
+      130.0,
+      376.0
+     ],
+     [
+      11.5,
+      1.34,
+      82.0
+     ],
+     [
+      2.51,
+      0.365,
+      270.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MAPK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the largest predicted drop in the optimal-design score (25.4 to 11.2) for the poorly constrained J6/J9 parameters; this uses 29 of the remaining 36.",
+   "cost": 29.0,
+   "remaining_budget": 7.0,
+   "fit": {
+    "max_relative_change": 1.299,
+    "chi2_per_point": 0.7632,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.1,
+      8.07,
+      10.7
+     ],
+     [
+      17.8,
+      9.21,
+      9.13
+     ],
+     [
+      32.3,
+      10.3,
+      6.91
+     ],
+     [
+      86.0,
+      38.5,
+      9.05
+     ],
+     [
+      102.0,
+      167.0,
+      198.0
+     ],
+     [
+      22.2,
+      307.0,
+      1440.0
+     ],
+     [
+      0.331,
+      0.00192,
+      1960.0
+     ],
+     [
+      1.33,
+      0.0227,
+      662.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_PP",
+     "factor": 10
+    },
+    "measure": [
+     "MAPK_PP"
+    ],
+    "n_points": 2,
+    "spacing": "early"
+   },
+   "reason": "Only 7 budget remains, which buys exactly one run of 2 points on one species. Raising MKK_PP 10x gives the largest predicted score drop of the options (6.35 to 5.85) among the remaining candidates.",
+   "cost": 7.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.08875,
+    "chi2_per_point": 0.7595,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     4000.0
+    ],
+    "values": [
+     [
+      11.6
+     ],
+     [
+      306.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.014512,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1715,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2347,
+    "usd": 0.001151
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 40,
+    "output_tokens": 4928,
+    "cache_read_input_tokens": 28183,
+    "cache_creation_input_tokens": 84887,
+    "usd": 0.013361
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1715,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2347,
+    "usd": 0.0011513,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

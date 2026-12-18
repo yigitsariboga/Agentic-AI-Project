@@ -1,0 +1,155 @@
+{
+  "model": "m098",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 90.0,
+  "budget": 90.0,
+  "param_ids": [
+    "v0",
+    "v1",
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "true_params": [
+    1.0,
+    7.3,
+    65.0,
+    1.0,
+    500.0,
+    2.0,
+    0.9,
+    1.0,
+    10.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    13.991997962663111,
+    21.796545288472373,
+    0.19378633621701918,
+    281.4270616234036,
+    1.0253488549757401,
+    0.14766537811214253,
+    0.43299024908387873,
+    1.9697116406313713
+  ],
+  "estimate": [
+    0.007878596621739134,
+    9.696108135944424,
+    36.351174511344524,
+    0.8697948992502879,
+    299.25109135115326,
+    1.4703629680865247,
+    0.5216284792061492,
+    0.39206919345240876,
+    10.852482077254846
+  ],
+  "scored_params": [
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "param_error_initial": 0.5115782990702186,
+  "param_error_final": 0.1926521894958245,
+  "param_error_all_initial": 0.5248220673263684,
+  "param_error_all_final": 0.3972656723530759,
+  "heldout_error_initial": 0.7028888680007989,
+  "heldout_error_final": 0.09448581602941851,
+  "not_identifiable_fim": [
+    "v0",
+    "Vm2"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 9,
+  "llm_cost_usd": 0.010552754999999999,
+  "llm_usage": {
+    "total_usd": 0.010553,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1162,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1674,
+        "usd": 0.000791
+      },
+      "executor": {
+        "calls": 16,
+        "input_tokens": 46,
+        "output_tokens": 5593,
+        "cache_read_input_tokens": 52938,
+        "cache_creation_input_tokens": 51453,
+        "usd": 0.009762
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Raise or knock down starting amounts (about 10x up, or near zero for knockdown) of the species that drive the unidentified parameters. Plain default-start runs often leave rate constants flat and unidentifiable, while these interventions moved parameter error the most.\n- (score 5) Refit after every experiment and pick the next intervention from the parameter with the largest remaining relative uncertainty or the largest predicted drop in a sensitivity-based score. Stop early only when refits no longer move the estimates and the score is low; otherwise spend the budget.\n- (score 5) Use about 8 points per run and cost-efficient settings: early-weighted spacing for fast transients, even spacing for slow trends. Measure only the species that the target parameter affects when possible, because each measured value adds cost.\n- (score 4) Before running, compute cost per run (points x measured species) and divide the budget to get the number of runs; plan a sequence only loosely and let the refit ranking choose each intervention.\n- (score 2) Prefer raising the species that feeds the most reactions first: in this run the species with the broadest downstream role gave the largest error drop, while raising a species with only one or two reactions added little.\n- (score 2) A single refit can get worse after a run (error rose from 0.203 to 0.273 after one raise). Do not stop or drop an intervention type on one bad refit; check whether the next run of a different type recovers it.\n- (score 2) Alternate intervention types across runs (raise one species, knock another down, raise a third) rather than repeating the same type. Mixing types excited different parameters and gave the largest combined error drop.\n- (score 1) When error stops changing across two or three consecutive refits, spend one more run on a new intervention type (a different species raised) as a prediction check before stopping; a flat fit can hide a parameter that no run has yet excited.\n- (score 1) Treat the planned run count as a ceiling. Stop early only if estimates stop moving; if error is still falling near the end, spend the remaining budget.\n- (score 1) Each measured species doubles cost at fixed points per run. When budget is tight, measure only the species the next intervention is meant to constrain.\n- (score 1) Large starting-amount changes (about 10x) can blow up the fit: relative changes reached several thousand after one raise. Refit after each run and check that the estimates stay sane before trusting them.\n- (score 1) A final run as a prediction check on a new intervention type cut prediction error for new experiments from about 0.52 to 0.01. Reserve budget for one such check before stopping.",
+  "plan": "1. **Budget:** cost is 5 + (points \u00d7 1 measured species, Z only). Use 8 points per run (13 per run). Six such runs cost 78, leaving 12, which buys one 7-point run (12). That gives 7 runs total, with the last one as a prediction check.\n2. **Run 1 (baseline):** default amounts (Z=0.15, Y=1.6), 8 points, even spacing over 0\u20135, measuring Z. This sets the reference fit for all nine parameters.\n3. **Run 2 (raise Y ~10x, to 16):** Y drives the Vm3/Kr/Ka/kf/k block, which a plain run barely excites. Use early spacing if the Z response is fast initially, otherwise even.\n4. **Run 3 (knock Z down to 0.1x, to 0.015):** a low-Z start isolates the v0 and v1 production terms and the Vm2/K2 saturation regime, which only shows up at low Z.\n5. **Run 4 (raise Z ~10x, to 1.5):** tests the Vm2/K2 saturation at high Z. Watch for blow-up, and check that estimates stay sane after the refit.\n6. **Run 5 (knock Y down to 0.1x, to 0.16):** a different intervention type that separates Ka and Kr from the Y-driven terms. Alternate types rather than repeating one.\n7. **After each run:** refit all parameters, then rank by relative uncertainty (or sensitivity score). Choose the next intervention to target the top-ranked parameter, favouring the species with the broadest downstream role.\n8. **Do not stop on one bad refit:** if error rises (as seen before), check whether the next run of a different type recovers it.\n9. **Run 6 (adaptive):** whichever intervention the refit ranking points to, most likely the parameter with the largest remaining error.\n10. **Run 7 (final prediction check, 7 points, cost 12):** a new combination of intervention types (e.g., Y raised with Z knocked down) that the fit has not been trained on. Compare predicted vs. measured Z; a large miss means refit before trusting the estimates.\n11. **Stopping rule:** stop early only if refits no longer move the estimates and the prediction check is accurate. Otherwise spend the full budget.",
+  "profile_likelihood": {
+    "v0": {
+      "estimate": 0.007878596621739134,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v1": {
+      "estimate": 9.696108135944424,
+      "ci95_low": null,
+      "ci95_high": 15.367295778025131,
+      "identifiable": false
+    },
+    "Vm2": {
+      "estimate": 36.351174511344524,
+      "ci95_low": 9.13100220244832,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "K2": {
+      "estimate": 0.8697948992502879,
+      "ci95_low": 0.3462715863023963,
+      "ci95_high": 3.462715863023963,
+      "identifiable": true
+    },
+    "Vm3": {
+      "estimate": 299.25109135115326,
+      "ci95_low": 188.8146739317234,
+      "ci95_high": 751.6847559793955,
+      "identifiable": true
+    },
+    "Kr": {
+      "estimate": 1.4703629680865247,
+      "ci95_low": 0.9277363137658887,
+      "ci95_high": 5.853620409115685,
+      "identifiable": true
+    },
+    "Ka": {
+      "estimate": 0.5216284792061492,
+      "ci95_low": 0.3291253200451536,
+      "ci95_high": 1.3102714992069036,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.39206919345240876,
+      "ci95_low": null,
+      "ci95_high": 1.5608555726653022,
+      "identifiable": false
+    },
+    "k": {
+      "estimate": 10.852482077254846,
+      "ci95_low": 6.847453272483609,
+      "ci95_high": 17.20002496554745,
+      "identifiable": true
+    }
+  }
+}

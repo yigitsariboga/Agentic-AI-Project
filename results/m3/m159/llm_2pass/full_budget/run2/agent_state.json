@@ -1,0 +1,507 @@
+{
+ "plan": "**Budget:** 150 total. Use a fixed run format of 10 time points \u00d7 2 measured species (x, y), costing 5 + 20 = 25 per run. That gives exactly six runs (150), so the last purchase is always affordable.\n\n1. **Run 1 (anchor):** Baseline at reference amounts (x = 0.919, y = 0.807, y0 = 1.3), even spacing over 0\u201355, measuring x and y. This gives the common anchor for the fit.\n2. **Run 2 (knock down y to 0.1):** Early spacing, dense at the start and sparse later. This isolates y's own decay (beta_y) and the production it drives into x (alpha_xy). It is likely the largest error reducer, since y feeds the most pools.\n3. **Run 3 (knock down x to 0.1):** Early spacing. This isolates x's decay (beta_x) and its feedback on y, and it tests whether alpha_xy is correct.\n4. **Run 4 (knock down y0 to 0.1):** Even spacing. y0 is hidden and not measurable, so alpha_0 is constrained only through its effect on the visible y. If the signal in y is weak, swap this for a 10x raise of y0.\n5. **Run 5 (targeted):** Refit, then choose the parameter with the widest CI (alpha_y is a likely candidate, since its guess of 0.0194 is small and its relative uncertainty is large). Use a 10x raise of y or x, or a knockdown, whichever moves that parameter's output most. Do not repeat the same intervention on the same species back to back.\n6. **Run 6 (final):** Reserve for the candidate with the lowest predicted design score after a refit, even if it is a small targeted intervention. Rank candidates by predicted sensitivity before buying.\n7. Refit after every run. Judge each experiment by how much it shrinks the widest CIs, not by whether the fit looks smoother or how large the max relative change is.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor run at reference amounts, measuring both observable species across the full time window.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 4.553,
+    "chi2_per_point": 0.644,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.739,
+      0.188
+     ],
+     [
+      0.172,
+      0.658
+     ],
+     [
+      0.105,
+      0.897
+     ],
+     [
+      0.13,
+      0.684
+     ],
+     [
+      0.142,
+      0.688
+     ],
+     [
+      0.126,
+      0.724
+     ],
+     [
+      0.137,
+      0.546
+     ],
+     [
+      0.144,
+      0.585
+     ],
+     [
+      0.154,
+      0.558
+     ],
+     [
+      0.158,
+      0.624
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking down y isolates its own decay (beta_y) and its production of x (alpha_xy), which the baseline mixes together; y feeds the most pools.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.3354,
+    "chi2_per_point": 0.7579,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0157,
+      0.0836
+     ],
+     [
+      0.0341,
+      0.0852
+     ],
+     [
+      0.0821,
+      0.0831
+     ],
+     [
+      0.139,
+      0.103
+     ],
+     [
+      0.258,
+      0.0842
+     ],
+     [
+      0.486,
+      0.0896
+     ],
+     [
+      0.905,
+      0.0834
+     ],
+     [
+      0.999,
+      0.0875
+     ],
+     [
+      1.03,
+      0.0777
+     ],
+     [
+      1.24,
+      0.0791
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a y0 knockdown cuts the optimal-design score from 2.09 to about 0.01, the largest gain, and it pins alpha_0 and beta_y.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.1073,
+    "chi2_per_point": 0.8898,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.946,
+      0.0469
+     ],
+     [
+      1.1,
+      0.0888
+     ],
+     [
+      0.902,
+      0.0976
+     ],
+     [
+      0.835,
+      0.115
+     ],
+     [
+      0.935,
+      0.0982
+     ],
+     [
+      0.749,
+      0.129
+     ],
+     [
+      0.919,
+      0.0996
+     ],
+     [
+      0.906,
+      0.128
+     ],
+     [
+      0.802,
+      0.122
+     ],
+     [
+      0.72,
+      0.111
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking down x isolates its decay (beta_x) and its feed into y (alpha_xy), which the baseline mixes together; it is the next planned run.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.02368,
+    "chi2_per_point": 0.8721,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0937,
+      6.78e-06
+     ],
+     [
+      0.0829,
+      2.74e-05
+     ],
+     [
+      0.087,
+      0.000123
+     ],
+     [
+      0.102,
+      0.000536
+     ],
+     [
+      0.0881,
+      0.00277
+     ],
+     [
+      0.0958,
+      0.00971
+     ],
+     [
+      0.0843,
+      0.0415
+     ],
+     [
+      0.0745,
+      0.138
+     ],
+     [
+      0.0757,
+      0.228
+     ],
+     [
+      0.0893,
+      0.34
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Candidate sensitivity rates a 10x y raise as the best predicted reduction (a_optimal score 0.0078 to 0.0058, alpha_y and beta_y tightened most); x/y0 raises give similar gains but this is the best of the three.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.04439,
+    "chi2_per_point": 0.8808,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0194,
+      5.37
+     ],
+     [
+      0.0325,
+      3.0
+     ],
+     [
+      0.0578,
+      1.32
+     ],
+     [
+      0.112,
+      0.914
+     ],
+     [
+      0.135,
+      0.627
+     ],
+     [
+      0.152,
+      0.511
+     ],
+     [
+      0.165,
+      0.598
+     ],
+     [
+      0.157,
+      0.595
+     ],
+     [
+      0.18,
+      0.672
+     ],
+     [
+      0.164,
+      0.649
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Among affordable final candidates, a plain run with early spacing gives the lowest predicted a-optimal score (0.0040 vs 0.0045 for the y0 raise and 0.0050 for the x raise), and it uses the last 25 budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.04723,
+    "chi2_per_point": 0.8003,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0162,
+      2.81e-07
+     ],
+     [
+      0.0331,
+      2.84e-06
+     ],
+     [
+      0.0818,
+      3.61e-05
+     ],
+     [
+      0.163,
+      0.000286
+     ],
+     [
+      0.335,
+      0.00323
+     ],
+     [
+      0.775,
+      0.0281
+     ],
+     [
+      0.797,
+      0.201
+     ],
+     [
+      0.135,
+      0.658
+     ],
+     [
+      0.135,
+      0.748
+     ],
+     [
+      0.17,
+      0.628
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007333,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1686,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1774,
+    "usd": 0.001065
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 30,
+    "output_tokens": 3055,
+    "cache_read_input_tokens": 16734,
+    "cache_creation_input_tokens": 36559,
+    "usd": 0.006268
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1686,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1774,
+    "usd": 0.0010652,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

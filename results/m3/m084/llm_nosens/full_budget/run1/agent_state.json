@@ -1,0 +1,579 @@
+{
+ "plan": "**Experiment plan (budget 210; each 10-point run with 3 measured species costs 35, so 6 runs fit exactly)**\n\n1. **Run 1:** Raise Rin 10x (hidden, upstream feed). Use \"early\" spacing with 10 points (about 0.1 to 40, dense at start), measure x1p, x2p, x3p. Cost 35.\n2. **Refit after Run 1.** Record the error and the max relative parameter change. Ignore a single refit if it is worse, since early fits on few runs can rise.\n3. **Run 2:** Raise x1 10x (hidden species feeding x1p). Same spacing and measured species. Cost 35.\n4. **Run 3:** Raise x2 10x (hidden, feeds x2p). Cost 35.\n5. **Run 4:** Raise x3 10x (hidden, feeds x3p). Cost 35. After these, every hidden species has had one strong raise, so the pathway couplings are covered.\n6. **Refit after Run 4.** Identify the widest-uncertainty parameter (Km or Vm of v1 through v8). Check for blow-ups such as relative changes in the thousands.\n7. **Run 5:** Target that parameter's species. Use a 10x raise of R if v1 or v2 is widest; otherwise use a 0.1x knockdown (knockdown_level 0.1) of the species whose reaction carries that parameter. Avoid repeating a perturbation already done. Cost 35.\n8. **Run 6 (reserve, 35):** Hold until after Run 5's refit. Spend it only on the last poorly constrained parameter. If the error has stopped moving (changes below about 0.01) across the last two refits, skip this run and save budget.\n9. Do not buy a plain unperturbed run; the default trajectory excites little beyond what the interventions already reveal.\n10. Measure all three observable species (x1p, x2p, x3p) at every run so each intervention informs all coupled parameters.\n11. Stop buying if the prediction error on a new planned run already matches its data; that run would add little.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rin",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Strong 10x raise of the upstream hidden species Rin, as the strongest first perturbation, measuring all three observable products to constrain the coupled pathway.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.41,
+    "chi2_per_point": 0.3537,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0192,
+      0.000316,
+      3.5e-06
+     ],
+     [
+      0.0405,
+      0.00123,
+      3.65e-05
+     ],
+     [
+      0.0701,
+      0.00575,
+      0.000344
+     ],
+     [
+      0.124,
+      0.0241,
+      0.00378
+     ],
+     [
+      0.133,
+      0.0724,
+      0.0246
+     ],
+     [
+      0.117,
+      0.171,
+      0.105
+     ],
+     [
+      0.0635,
+      0.182,
+      0.332
+     ],
+     [
+      0.0168,
+      0.142,
+      0.638
+     ],
+     [
+      0.00372,
+      0.0243,
+      0.257
+     ],
+     [
+      0.00283,
+      0.0106,
+      0.0252
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raise hidden x1 10x to probe the x1 to x1p conversion and downstream coupling, which the Rin raise did not reach.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 121.0,
+    "chi2_per_point": 0.5709,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0191,
+      0.00038,
+      3.93e-06
+     ],
+     [
+      0.0332,
+      0.00161,
+      4.47e-05
+     ],
+     [
+      0.0764,
+      0.0066,
+      0.000392
+     ],
+     [
+      0.127,
+      0.0307,
+      0.0028
+     ],
+     [
+      0.137,
+      0.0762,
+      0.0227
+     ],
+     [
+      0.124,
+      0.179,
+      0.13
+     ],
+     [
+      0.0691,
+      0.212,
+      0.382
+     ],
+     [
+      0.0168,
+      0.151,
+      0.569
+     ],
+     [
+      0.00392,
+      0.0251,
+      0.226
+     ],
+     [
+      0.00246,
+      0.00769,
+      0.0272
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raise hidden x2 10x to constrain the x2 to x2p conversion and its feedback, which neither the Rin nor x1 raise reached. Measures all three products at the same times.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 44.72,
+    "chi2_per_point": 0.5981,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0157,
+      0.000331,
+      4.17e-06
+     ],
+     [
+      0.0343,
+      0.00176,
+      3.55e-05
+     ],
+     [
+      0.0609,
+      0.00579,
+      0.000391
+     ],
+     [
+      0.119,
+      0.0268,
+      0.00346
+     ],
+     [
+      0.128,
+      0.0834,
+      0.0233
+     ],
+     [
+      0.118,
+      0.145,
+      0.113
+     ],
+     [
+      0.0544,
+      0.248,
+      0.407
+     ],
+     [
+      0.0193,
+      0.128,
+      0.779
+     ],
+     [
+      0.00312,
+      0.0243,
+      0.267
+     ],
+     [
+      0.00243,
+      0.00907,
+      0.0242
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "x3 is the last hidden species without a strong raise; it couples to x3p and the downstream feedback, which the other raises did not reach.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 26.63,
+    "chi2_per_point": 0.6871,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0185,
+      0.000367,
+      3.56e-06
+     ],
+     [
+      0.0363,
+      0.00138,
+      3.82e-05
+     ],
+     [
+      0.0656,
+      0.00597,
+      0.000408
+     ],
+     [
+      0.137,
+      0.0204,
+      0.00372
+     ],
+     [
+      0.124,
+      0.0701,
+      0.0227
+     ],
+     [
+      0.104,
+      0.112,
+      0.119
+     ],
+     [
+      0.0501,
+      0.227,
+      0.342
+     ],
+     [
+      0.0166,
+      0.142,
+      0.624
+     ],
+     [
+      0.00345,
+      0.0198,
+      0.308
+     ],
+     [
+      0.0028,
+      0.00908,
+      0.0263
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "R has never been perturbed and v1 (Km1 moved ~50x) is the widest-uncertainty parameter; a 10x raise of R probes v1 and v2 directly.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 6.297,
+    "chi2_per_point": 0.6387,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.176,
+      0.00314,
+      3.94e-05
+     ],
+     [
+      0.375,
+      0.0147,
+      0.000325
+     ],
+     [
+      0.663,
+      0.0654,
+      0.0041
+     ],
+     [
+      1.0,
+      0.213,
+      0.028
+     ],
+     [
+      1.04,
+      0.571,
+      0.182
+     ],
+     [
+      0.845,
+      1.05,
+      0.831
+     ],
+     [
+      0.998,
+      0.808,
+      1.07
+     ],
+     [
+      0.65,
+      0.777,
+      0.975
+     ],
+     [
+      0.0451,
+      0.527,
+      1.03
+     ],
+     [
+      0.0027,
+      0.0119,
+      0.137
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "R is the only measured-pathway input not yet perturbed downward; v1 (Km1 fell to 0.005) is poorly constrained, and a knockdown of R to 0.1 tests whether v1 leaves saturation. This is the last affordable run (35 of 35).",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 16.1,
+    "chi2_per_point": 0.6954,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.00187,
+      3.06e-05,
+      4.1e-07
+     ],
+     [
+      0.00436,
+      0.000163,
+      3.69e-06
+     ],
+     [
+      0.00991,
+      0.000679,
+      3.54e-05
+     ],
+     [
+      0.0194,
+      0.003,
+      0.000392
+     ],
+     [
+      0.0311,
+      0.0132,
+      0.00304
+     ],
+     [
+      0.0602,
+      0.0407,
+      0.024
+     ],
+     [
+      0.101,
+      0.157,
+      0.171
+     ],
+     [
+      0.157,
+      0.423,
+      1.01
+     ],
+     [
+      0.191,
+      0.722,
+      1.01
+     ],
+     [
+      0.178,
+      0.87,
+      0.875
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006563,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1554,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2188,
+    "usd": 0.001051
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2923,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 32389,
+    "usd": 0.005513
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1554,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2188,
+    "usd": 0.0010509,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

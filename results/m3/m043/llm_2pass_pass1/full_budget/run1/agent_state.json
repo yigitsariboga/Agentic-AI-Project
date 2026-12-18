@@ -1,0 +1,511 @@
+{
+ "plan": "**Budget:** 150 units. Each run with 10 time points on both Z and Y costs 5 + 20 = 25, so the plan is 6 runs of 10 points each (150 total).\n\n1. **Run 1 (baseline):** Default initial amounts (Y = 0.36, others at default), even spacing over t = 0\u20135, 10 points, measure Z and Y. Cost 25. This sets the reference trajectory and the first fit.\n2. **Refit and sensitivity check:** Refit all 11 parameters and compute the local sensitivity or uncertainty of each. Use this to rank the next interventions.\n3. **Run 2 (hidden-species handle):** Raise Rho 10x (from 0). Rho is intervenable but not measured, so its effect reaches the data only through Z and Y. Use early spacing (dense at start). Cost 25.\n4. **Run 3 (knockdown of Z):** Set Z to 0.1x of its starting value, to expose the Z-dependent terms (Z is both measured and intervenable). Use even spacing. Cost 25.\n5. **Run 4 (raise Y):** Raise Y 10x (e.g., 0.36 to 3.6) to probe the Y-dependent saturation terms (v3, v5, v6). Use early spacing. Cost 25.\n6. **Run 5 (targeted by uncertainty):** After refitting, pick the intervention (Rho knockdown to 0.1x, or Z raised 10x, or Y knockdown) that most reduces predicted uncertainty in the least-identified parameters. Use even spacing. Cost 25.\n7. **Run 6 (final, targeted):** Repeat the refit-and-select step and spend the last 25 units on the highest-value remaining intervention. Mix early and even spacing across runs so that both fast transients and late-time behavior are covered.\n8. **Stopping rule:** Do not spend the last units on a run that cannot be fully paid for (5 + measured values \u2264 remaining budget). Keep 10 points per measured species per run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference trajectory of measured species Z and Y to start the fit.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 11.36,
+    "chi2_per_point": 1.568,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.104,
+      0.901
+     ],
+     [
+      0.236,
+      0.657
+     ],
+     [
+      0.205,
+      0.388
+     ],
+     [
+      0.216,
+      0.288
+     ],
+     [
+      0.0913,
+      0.969
+     ],
+     [
+      0.269,
+      0.718
+     ],
+     [
+      0.233,
+      0.402
+     ],
+     [
+      0.245,
+      0.338
+     ],
+     [
+      0.107,
+      0.882
+     ],
+     [
+      0.287,
+      0.523
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising hidden Rho 10x gives the largest predicted reduction in a-optimal uncertainty (139 vs 5940 now), and it constrains vin_v0, vin_v1, v2_K2 which are poorly identified.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 2.95,
+    "chi2_per_point": 9.34,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0114,
+      0.389
+     ],
+     [
+      0.0212,
+      0.303
+     ],
+     [
+      0.0434,
+      0.388
+     ],
+     [
+      0.107,
+      0.326
+     ],
+     [
+      0.241,
+      0.138
+     ],
+     [
+      0.0796,
+      0.336
+     ],
+     [
+      0.0729,
+      0.704
+     ],
+     [
+      0.198,
+      0.729
+     ],
+     [
+      0.0835,
+      0.575
+     ],
+     [
+      0.279,
+      0.623
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Y 10x gives the largest predicted drop in a-optimal uncertainty (6120 vs 8630 now) and constrains the Y-dependent terms v3, v5, v6 and the poorly identified vin parameters.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 24.49,
+    "chi2_per_point": 4.764,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0239,
+      3.39
+     ],
+     [
+      0.0503,
+      3.42
+     ],
+     [
+      0.0967,
+      3.06
+     ],
+     [
+      0.11,
+      3.06
+     ],
+     [
+      0.346,
+      3.39
+     ],
+     [
+      0.318,
+      3.32
+     ],
+     [
+      0.29,
+      3.06
+     ],
+     [
+      0.288,
+      2.65
+     ],
+     [
+      0.242,
+      1.28
+     ],
+     [
+      0.189,
+      0.318
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Z 10x gives the lowest predicted a-optimal score (0.159 vs 0.342 now), best among Z/Rho knockdown candidates, and constrains v5, v6, v2 and vin parameters.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.0,
+    "chi2_per_point": 5.066,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      4.39,
+      0.447
+     ],
+     [
+      3.26,
+      0.431
+     ],
+     [
+      3.26,
+      0.464
+     ],
+     [
+      2.36,
+      0.64
+     ],
+     [
+      1.32,
+      1.16
+     ],
+     [
+      0.223,
+      1.64
+     ],
+     [
+      0.252,
+      1.23
+     ],
+     [
+      0.251,
+      0.891
+     ],
+     [
+      0.169,
+      0.36
+     ],
+     [
+      0.193,
+      0.937
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Rho knockdown gives the lowest predicted a-optimal score (0.056 vs 0.125 for next best), constraining vin_v1, v2_K2 and v3_Ky through the hidden Rho pathway.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 17.87,
+    "chi2_per_point": 4.845,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0721,
+      0.934
+     ],
+     [
+      0.0858,
+      1.56
+     ],
+     [
+      0.0984,
+      1.74
+     ],
+     [
+      0.0995,
+      2.54
+     ],
+     [
+      0.141,
+      2.94
+     ],
+     [
+      0.13,
+      2.84
+     ],
+     [
+      0.172,
+      3.33
+     ],
+     [
+      0.179,
+      2.99
+     ],
+     [
+      0.23,
+      3.7
+     ],
+     [
+      0.214,
+      2.8
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity check shows a Rho 10x run with even spacing gives the lowest predicted a-optimal score after the run (0.047 vs 0.057-0.059 for the alternatives), and it fits the remaining 25 budget exactly.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 30.09,
+    "chi2_per_point": 3.767,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0814,
+      0.685
+     ],
+     [
+      0.268,
+      0.724
+     ],
+     [
+      0.271,
+      0.417
+     ],
+     [
+      0.241,
+      0.348
+     ],
+     [
+      0.0714,
+      0.848
+     ],
+     [
+      0.247,
+      0.712
+     ],
+     [
+      0.221,
+      0.46
+     ],
+     [
+      0.189,
+      0.322
+     ],
+     [
+      0.0629,
+      0.665
+     ],
+     [
+      0.245,
+      0.635
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009529,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1287,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1343,
+    "usd": 0.000812
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4191,
+    "cache_read_input_tokens": 25691,
+    "cache_creation_input_tokens": 50895,
+    "usd": 0.008718
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1287,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1343,
+    "usd": 0.0008118,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

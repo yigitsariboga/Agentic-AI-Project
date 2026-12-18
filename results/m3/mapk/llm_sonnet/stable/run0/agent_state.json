@@ -1,0 +1,753 @@
+{
+ "plan": "**Plan (budget 210, cost = 5 + species\u00d7points per run)**\n\nThis is the Huang-Ferrell MAPK cascade with 21 parameters. Only MKKK_P, MKK_PP and MAPK_PP can be measured, so interventions on the hidden species will matter most.\n\n1. **Reference run (~35):** no intervention, all 3 measurable species, 10 points with \"early\" spacing over 4000. This is the baseline and it catches the fast early dynamics. Expect it to leave large uncertainty, so move on quickly.\n2. **MKKK boost (10x, ~35):** this raises the hidden source feeding the whole cascade. Measure all 3 species, 10 points, early spacing. It should separate J0 (V1, Ki, K1) and J1 (V2, KK2) from the downstream parameters.\n3. **MKK boost (10x, ~35):** this exercises the J2\u2013J5 steps (k3, k4, V5, V6) through MKK_PP. Measure MKK_PP and MAPK_PP, 10 points each.\n4. **MAPK boost (10x) or MAPK_P boost (~30):** this targets the J6\u2013J9 parameters (k7, k8, V9, V10 and their KK values). Measure MAPK_PP, plus MKK_PP to check for coupling. Use even spacing to capture the slow phosphorylation and dephosphorylation.\n5. **Phosphatase-side knockdown (~25):** knock down MKK_PP or MAPK_PP (0.1x) with a reduced measurement set. This constrains the dephosphorylation constants (V5/V6/V9/V10). Prefer a boost if the signal gets too small.\n6. **Reserve (~30\u201340):** after each refit, find the parameters with the largest relative uncertainty (likely the KK values and the small k3, k4, k8). Spend 2\u20133 cheap runs of about 5 points on a single measured species, boosting the species just upstream of the weak step.\n\nAfter every run, refit and judge the run by the change in parameter error, not by chi2. Keep spending on the weakest parameters until the largest relative change falls to a few percent. Alternate the intervention source each time, and keep about 10% of the budget unspent until the final refinement runs.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline reference run with dense early points.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.93,
+    "chi2_per_point": 1.829,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.3,
+      8.87,
+      11.4
+     ],
+     [
+      21.9,
+      8.92,
+      8.07
+     ],
+     [
+      27.9,
+      8.66,
+      7.55
+     ],
+     [
+      56.0,
+      14.1,
+      6.2
+     ],
+     [
+      89.2,
+      37.4,
+      13.7
+     ],
+     [
+      75.9,
+      138.0,
+      154.0
+     ],
+     [
+      45.9,
+      257.0,
+      341.0
+     ],
+     [
+      3.78,
+      108.0,
+      254.0
+     ],
+     [
+      51.3,
+      94.5,
+      151.0
+     ],
+     [
+      7.21,
+      0.83,
+      141.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Best predicted design score; boosts the middle tier to constrain J2-J5 and downstream.",
+   "cost": 25.0,
+   "remaining_budget": 150.0,
+   "fit": {
+    "max_relative_change": 80.54,
+    "chi2_per_point": 0.5548,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      283.0,
+      331.0
+     ],
+     [
+      211.0,
+      297.0
+     ],
+     [
+      10.5,
+      317.0
+     ],
+     [
+      1.27,
+      98.1
+     ],
+     [
+      77.6,
+      145.0
+     ],
+     [
+      40.0,
+      303.0
+     ],
+     [
+      0.758,
+      137.0
+     ],
+     [
+      40.1,
+      52.2
+     ],
+     [
+      90.3,
+      322.0
+     ],
+     [
+      0.997,
+      187.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 10
+    },
+    "measure": [
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Best predicted score drop; targets J6-J9 which are unidentifiable.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 45.34,
+    "chi2_per_point": 0.5357,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      263.0,
+      1180.0
+     ],
+     [
+      87.0,
+      3310.0
+     ],
+     [
+      0.00146,
+      2930.0
+     ],
+     [
+      0.00125,
+      2370.0
+     ],
+     [
+      0.00131,
+      1990.0
+     ],
+     [
+      0.0013,
+      2410.0
+     ],
+     [
+      0.00228,
+      1830.0
+     ],
+     [
+      0.00255,
+      1530.0
+     ],
+     [
+      0.00306,
+      1280.0
+     ],
+     [
+      0.00376,
+      1220.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_P",
+     "factor": 10
+    },
+    "measure": [
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Highest predicted score drop; targets J6-J9 unidentifiable parameters.",
+   "cost": 15.0,
+   "remaining_budget": 110.0,
+   "fit": {
+    "max_relative_change": 2.117,
+    "chi2_per_point": 0.496,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      9.81
+     ],
+     [
+      10.6
+     ],
+     [
+      10.6
+     ],
+     [
+      10.7
+     ],
+     [
+      21.3
+     ],
+     [
+      148.0
+     ],
+     [
+      364.0
+     ],
+     [
+      384.0
+     ],
+     [
+      89.1
+     ],
+     [
+      252.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MAPK"
+    },
+    "measure": [
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Largest predicted score drop (304 -> 63); targets unidentifiable KK7/KK8/KK10.",
+   "cost": 21.0,
+   "remaining_budget": 89.0,
+   "fit": {
+    "max_relative_change": 9.027,
+    "chi2_per_point": 0.4727,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     500.0,
+     1000.0,
+     1500.0,
+     2000.0,
+     2500.0,
+     3000.0,
+     3500.0,
+     4000.0
+    ],
+    "values": [
+     [
+      244.0,
+      1120.0
+     ],
+     [
+      3.12,
+      2320.0
+     ],
+     [
+      0.00192,
+      1830.0
+     ],
+     [
+      0.00221,
+      1710.0
+     ],
+     [
+      0.00298,
+      1410.0
+     ],
+     [
+      0.0056,
+      1130.0
+     ],
+     [
+      0.00838,
+      978.0
+     ],
+     [
+      0.0183,
+      690.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_PP",
+     "factor": 10
+    },
+    "measure": [
+     "MAPK_PP",
+     "MKK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Largest predicted score drop (19.7 -> 9.3); targets J9_KK10, J7_KK8 and other weak dephosphorylation parameters.",
+   "cost": 21.0,
+   "remaining_budget": 68.0,
+   "fit": {
+    "max_relative_change": 1.282,
+    "chi2_per_point": 0.5561,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      91.4,
+      8.93
+     ],
+     [
+      90.3,
+      9.94
+     ],
+     [
+      81.6,
+      6.37
+     ],
+     [
+      77.2,
+      5.25
+     ],
+     [
+      38.6,
+      13.2
+     ],
+     [
+      423.0,
+      146.0
+     ],
+     [
+      92.3,
+      1.26
+     ],
+     [
+      263.0,
+      0.349
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MAPK_P"
+    },
+    "measure": [
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Largest predicted score drop (12.9 -> 3.05); targets KK8/KK10 weak parameters.",
+   "cost": 15.0,
+   "remaining_budget": 53.0,
+   "fit": {
+    "max_relative_change": 0.1027,
+    "chi2_per_point": 0.5711,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      36.5
+     ],
+     [
+      62.4
+     ],
+     [
+      86.1
+     ],
+     [
+      80.5
+     ],
+     [
+      96.9
+     ],
+     [
+      77.7
+     ],
+     [
+      69.1
+     ],
+     [
+      81.1
+     ],
+     [
+      65.6
+     ],
+     [
+      87.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Best predicted score drop (3.0 -> 2.2); targets J0 params and upstream cascade.",
+   "cost": 21.0,
+   "remaining_budget": 32.0,
+   "fit": {
+    "max_relative_change": 0.6247,
+    "chi2_per_point": 0.5465,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      15.6,
+      8.15
+     ],
+     [
+      22.5,
+      8.36
+     ],
+     [
+      42.1,
+      10.3
+     ],
+     [
+      101.0,
+      39.8
+     ],
+     [
+      112.0,
+      209.0
+     ],
+     [
+      49.4,
+      279.0
+     ],
+     [
+      6.15,
+      0.656
+     ],
+     [
+      4.29,
+      3.01
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_P",
+     "factor": 10
+    },
+    "measure": [
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Best predicted score drop (1.6 -> 1.22); targets KK3/KK4/KK5/KK6 weak parameters.",
+   "cost": 25.0,
+   "remaining_budget": 7.0,
+   "fit": {
+    "max_relative_change": 0.1956,
+    "chi2_per_point": 0.5381,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      246.0,
+      262.0
+     ],
+     [
+      116.0,
+      288.0
+     ],
+     [
+      1.13,
+      211.0
+     ],
+     [
+      9.47,
+      44.5
+     ],
+     [
+      122.0,
+      262.0
+     ],
+     [
+      2.87,
+      255.0
+     ],
+     [
+      1.95,
+      73.7
+     ],
+     [
+      108.0,
+      269.0
+     ],
+     [
+      20.0,
+      271.0
+     ],
+     [
+      0.944,
+      115.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "Only 7 budget units are left, enough for a single 2-point run. The last refit changed parameters by at most about 0.2, so that run would add little.",
+ "usage": {
+  "total_usd": 0.449173,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 747,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2468,
+    "usd": 0.013648
+   },
+   "executor": {
+    "calls": 24,
+    "input_tokens": 68,
+    "output_tokens": 5275,
+    "cache_read_input_tokens": 110431,
+    "cache_creation_input_tokens": 144221,
+    "usd": 0.435525
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4,
+    "output_tokens": 747,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2468,
+    "usd": 0.013648,
+    "stop_reason": "end_turn"
+   }
+  ]
+ },
+ "finish_step_log": {
+  "tool_calls": [
+   "finish"
+  ],
+  "usd": 0.02102799999999999,
+  "conversation": [
+   {
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "text": ""
+     },
+     {
+      "type": "tool_use",
+      "name": "finish",
+      "id": "toolu_01VtqYYM8YssBnY1VggDbas1",
+      "input": {
+       "reason": "Only 7 budget units are left, enough for a single 2-point run. The last refit changed parameters by at most about 0.2, so that run would add little."
+      }
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "tool_result",
+      "id": "toolu_01VtqYYM8YssBnY1VggDbas1",
+      "content": "{\"done\": true}"
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4,
+    "output_tokens": 157,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 7780,
+    "usd": 0.021028,
+    "stop_reason": "tool_use"
+   }
+  ],
+  "finish_reason": "Only 7 budget units are left, enough for a single 2-point run. The last refit changed parameters by at most about 0.2, so that run would add little."
+ }
+}

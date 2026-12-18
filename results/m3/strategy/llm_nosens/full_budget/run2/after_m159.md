@@ -1,0 +1,5 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 1] Start with one baseline run at reference amounts, then pick interventions that each excite a different pathway: raise an unmeasured or weakly-driven starting species (about 10x), knock down a measured species (about 0.1x), and raise a measured species (about 10x). Each intervention should target the parameters the previous fit left most uncertain.
+- [id 2, score 1] Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every species that is measurable, since each run is cheap per value.
+- [id 3, score 1] Track the per-step parameter error and the fit's max relative change after each run. Once successive runs stop reducing them substantially (for example, after 3-4 diverse interventions), a final run at a different intervention level (e.g. 0.1x or 3x of a starting species) is a good check for nonlinearity; a run that changes nothing new is not worth buying.

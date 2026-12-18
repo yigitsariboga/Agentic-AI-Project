@@ -1,0 +1,556 @@
+{
+ "plan": "**Experiment plan: MAPK cascade (21 parameters, budget 210)**\n\n1. **Cost plan:** Each run costs 5 + 3 \u00d7 (time points), since only 3 species are measurable. Use about 13 points for the first 4 runs (44 each, 176 total) and 9 points for the last (32), for 208 total. Use \"early\" spacing so fast transients are captured, with extra points before t\u2248300 and sparse points out to t=4000.\n2. **Run 1: 10x raise of MKKK (hidden-chain entry).** Its raise drives the J0 parameters (J0_V1, J0_Ki, J0_K1) and the whole cascade. Measure MKKK_P, MKK_PP, and MAPK_PP at every point. Refit after this run.\n3. **Run 2: 10x raise of MKK.** This targets the J1 saturation terms (J1_V2, J1_KK2) and the MKK-to-MKK_P step. Refit and check per-step error and parameter widths.\n4. **Run 3: 10x raise of MAPK (hidden-species raise).** This exposes the J5 terms (J5_V6, J5_KK6) and the MAPK feedback that measured-species runs cannot reach. Refit.\n5. **Run 4: 10x raise of MAPK_P or MKK_P, chosen by the widest remaining parameter.** Pick the one that feeds J6\u2013J8 (k7, KK7, k8, KK8) or J3/J4 if those are still widest. Avoid repeating a perturbation already run.\n6. **Run 5 (last, 9 points): 0.1x knockdown of the input species of the widest saturating reaction.** Use MKK_P or MKKK_P, depending on which of J2\u2013J4 or J9 remains widest, to move it off saturation.\n7. **Refit rule:** After each run, check the error and the max relative parameter change. A jump in the thousands means a poorly identified parameter; respond with a targeted run on its species, not by trusting the fit.\n8. **Stop rule:** Keep buying while error drops by more than about 0.05 per run. If it changes by less than 0.01 over two consecutive refits, stop and return unspent budget to a single run on the most uncertain parameter.\n9. **Do not fix the plan in advance:** Decide each run after the previous refit. Judge progress after several runs, not after the first refit, since early fits can get worse before they improve.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Strong 10x raise of the cascade entry species to excite the J0 parameters and propagate signal through all layers; measure all three observables.",
+   "cost": 44.0,
+   "remaining_budget": 166.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.501,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.11,
+     12.6,
+     22.5,
+     40.0,
+     71.1,
+     126.0,
+     225.0,
+     400.0,
+     711.0,
+     1260.0,
+     2250.0,
+     4000.0
+    ],
+    "values": [
+     [
+      15.5,
+      9.19,
+      8.6
+     ],
+     [
+      19.6,
+      7.69,
+      8.96
+     ],
+     [
+      23.4,
+      8.09,
+      8.5
+     ],
+     [
+      36.2,
+      9.35,
+      9.84
+     ],
+     [
+      52.9,
+      14.0,
+      8.21
+     ],
+     [
+      96.0,
+      41.4,
+      10.9
+     ],
+     [
+      118.0,
+      99.4,
+      58.3
+     ],
+     [
+      95.4,
+      266.0,
+      335.0
+     ],
+     [
+      72.5,
+      287.0,
+      329.0
+     ],
+     [
+      27.8,
+      293.0,
+      249.0
+     ],
+     [
+      3.49,
+      8.2,
+      264.0
+     ],
+     [
+      25.5,
+      118.0,
+      246.0
+     ],
+     [
+      3.77,
+      3.47,
+      261.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Raise MKK 10x to excite the J1 and J2 saturation terms (MKK to MKK_P to MKK_PP), which the MKKK raise barely constrained.",
+   "cost": 44.0,
+   "remaining_budget": 122.0,
+   "fit": {
+    "max_relative_change": 23.23,
+    "chi2_per_point": 0.6376,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.11,
+     12.6,
+     22.5,
+     40.0,
+     71.1,
+     126.0,
+     225.0,
+     400.0,
+     711.0,
+     1260.0,
+     2250.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.8,
+      10.1,
+      8.86
+     ],
+     [
+      14.1,
+      9.17,
+      10.1
+     ],
+     [
+      21.9,
+      8.43,
+      8.9
+     ],
+     [
+      30.9,
+      10.5,
+      6.65
+     ],
+     [
+      44.4,
+      12.4,
+      6.81
+     ],
+     [
+      79.2,
+      33.8,
+      11.0
+     ],
+     [
+      93.0,
+      83.0,
+      46.8
+     ],
+     [
+      66.4,
+      194.0,
+      248.0
+     ],
+     [
+      51.2,
+      300.0,
+      257.0
+     ],
+     [
+      8.65,
+      246.0,
+      289.0
+     ],
+     [
+      3.54,
+      2.46,
+      244.0
+     ],
+     [
+      17.3,
+      87.6,
+      340.0
+     ],
+     [
+      4.38,
+      1.17,
+      202.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Hidden-species raise of MAPK (10x) to constrain the J5 and MAPK-feedback terms that the MKKK and MKK raises did not reach. Budget 122 allows this at 44.",
+   "cost": 44.0,
+   "remaining_budget": 78.0,
+   "fit": {
+    "max_relative_change": 10.48,
+    "chi2_per_point": 0.6419,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.11,
+     12.6,
+     22.5,
+     40.0,
+     71.1,
+     126.0,
+     225.0,
+     400.0,
+     711.0,
+     1260.0,
+     2250.0,
+     4000.0
+    ],
+    "values": [
+     [
+      12.3,
+      8.82,
+      9.41
+     ],
+     [
+      15.9,
+      10.1,
+      8.01
+     ],
+     [
+      19.1,
+      7.4,
+      8.88
+     ],
+     [
+      31.8,
+      9.2,
+      8.27
+     ],
+     [
+      45.6,
+      13.5,
+      7.02
+     ],
+     [
+      83.3,
+      26.8,
+      9.55
+     ],
+     [
+      81.3,
+      94.0,
+      49.1
+     ],
+     [
+      84.8,
+      157.0,
+      346.0
+     ],
+     [
+      40.4,
+      246.0,
+      1150.0
+     ],
+     [
+      1.07,
+      144.0,
+      2200.0
+     ],
+     [
+      0.251,
+      0.000953,
+      2560.0
+     ],
+     [
+      0.339,
+      0.00152,
+      2150.0
+     ],
+     [
+      0.455,
+      0.00484,
+      1690.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_P",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "MKK_P is a hidden intermediate whose raise has not been tested; it drives the poorly constrained J2/J3 terms (k3, KK3, k4, KK4) that the MKKK, MKK and MAPK raises did not reach. Budget 78 covers this 44-cost run.",
+   "cost": 44.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 20.06,
+    "chi2_per_point": 0.7329,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.11,
+     12.6,
+     22.5,
+     40.0,
+     71.1,
+     126.0,
+     225.0,
+     400.0,
+     711.0,
+     1260.0,
+     2250.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.5,
+      11.3,
+      8.04
+     ],
+     [
+      16.8,
+      9.55,
+      8.64
+     ],
+     [
+      20.5,
+      10.2,
+      9.39
+     ],
+     [
+      36.5,
+      11.1,
+      9.36
+     ],
+     [
+      43.0,
+      20.1,
+      8.31
+     ],
+     [
+      67.7,
+      33.2,
+      15.8
+     ],
+     [
+      66.3,
+      112.0,
+      58.7
+     ],
+     [
+      63.4,
+      201.0,
+      267.0
+     ],
+     [
+      40.2,
+      229.0,
+      316.0
+     ],
+     [
+      6.96,
+      206.0,
+      278.0
+     ],
+     [
+      5.02,
+      0.851,
+      192.0
+     ],
+     [
+      6.42,
+      36.1,
+      319.0
+     ],
+     [
+      7.78,
+      0.995,
+      117.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_P",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "MAPK_P is the only hidden intermediate not yet raised; its raise tests the J6-J7 terms (k7, KK7, k8, KK8), which remain poorly constrained. Nine points fit the remaining 34 budget.",
+   "cost": 32.0,
+   "remaining_budget": 2.0,
+   "fit": {
+    "max_relative_change": 2.447,
+    "chi2_per_point": 0.7774,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     9.49,
+     22.5,
+     53.3,
+     126.0,
+     300.0,
+     711.0,
+     1690.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.5,
+      8.99,
+      10.0
+     ],
+     [
+      18.5,
+      8.63,
+      8.38
+     ],
+     [
+      26.2,
+      8.83,
+      10.9
+     ],
+     [
+      54.3,
+      15.2,
+      10.2
+     ],
+     [
+      80.7,
+      67.5,
+      49.7
+     ],
+     [
+      46.8,
+      209.0,
+      412.0
+     ],
+     [
+      4.37,
+      96.4,
+      422.0
+     ],
+     [
+      36.0,
+      7.33,
+      40.4
+     ],
+     [
+      2.67,
+      0.537,
+      305.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006149,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1677,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2569,
+    "usd": 0.00116
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 20,
+    "output_tokens": 2599,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 29503,
+    "usd": 0.004989
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1677,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2569,
+    "usd": 0.00116,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 5,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.6019827515944028,
+    0.11081870762030886,
+    0.6244765586593175,
+    1.0658241065401866,
+    0.00013442839985860125,
+    0.2853985038556453
+  ],
+  "estimate": [
+    0.8839808686227499,
+    1.1171958579690395,
+    0.8079400753231922,
+    0.8007678473941264,
+    8.107658399940874e-05,
+    1.6759607807255572
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.38451595372295255,
+  "param_error_final": 0.019421951040902864,
+  "param_error_all_initial": 0.38451595372295255,
+  "param_error_all_final": 0.019421951040902864,
+  "heldout_error_initial": 0.9483191218721234,
+  "heldout_error_final": 0.00995703155610818,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.007675555,
+  "llm_usage": {
+    "total_usd": 0.007676,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1603,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1788,
+        "usd": 0.001025
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 3306,
+        "cache_read_input_tokens": 37594,
+        "cache_creation_input_tokens": 36948,
+        "usd": 0.006651
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Start with one reference run (no intervention) using dense early time points. It is a cheap baseline, but on its own it usually leaves large uncertainty (tens of percent), so plan interventions right after it.\n- (score 4) Intervene on hidden or unmeasured source species (e.g. a starting amount that drives production) with a knockdown or large boost. These runs isolate the parameters that a plain trajectory cannot separate, and the fitted error kept falling after each one.\n- (score 4) When a species feeds the measured complex, a large boost (around 10x) of its starting amount was the most informative single intervention. Prefer boosts over knockdowns when the measured signal is small, because a knockdown can push the signal toward the noise floor.\n- (score 3) Refit after every run and judge each experiment by the change in parameter error, not the predicted design score. Interventions can sometimes worsen the fit, so check.\n- (score 3) Use the design-score sensitivity ranking to choose the intervention: in this run the predicted reduction for boosting the measured product species matched the real gain, so trust the ranking when the top option is a boost of a measured species.\n- (score 3) Small, cheap targeted runs (about 5 points on one measured species) late in the budget can still cut error noticeably. Save roughly 10-15 budget units for a final refinement run instead of spending everything on 35-cost runs.\n- (score 3) Each 15-point, two-species run costs about 35 units, so five such runs exhaust a 150 budget quickly. Prefer fewer full runs and more reduced-point runs aimed at the parameters that still have the largest relative uncertainty.\n- (score 2) A plain reference run can make the fit worse before interventions help, so do not treat the baseline's refit error as progress. Move to interventions quickly.\n- (score 2) Alternate interventions across different hidden or measured source species instead of repeating one type. Each new source gave a fresh drop in error.\n- (score 2) A rising chi2 per point after an intervention is not by itself a sign of a bad run. Judge the run by parameter error after refit, not by chi2.\n- (score 1) Keep the stop rule conditional: stop early only when the largest relative change falls to a few percent across the last refit. If it is still tens of percent or more, spend the next run on the parameter that stays weakest, such as the one with the largest uncertainty.\n- (score 1) Choose the intervention that boosts a hidden source feeding the measured system first, since it gave the largest error drop right after the baseline.\n- (score 1) Match the measured species to the intervention: a boosted run measuring only the species downstream of the boosted source is cheap and targeted, and works well for late refinement.\n- (score 1) Spend the largest share of the budget on the first few interventions (full-point runs) and keep a small reserve (about 5 to 10 percent) for late cheap targeted runs on the weakest parameter.",
+  "plan": "1. **Run 1 (baseline, cost 35):** Use reference amounts (x=0.977, y=0.8, y0=0.1), measure x and y at 15 points with \"early\" spacing, dense over 0 to about 4 and sparser to t=17.5. Refit all six parameters.\n2. **Run 2 (hidden source boost, cost 35):** Boost y0 by 10x (starting amount about 1.0) with the same 15-point, two-species layout. y0 is the hidden source feeding y, so this isolates alpha_0 and the production terms that a plain trajectory cannot separate. Refit.\n3. **Run 3 (second source, cost 35):** Boost x to 10x (about 9.8) or use a knockdown if the signal is small. Use x and y at 15 points to separate beta_x and the alpha_k/k terms. Pick boost over knockdown unless the design ranking clearly favors a knockdown. Refit and check that error fell; if it rose, revert to the previous fit.\n4. **Run 4 (targeted, cost 35):** Choose the intervention the design-score ranking puts first among the remaining options, most likely a y-related change (boost or knockdown to 0.1). Refit and recompute relative uncertainty for each parameter.\n5. **Reserve (cost about 10):** Keep the last 10 units for a cheap run of 5 points on y (5 + 5 = 10), placed at late times, aimed at whichever parameter still has the largest relative uncertainty.\n6. **Budget split:** 35 + 35 + 35 + 35 + 10 = 150. Do not exceed this; avoid extra 35-cost runs beyond the four planned.\n7. **Spacing:** Use \"early\" for the baseline to catch fast initial changes in y and x. Use \"even\" for intervention runs so late-time behavior of the boosted source is covered.\n8. **Judging runs:** After each refit, judge the run by the change in parameter error, not by chi2 per point, which can rise after an intervention without the fit getting worse.\n9. **Stop rule:** Stop early only if the largest relative parameter change across the last refit is a few percent. If any parameter still moves by tens of percent, spend the next run on it (most likely alpha_0 or k, which have the widest initial ranges).\n10. **Alternation:** Use a different source (y0, then x, then y) for each intervention so each run gives a new error drop rather than repeating one type.\n11. **Measurement:** Measure only x and y (both measurable). Do not spend budget on unmeasured y0, which is only an intervention target.\n12. **Initial values:** Keep alpha_0 and k in mind as the most uncertain parameters: alpha_0 spans a wide initial guess and k is very small (1.34e-4), so their relative errors may stay large unless a boost makes their terms visible.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8839808686227499,
+      "ci95_low": 0.5577542214375049,
+      "ci95_high": 1.4010152609460582,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1171958579690395,
+      "ci95_low": 0.7049029318084162,
+      "ci95_high": 1.7706361099408838,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.8079400753231922,
+      "ci95_low": 0.5097757244250487,
+      "ci95_high": 1.2804987252962468,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8007678473941264,
+      "ci95_low": 0.5052503545369187,
+      "ci95_high": 1.269131510076691,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 8.107658399940874e-05,
+      "ci95_low": 2.036551712612616e-05,
+      "ci95_high": 0.00020365517126126148,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.6759607807255572,
+      "ci95_low": 1.0574597636595489,
+      "ci95_high": 2.6562188322037485,
+      "identifiable": true
+    }
+  }
+}

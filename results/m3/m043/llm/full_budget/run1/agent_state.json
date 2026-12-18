@@ -1,0 +1,525 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline run first, kept short:** default amounts, measure Z and Y at 8 evenly spaced points up to t=5 (cost 21). This is the reference and gives only a rough fit.\n2. **Rank interventions before buying more:** compute an A-optimal sensitivity score for each candidate (Z raised 10x, Rho raised 10x, Y raised 10x, Y knocked down to 0.1x, Z knocked down to 0.1x) and buy the top-ranked one. Expect the input parameters (a, vin_v0, vin_v1) and the v6/v7 pair to be the least constrained by the baseline.\n3. **Buy the highest-value intervention experiments next (about 3 runs):** Rho raised 10x (Rho is not measurable, so this reveals the Rho-dependent terms through Z and Y), Y knockdown to 0.1x (probes v3 and the Y-dependent terms, with \"early\" spacing to catch fast changes), and Y raised 10x. Use 8 points each (cost 21 each, about 63 total).\n4. **Refit after each run and check parameter error, not just chi2.** Stop buying a species once its parameters are pinned; a good chi2 can hide poorly constrained parameters.\n5. **Use the remaining ~45 budget on 2 targeted runs** (about 21 each, or 3 runs at 5 points if cheaper): choose the interventions that target the parameters with the widest intervals after the latest fit (likely v6_Kd, v7_Kr, or a, given the huge initial guess of 19600 and Kd of 3970 relative to others). Include a Z knockdown or Z raise if Z-related terms still look weak.\n6. **Hold back the final slot** for whichever parameters still have the widest confidence intervals. Do not spend it on Z or Y if those are already well sampled.\n7. **Time spacing:** use \"even\" for most runs; use \"early\" only for the Y knockdown and any run aimed at fast initial dynamics.\n8. **Keep a reserve of about 5\u201310 budget** in case a final check is needed. Stop when parameter error stops falling between fits.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference run at default amounts to see which parameters are weakly constrained before choosing intervention experiments.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 7.836,
+    "chi2_per_point": 10.44,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.33,
+      0.681
+     ],
+     [
+      0.21,
+      0.565
+     ],
+     [
+      0.178,
+      0.332
+     ],
+     [
+      0.095,
+      0.849
+     ],
+     [
+      0.245,
+      0.578
+     ],
+     [
+      0.233,
+      0.419
+     ],
+     [
+      0.078,
+      0.773
+     ],
+     [
+      0.302,
+      0.644
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Z raised 10x has the lowest A-optimal score after the experiment (2030 vs 5800 for Y knockdown, 16200 for Rho raise), so it best constrains the poorly known parameters.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 16.54,
+    "chi2_per_point": 8.088,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.271,
+      1.29
+     ],
+     [
+      0.239,
+      0.673
+     ],
+     [
+      0.249,
+      0.526
+     ],
+     [
+      0.218,
+      0.321
+     ],
+     [
+      0.207,
+      0.284
+     ],
+     [
+      0.236,
+      0.233
+     ],
+     [
+      0.198,
+      0.246
+     ],
+     [
+      0.41,
+      0.633
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Z knockdown has the largest predicted A-optimal reduction (2010 -> 23) and targets vin_v1, v2_K2, v3 and v4 parameters that are poorly constrained.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.002396,
+    "chi2_per_point": 6.016,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.0395,
+      0.622
+     ],
+     [
+      0.043,
+      0.773
+     ],
+     [
+      0.0495,
+      0.764
+     ],
+     [
+      0.0385,
+      0.803
+     ],
+     [
+      0.0444,
+      0.971
+     ],
+     [
+      0.0452,
+      1.0
+     ],
+     [
+      0.0417,
+      1.02
+     ],
+     [
+      0.043,
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "A-optimal score ranks Rho lowered 0.1x best (score after 8.15 vs 150-772 for others), and it constrains vin_v1 and v2_K2, which are still unidentifiable.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 255.4,
+    "chi2_per_point": 6.206,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.3,
+      0.797
+     ],
+     [
+      0.195,
+      0.504
+     ],
+     [
+      0.197,
+      0.322
+     ],
+     [
+      0.0906,
+      0.889
+     ],
+     [
+      0.271,
+      0.63
+     ],
+     [
+      0.195,
+      0.379
+     ],
+     [
+      0.0736,
+      0.759
+     ],
+     [
+      0.252,
+      0.579
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Y raised 10x gives the largest A-optimal reduction (3.01 to 1.07) and is the only candidate that brings vin_v1, the least identified parameter (relative uncertainty 1.69), down to about 1.0.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 7.529,
+    "chi2_per_point": 6.653,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.298,
+      2.68
+     ],
+     [
+      0.29,
+      2.19
+     ],
+     [
+      0.278,
+      1.4
+     ],
+     [
+      0.238,
+      1.21
+     ],
+     [
+      0.287,
+      0.818
+     ],
+     [
+      0.219,
+      0.441
+     ],
+     [
+      0.228,
+      0.321
+     ],
+     [
+      0.193,
+      0.243
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Z raised 10x gives the largest A-optimal reduction (1050 to 10.7) and is the only candidate that brings vin_v0 and vin_v1 (relative uncertainty ~21-25) down to about 2.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 0.0003789,
+    "chi2_per_point": 6.475,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.279,
+      1.11
+     ],
+     [
+      0.267,
+      0.894
+     ],
+     [
+      0.262,
+      0.457
+     ],
+     [
+      0.262,
+      0.323
+     ],
+     [
+      0.188,
+      0.323
+     ],
+     [
+      0.197,
+      0.297
+     ],
+     [
+      0.193,
+      0.263
+     ],
+     [
+      0.397,
+      0.545
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 9,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Rho raised 10x gives the largest A-optimal reduction (820 to 378) and is the best remaining option for the still-unidentified vin_v0 and vin_v1; it fits the remaining budget of 24.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 14.98,
+    "chi2_per_point": 10.56,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.556,
+     1.11,
+     1.67,
+     2.22,
+     2.78,
+     3.33,
+     3.89,
+     4.44,
+     5.0
+    ],
+    "values": [
+     [
+      0.0822,
+      0.932
+     ],
+     [
+      0.301,
+      0.646
+     ],
+     [
+      0.254,
+      0.479
+     ],
+     [
+      0.176,
+      0.312
+     ],
+     [
+      0.264,
+      0.682
+     ],
+     [
+      0.236,
+      0.455
+     ],
+     [
+      0.239,
+      0.324
+     ],
+     [
+      0.066,
+      0.724
+     ],
+     [
+      0.274,
+      0.808
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011713,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1599,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1424,
+    "usd": 0.000978
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 40,
+    "output_tokens": 4910,
+    "cache_read_input_tokens": 32118,
+    "cache_creation_input_tokens": 63637,
+    "usd": 0.010735
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1599,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1424,
+    "usd": 0.0009779,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

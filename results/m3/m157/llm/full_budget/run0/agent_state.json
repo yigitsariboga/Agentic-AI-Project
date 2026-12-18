@@ -1,0 +1,590 @@
+{
+ "plan": "**Experiment plan (budget 150; 8 time points \u00d7 2 measured species = 21 per run, so about 7 runs)**\n\n1. **Run 1 (baseline, early spacing, 8 pts, cost 21):** Default amounts (x=0, y=0.8, y0=0.1), dense early samples to capture the fast transient. This gives the first fit and the starting error estimate.\n2. **Run 2 (y0 high, 10\u00d7, y0=1.0, early spacing, cost 21):** y0 is hidden and has the most likely unexplained production/consumption term, so a high start should constrain alpha_0 and the y0-driven terms. Refit and record the change in error.\n3. **Run 3 (x high, 10\u00d7, x\u22489.8, even spacing, cost 21):** Probes beta_x and the x-to-y coupling, which the baseline cannot separate. Refit and compare the error drop with Run 2.\n4. **Run 4 (y0 low, 0.1\u00d7, y0=0.01, cost 21), only if error is still falling:** Low-level starts probe the Michaelis-type constants (k, alpha_k) that high starts saturate.\n5. **Run 5 (y high or y knockdown to 0.1, cost 21), only if alpha_y or beta_y still have large error:** Judge it by refit error. Knockdowns can worsen the fit at first, so refit before deciding.\n6. **Between runs:** Refit all parameters on all data and compare per-parameter error against the previous fit. Parameters that shift by several-fold indicate the fit is still unstable.\n7. **Stopping rule:** If error is flat for two consecutive runs, stop and bank the rest. Otherwise, use the remaining budget (about 45 after Run 5, enough for two more 8-point runs) on the hidden-species intervention with the largest remaining error, such as another y0 start at a different level.\n8. **Reserve:** Keep at least one run's cost (21) in reserve until the final fit is stable.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with default amounts and dense early samples to get a first fit and identify the fast transient.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 9.433,
+    "chi2_per_point": 0.7263,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      0.000196,
+      0.753
+     ],
+     [
+      0.000255,
+      0.943
+     ],
+     [
+      0.000264,
+      0.646
+     ],
+     [
+      0.000523,
+      0.634
+     ],
+     [
+      0.0328,
+      0.493
+     ],
+     [
+      0.72,
+      0.226
+     ],
+     [
+      0.000296,
+      0.628
+     ],
+     [
+      0.841,
+      0.511
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x y0 start gives the largest predicted error reduction (score 0.173 to 0.044), and y0 is hidden with unexplained dynamics.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 0.1776,
+    "chi2_per_point": 0.5482,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      0.000178,
+      0.888
+     ],
+     [
+      0.000179,
+      0.803
+     ],
+     [
+      0.000197,
+      0.951
+     ],
+     [
+      0.000173,
+      0.781
+     ],
+     [
+      0.000234,
+      0.777
+     ],
+     [
+      0.0682,
+      0.412
+     ],
+     [
+      0.523,
+      0.778
+     ],
+     [
+      0.568,
+      0.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows an x start (10x) gives the largest remaining uncertainty reduction, including for k, which is the least constrained parameter.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.39,
+    "chi2_per_point": 0.5943,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      9.88,
+      0.82
+     ],
+     [
+      10.8,
+      0.95
+     ],
+     [
+      9.16,
+      0.883
+     ],
+     [
+      10.2,
+      1.01
+     ],
+     [
+      7.88,
+      2.29
+     ],
+     [
+      8.21e-06,
+      6.46
+     ],
+     [
+      0.000202,
+      0.808
+     ],
+     [
+      0.841,
+      0.56
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 0.1
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "k is the only poorly constrained parameter (relative uncertainty 0.90); a low y0 start gives the largest predicted drop in k's uncertainty (0.90 to 0.70) among candidates, and it is cheap at 21.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 0.03838,
+    "chi2_per_point": 0.5432,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      0.000199,
+      0.832
+     ],
+     [
+      0.000235,
+      0.814
+     ],
+     [
+      0.00027,
+      0.722
+     ],
+     [
+      0.00058,
+      0.623
+     ],
+     [
+      0.0545,
+      0.345
+     ],
+     [
+      0.739,
+      0.227
+     ],
+     [
+      0.00032,
+      0.644
+     ],
+     [
+      0.799,
+      0.577
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 0.1
+    },
+    "measure": [
+     "x"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "k is the only poorly constrained parameter (relative uncertainty 0.68); a low x start probing x consumption is predicted to cut it most (score 0.224 after), at low cost (15) by measuring x only.",
+   "cost": 15.0,
+   "remaining_budget": 51.0,
+   "fit": {
+    "max_relative_change": 0.08281,
+    "chi2_per_point": 0.5511,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.302
+     ],
+     [
+      0.852
+     ],
+     [
+      0.386
+     ],
+     [
+      0.000747
+     ],
+     [
+      0.355
+     ],
+     [
+      0.851
+     ],
+     [
+      0.3
+     ],
+     [
+      0.00176
+     ],
+     [
+      0.355
+     ],
+     [
+      0.883
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "k is the only poorly constrained parameter (0.49); a 10x x start is predicted to cut its uncertainty most, at low cost (15) by measuring x only.",
+   "cost": 15.0,
+   "remaining_budget": 36.0,
+   "fit": {
+    "max_relative_change": 0.1229,
+    "chi2_per_point": 0.5245,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      3.36
+     ],
+     [
+      1.42e-05
+     ],
+     [
+      4.11e-05
+     ],
+     [
+      0.000821
+     ],
+     [
+      0.43
+     ],
+     [
+      1.0
+     ],
+     [
+      0.222
+     ],
+     [
+      0.00702
+     ],
+     [
+      0.516
+     ],
+     [
+      0.887
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 0.1
+    },
+    "measure": [
+     "x"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Low x start probes the x-consumption term that constrains k and alpha_k; sensitivity predicts the best remaining score improvement (0.156 to 0.108) at cost 17, and it fits the remaining budget.",
+   "cost": 17.0,
+   "remaining_budget": 19.0,
+   "fit": {
+    "max_relative_change": 0.2407,
+    "chi2_per_point": 0.6487,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0328,
+     0.0614,
+     0.115,
+     0.216,
+     0.404,
+     0.758,
+     1.42,
+     2.66,
+     4.98,
+     9.34,
+     17.5
+    ],
+    "values": [
+     [
+      0.091
+     ],
+     [
+      0.0815
+     ],
+     [
+      0.0781
+     ],
+     [
+      0.0473
+     ],
+     [
+      0.0218
+     ],
+     [
+      0.000628
+     ],
+     [
+      0.0117
+     ],
+     [
+      0.195
+     ],
+     [
+      0.626
+     ],
+     [
+      0.617
+     ],
+     [
+      0.724
+     ],
+     [
+      0.647
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 5
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 7,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (19) only fits one small run; sensitivity shows a y0 start gives the largest (though small) reduction in the still-uncertain k, and it uses the full remaining budget.",
+   "cost": 19.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.09952,
+    "chi2_per_point": 0.6279,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0553,
+     0.175,
+     0.553,
+     1.75,
+     5.53,
+     17.5
+    ],
+    "values": [
+     [
+      0.00022,
+      0.696
+     ],
+     [
+      0.000219,
+      0.756
+     ],
+     [
+      0.00024,
+      0.744
+     ],
+     [
+      0.000459,
+      0.613
+     ],
+     [
+      0.114,
+      0.336
+     ],
+     [
+      0.566,
+      0.798
+     ],
+     [
+      0.882,
+      0.465
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011802,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1444,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1743,
+    "usd": 0.00094
+   },
+   "executor": {
+    "calls": 19,
+    "input_tokens": 54,
+    "output_tokens": 6107,
+    "cache_read_input_tokens": 64815,
+    "cache_creation_input_tokens": 57240,
+    "usd": 0.010862
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1444,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1743,
+    "usd": 0.0009403,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,502 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 1 per measured value)**\n\n1. **Baseline run (~35 units):** default initial amounts (Y = 0.36, others 0), measure Z and Y at 15 points with \"early\" spacing to capture fast initial changes. Refit all 11 parameters.\n2. **Boost Rho 10x (Rho = 8.91) (~35 units):** Rho is intervenable but hidden, and it drives the measured complex. Boosting it should expose the v4/v5/v7 chain that a plain trajectory cannot separate. Use 15 points, 2 species, early spacing. Refit and compare parameter error with run 1.\n3. **Boost Z 10x (Z = 4.38) (~35 units):** Z is measured, and a large boost is more informative than a knockdown when the signal is small. Use this to isolate the v2/v3 and vin terms. Refit.\n4. **Targeted run on the weakest parameter (~25 units):** check the refit's relative uncertainties. Pick the intervention (Y boost to 3.6 or Rho knockdown to 0.089) that targets the parameter with the largest remaining error. Use about 10 points on Z and Y, with even or early spacing as the target dictates.\n5. **Final refinement (~10 units, reserve):** a 5-point run on one measured species, aimed at the last high-uncertainty parameter. Keep roughly 10\u201315 units in reserve for this step.\n6. **Judge each run by the change in parameter error**, not the predicted design score. If a run worsens the fit, discard it or re-check the model.\n7. **Stop rule:** stop early only if the largest relative parameter change across the last refit is a few percent. If changes are still tens of percent, spend the next run on the parameter with the largest uncertainty (within the remaining budget).",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Baseline reference run with default initial amounts to see the natural dynamics of the measured species Z and Y before any intervention.",
+   "cost": 35.0,
+   "remaining_budget": 115.0,
+   "fit": {
+    "max_relative_change": 63.39,
+    "chi2_per_point": 1.081,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.011,
+      0.341
+     ],
+     [
+      0.0213,
+      0.436
+     ],
+     [
+      0.0278,
+      0.315
+     ],
+     [
+      0.0398,
+      0.362
+     ],
+     [
+      0.0462,
+      0.432
+     ],
+     [
+      0.0645,
+      0.344
+     ],
+     [
+      0.0687,
+      0.384
+     ],
+     [
+      0.0636,
+      0.479
+     ],
+     [
+      0.0668,
+      0.65
+     ],
+     [
+      0.0804,
+      0.813
+     ],
+     [
+      0.208,
+      0.768
+     ],
+     [
+      0.27,
+      0.452
+     ],
+     [
+      0.209,
+      0.373
+     ],
+     [
+      0.237,
+      0.554
+     ],
+     [
+      0.298,
+      0.671
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Rho boost gives the largest predicted reduction in a_optimal score (89.9 -> 0.45), and Rho is a hidden driver of the measured species.",
+   "cost": 35.0,
+   "remaining_budget": 80.0,
+   "fit": {
+    "max_relative_change": 12.86,
+    "chi2_per_point": 1.547,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.0104,
+      0.396
+     ],
+     [
+      0.0169,
+      0.356
+     ],
+     [
+      0.0293,
+      0.417
+     ],
+     [
+      0.038,
+      0.343
+     ],
+     [
+      0.055,
+      0.379
+     ],
+     [
+      0.328,
+      0.0442
+     ],
+     [
+      0.29,
+      0.108
+     ],
+     [
+      0.124,
+      0.253
+     ],
+     [
+      0.0686,
+      0.478
+     ],
+     [
+      0.06,
+      0.644
+     ],
+     [
+      0.119,
+      0.789
+     ],
+     [
+      0.294,
+      0.597
+     ],
+     [
+      0.231,
+      0.358
+     ],
+     [
+      0.225,
+      0.626
+     ],
+     [
+      0.27,
+      0.708
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Rho knockdown gives the largest predicted drop in the a-optimal score (0.103 to 0.046) and targets the weakest parameters (vin_v0, v3_Vm3, v7_Kr, a).",
+   "cost": 29.0,
+   "remaining_budget": 51.0,
+   "fit": {
+    "max_relative_change": 9.235,
+    "chi2_per_point": 2.163,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.0115,
+      0.371
+     ],
+     [
+      0.0224,
+      0.433
+     ],
+     [
+      0.0317,
+      0.398
+     ],
+     [
+      0.0515,
+      0.357
+     ],
+     [
+      0.0549,
+      0.355
+     ],
+     [
+      0.0482,
+      0.553
+     ],
+     [
+      0.0718,
+      0.598
+     ],
+     [
+      0.0684,
+      0.788
+     ],
+     [
+      0.0715,
+      1.14
+     ],
+     [
+      0.0791,
+      1.95
+     ],
+     [
+      0.134,
+      3.1
+     ],
+     [
+      0.185,
+      3.76
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x Z boost highest (a-optimal score 273k -> 117k), the largest predicted gain among options, and it is a measured species so the ranking should hold.",
+   "cost": 29.0,
+   "remaining_budget": 22.0,
+   "fit": {
+    "max_relative_change": 2.03,
+    "chi2_per_point": 2.926,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      4.05,
+      0.412
+     ],
+     [
+      4.25,
+      0.44
+     ],
+     [
+      3.61,
+      0.465
+     ],
+     [
+      2.85,
+      0.568
+     ],
+     [
+      2.24,
+      0.64
+     ],
+     [
+      1.15,
+      0.9
+     ],
+     [
+      0.315,
+      1.32
+     ],
+     [
+      0.246,
+      1.34
+     ],
+     [
+      0.271,
+      0.996
+     ],
+     [
+      0.271,
+      0.712
+     ],
+     [
+      0.288,
+      0.288
+     ],
+     [
+      0.235,
+      0.746
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 16,
+    "spacing": "early"
+   },
+   "reason": "Spend the remaining budget on the largest predicted gain: a Rho boost measuring Z gives the best reduction in the a-optimal score among affordable runs, and vin_v0 and vin_v1 are the weakest parameters.",
+   "cost": 21.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.612,
+    "chi2_per_point": 2.688,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00792,
+     0.0126,
+     0.0199,
+     0.0315,
+     0.05,
+     0.0792,
+     0.126,
+     0.199,
+     0.315,
+     0.5,
+     0.792,
+     1.26,
+     1.99,
+     3.15,
+     5.0
+    ],
+    "values": [
+     [
+      0.0108
+     ],
+     [
+      0.0154
+     ],
+     [
+      0.0244
+     ],
+     [
+      0.0407
+     ],
+     [
+      0.0519
+     ],
+     [
+      0.102
+     ],
+     [
+      0.274
+     ],
+     [
+      0.204
+     ],
+     [
+      0.0641
+     ],
+     [
+      0.0682
+     ],
+     [
+      0.081
+     ],
+     [
+      0.221
+     ],
+     [
+      0.214
+     ],
+     [
+      0.218
+     ],
+     [
+      0.28
+     ],
+     [
+      0.273
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008498,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1399,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1692,
+    "usd": 0.000911
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 32,
+    "output_tokens": 3567,
+    "cache_read_input_tokens": 37480,
+    "cache_creation_input_tokens": 43402,
+    "usd": 0.007587
+   }
+  }
+ }
+}

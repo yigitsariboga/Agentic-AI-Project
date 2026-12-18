@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_2pass",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "stable",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.6019827515944028,
+    0.11081870762030886,
+    0.6244765586593175,
+    1.0658241065401866,
+    0.00013442839985860125,
+    0.2853985038556453
+  ],
+  "estimate": [
+    0.8962429273398898,
+    1.0984247351099774,
+    0.7985325934118209,
+    0.8022888555934271,
+    0.00010123147522852009,
+    1.691209077936667
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.38451595372295255,
+  "param_error_final": 0.0020074078913800437,
+  "param_error_all_initial": 0.38451595372295255,
+  "param_error_all_final": 0.0020074078913800437,
+  "heldout_error_initial": 0.9483191218721234,
+  "heldout_error_final": 0.00893275108402159,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.011032795000000001,
+  "llm_usage": {
+    "total_usd": 0.011033,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1577,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2057,
+        "usd": 0.001046
+      },
+      "executor": {
+        "calls": 14,
+        "input_tokens": 44,
+        "output_tokens": 6567,
+        "cache_read_input_tokens": 52487,
+        "cache_creation_input_tokens": 49392,
+        "usd": 0.009987
+      }
+    }
+  },
+  "strategy_used": "- (score 9) Start with a baseline run at default amounts (measure all observable species, about 10 points, early spacing) to get a first fit and check the scale of each species.\n- (score 8) A low chi2 per point does not mean parameters are identified. In this run chi2 stayed near 0.6-0.8 while parameter error still moved a lot, so judge progress by parameter uncertainty and the A-optimal score, not by fit quality alone.\n- (score 7) Follow the baseline with intervention runs that knock down or raise each species in turn (including hidden ones, via their starting amounts). Each perturbation exposes different rate terms that a plain run cannot separate, and this reduced parameter error from about 0.3 to about 0.01 in four runs.\n- (score 6) Rank candidate interventions by an expected-information or A-optimal score computed from the current fit, and target the least-identified parameter. Knocking down the species that feeds that parameter's rate gave the biggest gain in this run (error 0.435 to 0.063).\n- (score 6) Plan the budget as a baseline plus about four to six targeted perturbations at 10 points each. Keep a reserve only if the last run's gain is uncertain, and check after each run whether the most uncertain parameter's uncertainty dropped.\n- (score 6) Before a raise intervention, check that the species' starting amount is nonzero. A factor multiplies the starting value, so a species at zero stays at zero. Set an explicit nonzero value instead, such as a reference level from the model.\n- (score 6) Prefer moderate perturbations (about 3x or 0.3x) before extreme ones (10x or 0.1x), and refit after each. In this run a 10x raise of an observed species gave a max relative change near 1000 and pushed the fit far from the truth, which made later refits less reliable.\n- (score 5) Knocking down an observed or hidden species (e.g. to 0.3x) is a cheap way to separate the rate terms that consume or feed it; pick the knockdown whose species appears in the least-identified parameter's rate, as this run's x2 and x3 knockdowns did.\n- (score 4) When a fit after a perturbation shows a huge max relative change (above about 100), treat the fit as unstable: check whether chi2 is still near 1 and whether parameter error fell, and avoid trusting that refit's large moves until a follow-up run confirms them.\n- (score 4) Before buying any run, check that the default starting amounts are nonzero for the species you need. If species start at zero, the baseline and raises carry no information; use reference levels from the model instead.\n- (score 4) Use early spacing for a baseline run to capture fast initial decay, and even spacing for perturbation runs that drive a species to a new level; both worked without extra tuning.\n- (score 3) Refit after every run. Stop when the well-identified estimates stop moving, judging by parameters whose uncertainty is already small; a few poorly identified parameters with large relative changes should not block stopping. Do not buy runs just to spend the budget.\n- (score 3) Do not stop while mean parameter error or prediction error on new experiments is still rising or unstable. Use the remaining budget on the top-ranked uncertain parameter, or run a check that separates the fit from the uncertainty before stopping.\n- (score 3) Re-run the A-optimal ranking before every purchase instead of following a pre-written experiment sequence; the executed runs diverged from the plan once the fit changed, and the ranked choice did better.\n- (score 1) Stop once every parameter's relative uncertainty is small (a few percent) and the top A-optimal score is no longer clearly ahead of the rest. Unspent budget is fine; do not buy runs only to use the budget.",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + 2 per 10-point run on x and y = 25, so 6 full runs fit exactly)**\n\n1. **Baseline (default amounts, t_end 17.5, 10 points, early spacing, measure x and y).** Cost 25. Gives the first fit and the scale of each observable. Note that x starts at 0, so this run shows only x production, not decay.\n2. **Raise x to the reference level 0.977 (even spacing, 10 points).** Cost 25. x starts at zero by default, so a factor raise would stay at zero. Using the nonzero reference isolates x's consumption rate (beta_x) from the production terms.\n3. **Knock y down to 0.3x (even spacing, 10 points).** Cost 25. Separates the y decay/feeding terms (beta_y, alpha_y) from the x-driven terms, since the y rate changes while x stays unperturbed.\n4. **Knock y0 down to 0.1x or 0.3x (even spacing, 10 points).** Cost 25. y0 is hidden and appears to feed y through alpha_0, so this run tests that source term; it is only useful if the fit shows alpha_0 is poorly constrained.\n5. **Moderate raise of y to about 3x (2.4) (even spacing, 10 points).** Cost 25. Probes the nonlinear rate involving k and alpha_k. Prefer 3x over 10x, since extreme raises destabilised earlier fits.\n6. **Reserve run, chosen by re-ranking.** Cost up to 25. Before buying, compute the A-optimal score from the current fit and target the least-identified parameter, using whichever species or knockdown (0.3x, not 0.1x unless needed) appears in its rate.\n7. **After every run:** refit all six parameters and record each relative uncertainty. Judge progress by whether the worst parameter's uncertainty drops, not by chi2 (which stays near 0.6\u20130.8 regardless).\n8. **Stopping rule:** stop when every parameter's relative uncertainty is a few percent and the top A-optimal score is no longer clearly ahead of the rest. Leftover budget is acceptable; do not buy runs only to spend it.\n9. **Caution on instability:** if a refit shows max relative change above about 100, treat it as unstable and confirm with a follow-up run before trusting the large moves.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8962429273398898,
+      "ci95_low": 0.5654910574435316,
+      "ci95_high": 1.4204493143324117,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.0984247351099774,
+      "ci95_low": 0.693059153976351,
+      "ci95_high": 1.740885885106705,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.7985325934118209,
+      "ci95_low": 0.5038400046200043,
+      "ci95_high": 1.2655888712567132,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8022888555934271,
+      "ci95_low": 0.506210045831282,
+      "ci95_high": 1.27154214561744,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00010123147522852009,
+      "ci95_low": 6.38727427879995e-05,
+      "ci95_high": 0.0001604410759524773,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.691209077936667,
+      "ci95_low": 1.0670807887757157,
+      "ci95_high": 2.6803857546502603,
+      "identifiable": true
+    }
+  }
+}

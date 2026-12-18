@@ -1,0 +1,384 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline (about 21):** Run from default zero starts, 8 evenly spaced points to t=55, measuring x and y. This gives the overall time scale and a first fit.\n2. **x-driven run (about 21):** Start at x=0.9, y=0, y0=0, measuring x and y with \"early\" spacing (8 points). Early sampling catches the fast x decay (beta_x) and the x\u2192y transfer (alpha_xy), which the baseline may blur.\n3. **y0-driven run (about 21):** Start at y0=1.3, x=0, y=0, measuring x and y with 8 even points. This isolates the y0 contribution to y (alpha_0 and related terms).\n4. **y0 knockdown (about 21):** Set y0 to 0.1 (knockdown level) with x=0, y=0, measuring y. Compare against run 3 to separate the alpha_0 path from the rest of the dynamics.\n5. **y-decay run (about 13):** Start at y=0.807, x=0, y0=0, measuring y only at 8 points with early spacing. This targets beta_y and alpha_y, the y-loss and y-feedback terms.\n6. **Adaptive runs (about 42 left, two runs):** After refitting, identify the parameter with the largest remaining relative uncertainty and repeat the matching intervention (run 2, 3, or 5) with a different time window or spacing. Use the second run to check the weakest correlated pair.\n7. **Spacing rule:** Use \"early\" spacing for fast-transient runs (2, 5) and even spacing for slow-trend runs (1, 3). Keep 8 points per run so each run costs about 21 (or 13 if measuring y only). Avoid 20-point runs, since they cost 45 and leave too few experiments.\n8. **Budget check:** Track spend after each run. Stop once the remaining budget cannot fund a 5 + 2-species run with at least 6 points.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 1
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Default zero starts likely give a flat, uninformative baseline; start from the reference y0 level (factor 1 of default 0 is zero, so instead use the plan's y0-driven run) to see y0 -> x,y dynamics over the full window.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 9.764,
+    "chi2_per_point": 0.8825,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     6.88,
+     13.8,
+     20.6,
+     27.5,
+     34.4,
+     41.2,
+     48.1,
+     55.0
+    ],
+    "values": [
+     [
+      0.164,
+      0.52
+     ],
+     [
+      0.136,
+      0.796
+     ],
+     [
+      0.109,
+      0.852
+     ],
+     [
+      0.15,
+      0.594
+     ],
+     [
+      0.164,
+      0.597
+     ],
+     [
+      0.139,
+      0.657
+     ],
+     [
+      0.144,
+      0.522
+     ],
+     [
+      0.145,
+      0.581
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising x 10x most reduces uncertainty in beta_x and alpha_xy, which are currently unidentifiable.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 0.6382,
+    "chi2_per_point": 0.6368,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.148,
+     0.396,
+     1.06,
+     2.85,
+     7.64,
+     20.5,
+     55.0
+    ],
+    "values": [
+     [
+      8.79,
+      0.000574
+     ],
+     [
+      8.99,
+      0.00419
+     ],
+     [
+      10.2,
+      0.0289
+     ],
+     [
+      6.89,
+      0.244
+     ],
+     [
+      0.361,
+      0.988
+     ],
+     [
+      0.0386,
+      2.36
+     ],
+     [
+      0.053,
+      1.87
+     ],
+     [
+      0.145,
+      0.633
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Raising y0 is the only intervention that strongly informs alpha_0 (influence ~1.0), and the candidate reduces the overall A-optimal score most among options tested.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.1878,
+    "chi2_per_point": 0.8705,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     6.88,
+     13.8,
+     20.6,
+     27.5,
+     34.4,
+     41.2,
+     48.1,
+     55.0
+    ],
+    "values": [
+     [
+      0.0166,
+      3.86
+     ],
+     [
+      0.0184,
+      4.68
+     ],
+     [
+      0.0243,
+      3.23
+     ],
+     [
+      0.0382,
+      2.36
+     ],
+     [
+      0.0708,
+      1.25
+     ],
+     [
+      0.0894,
+      1.05
+     ],
+     [
+      0.157,
+      0.569
+     ],
+     [
+      0.19,
+      0.599
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows y0 knockdown gives the largest reduction in the A-optimal score (0.0158 to 0.0087), mainly sharpening alpha_0 and beta_y.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 0.03664,
+    "chi2_per_point": 0.8441,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     6.88,
+     13.8,
+     20.6,
+     27.5,
+     34.4,
+     41.2,
+     48.1,
+     55.0
+    ],
+    "values": [
+     [
+      1.3,
+      0.0789
+     ],
+     [
+      1.0,
+      0.104
+     ],
+     [
+      0.839,
+      0.118
+     ],
+     [
+      0.88,
+      0.121
+     ],
+     [
+      0.725,
+      0.146
+     ],
+     [
+      0.771,
+      0.122
+     ],
+     [
+      0.671,
+      0.137
+     ],
+     [
+      0.589,
+      0.146
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Remaining uncertainties are all under 6%; raising y 10x is the candidate with the largest A-optimal score reduction (0.00882 to 0.00829) and informs alpha_0 and beta_y.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.01317,
+    "chi2_per_point": 0.8462,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.148,
+     0.396,
+     1.06,
+     2.85,
+     7.64,
+     20.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.00857,
+      9.24
+     ],
+     [
+      0.0109,
+      8.82
+     ],
+     [
+      0.0121,
+      6.4
+     ],
+     [
+      0.0156,
+      6.71
+     ],
+     [
+      0.0154,
+      5.62
+     ],
+     [
+      0.0224,
+      3.49
+     ],
+     [
+      0.0765,
+      1.26
+     ],
+     [
+      0.143,
+      0.649
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.006175,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1468,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.000837
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 30,
+    "output_tokens": 3386,
+    "cache_read_input_tokens": 21113,
+    "cache_creation_input_tokens": 27449,
+    "usd": 0.005338
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1468,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.000837,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

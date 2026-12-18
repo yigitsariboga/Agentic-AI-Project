@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline run (default ICs, even spacing, 10 points, measure Z and Y):** cost 25. This gives the reference trajectory and a first fit, and shows which timescales are visible.\n2. **Early-spacing baseline or Y-raised run (Y start about 1.0, 10 points, Z and Y):** cost 25. Raising Y should expose the Y-dependent terms (v3_Vm3, v3_Ky) that a plain run barely excites. Use \"early\" spacing to catch fast transients.\n3. **Z knockdown (Z start at 0.1 \u00d7 reference, about 0.044, 10 points, Z and Y):** cost 25. Removing Z probes the Z-dependent parts of the model (vin_v0/vin_v1 and v2 Michaelis-Menten terms) that a baseline run cannot separate.\n4. **Rho intervention (Rho start raised to about 10 \u00d7 0.891, 10 points, Z and Y):** cost 25. Rho is hidden from measurement, so perturbing it is the only way to learn the Rho-linked parameters (v6_Kd, v7_Kr, possibly v4_Kf). Expect large Kd (3970) to be weakly identifiable, so check whether this run moves Z or Y at all.\n5. **Z raised (start at about 2 \u00d7 reference, early spacing, 10 points, Z and Y):** cost 25. This tests saturation in v5_K and v4_Kf and sharpens the Z-scale parameters.\n6. **Reserve (25):** after fitting experiments 1\u20135, check which parameters still have large confidence intervals or are pinned at a bound. Spend the remainder on one targeted run for the weakest parameter group, preferably with 10 points, Z and Y, and the spacing that best resolves it.\n\n**Spacing and measurement:** use 10 points per run (20 values, cost 25) so that six runs fit within 150. Use \"early\" spacing when the run is meant to resolve fast onset, and \"even\" otherwise. Measure only Z and Y, since these are the only observable species. Prefer interventions over extra baselines, because each intervention reveals parameters that a plain run cannot.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline trajectory is needed first; no parameters are identifiable yet.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 11.36,
+    "chi2_per_point": 1.568,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.104,
+      0.901
+     ],
+     [
+      0.236,
+      0.657
+     ],
+     [
+      0.205,
+      0.388
+     ],
+     [
+      0.216,
+      0.288
+     ],
+     [
+      0.0913,
+      0.969
+     ],
+     [
+      0.269,
+      0.718
+     ],
+     [
+      0.233,
+      0.402
+     ],
+     [
+      0.245,
+      0.338
+     ],
+     [
+      0.107,
+      0.882
+     ],
+     [
+      0.287,
+      0.523
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 2.5
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Y is predicted to cut the uncertainty score most (5940 -> 460), and it excites the Y-dependent terms that the baseline does not.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 10.76,
+    "chi2_per_point": 1.185,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.014,
+      0.973
+     ],
+     [
+      0.0256,
+      0.758
+     ],
+     [
+      0.0495,
+      0.965
+     ],
+     [
+      0.0667,
+      0.896
+     ],
+     [
+      0.0771,
+      0.97
+     ],
+     [
+      0.105,
+      0.929
+     ],
+     [
+      0.22,
+      0.915
+     ],
+     [
+      0.239,
+      0.648
+     ],
+     [
+      0.224,
+      0.326
+     ],
+     [
+      0.0881,
+      0.786
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Rho is hidden; raising it is predicted to cut the overall uncertainty score most (3.7e7 -> 6.4e5) and to inform vin_v0, vin_v1 and the Rho-linked parameters.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.1871,
+    "chi2_per_point": 5.739,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.071,
+      0.696
+     ],
+     [
+      0.255,
+      0.615
+     ],
+     [
+      0.283,
+      0.382
+     ],
+     [
+      0.175,
+      0.304
+     ],
+     [
+      0.0784,
+      0.766
+     ],
+     [
+      0.259,
+      0.693
+     ],
+     [
+      0.234,
+      0.473
+     ],
+     [
+      0.202,
+      0.394
+     ],
+     [
+      0.0681,
+      0.709
+     ],
+     [
+      0.244,
+      0.727
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 2
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising Z (early spacing) cuts the overall uncertainty score most (281 -> 26), and it probes vin_v1 and the Z-saturation terms.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.002187,
+    "chi2_per_point": 6.593,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.861,
+      0.446
+     ],
+     [
+      0.625,
+      0.429
+     ],
+     [
+      0.593,
+      0.458
+     ],
+     [
+      0.378,
+      0.612
+     ],
+     [
+      0.219,
+      0.917
+     ],
+     [
+      0.229,
+      0.825
+     ],
+     [
+      0.217,
+      0.591
+     ],
+     [
+      0.214,
+      0.391
+     ],
+     [
+      0.165,
+      0.764
+     ],
+     [
+      0.211,
+      0.51
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows an early-spaced baseline run gives the largest reduction in the overall uncertainty score (168 -> 100), mainly for vin_v1 and the fast Z onset.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 81.66,
+    "chi2_per_point": 4.017,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0112,
+      0.346
+     ],
+     [
+      0.0228,
+      0.357
+     ],
+     [
+      0.04,
+      0.302
+     ],
+     [
+      0.0494,
+      0.386
+     ],
+     [
+      0.0703,
+      0.461
+     ],
+     [
+      0.0632,
+      0.544
+     ],
+     [
+      0.0995,
+      0.886
+     ],
+     [
+      0.221,
+      0.493
+     ],
+     [
+      0.0813,
+      0.762
+     ],
+     [
+      0.272,
+      0.478
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Last affordable experiment (cost 25 of remaining 25); raising Y 10x with early spacing gives the largest predicted reduction in the overall uncertainty score (2.45 -> 1.84), mainly for vin_v0, v3_Vm3 and a.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.0,
+    "chi2_per_point": 3.867,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0274,
+      3.34
+     ],
+     [
+      0.0529,
+      4.02
+     ],
+     [
+      0.0926,
+      3.34
+     ],
+     [
+      0.151,
+      3.5
+     ],
+     [
+      0.315,
+      3.75
+     ],
+     [
+      0.304,
+      3.41
+     ],
+     [
+      0.274,
+      2.97
+     ],
+     [
+      0.27,
+      2.17
+     ],
+     [
+      0.223,
+      1.2
+     ],
+     [
+      0.189,
+      0.278
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009506,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1316,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1070,
+    "usd": 0.000792
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 40,
+    "output_tokens": 4228,
+    "cache_read_input_tokens": 42299,
+    "cache_creation_input_tokens": 49380,
+    "usd": 0.008713
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1316,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1070,
+    "usd": 0.0007921,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "plan": "1. **Cost check:** Each run costs 5 + 2 per point (2 measured species), so 8 points = 21. Six 8-point runs = 126, leaving 24 for one final 9-point run (23).\n2. **Run 1, baseline at reference amounts** (x=0.919, y=0.807, y0=1.3), 8 points, even spacing, t to 55. Do not start from all zeros, since y0=0 would switch off the alpha_0 source and the run would carry almost no information.\n3. **Run 2, y0 knockdown to 0.1x** (y0\u22480.13, x and y at reference), 8 points, early spacing. y0 feeds y production, so this isolates alpha_0 and is the highest-value knockdown.\n4. **Run 3, x raised to about 10x** (x\u22489.2, y and y0 at reference), 8 points, early spacing. This probes alpha_xy and beta_x, the most likely parameters to be far off from the initial guess of 12.5.\n5. **Run 4, x knockdown to 0.1x** (x\u22480.09), 8 points, even. This checks how much of y's production depends on x through alpha_xy.\n6. **Run 5, y knockdown to 0.1x** (y\u22480.08), 8 points, early spacing. This separates beta_y and alpha_y, which both act on y.\n7. **Run 6, y raised to about 10x** (y\u22488), 8 points, even. This tests the self-loss term alpha_y against beta_y at high y.\n8. **Refit after every run**, and track parameter error and prediction error on a held-out intervention. Do not stop because max_relative_change is small.\n9. **Re-check the baseline** only if the refit still shows beta_x or alpha_0 poorly constrained; avoid repeating coverage runs for species already tested.\n10. **Final run (9 points, 23 budget):** after the last refit, pick the single parameter with the widest uncertainty, most likely alpha_xy or alpha_0, and choose the intervention that isolates it (x raised or y0 knocked down, respectively).\n11. **Spacing:** use early spacing for interventions that change fast dynamics (raises and knockdowns), and even spacing for the baseline and slow-decay checks.\n12. **Measure only x and y**, since y0 is intervenable but not measurable; infer its effect through y.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline at reference amounts to anchor the fit; it is needed to see the natural x and y dynamics before any intervention.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 8.187,
+    "chi2_per_point": 0.6424,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     6.88,
+     13.8,
+     20.6,
+     27.5,
+     34.4,
+     41.2,
+     48.1,
+     55.0
+    ],
+    "values": [
+     [
+      0.474,
+      0.346
+     ],
+     [
+      0.113,
+      0.852
+     ],
+     [
+      0.1,
+      0.772
+     ],
+     [
+      0.128,
+      0.684
+     ],
+     [
+      0.137,
+      0.705
+     ],
+     [
+      0.152,
+      0.766
+     ],
+     [
+      0.152,
+      0.603
+     ],
+     [
+      0.174,
+      0.671
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "y0 feeds y production through alpha_0; knocking it down to 0.1x isolates alpha_0, which is poorly constrained by the baseline alone.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 0.5566,
+    "chi2_per_point": 0.638,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.148,
+     0.396,
+     1.06,
+     2.85,
+     7.64,
+     20.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0166,
+      0.000773
+     ],
+     [
+      0.0408,
+      0.00161
+     ],
+     [
+      0.122,
+      0.00545
+     ],
+     [
+      0.316,
+      0.0128
+     ],
+     [
+      0.785,
+      0.032
+     ],
+     [
+      1.52,
+      0.058
+     ],
+     [
+      0.821,
+      0.108
+     ],
+     [
+      0.691,
+      0.139
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising x about 10x probes alpha_xy and beta_x, the parameters furthest from the initial guess and not yet isolated by any run.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.03583,
+    "chi2_per_point": 0.5492,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.148,
+     0.396,
+     1.06,
+     2.85,
+     7.64,
+     20.5,
+     55.0
+    ],
+    "values": [
+     [
+      8.29,
+      0.000525
+     ],
+     [
+      9.04,
+      0.0038
+     ],
+     [
+      10.4,
+      0.0242
+     ],
+     [
+      6.69,
+      0.165
+     ],
+     [
+      0.434,
+      0.967
+     ],
+     [
+      0.0459,
+      2.21
+     ],
+     [
+      0.049,
+      1.9
+     ],
+     [
+      0.157,
+      0.659
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "beta_y and alpha_y both act on y, and beta_y has moved a lot in the fits so far; holding y at 0.1x separates their effects on y decay and production feedback.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 0.03444,
+    "chi2_per_point": 0.6096,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.148,
+     0.396,
+     1.06,
+     2.85,
+     7.64,
+     20.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0173,
+      0.0924
+     ],
+     [
+      0.0363,
+      0.0817
+     ],
+     [
+      0.109,
+      0.0748
+     ],
+     [
+      0.263,
+      0.0784
+     ],
+     [
+      0.639,
+      0.0952
+     ],
+     [
+      0.856,
+      0.0903
+     ],
+     [
+      1.06,
+      0.078
+     ],
+     [
+      1.11,
+      0.0803
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.004084,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1927,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1445,
+    "usd": 0.001145
+   },
+   "executor": {
+    "calls": 4,
+    "input_tokens": 16,
+    "output_tokens": 1702,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 16691,
+    "usd": 0.002939
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1927,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1445,
+    "usd": 0.0011445,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

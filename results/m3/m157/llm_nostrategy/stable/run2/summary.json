@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_nostrategy",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.12429362951858888,
+    2.1083832546478662,
+    0.26826517278119844,
+    0.15502906897361535,
+    5.628541232468072e-05,
+    0.871546526729379
+  ],
+  "estimate": [
+    0.9040451353245079,
+    1.1017538670231581,
+    0.8049514057297722,
+    0.7974363386453687,
+    5.598095529185075e-05,
+    1.7064506322766053
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.478219257663348,
+  "param_error_final": 0.04338627422649221,
+  "param_error_all_initial": 0.478219257663348,
+  "param_error_all_final": 0.04338627422649221,
+  "heldout_error_initial": 1.2397014599923406,
+  "heldout_error_final": 0.01625547291545464,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.00755318,
+  "llm_usage": {
+    "total_usd": 0.007553,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1136,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 834,
+        "usd": 0.000673
+      },
+      "executor": {
+        "calls": 13,
+        "input_tokens": 38,
+        "output_tokens": 4200,
+        "cache_read_input_tokens": 34548,
+        "cache_creation_input_tokens": 35450,
+        "usd": 0.006881
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline run (default: x=0, y=0.8, y0=0.1):** measure x and y at 10 even time points over 0\u201317.5. Cost 25. This gives a reference trajectory and shows the overall timescales.\n2. **Early-spaced follow-up on the same baseline:** measure x and y at about 10 points, weighted toward t < 3 with \"early\" spacing. Cost 25. This catches fast initial changes in y that the even grid misses.\n3. **Reference x run (x=0.977, y=0.8, y0=0.1):** measure x and y at 10 even points. Cost 25. Starting x at a nonzero value excites beta_x (x decay/growth) and its coupling to y, which a zero-start run cannot isolate.\n4. **Knock down y (set y to 0.1\u00d7 its default, i.e. 0.08):** measure x and y at about 8 early-weighted points. Cost about 21. This isolates beta_y and alpha_y, since the y-driven terms become small and their contribution is clearer.\n5. **Raise y0 (e.g. 10\u00d7 to ~1.0, or knock y0 down to 0.1\u00d7 if raising shows no effect):** measure x and y at about 8 points. Cost about 21. This targets alpha_0 and the y0-dependent terms (k, alpha_k), which are weakly visible at baseline because k \u2248 5.6e-5.\n6. **Reserve (about 25\u201330):** spend on whichever parameter the refit still shows as poorly determined (check confidence or sensitivity after runs 1\u20135). Typically one more even run or one more intervention near the most sensitive regime.\n\n**Splitting rule:** keep roughly 60% of the budget for the first four runs so the fit is stable, and hold back about 20% for a targeted run chosen after refitting. Use \"early\" spacing whenever a run starts from a state with fast transients, and \"even\" spacing for slow late-time behavior. Keep each run to 8\u201312 points so the 5-unit overhead does not dominate.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.9040451353245079,
+      "ci95_low": 0.5704139178745884,
+      "ci95_high": 1.4328149806533987,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1017538670231581,
+      "ci95_low": 0.6951596942077158,
+      "ci95_high": 1.7461622036127102,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.8049514057297722,
+      "ci95_low": 0.5078900013948556,
+      "ci95_high": 1.2757620032031198,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.7974363386453687,
+      "ci95_low": 0.5031483146236899,
+      "ci95_high": 1.26385142454016,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 5.598095529185075e-05,
+      "ci95_low": 8.872383494952424e-06,
+      "ci95_high": 0.0001406178020205443,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.7064506322766053,
+      "ci95_low": 1.0766975594277937,
+      "ci95_high": 2.7045419903661543,
+      "identifiable": true
+    }
+  }
+}

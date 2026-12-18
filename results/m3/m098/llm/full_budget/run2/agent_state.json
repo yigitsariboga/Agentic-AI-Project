@@ -1,0 +1,430 @@
+{
+ "plan": "**Plan: 4 experiments, 90-unit budget (Z is the only measured species)**\n\n1. **Cost math:** each run costs 5 + (number of Z points). Three 20-point runs cost 75, leaving 15 for a final 10-point run (5 + 10), so the budget is used exactly.\n2. **Run 1, baseline:** no intervention, Z measured at 20 points with early spacing (dense at the start to catch fast transients, sparse later). Cost 25. Refit.\n3. **Run 2, knock down Y to 0.1x (0.16):** Y is the high-start species and the likely upstream driver of the cascade. Use 20 points, even spacing, to see how Z responds to losing its input. Cost 25. Refit and check whether error fell.\n4. **Run 3, raise the hidden-species starting amount:** if Run 2 reduced error, raise Y or Z (whichever the sensitivity ranking favours) to test the parameters that are still uncertain. Do not assume the raise helps; judge it only on refit error. Use 20 points, with early spacing if the response is fast. Cost 25.\n5. **Run 4, final run (10 points, cost 15):** spend it on whichever intervention targets the widest remaining parameter uncertainty (for example Ka, Kr, or Vm3, which control the Z-dependent terms). Use 10 points, placed where the sensitivity of Z is highest.\n6. **Refit after every run.** Judge each intervention by the post-refit error, not the sensitivity score. Expect large fit jumps after big raises, and confirm them with a second look before acting on them.\n7. **Stop early if error is already \u22640.05 and two refits in a row show no gain.** Do not repeat a plain run once the refit has stopped moving.\n8. **Do not repeat an intervention type** unless the error keeps falling after its refit. If an intervention raises error, switch to a different intervention on a different species.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with no intervention to anchor the fit; early spacing captures fast transients in Z. Costs 25 of 90.",
+   "cost": 25.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 69.31,
+    "chi2_per_point": 1.074,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00719,
+     0.0103,
+     0.0149,
+     0.0214,
+     0.0308,
+     0.0443,
+     0.0637,
+     0.0916,
+     0.132,
+     0.19,
+     0.273,
+     0.392,
+     0.564,
+     0.812,
+     1.17,
+     1.68,
+     2.42,
+     3.48,
+     5.0
+    ],
+    "values": [
+     [
+      0.161
+     ],
+     [
+      0.139
+     ],
+     [
+      0.192
+     ],
+     [
+      0.177
+     ],
+     [
+      0.163
+     ],
+     [
+      0.217
+     ],
+     [
+      0.225
+     ],
+     [
+      0.186
+     ],
+     [
+      0.25
+     ],
+     [
+      0.218
+     ],
+     [
+      0.215
+     ],
+     [
+      0.262
+     ],
+     [
+      0.233
+     ],
+     [
+      0.227
+     ],
+     [
+      0.265
+     ],
+     [
+      0.303
+     ],
+     [
+      0.239
+     ],
+     [
+      0.228
+     ],
+     [
+      0.389
+     ],
+     [
+      0.292
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x raise of the hidden-state Z start gives the largest drop in the uncertainty score (from 1.3e10 to 3.5e4), far more than a Y knockdown.",
+   "cost": 25.0,
+   "remaining_budget": 40.0,
+   "fit": {
+    "max_relative_change": 10.58,
+    "chi2_per_point": 1.237,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00719,
+     0.0103,
+     0.0149,
+     0.0214,
+     0.0308,
+     0.0443,
+     0.0637,
+     0.0916,
+     0.132,
+     0.19,
+     0.273,
+     0.392,
+     0.564,
+     0.812,
+     1.17,
+     1.68,
+     2.42,
+     3.48,
+     5.0
+    ],
+    "values": [
+     [
+      1.82
+     ],
+     [
+      2.06
+     ],
+     [
+      2.0
+     ],
+     [
+      2.18
+     ],
+     [
+      2.23
+     ],
+     [
+      1.95
+     ],
+     [
+      1.55
+     ],
+     [
+      1.89
+     ],
+     [
+      1.01
+     ],
+     [
+      0.919
+     ],
+     [
+      0.4
+     ],
+     [
+      0.255
+     ],
+     [
+      0.218
+     ],
+     [
+      0.229
+     ],
+     [
+      0.213
+     ],
+     [
+      0.281
+     ],
+     [
+      0.265
+     ],
+     [
+      0.204
+     ],
+     [
+      0.294
+     ],
+     [
+      0.233
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity says a 10x raise of hidden Y gives the largest reduction in the uncertainty score (14500 to 5100), far more than a Y knockdown or Z knockdown, which does nothing.",
+   "cost": 20.0,
+   "remaining_budget": 20.0,
+   "fit": {
+    "max_relative_change": 110.9,
+    "chi2_per_point": 1.808,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.184
+     ],
+     [
+      0.24
+     ],
+     [
+      0.336
+     ],
+     [
+      1.02
+     ],
+     [
+      5.83
+     ],
+     [
+      11.0
+     ],
+     [
+      8.62
+     ],
+     [
+      4.95
+     ],
+     [
+      2.41
+     ],
+     [
+      0.386
+     ],
+     [
+      0.212
+     ],
+     [
+      0.25
+     ],
+     [
+      0.364
+     ],
+     [
+      0.182
+     ],
+     [
+      0.276
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity says a 0.1x starting-Y run gives the largest drop in the score (117000 to 35400 for the v0 uncertainty), the best candidate among the options, and it uses the remaining 20 budget exactly (5 + 15).",
+   "cost": 20.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 196.5,
+    "chi2_per_point": 1.83,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.155
+     ],
+     [
+      0.187
+     ],
+     [
+      0.14
+     ],
+     [
+      0.168
+     ],
+     [
+      0.152
+     ],
+     [
+      0.17
+     ],
+     [
+      0.185
+     ],
+     [
+      0.171
+     ],
+     [
+      0.169
+     ],
+     [
+      0.215
+     ],
+     [
+      0.208
+     ],
+     [
+      0.216
+     ],
+     [
+      0.25
+     ],
+     [
+      0.23
+     ],
+     [
+      0.172
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006125,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1205,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1827,
+    "usd": 0.000831
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 26,
+    "output_tokens": 3059,
+    "cache_read_input_tokens": 30201,
+    "cache_creation_input_tokens": 27679,
+    "usd": 0.005294
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1205,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1827,
+    "usd": 0.0008313,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point run costs 25 with both x and y measured, so 6 runs total)**\n\n1. **Run 1, baseline:** default amounts (x=0, y=0.8, y0=0.1), `early` spacing, 10 points to t=17.5, measuring x and y. Cost 25. This is the baseline, and the early spacing captures the fast initial transients.\n2. **Refit after Run 1** and record per-parameter uncertainty and mean error.\n3. **Run 2, upstream raise:** set x to the reference amount 0.977 (x starts at 0 by default, so a factor change does nothing here). Use `early` spacing, 10 points, measure x and y. Cost 25. This probes the beta_x and beta_y pathway, which a plain run cannot separate.\n4. **Run 3, mid-network knockdown:** knock y down to 0.1x (0.08), with x at default, 10 points, measure x and y. Cost 25. This targets the y-driven branch (alpha_y, alpha_k, k) and is a different group from Run 2.\n5. **Run 4, second intervention type:** choose between a y0 raise (10x, about 1.0) and a y0 knockdown (0.1x), whichever the Run 3 refit suggests is more informative for alpha_0. Cost 25.\n6. **Refit after Run 4.** Compare each candidate by predicted shrinkage of the least-identified parameter, not by its position in the network. Also check whether the mean error is still dropping.\n7. **Run 5, refit-driven:** pick the intervention (raise or knockdown of x, y, or y0, not previously used at that factor) that most reduces the uncertainty of the weakest parameter. Cost 25.\n8. **Run 6 (final, refit-driven):** repeat step 6 and use the last 25 on the best remaining perturbation. Avoid a plain baseline or a repeat of a stalled intervention.\n9. **Stopping rule:** stop early only if the mean error has flattened over two runs and every observed species has been knocked down at least once. If a run lowers mean error by less than about 0.01 while others gave bigger gains, switch species rather than repeating the same type.\n10. **Spacing:** use `early` spacing for all runs to catch fast changes, with 10 points (max 20 allowed), and measure both x and y in every run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with early-dense spacing to anchor the fit; it is the largest single error reducer per the notes and costs 25.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 5.719,
+    "chi2_per_point": 0.4574,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000205,
+      0.671
+     ],
+     [
+      0.000242,
+      0.786
+     ],
+     [
+      0.000208,
+      0.848
+     ],
+     [
+      0.000326,
+      0.612
+     ],
+     [
+      0.000683,
+      0.578
+     ],
+     [
+      0.0188,
+      0.486
+     ],
+     [
+      0.304,
+      0.223
+     ],
+     [
+      0.917,
+      0.539
+     ],
+     [
+      0.14,
+      0.326
+     ],
+     [
+      0.896,
+      0.576
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a y0 10x raise gives the largest predicted drop in the a-optimal score (0.129 to 0.043), with alpha_0 and beta_y tightened most; k remains weakest and will be addressed later.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.1763,
+    "chi2_per_point": 0.5067,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000185,
+      0.831
+     ],
+     [
+      0.000187,
+      0.85
+     ],
+     [
+      0.000209,
+      0.834
+     ],
+     [
+      0.000166,
+      1.04
+     ],
+     [
+      0.000156,
+      0.85
+     ],
+     [
+      0.000202,
+      0.841
+     ],
+     [
+      0.00238,
+      0.561
+     ],
+     [
+      0.509,
+      0.32
+     ],
+     [
+      0.000386,
+      0.626
+     ],
+     [
+      0.641,
+      0.295
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows an x 10x raise gives the largest predicted drop in the a-optimal score (0.052 to 0.027), tightening beta_x, beta_y, alpha_0 and alpha_k; x has not been perturbed yet.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.3983,
+    "chi2_per_point": 0.8191,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      7.79,
+      0.676
+     ],
+     [
+      8.74,
+      0.806
+     ],
+     [
+      8.79,
+      0.729
+     ],
+     [
+      9.41,
+      0.827
+     ],
+     [
+      11.2,
+      0.899
+     ],
+     [
+      8.59,
+      2.35
+     ],
+     [
+      4.48,
+      3.91
+     ],
+     [
+      2.07e-05,
+      3.67
+     ],
+     [
+      0.222,
+      0.288
+     ],
+     [
+      0.859,
+      0.519
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "k is the least identified parameter (relative uncertainty 0.68). A y0 knockdown to 0.1x is predicted to shrink k's uncertainty most (0.68 to 0.58) and lower the a-optimal score from 0.479 to 0.344, the largest gain among candidates.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.1083,
+    "chi2_per_point": 0.8421,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000208,
+      0.966
+     ],
+     [
+      0.000193,
+      0.831
+     ],
+     [
+      0.000227,
+      0.781
+     ],
+     [
+      0.000349,
+      0.697
+     ],
+     [
+      0.000745,
+      0.689
+     ],
+     [
+      0.0342,
+      0.406
+     ],
+     [
+      0.366,
+      0.219
+     ],
+     [
+      1.5,
+      0.0552
+     ],
+     [
+      4.63,
+      0.00958
+     ],
+     [
+      13.5,
+      0.00951
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity says even spacing gives far more information on k (the weakest parameter, relative uncertainty 0.60); the y0 10x raise with even spacing cuts the a-optimal score from 0.361 to about 0.21 and k's uncertainty to about 0.45, the best option among those tested.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.08032,
+    "chi2_per_point": 0.853,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.00225,
+      0.625
+     ],
+     [
+      0.431,
+      0.318
+     ],
+     [
+      0.878,
+      0.468
+     ],
+     [
+      0.294,
+      0.768
+     ],
+     [
+      0.00852,
+      0.464
+     ],
+     [
+      0.479,
+      0.269
+     ],
+     [
+      0.8,
+      0.691
+     ],
+     [
+      0.139,
+      0.881
+     ],
+     [
+      0.0275,
+      0.53
+     ],
+     [
+      0.633,
+      0.323
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity tool calls: a plain run with even spacing gives the largest predicted drop in the a-optimal score (0.192 to 0.128) and shrinks k's relative uncertainty most (0.43 to 0.35) among the candidates I checked. It costs exactly the remaining 25.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2059,
+    "chi2_per_point": 0.817,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.322,
+      0.219
+     ],
+     [
+      0.904,
+      0.414
+     ],
+     [
+      0.429,
+      0.975
+     ],
+     [
+      0.000715,
+      0.532
+     ],
+     [
+      0.349,
+      0.297
+     ],
+     [
+      0.941,
+      0.496
+     ],
+     [
+      0.38,
+      0.757
+     ],
+     [
+      0.00178,
+      0.524
+     ],
+     [
+      0.484,
+      0.284
+     ],
+     [
+      0.965,
+      0.58
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010886,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1748,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1992,
+    "usd": 0.001123
+   },
+   "executor": {
+    "calls": 15,
+    "input_tokens": 46,
+    "output_tokens": 6163,
+    "cache_read_input_tokens": 62314,
+    "cache_creation_input_tokens": 48430,
+    "usd": 0.009763
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1748,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1992,
+    "usd": 0.0011234,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,511 @@
+{
+ "plan": "1. **Run 1 (baseline, reference start):** Use sp1 = 0.977, sp2 = 0.8, sp3 = 0.1 instead of the default sp1 = 0, since a zero sp1 start gives little information about its production and decay. Measure sp1 and sp2 at 10 points with early spacing to capture the fast initial transient. Cost \u2248 25.\n2. **Run 2 (knock down sp2):** Set sp2 to 0.1x of its start and measure sp1 and sp2 at 10 even points. sp2 is measurable, so this gives a clean read on its production and decay. Cost \u2248 25.\n3. **Run 3 (raise sp1 start):** Raise sp1 to about 3x, using early spacing for the sharp transient. This constrains the sp1 rate constants directly. Cost \u2248 25.\n4. **Refit after each run** and track chi-squared per point. If it rises well above 1, check multiple starts before buying more data.\n5. **Run 4 (hidden-species intervention, chosen by sensitivity):** Use sp3 knockdown (0.1x) or raised start (about 3x) only if the sensitivity ranking favors it for the least-constrained parameter. Otherwise use an sp2 raised start (about 3x). Measure sp1 and sp2 at 10 points. Cost \u2248 25.\n6. **Run 5 (adaptive):** Aim this at whichever parameter has the largest remaining uncertainty, chosen from the sensitivity or covariance ranking. Use even spacing for slow approach to steady state, early spacing for fast transients. Cost \u2248 25.\n7. **Budget split:** About 125 for five fitting runs (25 each) and 25 held back as a true reserve. Do not spend the reserve on exploration.\n8. **Final run (reserve):** Make it a held-out check at a new condition, such as a combined knockdown or a different starting ratio. Predict the sp1 and sp2 trajectories before running it, then compare afterwards.\n9. **Stopping rule:** Stop if the held-out prediction is within the ~10% noise and the parameters change little between the last two refits. If the parameters are still moving, use the reserve for one more targeted fitting run instead.\n10. **Points per run:** Keep to 10 time points per run (2 species \u00d7 10 = 20 values, cost 25) so the budget covers the full plan with the reserve intact.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline from reference-like start (sp1=0.977 instead of 0) so the system is not quiet; early spacing captures the fast transient. Gives initial constraint on all parameters before interventions.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 5.719,
+    "chi2_per_point": 0.4574,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000205,
+      0.671
+     ],
+     [
+      0.000242,
+      0.786
+     ],
+     [
+      0.000208,
+      0.848
+     ],
+     [
+      0.000326,
+      0.612
+     ],
+     [
+      0.000683,
+      0.578
+     ],
+     [
+      0.0188,
+      0.486
+     ],
+     [
+      0.304,
+      0.223
+     ],
+     [
+      0.917,
+      0.539
+     ],
+     [
+      0.14,
+      0.326
+     ],
+     [
+      0.896,
+      0.576
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking: sp3 knockdown gives the largest reduction in the A-optimal score (0.129 to 0.046) and improves most parameters, including par1 and par4.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.06295,
+    "chi2_per_point": 0.5711,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.381,
+      0.212
+     ],
+     [
+      1.59,
+      0.0613
+     ],
+     [
+      3.43,
+      0.0225
+     ],
+     [
+      4.18,
+      0.0165
+     ],
+     [
+      5.2,
+      0.0112
+     ],
+     [
+      6.69,
+      0.0113
+     ],
+     [
+      9.51,
+      0.0104
+     ],
+     [
+      9.75,
+      0.0109
+     ],
+     [
+      10.9,
+      0.00963
+     ],
+     [
+      14.8,
+      0.00981
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising hidden sp3 to 10x most reduces uncertainty of par5, the least-constrained parameter (A-score 2.13 to 0.79).",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.1529,
+    "chi2_per_point": 0.7434,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000155,
+      0.686
+     ],
+     [
+      0.000172,
+      0.826
+     ],
+     [
+      0.00017,
+      0.755
+     ],
+     [
+      0.000179,
+      0.817
+     ],
+     [
+      0.000219,
+      0.659
+     ],
+     [
+      0.000229,
+      0.782
+     ],
+     [
+      0.00286,
+      0.426
+     ],
+     [
+      0.696,
+      0.294
+     ],
+     [
+      0.000479,
+      0.615
+     ],
+     [
+      0.595,
+      0.259
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 3
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising sp1 3x gives the largest A-optimal improvement (0.928 to 0.731), mostly for the poorly constrained par5.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.1067,
+    "chi2_per_point": 0.7776,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      2.98,
+      0.968
+     ],
+     [
+      2.63,
+      0.836
+     ],
+     [
+      2.74,
+      0.795
+     ],
+     [
+      3.17,
+      0.743
+     ],
+     [
+      2.67,
+      0.883
+     ],
+     [
+      2.65,
+      0.947
+     ],
+     [
+      1.17,
+      1.75
+     ],
+     [
+      6.38e-05,
+      1.36
+     ],
+     [
+      0.726,
+      0.358
+     ],
+     [
+      0.139,
+      0.781
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 10x sp3 start with even spacing most reduces the remaining par5 uncertainty (A-score 0.655 to 0.364), better than the other candidates.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.1692,
+    "chi2_per_point": 0.797,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.00225,
+      0.625
+     ],
+     [
+      0.431,
+      0.318
+     ],
+     [
+      0.878,
+      0.468
+     ],
+     [
+      0.294,
+      0.768
+     ],
+     [
+      0.00852,
+      0.464
+     ],
+     [
+      0.479,
+      0.269
+     ],
+     [
+      0.8,
+      0.691
+     ],
+     [
+      0.139,
+      0.881
+     ],
+     [
+      0.0275,
+      0.53
+     ],
+     [
+      0.633,
+      0.323
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Par5 is the only poorly constrained parameter (relative uncertainty 0.55); sensitivity ranks a 10x sp3 start with even spacing as the best remaining run (A-score 0.305 to 0.221). This uses the last 25 budget units, so no separate reserve remains.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2056,
+    "chi2_per_point": 0.7821,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.00228,
+      0.458
+     ],
+     [
+      0.423,
+      0.246
+     ],
+     [
+      0.935,
+      0.623
+     ],
+     [
+      0.24,
+      0.735
+     ],
+     [
+      0.00802,
+      0.516
+     ],
+     [
+      0.561,
+      0.28
+     ],
+     [
+      0.935,
+      0.554
+     ],
+     [
+      0.145,
+      0.781
+     ],
+     [
+      0.027,
+      0.457
+     ],
+     [
+      0.66,
+      0.313
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009639,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1615,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1654,
+    "usd": 0.001015
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 40,
+    "output_tokens": 5290,
+    "cache_read_input_tokens": 49150,
+    "cache_creation_input_tokens": 43871,
+    "usd": 0.008624
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1615,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1654,
+    "usd": 0.0010146,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

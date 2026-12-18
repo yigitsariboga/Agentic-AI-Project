@@ -1,0 +1,507 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so about 6 experiments)**\n\n1. **Baseline (reference amounts, even spacing, 10 points, measure X and Y, cost 25).** Gets the overall trajectory and the slow timescale (kdeg, kout, vin) and fixes the fit's starting point.\n2. **Early-spaced baseline (reference amounts, early spacing, 10 points, cost 25).** Captures fast initial changes, which are needed for the Ca-like rate constants (k_CaA, k_CaI, kip3) and the fast production terms (vM2, vM3).\n3. **Raise Y to 10x (Y0 = 15, even spacing, cost 25).** Y-driven terms (vp, kp, kdeg) respond strongly here, and the high Y should also expose saturation in vM2/vM3.\n4. **Knock down Z to 0.1x (intervention on hidden Z, cost 25).** Z is unmeasured, but its knockdown changes X and Y through k2, kf, and vM3, so the effect is visible in measured species.\n5. **Raise X to 10x (X0 = 1.0, cost 25).** Tests X-dependent degradation and feedback (kout, k_CaA, kf) and separates vin from the X-driven terms.\n6. **Adaptive final run (cost 25 as budget allows).** After each refit, check parameter sensitivities or confidence intervals. Use the last run on whichever intervention (Y knockdown to 0.1x, or X/Z variants) best informs the least-identified parameters, with early spacing if fast parameters remain uncertain.\n\n**Rules:** Refit after every run. Keep each run at 10 time points across both measured species (20 values) for efficiency. Stop buying when the remaining budget cannot cover another run (5 + values), and use leftover budget for a smaller run only if it targets a specific poorly identified parameter.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline trajectory at reference amounts to anchor the fit and see the slow timescale.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 15.35,
+    "chi2_per_point": 0.5421,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0275,
+      0.996
+     ],
+     [
+      0.0288,
+      3.02
+     ],
+     [
+      0.0377,
+      3.95
+     ],
+     [
+      0.288,
+      0.757
+     ],
+     [
+      0.0239,
+      1.1
+     ],
+     [
+      0.0326,
+      3.33
+     ],
+     [
+      0.0434,
+      4.09
+     ],
+     [
+      0.308,
+      0.852
+     ],
+     [
+      0.028,
+      1.03
+     ],
+     [
+      0.0346,
+      2.45
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Early-spaced baseline captures fast initial dynamics needed for the fast rate constants; sensitivity shows it sharply reduces uncertainty.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 8.833,
+    "chi2_per_point": 0.6495,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.301,
+      1.36
+     ],
+     [
+      0.278,
+      1.02
+     ],
+     [
+      0.307,
+      1.18
+     ],
+     [
+      0.274,
+      0.87
+     ],
+     [
+      0.202,
+      0.596
+     ],
+     [
+      0.127,
+      0.361
+     ],
+     [
+      0.0232,
+      0.967
+     ],
+     [
+      0.0321,
+      3.13
+     ],
+     [
+      0.0777,
+      0.539
+     ],
+     [
+      0.0343,
+      2.58
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z knockdown gives the largest predicted reduction in the uncertainty score among candidates (vM3, k_CaA, k_CaI, k2, kf poorly identified), so it is the most informative next run.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 2.48,
+    "chi2_per_point": 0.6925,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0327,
+      2.99
+     ],
+     [
+      0.0448,
+      4.31
+     ],
+     [
+      0.0608,
+      4.86
+     ],
+     [
+      0.0537,
+      5.72
+     ],
+     [
+      0.0686,
+      7.57
+     ],
+     [
+      0.0758,
+      8.41
+     ],
+     [
+      0.0747,
+      9.08
+     ],
+     [
+      0.0812,
+      10.2
+     ],
+     [
+      0.0765,
+      9.04
+     ],
+     [
+      0.0827,
+      10.8
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Simulated sensitivity shows Y at 10x gives the largest drop in the uncertainty score (1270 to 400), reaching vp, kp, kdeg and vM2.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 3.756,
+    "chi2_per_point": 0.7737,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.142,
+      0.458
+     ],
+     [
+      0.0202,
+      1.4
+     ],
+     [
+      0.033,
+      2.78
+     ],
+     [
+      0.0454,
+      4.24
+     ],
+     [
+      0.155,
+      0.51
+     ],
+     [
+      0.0208,
+      1.57
+     ],
+     [
+      0.0317,
+      2.92
+     ],
+     [
+      0.0463,
+      4.36
+     ],
+     [
+      0.107,
+      0.428
+     ],
+     [
+      0.0208,
+      1.61
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Simulated sensitivity shows Y knockdown reduces the uncertainty score from 131 to about 2, the largest gain among candidates, and it targets vM3, vM2, and kf which are not yet identifiable.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.4736,
+    "chi2_per_point": 0.7652,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0104,
+      0.145
+     ],
+     [
+      0.0104,
+      0.15
+     ],
+     [
+      0.0101,
+      0.126
+     ],
+     [
+      0.00864,
+      0.15
+     ],
+     [
+      0.0102,
+      0.151
+     ],
+     [
+      0.00798,
+      0.132
+     ],
+     [
+      0.00926,
+      0.146
+     ],
+     [
+      0.00836,
+      0.127
+     ],
+     [
+      0.00948,
+      0.159
+     ],
+     [
+      0.00894,
+      0.123
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows X knockdown gives the largest drop in the uncertainty score (1.58 to 0.89), mainly helping vM2, vM3, kf, and vp, which are still poorly identified. It uses the full remaining budget of 25.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.5308,
+    "chi2_per_point": 0.7801,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0103,
+      1.01
+     ],
+     [
+      0.0103,
+      0.871
+     ],
+     [
+      0.0108,
+      0.406
+     ],
+     [
+      0.0121,
+      0.246
+     ],
+     [
+      0.00922,
+      0.28
+     ],
+     [
+      0.00983,
+      0.314
+     ],
+     [
+      0.00899,
+      0.314
+     ],
+     [
+      0.00919,
+      0.283
+     ],
+     [
+      0.00817,
+      0.277
+     ],
+     [
+      0.00928,
+      0.297
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007483,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1410,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.000823
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3428,
+    "cache_read_input_tokens": 23261,
+    "cache_creation_input_tokens": 37676,
+    "usd": 0.00666
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1410,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.0008233,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

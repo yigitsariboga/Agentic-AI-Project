@@ -1,0 +1,511 @@
+{
+ "plan": "**Budget math:** with X and Y measured, a 10-point run costs 5 + 2\u00d710 = 25, so the 150 budget covers at most six such runs. Keep 10 points per run and buy up to six runs, stopping early if the fit has converged.\n\n1. **Run 1, baseline:** default amounts (X 0.1, Y 1.5, Z 0.1), early spacing, 10 points, measure X and Y over t = 0\u2013460. Refit all 12 parameters and record the relative uncertainty of each.\n2. **Re-rank before each purchase:** compute the A-optimal score from the current fit and buy the run that targets the least-identified parameter. Do not follow a fixed sequence.\n3. **Likely run 2, hidden-species raise:** Z at 3x (0.3, nonzero since the reference is 0.1), even spacing. Z is hidden, so this exposes its feed and consumption terms without any measurement of Z.\n4. **Likely run 3, moderate X perturbation:** X at 3x (0.3), even spacing, to probe the X-dependent rate terms (vin, kout, k2, kf). Avoid 10x raises, which previously pushed the fit far off.\n5. **Likely run 4, Y knockdown:** Y at 0.3x (about 0.45), even spacing, if Y feeds the least-identified rate (vp, kp, vM2 or vM3 terms). Choose 0.1x only if 0.3x gives too little signal.\n6. **Runs 5\u20136, targeted:** use the top-ranked remaining parameter. Pick the intervention whose species enters that parameter's rate, moderate first (about 3x or 0.3x), then refit.\n7. **After each refit:** check whether the most uncertain parameter's uncertainty fell. Treat any max relative change above about 100 as unstable until a follow-up run confirms it.\n8. **Stopping rule:** stop when all relative uncertainties are a few percent and the top A-optimal score is no longer clearly ahead of the rest. Unspent budget is acceptable; do not buy runs just to use it.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts with early spacing to get a first fit and check the scale of X and Y.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 14.96,
+    "chi2_per_point": 0.6222,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.29,
+      1.2
+     ],
+     [
+      0.357,
+      1.46
+     ],
+     [
+      0.303,
+      0.96
+     ],
+     [
+      0.278,
+      0.889
+     ],
+     [
+      0.182,
+      0.699
+     ],
+     [
+      0.119,
+      0.374
+     ],
+     [
+      0.0274,
+      0.875
+     ],
+     [
+      0.0323,
+      2.67
+     ],
+     [
+      0.066,
+      0.491
+     ],
+     [
+      0.0309,
+      2.63
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 3
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking: Y at 3x gives the lowest A-optimal score after (99 vs 439 for Z 3x, 1040 for X 3x, 5100 for Y knockdown), so it best constrains the poorly identified rate parameters.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 95.55,
+    "chi2_per_point": 0.6603,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0683,
+      0.525
+     ],
+     [
+      0.0265,
+      2.08
+     ],
+     [
+      0.0414,
+      4.22
+     ],
+     [
+      0.529,
+      3.68
+     ],
+     [
+      0.067,
+      0.51
+     ],
+     [
+      0.0239,
+      2.2
+     ],
+     [
+      0.0423,
+      3.45
+     ],
+     [
+      0.578,
+      3.64
+     ],
+     [
+      0.0728,
+      0.54
+     ],
+     [
+      0.0232,
+      2.13
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 3
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Re-ranked A-optimal scores: X at 3x gives the lowest post-experiment score (842 vs 862 for Y 0.3x, 1010 for Z 3x, 1250 for Z knockdown), targeting the poorly identified k_CaI, vM2, vM3, kf and vp terms.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 8.448,
+    "chi2_per_point": 0.8536,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0265,
+      0.966
+     ],
+     [
+      0.0349,
+      3.16
+     ],
+     [
+      0.0408,
+      4.49
+     ],
+     [
+      0.352,
+      0.949
+     ],
+     [
+      0.0239,
+      0.848
+     ],
+     [
+      0.0245,
+      3.09
+     ],
+     [
+      0.0476,
+      4.02
+     ],
+     [
+      0.308,
+      0.858
+     ],
+     [
+      0.0226,
+      0.865
+     ],
+     [
+      0.026,
+      2.57
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.3
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Re-ranked A-optimal score: Y at 0.3x gives the lowest post-experiment score (64.0, vs 66.7 for Z 3x and 79.5 for Z knockdown), targeting the poorly identified k_CaA, k_CaI, vM2, vM3, kf, vp, kp terms.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 10.7,
+    "chi2_per_point": 0.9042,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0276,
+      2.22
+     ],
+     [
+      0.042,
+      3.82
+     ],
+     [
+      0.596,
+      3.71
+     ],
+     [
+      0.0666,
+      0.5
+     ],
+     [
+      0.0292,
+      1.87
+     ],
+     [
+      0.0399,
+      3.19
+     ],
+     [
+      0.678,
+      3.22
+     ],
+     [
+      0.0631,
+      0.499
+     ],
+     [
+      0.0289,
+      1.95
+     ],
+     [
+      0.0418,
+      3.74
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Y knockdown has the lowest A-optimal score after (3.6 vs 117-133 for other candidates), and it strongly constrains the poorly identified vM2, vM3, kf and vp terms.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.1818,
+    "chi2_per_point": 0.8588,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00839,
+      0.133
+     ],
+     [
+      0.00825,
+      0.162
+     ],
+     [
+      0.00862,
+      0.144
+     ],
+     [
+      0.00746,
+      0.156
+     ],
+     [
+      0.0072,
+      0.151
+     ],
+     [
+      0.00908,
+      0.147
+     ],
+     [
+      0.00827,
+      0.161
+     ],
+     [
+      0.00934,
+      0.155
+     ],
+     [
+      0.00793,
+      0.17
+     ],
+     [
+      0.00884,
+      0.154
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 3
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z at 3x has the lowest A-optimal score after (1.97 vs 2.27 for X knockdown, 2.93 for no-change early run), and it constrains vM2, k2, kf, kp, and vM3 the most; this uses the final 25 budget units.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 13.81,
+    "chi2_per_point": 0.7763,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0249,
+      0.856
+     ],
+     [
+      0.0294,
+      3.14
+     ],
+     [
+      0.0387,
+      4.25
+     ],
+     [
+      0.38,
+      1.34
+     ],
+     [
+      0.0265,
+      0.929
+     ],
+     [
+      0.0351,
+      3.2
+     ],
+     [
+      0.0423,
+      3.94
+     ],
+     [
+      0.335,
+      0.955
+     ],
+     [
+      0.0248,
+      1.06
+     ],
+     [
+      0.0345,
+      2.61
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009808,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1545,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2164,
+    "usd": 0.001043
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4238,
+    "cache_read_input_tokens": 30018,
+    "cache_creation_input_tokens": 50736,
+    "usd": 0.008765
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1545,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2164,
+    "usd": 0.0010434,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

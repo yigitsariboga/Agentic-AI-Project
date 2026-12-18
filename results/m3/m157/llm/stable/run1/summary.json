@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "stable",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.44114339692246646,
+    4.311930688445789,
+    0.11223446474976687,
+    0.2501138274503795,
+    5.845881756799345e-05,
+    1.2474014571207497
+  ],
+  "estimate": [
+    0.8786392470888822,
+    1.1213814444285486,
+    0.7996432162632067,
+    0.8021467602590465,
+    0.00012238520894217595,
+    1.664983230089944
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.4380750820180728,
+  "param_error_final": 0.019486359881890684,
+  "param_error_all_initial": 0.4380750820180728,
+  "param_error_all_final": 0.019486359881890684,
+  "heldout_error_initial": 1.1853826564599441,
+  "heldout_error_final": 0.010108480496353725,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.009223745,
+  "llm_usage": {
+    "total_usd": 0.009224,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1325,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2069,
+        "usd": 0.000922
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 4944,
+        "cache_read_input_tokens": 37062,
+        "cache_creation_input_tokens": 43648,
+        "usd": 0.008302
+      }
+    }
+  },
+  "strategy_used": "- (score 4) A fit that reports small parameter change between refits does not guarantee accuracy. After each run, compare the new fit against earlier runs and re-check parameters that moved. Avoid spending the last budget on a run that only confirms a stable-looking fit. Keep a small reserve for a final run aimed at the worst-determined parameters, and cap points so total cost stays within budget (cost = 5 + 1 per measured value).\n- (score 4) Before spending budget, rank candidate interventions by predicted reduction in the parameter-covariance score (e.g. A-optimal) and pick the top one. Treat predicted gains as rough: check the realized error change after each run, since some high-ranked moves gave little.\n- (score 4) Interventions that raise a hidden species' starting amount (even one that defaults to zero) can be the most informative, since they expose couplings that baseline runs cannot. Prefer them over knocking down species when poorly determined parameters link to hidden pathways.\n- (score 3) Start with one baseline run that measures the observable species densely (about 12 points, early-weighted spacing so more than half the points fall in the fast-transient window), then use one perturbation per run. Judge each candidate perturbation by its realized error change, since a large predicted gain on a species that couples weakly can barely move the fit.\n- (score 3) Interventions on hidden species are valuable, but knockdowns were not reliably helpful. In this run raising a hidden species' starting amount beat knocking it down. Try raising first when a hidden species couples to poorly determined parameters.\n- (score 2) When raising a hidden species' starting amount, a 10x increase over its default (or a reference level) gave a strong signal. Ten early-weighted points per run was enough to fit it.\n- (score 2) Rank candidates by predicted covariance gain, but run the top candidate first and judge the next one by realized error change. Predicted gains for species already well measured tend to overstate the realized improvement.\n- (score 1) A large jump in chi2 per point after an intervention (e.g. above 3) can signal model mismatch or a poorly constrained parameter rather than better precision. Inspect residuals and compare the fit to earlier runs before trusting it.\n- (score 1) chi2 per point can stay flat (below about 1) while parameter error rises after an intervention, so chi2 alone is not a reliable stopping or acceptance signal. Track parameter-level change against earlier fits.\n- (score 1) Check how strongly a candidate intervention's species couples to the measured output before buying it. A species that enters only through a very small rate or binding constant can show a big predicted covariance gain but barely move the fit when raised.\n- (score 1) Spend the final reserve on the single worst-determined parameter group, with sampling windows matched to that group's sensitivity. Do not keep spending on the same pathway once it has been constrained.\n- (score 1) Once a hidden-species raise has collapsed the largest parameter error, check whether two or three more refits still move. If they do not, stop early and keep the unspent budget rather than buying runs to confirm the fit.\n- (score 1) Compute the per-run cost from the number of measured species before planning (cost = 5 + n_species x points). Then set the number of runs so that at least one run (about 20% of budget) stays unspent for a final targeted run.\n- (score 1) Diminishing returns set in after the first two or three hidden-species raises. When the last realized change is near zero or negative, stop buying the next candidate, because the final run only helps if it targets the one group still poorly determined.\n- (score 1) Try hidden-species raises first and spread them across different hidden species, then refit after each. Each raise tends to fix a different parameter group, so the error drops more steadily than when the same pathway is repeated.",
+  "plan": "1. **Cost check:** each run costs 5 + (2 measured species \u00d7 points). With 150 budget, a 12-point run costs 29, a 10-point run costs 25.\n2. **Run 1 (baseline):** measure x and y, 12 points, \"early\" spacing so more than half the points fall in the fast-transient window (cost 29). Fit all six parameters and record the covariance/parameter estimates as the reference.\n3. **Run 2 (hidden raise, y0):** raise y0 from 0.1 to 1.0 (10x), measure x and y, 10 early-weighted points (cost 25). y0 is hidden and sits on the pathway feeding y, so this should expose alpha_0 and alpha_y couplings that the baseline cannot. Refit and compare each parameter against Run 1.\n4. **Run 3 (hidden-style raise, x):** set x to its reference level of 0.977 (default is 0), measure x and y, 10 early points (cost 25). Use it if the refit still shows a poorly determined beta_x or k/alpha_k group. Judge it by realized parameter change, not predicted covariance gain.\n5. **Run 4 (conditional):** only if Run 3 still moves the worst-determined parameter by a meaningful amount, do one more raise on a different species (e.g., y at 10x) with 10 points (cost 25). Stop if the realized change is near zero or negative.\n6. **Budget split:** after Runs 1\u20133 (79 spent), 71 remains. Hold at least 30 (about 20%) in reserve for a final targeted run.\n7. **Final run:** spend the reserve on the single worst-determined parameter group (most likely the k/alpha_k pair, since k starts very small), choosing a sampling window matched to its sensitivity, with points capped so the total stays within 150.\n8. **Stopping rule:** after the largest error has collapsed, refit two or three more times. If parameters stop moving, stop and keep the unspent budget.\n9. **Acceptance:** do not trust chi2 per point alone. Watch for a jump above about 3 (model mismatch) or a flat chi2 with rising parameter error, and compare each refit to earlier fits parameter by parameter.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8786392470888822,
+      "ci95_low": 0.5543838860992775,
+      "ci95_high": 1.3925493613403277,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1213814444285486,
+      "ci95_low": 0.7075438583260004,
+      "ci95_high": 1.7772698174270172,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.7996432162632067,
+      "ci95_low": 0.5045407602650338,
+      "ci95_high": 1.2673490898532662,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8021467602590465,
+      "ci95_low": 0.5061203897364381,
+      "ci95_high": 1.2713169396892998,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00012238520894217595,
+      "ci95_low": 3.0741774575931684e-05,
+      "ci95_high": 0.00030741774575931665,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.664983230089944,
+      "ci95_low": 1.0505333974616058,
+      "ci95_high": 2.6388205869314683,
+      "identifiable": true
+    }
+  }
+}

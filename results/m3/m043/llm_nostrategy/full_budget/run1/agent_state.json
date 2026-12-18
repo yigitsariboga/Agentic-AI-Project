@@ -1,0 +1,511 @@
+{
+ "plan": "**Experiment plan (budget 150; each run with 10 points on Z and Y costs 25, so about 6 runs)**\n\n1. **Baseline (25):** Default initial amounts, measure Z and Y at 10 evenly spaced times over 0 to 5. This gives the reference trajectory and a first fit for all 11 parameters.\n2. **Early-spaced baseline check (optional, 25):** Repeat with \"early\" spacing if the baseline shows fast transients, to pin down the rate constants (a, vin_v0, vin_v1) that set the initial slope.\n3. **Raise Rho to 0.891 (25):** Starting Rho at the reference value drives the v6/v7 terms (v6_Kd, v7_Kr), which a plain run barely excites. Measure Z and Y.\n4. **Raise Z to 0.438 (25):** Probes the Z-dependent terms v2 (v2_Vm2, v2_K2) and v5_K. Measure Z and Y.\n5. **Raise Y to about 3.6, 10x default (25):** Y is the substrate for v3 (v3_Vm3, v3_Ky), and the default 0.36 is too low to saturate it. Measure Z and Y.\n6. **Knock down Z to 0.1 of its level, or Rho to 0.1 (25, if budget allows):** Tests whether the Z and Rho feedback terms are active, since knockdown removes their contribution. Use this for the parameters still poorly fit after runs 3 to 5.\n\n**Split and spacing:** Use even spacing for interventions 3 to 6 to cover the full 0 to 5 window, and early spacing only where fast early dynamics matter. Keep each run at 10 points (20 cost-units of measurement, 5 overhead) so that about 6 runs fit in 150. After each fit, check which parameters still have large relative uncertainty and choose the next intervention to target them.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline trajectory with default initial amounts gives the first fit for all parameters.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 11.36,
+    "chi2_per_point": 1.568,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.104,
+      0.901
+     ],
+     [
+      0.236,
+      0.657
+     ],
+     [
+      0.205,
+      0.388
+     ],
+     [
+      0.216,
+      0.288
+     ],
+     [
+      0.0913,
+      0.969
+     ],
+     [
+      0.269,
+      0.718
+     ],
+     [
+      0.233,
+      0.402
+     ],
+     [
+      0.245,
+      0.338
+     ],
+     [
+      0.107,
+      0.882
+     ],
+     [
+      0.287,
+      0.523
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising the starting Z by 10x gives the largest reduction in uncertainty among candidates (score 62 vs 78 for Rho and 399 for Y), and it targets vin_v0, v2, v3 and v5.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 33.97,
+    "chi2_per_point": 8.81,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.275,
+      1.38
+     ],
+     [
+      0.244,
+      0.8
+     ],
+     [
+      0.261,
+      0.711
+     ],
+     [
+      0.239,
+      0.433
+     ],
+     [
+      0.22,
+      0.325
+     ],
+     [
+      0.241,
+      0.242
+     ],
+     [
+      0.186,
+      0.268
+     ],
+     [
+      0.19,
+      0.298
+     ],
+     [
+      0.124,
+      0.43
+     ],
+     [
+      0.459,
+      0.56
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising starting Y 10x gives the largest reduction in the overall uncertainty score (576 vs 632 for Rho), and it probes the v3 substrate term and vin_v1 indirectly.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 55.08,
+    "chi2_per_point": 3.889,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.275,
+      2.75
+     ],
+     [
+      0.289,
+      2.32
+     ],
+     [
+      0.323,
+      1.7
+     ],
+     [
+      0.244,
+      1.36
+     ],
+     [
+      0.274,
+      1.24
+     ],
+     [
+      0.27,
+      0.923
+     ],
+     [
+      0.239,
+      0.643
+     ],
+     [
+      0.229,
+      0.466
+     ],
+     [
+      0.189,
+      0.303
+     ],
+     [
+      0.189,
+      0.318
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising starting Rho 10x gives the largest drop in the overall uncertainty score (0.289 vs 0.435 now), and it helps constrain v6/v7 and vin_v1.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.1987,
+    "chi2_per_point": 7.225,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0833,
+      0.841
+     ],
+     [
+      0.217,
+      0.649
+     ],
+     [
+      0.241,
+      0.411
+     ],
+     [
+      0.189,
+      0.342
+     ],
+     [
+      0.0817,
+      0.885
+     ],
+     [
+      0.215,
+      0.745
+     ],
+     [
+      0.227,
+      0.435
+     ],
+     [
+      0.197,
+      0.347
+     ],
+     [
+      0.0579,
+      0.747
+     ],
+     [
+      0.225,
+      0.739
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks starting Y at 0.1x as the best remaining experiment (score 0.531 vs 0.58 for Z knockdown), mainly reducing uncertainty in vin_v1, v4_Kf and v3_Vm3.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.0009542,
+    "chi2_per_point": 9.609,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0748,
+      0.633
+     ],
+     [
+      0.107,
+      0.885
+     ],
+     [
+      0.241,
+      0.663
+     ],
+     [
+      0.216,
+      0.53
+     ],
+     [
+      0.251,
+      0.367
+     ],
+     [
+      0.188,
+      0.262
+     ],
+     [
+      0.0757,
+      0.621
+     ],
+     [
+      0.187,
+      0.664
+     ],
+     [
+      0.25,
+      0.527
+     ],
+     [
+      0.232,
+      0.276
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity gives the best reduction in the overall uncertainty score (0.191 vs 0.205 now) among affordable options, and it helps constrain vin_v1, the most uncertain parameter at 0.41 relative uncertainty.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.0,
+    "chi2_per_point": 8.453,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0754,
+      0.902
+     ],
+     [
+      0.0888,
+      1.76
+     ],
+     [
+      0.107,
+      1.96
+     ],
+     [
+      0.137,
+      2.51
+     ],
+     [
+      0.118,
+      3.3
+     ],
+     [
+      0.142,
+      3.44
+     ],
+     [
+      0.148,
+      3.51
+     ],
+     [
+      0.174,
+      3.25
+     ],
+     [
+      0.175,
+      3.14
+     ],
+     [
+      0.196,
+      3.3
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009326,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1092,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1070,
+    "usd": 0.00068
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 38,
+    "output_tokens": 4592,
+    "cache_read_input_tokens": 35984,
+    "cache_creation_input_tokens": 47888,
+    "usd": 0.008646
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1092,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1070,
+    "usd": 0.0006802,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

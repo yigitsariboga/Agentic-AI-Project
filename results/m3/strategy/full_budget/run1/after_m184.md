@@ -1,0 +1,5 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 1] Spend early budget on intervention experiments (10x raise or 10x knockdown of a starting species), not on repeated baseline runs. In this run the baseline alone left parameter error high (0.83), and the single most useful experiment was a 10x raise of a measured-adjacent species, which dropped parameter error to about 0.21.
+- [id 2, score 1] Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not only by chi2 per point or prediction error. Here prediction error fell to about 0.10 and chi2 looked good, yet parameter error rose from 0.21 back to 0.43 after the last two experiments, so a good-looking fit can hide poorly constrained parameters.
+- [id 3, score 1] Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit: the top-ranked intervention may stop helping once the parameters it targets are already pinned. Keep a final slot for whichever parameters still have the widest intervals, and avoid spending it on a species already well sampled.

@@ -1,0 +1,510 @@
+{
+ "plan": "1. **Run 1 (reference):** Use default initial amounts (EC=0, Z=0, Rho=0, Y=0.36, Fraction=0). Measure Z and Y at 10 evenly spaced points over 0\u20135. Cost 25.\n2. **Run 2 (Y raise):** Set Y to about 5x (\u22481.8), since Y is measurable and is the most likely driver of the Ky-dependent reaction. Use early spacing to capture the fast transient. Measure Z and Y. Cost 25.\n3. **Run 3 (Z raise):** Set Z to a nonzero level near 5x the reference (\u22482.2), which excites the saturable Z-dependent terms (K2, K). Use early spacing and measure Z and Y. Cost 25.\n4. **Run 4 (Rho raise, hidden species):** Raise Rho to about 10x (\u22488.9), preferring a raise over a knockdown for hidden species. Measure Z and Y at even spacing. Cost 25.\n5. **Run 5 (EC, hidden, scale-sensitive):** Set EC to 1.0 (the reference value) to probe the large-scale parameters a and v6_Kd, which are the most uncertain. Measure Z and Y. Cost 25.\n6. **After each refit:** Check which parameters remain most uncertain and whether the planned order still makes sense. If a run gives little gain, reorder the remaining runs. Choose each next run from the current uncertainty, not from this list.\n7. **Budget:** Five runs at 10 points cost 125 of 150, leaving 25 for one more run (\u226410 points) if needed.\n8. **Stop rule:** Stop when the max relative change is below a few percent across two consecutive refits. If it stays above about 0.5 after run 5, spend the reserve on a run targeting the parameter with the largest uncertainty (likely a or v6_Kd).\n9. **Avoid:** Knockdowns of hidden or downstream species (Rho, EC, Fraction), which were less informative or increased error in earlier models.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Reference run over full horizon 0-5 to see baseline dynamics of the measurable species Z and Y.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 29.87,
+    "chi2_per_point": 0.5446,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.092,
+      0.87
+     ],
+     [
+      0.311,
+      0.709
+     ],
+     [
+      0.242,
+      0.354
+     ],
+     [
+      0.218,
+      0.309
+     ],
+     [
+      0.0863,
+      1.06
+     ],
+     [
+      0.295,
+      0.504
+     ],
+     [
+      0.259,
+      0.35
+     ],
+     [
+      0.208,
+      0.279
+     ],
+     [
+      0.087,
+      0.906
+     ],
+     [
+      0.256,
+      0.563
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Y about 5x excites the Y-dependent reaction (Ky, Vm3) with a fast transient in the measurable species, which the reference run does not constrain well.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 3.194,
+    "chi2_per_point": 2.967,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0167,
+      1.98
+     ],
+     [
+      0.0336,
+      1.78
+     ],
+     [
+      0.0644,
+      2.08
+     ],
+     [
+      0.0783,
+      1.71
+     ],
+     [
+      0.0951,
+      1.93
+     ],
+     [
+      0.275,
+      1.66
+     ],
+     [
+      0.298,
+      1.37
+     ],
+     [
+      0.252,
+      1.03
+     ],
+     [
+      0.242,
+      0.449
+     ],
+     [
+      0.0603,
+      0.674
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 5
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z raise (about 5x) excites the saturable Z-dependent terms (K2, K, Vm2) that the reference and Y-raise runs constrain weakly.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 44.91,
+    "chi2_per_point": 5.065,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      2.09,
+      0.405
+     ],
+     [
+      2.13,
+      0.516
+     ],
+     [
+      1.56,
+      0.555
+     ],
+     [
+      1.25,
+      0.639
+     ],
+     [
+      0.48,
+      0.861
+     ],
+     [
+      0.186,
+      1.33
+     ],
+     [
+      0.286,
+      0.921
+     ],
+     [
+      0.244,
+      0.564
+     ],
+     [
+      0.186,
+      0.262
+     ],
+     [
+      0.164,
+      0.34
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Max relative change is still large (44.9) after the Z raise, and a, v6_Kd and v7_Kr are the least constrained. Raising hidden Rho about 10x is the planned probe of the Rho-dependent terms, and raises are preferred over knockdowns for hidden species.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 181.8,
+    "chi2_per_point": 3.563,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.077,
+      0.775
+     ],
+     [
+      0.279,
+      0.677
+     ],
+     [
+      0.251,
+      0.442
+     ],
+     [
+      0.187,
+      0.358
+     ],
+     [
+      0.0795,
+      0.66
+     ],
+     [
+      0.256,
+      0.583
+     ],
+     [
+      0.265,
+      0.41
+     ],
+     [
+      0.188,
+      0.346
+     ],
+     [
+      0.0778,
+      0.67
+     ],
+     [
+      0.28,
+      0.67
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Max relative change is still very large (181.8), and a, v6_Kd and v7_Kr remain poorly constrained. EC cannot be intervened and Rho/Z/Y raises are done, so a Y knockdown to 0.1x tests the Y-consumption and production terms (Ky, Vm3) from a different direction.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.04476,
+    "chi2_per_point": 3.284,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.00933,
+      0.0318
+     ],
+     [
+      0.0186,
+      0.0389
+     ],
+     [
+      0.0347,
+      0.0346
+     ],
+     [
+      0.042,
+      0.0374
+     ],
+     [
+      0.0443,
+      0.0362
+     ],
+     [
+      0.0562,
+      0.0352
+     ],
+     [
+      0.0512,
+      0.0387
+     ],
+     [
+      0.0578,
+      0.0373
+     ],
+     [
+      0.049,
+      0.0408
+     ],
+     [
+      0.0547,
+      0.0369
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "This is the last affordable run (25 of 25 left, 10 points x 2 species). Z is measurable and its knockdown isolates the Z-dependent terms (Vm2, K2, K) that the earlier runs constrain least, so it is the best remaining probe.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2108,
+    "chi2_per_point": 3.95,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0406,
+      0.351
+     ],
+     [
+      0.0411,
+      0.449
+     ],
+     [
+      0.0396,
+      0.399
+     ],
+     [
+      0.0462,
+      0.481
+     ],
+     [
+      0.0441,
+      0.439
+     ],
+     [
+      0.0489,
+      0.615
+     ],
+     [
+      0.0431,
+      0.601
+     ],
+     [
+      0.0424,
+      0.713
+     ],
+     [
+      0.042,
+      1.04
+     ],
+     [
+      0.0478,
+      0.974
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005411,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1565,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1866,
+    "usd": 0.001016
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2722,
+    "cache_read_input_tokens": 5615,
+    "cache_creation_input_tokens": 23797,
+    "usd": 0.004395
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1565,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1866,
+    "usd": 0.0010162,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

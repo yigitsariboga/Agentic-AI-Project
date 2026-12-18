@@ -1,0 +1,492 @@
+{
+ "plan": "1. Budget is 150 at 5 per run plus 1 per measured value. Use 12 time points for X and Y (about 29 per run), which gives 5 runs and leaves about 5 unspent. Keep a refit after every run.\n2. Run 1 (baseline): default amounts, \"early\" spacing over 0\u2013460, to catch the fast initial transient and the vin/kout-driven X rise. Refit.\n3. Run 2: knock X down to 0.1x, which is the likely upstream driver of the cascade. Compare against baseline and check that the refit error falls. If it does not, stop repeating knockdowns.\n4. Run 3: raise hidden Z to about 10x (starting amount), since Z is unmeasured but may carry the largest parameter information. Use \"early\" spacing to catch the Z-driven transient in X and Y. Refit.\n5. Run 4: pick based on the refit. If the widest-uncertainty parameters are in the Y-side terms (vp, kp, kdeg, vM2, k2), run Y at 0.1x or raised. If they are in the X/Ca-side terms (k_CaA, k_CaI, kip3, vM3), run a Z knockdown to 0.1x.\n6. Run 5 (last): an untested intervention on a hidden species, chosen by the largest remaining parameter uncertainty. Use \"even\" spacing so the slow late dynamics are covered.\n7. Do not repeat a plain run after the refit stops moving. Judge each intervention on the refit after its run, not on the sensitivity score alone.\n8. Use the early spacing only for runs where the fast transient matters, and even spacing for the slow late dynamics.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline run is needed first to anchor the fit; all parameters are currently unidentified, and early spacing captures the fast transient.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 19.58,
+    "chi2_per_point": 0.7485,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.303,
+      1.07
+     ],
+     [
+      0.344,
+      1.22
+     ],
+     [
+      0.268,
+      1.28
+     ],
+     [
+      0.321,
+      0.873
+     ],
+     [
+      0.287,
+      0.764
+     ],
+     [
+      0.173,
+      0.618
+     ],
+     [
+      0.106,
+      0.373
+     ],
+     [
+      0.0369,
+      0.66
+     ],
+     [
+      0.0269,
+      1.76
+     ],
+     [
+      0.0426,
+      4.02
+     ],
+     [
+      0.0252,
+      1.61
+     ],
+     [
+      0.025,
+      2.77
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising the hidden-to-measured Y start gives the largest drop in the total uncertainty score (54.9 to 1.58), better than X knockdown or Z raise.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 1033.0,
+    "chi2_per_point": 0.6556,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.47,
+      13.7
+     ],
+     [
+      1.53,
+      13.6
+     ],
+     [
+      1.78,
+      12.7
+     ],
+     [
+      1.44,
+      14.4
+     ],
+     [
+      1.23,
+      9.94
+     ],
+     [
+      1.03,
+      7.51
+     ],
+     [
+      0.769,
+      3.33
+     ],
+     [
+      0.211,
+      0.685
+     ],
+     [
+      0.048,
+      0.551
+     ],
+     [
+      0.0349,
+      2.72
+     ],
+     [
+      0.0785,
+      0.408
+     ],
+     [
+      0.024,
+      1.34
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the X knockdown highest (score 1370 -> 641), the best remaining option for the widest-uncertainty parameters.",
+   "cost": 29.0,
+   "remaining_budget": 63.0,
+   "fit": {
+    "max_relative_change": 274.6,
+    "chi2_per_point": 0.8578,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00798,
+      0.927
+     ],
+     [
+      0.00897,
+      0.858
+     ],
+     [
+      0.00903,
+      0.51
+     ],
+     [
+      0.00971,
+      0.32
+     ],
+     [
+      0.0118,
+      0.191
+     ],
+     [
+      0.00985,
+      0.26
+     ],
+     [
+      0.0124,
+      0.228
+     ],
+     [
+      0.0123,
+      0.305
+     ],
+     [
+      0.011,
+      0.29
+     ],
+     [
+      0.0099,
+      0.264
+     ],
+     [
+      0.0113,
+      0.33
+     ],
+     [
+      0.0111,
+      0.334
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the hidden Z raise best (total score 49.4 -> 21.5), reducing the widest uncertainties in k2, kp, vM2, and k_CaA.",
+   "cost": 29.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 1.679,
+    "chi2_per_point": 0.8377,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.392,
+      1.41
+     ],
+     [
+      0.337,
+      1.18
+     ],
+     [
+      0.335,
+      1.07
+     ],
+     [
+      0.353,
+      0.894
+     ],
+     [
+      0.251,
+      0.814
+     ],
+     [
+      0.191,
+      0.466
+     ],
+     [
+      0.106,
+      0.382
+     ],
+     [
+      0.0665,
+      0.474
+     ],
+     [
+      0.0202,
+      1.25
+     ],
+     [
+      0.0374,
+      3.37
+     ],
+     [
+      0.0244,
+      1.12
+     ],
+     [
+      0.03,
+      2.25
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 14,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the largest score reduction (4.96 to 4.13) among remaining options, mainly tightening k_CaA, k_CaI, kf and kdeg; 14 points uses the remaining budget of 34 exactly.",
+   "cost": 33.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.1726,
+    "chi2_per_point": 0.8625,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.783,
+     1.33,
+     2.26,
+     3.85,
+     6.56,
+     11.2,
+     19.0,
+     32.3,
+     54.9,
+     93.4,
+     159.0,
+     270.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.413,
+      2.29
+     ],
+     [
+      0.408,
+      2.15
+     ],
+     [
+      0.436,
+      1.52
+     ],
+     [
+      0.523,
+      1.56
+     ],
+     [
+      0.409,
+      1.35
+     ],
+     [
+      0.32,
+      1.05
+     ],
+     [
+      0.243,
+      0.847
+     ],
+     [
+      0.142,
+      0.494
+     ],
+     [
+      0.0993,
+      0.493
+     ],
+     [
+      0.0257,
+      1.15
+     ],
+     [
+      0.0298,
+      2.41
+     ],
+     [
+      0.0498,
+      4.4
+     ],
+     [
+      0.0285,
+      2.55
+     ],
+     [
+      0.0342,
+      2.53
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007326,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1122,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1556,
+    "usd": 0.000756
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 30,
+    "output_tokens": 3486,
+    "cache_read_input_tokens": 24705,
+    "cache_creation_input_tokens": 36616,
+    "usd": 0.00657
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1122,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1556,
+    "usd": 0.0007559,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

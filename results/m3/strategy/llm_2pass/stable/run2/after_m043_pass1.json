@@ -1,0 +1,168 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not rely on plain baseline trajectories alone. Interventions that change the starting amount of a species (raise it about 10x or knock it down to about 0.1x) expose parameters that a reference run cannot separate, and they reduced parameter error far more per unit cost in this run.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Intervention runs (x1 knockdown, R raise, x2 and x3 knockdowns) cut parameter error from 0.73 to 0.10 and prediction error from 1.16 to 0.01, while the baseline alone could not separate parameters."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Interventions that changed starting amounts (Z raise, Y raise, Rho knockdown) produced the big drops in parameter error, while the plain baseline run only moved error from 0.587 to 0.444."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Before each purchase, compare candidate interventions by how much they shrink the predicted uncertainty of the least-identified parameters, and re-fit after every run. Let the next experiment target whichever parameter is still least certain, rather than following a fixed plan.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Choosing each run by sensitivity-based uncertainty reduction and refitting after every purchase worked; the R raise was picked this way and was the largest single gain."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Choosing each run by predicted uncertainty reduction and refitting after each run worked; the planner's scores tracked real error drops well (e.g., Z raise chosen and gave the largest drop)."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use early-weighted or dense time spacing for runs that probe fast transients, and measure every observable species in every run. Keep runs at a moderate point count (about 10) and shorten them only once the fit stops changing.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Early-weighted 10-point runs measuring every species were used throughout and the fit kept improving; the specific cost numbers depend on the model, so the wording is generalized."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Early spacing with 10 points and measuring both Z and Y in every run gave a stable fit; the fit converged in six runs and no run was wasted on missing observables."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Among raise interventions, try raising the most upstream or most-consuming species by about 10x first; in past runs this gave the largest single error drop, ahead of knockdowns and other raises.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Raising the upstream, high-consumption species (Z) gave the largest single drop (0.217 from 0.444). Raising Rho first helped less, so the advice to prioritize the upstream species held, though it was not first in this run."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Track the mean parameter error after each run. When two consecutive interventions change it by less than about 0.01, further runs of the same type add little, so consider shortening the remaining runs or switching to a different species rather than spending the full budget.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "After the error plateaued (changes of 0.000 and 0.000 at the last two steps), further same-type runs added nothing, which matches the stopping rule. The agent still spent the full budget, so the rule should be acted on sooner."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Spread interventions across different species rather than repeating knockdowns of one species: each intervention should target a different group of weakly identified parameters, and downstream knockdowns gave small gains after the first few runs.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Spreading across species helped: Rho knockdown gave a further 0.071 drop after Y raise. Repeating Y interventions (Y 0.1x) gave no gain, so diversity of target species is useful."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Do not repeat the same intervention type on the same species at the same factor once it has stopped moving the error: a second Rho 10x raise after a Y 0.1x run gave zero change. Switch to a different species or a knockdown instead.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 8,
+   "text": "Stop buying once the fit change (max relative change or mean error change) is below about 0.01 for two consecutive runs; the remaining budget then has little value, so consider a shorter final check run rather than a full-cost run.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 9,
+   "text": "Plan interventions as a sequence of distinct groups: first raise the most upstream species, then knock down a mid-network species that drives a different reaction branch, then use the refit's least-certain parameter to choose the next target.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Interventions that changed starting amounts (Z raise, Y raise, Rho knockdown) produced the big drops in parameter error, while the plain baseline run only moved error from 0.587 to 0.444."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Choosing each run by predicted uncertainty reduction and refitting after each run worked; the planner's scores tracked real error drops well (e.g., Z raise chosen and gave the largest drop)."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Early spacing with 10 points and measuring both Z and Y in every run gave a stable fit; the fit converged in six runs and no run was wasted on missing observables."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "Raising the upstream, high-consumption species (Z) gave the largest single drop (0.217 from 0.444). Raising Rho first helped less, so the advice to prioritize the upstream species held, though it was not first in this run.",
+    "new_text": "Among raise interventions, try raising the most upstream or most-consuming species by about 10x first; in past runs this gave the largest single error drop, ahead of knockdowns and other raises."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "After the error plateaued (changes of 0.000 and 0.000 at the last two steps), further same-type runs added nothing, which matches the stopping rule. The agent still spent the full budget, so the rule should be acted on sooner."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Spreading across species helped: Rho knockdown gave a further 0.071 drop after Y raise. Repeating Y interventions (Y 0.1x) gave no gain, so diversity of target species is useful."
+   }
+  ],
+  "new_lessons": [
+   "Do not repeat the same intervention type on the same species at the same factor once it has stopped moving the error: a second Rho 10x raise after a Y 0.1x run gave zero change. Switch to a different species or a knockdown instead.",
+   "Stop buying once the fit change (max relative change or mean error change) is below about 0.01 for two consecutive runs; the remaining budget then has little value, so consider a shorter final check run rather than a full-cost run.",
+   "Plan interventions as a sequence of distinct groups: first raise the most upstream species, then knock down a mid-network species that drives a different reaction branch, then use the refit's least-certain parameter to choose the next target."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001618,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2189,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4187,
+    "usd": 0.001618
+   }
+  }
+ }
+}

@@ -1,0 +1,576 @@
+{
+ "plan": "1. Budget: 6 experiments of 10 time points each, measuring x1p, x2p, x3p (cost 5 + 30 = 35 each, total 210). Refit after each one and adjust the remaining experiments.\n2. Experiment 1 (baseline, default amounts, even spacing, t = 0 to 40): sets the reference trajectory and shows the overall timescale. R and Rin are hidden, so v1 and v2 must be inferred from the x-products.\n3. Experiment 2 (baseline, \"early\" spacing): dense sampling at the start to resolve fast transients and the initial slopes of x1p, x2p and x3p, which constrain the Vm and k values.\n4. Experiment 3 (R raised to about 5, roughly 10x default, even spacing): pushes the R-dependent flux (v1, and the Rin pathway) toward saturation, which separates Vm1 from Km1.\n5. Experiment 4 (x1p started high, e.g. 1.0, even spacing): drives the x1p-consuming reactions (v2, and the downstream v3/v4 terms) and isolates Vm2/Km2, which the baseline barely excites.\n6. Experiment 5 (x2 knocked down to 0.1): removes the x2-dependent flux so the remaining signal reveals the Km values of the x2-related steps (v4/v5 region).\n7. Experiment 6 (x3p started high, or x3 knocked down, even spacing): probes the x3p-degradation step (v8, Vm8/Km8) and checks the v6/v7 terms.\n8. Order is adaptive: if the refit still leaves a parameter poorly constrained (large spread), swap the planned experiment for one that intervenes on the species linked to that parameter.\n9. Parameters with large initial-guess errors (up to 10x) should be targeted first, since they dominate the fit residuals.\n10. Do not use all 20 allowed points; with 3 measured species, 10 points per run balances information against the 5-unit overhead.\n11. Keep the knockdown level at 0.1 and the high-start level at about 10x default, to stay within the factor range [0.1, 10] and avoid unphysical extremes.\n12. Final check: confirm that the last fit's residuals are near the 10% noise level before reporting parameter values.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default amounts gives the reference trajectory and overall timescale for all parameters.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.99,
+    "chi2_per_point": 0.3807,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0595,
+      0.171,
+      0.388
+     ],
+     [
+      0.0204,
+      0.13,
+      0.626
+     ],
+     [
+      0.00881,
+      0.0653,
+      0.551
+     ],
+     [
+      0.00395,
+      0.0324,
+      0.35
+     ],
+     [
+      0.00284,
+      0.0159,
+      0.169
+     ],
+     [
+      0.00259,
+      0.0116,
+      0.0852
+     ],
+     [
+      0.00265,
+      0.00942,
+      0.0514
+     ],
+     [
+      0.00255,
+      0.00637,
+      0.0353
+     ],
+     [
+      0.00231,
+      0.00673,
+      0.0275
+     ],
+     [
+      0.00215,
+      0.00794,
+      0.0304
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising R 10x pushes the R-dependent flux v1 toward saturation, which the sensitivity analysis shows is the largest reduction in uncertainty for v1 and v2 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 255.0,
+    "chi2_per_point": 0.4515,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.943,
+      1.02,
+      0.957
+     ],
+     [
+      0.632,
+      1.07,
+      1.01
+     ],
+     [
+      0.232,
+      1.17,
+      0.827
+     ],
+     [
+      0.0978,
+      0.645,
+      1.08
+     ],
+     [
+      0.0331,
+      0.487,
+      0.864
+     ],
+     [
+      0.0131,
+      0.208,
+      0.867
+     ],
+     [
+      0.00616,
+      0.0986,
+      0.692
+     ],
+     [
+      0.00363,
+      0.0417,
+      0.463
+     ],
+     [
+      0.00349,
+      0.0243,
+      0.24
+     ],
+     [
+      0.00338,
+      0.0134,
+      0.117
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1p",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising x1p 10x gives the largest a-optimal improvement (36.5 -> 8.8), exciting the v2/v3/v4 pathway that the baseline barely excites.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 2.865,
+    "chi2_per_point": 0.8304,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.701,
+      0.837,
+      0.881
+     ],
+     [
+      0.433,
+      0.861,
+      0.914
+     ],
+     [
+      0.162,
+      0.857,
+      1.15
+     ],
+     [
+      0.0469,
+      0.617,
+      1.0
+     ],
+     [
+      0.0248,
+      0.277,
+      1.16
+     ],
+     [
+      0.008,
+      0.178,
+      0.798
+     ],
+     [
+      0.00428,
+      0.0574,
+      0.713
+     ],
+     [
+      0.00343,
+      0.032,
+      0.412
+     ],
+     [
+      0.00316,
+      0.0125,
+      0.201
+     ],
+     [
+      0.00252,
+      0.0118,
+      0.0982
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x2"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity says knocking down x2 gives the largest drop in the a-optimal score (6.67 to 3.11) and helps pin v5_Km5 and v6 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 1.677,
+    "chi2_per_point": 0.9147,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.06,
+      0.133,
+      0.165
+     ],
+     [
+      0.0217,
+      0.0719,
+      0.293
+     ],
+     [
+      0.00886,
+      0.0385,
+      0.219
+     ],
+     [
+      0.00488,
+      0.0191,
+      0.134
+     ],
+     [
+      0.0028,
+      0.0102,
+      0.0603
+     ],
+     [
+      0.00307,
+      0.00511,
+      0.0339
+     ],
+     [
+      0.00252,
+      0.00471,
+      0.0243
+     ],
+     [
+      0.00246,
+      0.00456,
+      0.0168
+     ],
+     [
+      0.00264,
+      0.00377,
+      0.016
+     ],
+     [
+      0.00274,
+      0.00446,
+      0.0113
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 0.1
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows lowering R 10x gives the largest a-optimal improvement (4.51 to 1.26), mainly pinning v1_Km1 and v2 parameters that remain poorly constrained.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 1.005,
+    "chi2_per_point": 0.8458,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0024,
+      0.00836,
+      0.0115
+     ],
+     [
+      0.00161,
+      0.00598,
+      0.0147
+     ],
+     [
+      0.00139,
+      0.0041,
+      0.0162
+     ],
+     [
+      0.000972,
+      0.00329,
+      0.0123
+     ],
+     [
+      0.000954,
+      0.0037,
+      0.0104
+     ],
+     [
+      0.00109,
+      0.00352,
+      0.0118
+     ],
+     [
+      0.00107,
+      0.00332,
+      0.00942
+     ],
+     [
+      0.000983,
+      0.00305,
+      0.0094
+     ],
+     [
+      0.000985,
+      0.00348,
+      0.0105
+     ],
+     [
+      0.00103,
+      0.003,
+      0.0101
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x3"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Last affordable experiment (35 left). Knocking down x3 gives the lowest a-optimal score (1.44 to 0.71) and constrains v7, v8 and v6 terms better than the alternatives.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.3063,
+    "chi2_per_point": 0.8062,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0579,
+      0.17,
+      0.173
+     ],
+     [
+      0.0174,
+      0.156,
+      0.33
+     ],
+     [
+      0.00791,
+      0.0667,
+      0.237
+     ],
+     [
+      0.00433,
+      0.038,
+      0.15
+     ],
+     [
+      0.00333,
+      0.0166,
+      0.0794
+     ],
+     [
+      0.00257,
+      0.0127,
+      0.0428
+     ],
+     [
+      0.00286,
+      0.00948,
+      0.022
+     ],
+     [
+      0.00219,
+      0.00795,
+      0.0177
+     ],
+     [
+      0.00262,
+      0.00787,
+      0.0163
+     ],
+     [
+      0.00318,
+      0.00798,
+      0.0153
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011254,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1864,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1314,
+    "usd": 0.001097
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 3926,
+    "cache_read_input_tokens": 31102,
+    "cache_creation_input_tokens": 63040,
+    "usd": 0.010158
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1864,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1314,
+    "usd": 0.0010967,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

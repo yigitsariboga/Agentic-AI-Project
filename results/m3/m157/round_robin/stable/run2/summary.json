@@ -1,0 +1,98 @@
+{
+  "model": "m157",
+  "agent": "round_robin",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "stable",
+  "n_experiments": 5,
+  "budget_used": 125.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.12429362951858888,
+    2.1083832546478662,
+    0.26826517278119844,
+    0.15502906897361535,
+    5.628541232468072e-05,
+    0.871546526729379
+  ],
+  "estimate": [
+    0.8835482230110278,
+    1.1096185066040605,
+    0.7938538846594746,
+    0.8110753242974522,
+    0.00010297633560334797,
+    1.6580546359541393
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.478219257663348,
+  "param_error_final": 0.007450231684384402,
+  "param_error_all_initial": 0.478219257663348,
+  "param_error_all_final": 0.007450231684384402,
+  "heldout_error_initial": 1.2397014599923406,
+  "heldout_error_final": 0.0110957104257278,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.0,
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8835482230110278,
+      "ci95_low": 0.5574812405112316,
+      "ci95_high": 1.4003295638612916,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1096185066040605,
+      "ci95_low": 0.7001219463129758,
+      "ci95_high": 1.7586268173456425,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.7938538846594746,
+      "ci95_low": 0.5008879389700277,
+      "ci95_high": 1.2581736176056113,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8110753242974522,
+      "ci95_low": 0.511753932792132,
+      "ci95_high": 1.285467760052222,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00010297633560334797,
+      "ci95_low": 6.497367525658962e-05,
+      "ci95_high": 0.00016320649328233715,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.6580546359541393,
+      "ci95_low": 1.0461617501046974,
+      "ci95_high": 2.627839505252305,
+      "identifiable": true
+    }
+  }
+}

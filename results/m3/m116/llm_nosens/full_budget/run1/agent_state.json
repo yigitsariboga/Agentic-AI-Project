@@ -1,0 +1,513 @@
+{
+ "plan": "**Experiment plan (budget 150; each run = 5 + 2 measured species \u00d7 10 points = 25, so six runs fit exactly)**\n\n1. Use 10 time points per run, \"early\" spacing, t_end = 20, measuring species_2 and species_5 at every run, since each run is informative about all coupled parameters.\n2. Run 1: raise species_0 about 10x (hidden species, strong raise, default-start-independent). Refit and record max relative parameter change and error.\n3. Run 2: raise species_1 about 10x (hidden). Refit; check whether the error dropped by more than about 0.05 and whether any parameter blew up (e.g. >1000x).\n4. Run 3: raise species_3 about 10x (hidden). Refit and compare error against runs 1\u20132 before judging any single run, since early fits can get worse.\n5. Run 4: raise species_4 about 10x (hidden, the last one). This covers every hidden species once.\n6. Runs 5\u20136 (reserve): pick by the refit's widest-uncertainty parameter. Choose a knockdown to 0.1x of the species that feeds it (saturating reactions are the likely target), or a raise of a different species if the knockdown changes nothing. Avoid repeating a perturbation already used.\n7. After run 4, if the prediction error is still dropping by more than 0.05 per run, continue with run 5. If several refits change by under 0.01, stop and keep the remaining budget unspent.\n8. Keep run 6 for the last poorly constrained parameter after the final refit, or for a validation run whose predictions are checked against the fitted model.\n9. Do not trust a parameter jump in the thousands; respond with a targeted run on its species instead.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_0",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Start with a strong 10x raise of hidden species_0, as the strategy notes recommend, measuring both observable species densely early.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.393,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.93,
+      9.19
+     ],
+     [
+      5.78,
+      10.5
+     ],
+     [
+      5.88,
+      8.96
+     ],
+     [
+      7.69,
+      8.64
+     ],
+     [
+      8.15,
+      9.72
+     ],
+     [
+      8.75,
+      11.1
+     ],
+     [
+      8.45,
+      8.82
+     ],
+     [
+      9.55,
+      9.59
+     ],
+     [
+      9.83,
+      7.98
+     ],
+     [
+      9.94,
+      5.52
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_1",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Continue covering hidden species with a strong 10x raise; species_1 has not been perturbed yet.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 539.4,
+    "chi2_per_point": 0.5729,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      7.43,
+      10.1
+     ],
+     [
+      7.55,
+      7.87
+     ],
+     [
+      9.21,
+      9.96
+     ],
+     [
+      9.39,
+      8.92
+     ],
+     [
+      9.37,
+      8.91
+     ],
+     [
+      10.7,
+      7.44
+     ],
+     [
+      8.36,
+      8.35
+     ],
+     [
+      8.46,
+      8.98
+     ],
+     [
+      9.81,
+      8.21
+     ],
+     [
+      10.1,
+      4.48
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_3",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Continue covering hidden species with a strong 10x raise of species_3, which has not been perturbed yet.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 257.6,
+    "chi2_per_point": 0.5979,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.65,
+      8.82
+     ],
+     [
+      6.15,
+      8.93
+     ],
+     [
+      7.08,
+      8.07
+     ],
+     [
+      5.5,
+      8.13
+     ],
+     [
+      6.33,
+      9.61
+     ],
+     [
+      6.41,
+      9.8
+     ],
+     [
+      5.87,
+      9.89
+     ],
+     [
+      6.01,
+      10.6
+     ],
+     [
+      5.43,
+      8.97
+     ],
+     [
+      5.73,
+      10.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_4",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "species_4 is the last hidden species not yet raised; a 10x raise covers it and can expose its feedback parameters. Refit errors and jumps (parameter_0, _3, _16 hit 200+) suggest poorly identified parameters that need more coverage.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 66.04,
+    "chi2_per_point": 0.6373,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.63,
+      11.2
+     ],
+     [
+      5.23,
+      9.99
+     ],
+     [
+      6.0,
+      9.05
+     ],
+     [
+      5.87,
+      9.28
+     ],
+     [
+      6.55,
+      11.1
+     ],
+     [
+      5.29,
+      10.6
+     ],
+     [
+      5.64,
+      9.11
+     ],
+     [
+      5.81,
+      9.36
+     ],
+     [
+      4.57,
+      9.46
+     ],
+     [
+      5.24,
+      10.5
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_2",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "All four hidden species have been raised once; the measured species_2 has never been perturbed, so a 10x raise tests its self-regulation and coupling parameters (parameter_16, parameter_0 are poorly identified).",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 2.944,
+    "chi2_per_point": 0.6346,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      57.9,
+      8.11
+     ],
+     [
+      47.5,
+      7.67
+     ],
+     [
+      17.1,
+      6.13
+     ],
+     [
+      8.77,
+      7.98
+     ],
+     [
+      10.3,
+      8.54
+     ],
+     [
+      8.25,
+      7.57
+     ],
+     [
+      9.63,
+      8.13
+     ],
+     [
+      8.64,
+      6.67
+     ],
+     [
+      9.92,
+      6.96
+     ],
+     [
+      9.71,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_5"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget buys exactly one run. No knockdown has been tried yet, and species_5 is measured, so holding it low tests its production and feedback terms directly, which the raises have not isolated.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2531,
+    "chi2_per_point": 0.662,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.63,
+      0.868
+     ],
+     [
+      6.78,
+      1.05
+     ],
+     [
+      7.44,
+      0.875
+     ],
+     [
+      9.03,
+      0.922
+     ],
+     [
+      7.83,
+      1.05
+     ],
+     [
+      9.46,
+      0.996
+     ],
+     [
+      8.91,
+      0.952
+     ],
+     [
+      9.11,
+      0.86
+     ],
+     [
+      8.1,
+      0.839
+     ],
+     [
+      9.2,
+      0.902
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006018,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1160,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2290,
+    "usd": 0.000867
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2401,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 31586,
+    "usd": 0.005151
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1160,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2290,
+    "usd": 0.0008666,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

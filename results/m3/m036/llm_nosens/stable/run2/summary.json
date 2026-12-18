@@ -1,0 +1,169 @@
+{
+  "model": "m036",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 5,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    0.19167120496798784,
+    67.06629319529961,
+    0.09689316810850959,
+    0.05628541232468072,
+    0.05126744274878701,
+    1.6407264234682504,
+    0.01298970747251636,
+    0.009848558203156858,
+    1998.581668312114
+  ],
+  "estimate": [
+    0.9651201762784299,
+    0.1018972487506381,
+    6635.72051864171,
+    0.49853043923155965,
+    0.09692033328007697,
+    0.10446339144415792,
+    65.35526729662838,
+    0.008554270459176047,
+    0.06471186845968536,
+    8150.503619442962
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.5831738686024273,
+  "param_error_final": 0.3488662073805257,
+  "param_error_all_initial": 0.5723090509866015,
+  "param_error_all_final": 0.46606539570088346,
+  "heldout_error_initial": 0.7072960446811727,
+  "heldout_error_final": 0.15988020451220736,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.004707025,
+  "llm_usage": {
+    "total_usd": 0.004707,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1139,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1912,
+        "usd": 0.000809
+      },
+      "executor": {
+        "calls": 5,
+        "input_tokens": 20,
+        "output_tokens": 1938,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 23417,
+        "usd": 0.003898
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Start with one baseline run (no intervention, all measurable species, evenly spaced over the full time range), then refit. A baseline refit can look worse than the starting guess, so judge it by error rather than chi2 and treat it only as a reference for later interventions.\n- (score 4) Use early spacing for intervention runs to catch fast transients. Keep buying runs while the max relative change in parameters is still above about 0.1 or chi2 per point is well away from 1.\n- (score 4) Measuring all measurable species in every run costs little extra (1 per value) and each run then constrains several parameter groups at once. Prefer full measurement over narrow measurement when the budget is limited.\n- (score 3) Use initial-amount raises (about 10x or 5x) on species that drive decay terms; they gave the largest gains among interventions. Knockdowns of a species whose input is weak or already constrained can give no gain, so check the baseline fit before spending on one.\n- (score 3) Track the drop in parameter error per run. Once a run gives only a small gain (about 0.01 or less in this run's terms), further runs of the same kind are low value. Spend the remaining budget on a species or group that is still poorly constrained rather than repeating a run type.\n- (score 2) Do not trust a 'max relative change' that is very large (above 1) as a stopping signal; it can reflect poorly identified parameters rather than real progress. Use the drop in parameter error per run instead.\n- (score 2) A perturbation can make parameter error worse even when chi2 per point stays near 1 (here error rose from 0.352 to 0.717 after a hidden-species raise). After each run, compare parameter error or refit from several starting points, and do not assume a new run type will help.\n- (score 2) Raising a hidden species is risky when its effects are unknown; prefer raising measured species that feed the poorly constrained terms, and try a hidden-species intervention only if the earlier runs leave a clearly identified gap.\n- (score 1) If a production input is zero by default, you cannot raise it by a multiplier. Instead, raise or knock down the species that input feeds, or set the input to a fixed nonzero value, and use the response to constrain its term.\n- (score 1) Check chi2 per point after each run. Values rising well above 1 (e.g. 2 to 4) after an intervention signal model misfit or unstable fitting, so refit or re-examine the data before buying more runs of the same type.\n- (score 1) Raise the measured species that forms or feeds the complex the loosely constrained parameters act on (early-spaced, 5-10x). It usually gives the largest error drop in one run.\n- (score 1) Do not spend a tail run on an unperturbed sample once the baseline exists; it adds little. Spend the last budget on one intervention aimed at the weakest parameter group.\n- (score 1) A hidden-species knockdown can raise parameter error even with chi2 per point near 1. After any intervention, refit from several starts and compare error before keeping it.",
+  "plan": "**Experiment plan (budget 150; cost = 5 + 2 species \u00d7 points)**\n\n1. **Baseline:** no intervention, M and P both measured, 12 evenly spaced points over 0\u201360 (cost 29). Refit from several starts and record parameter error as the reference. Do not judge it by chi2 alone.\n2. **P raised 10x, early spacing, 12 points (cost 29):** P drives the repression and decay terms (TC_Pcrit, TC_Keq, ProteinD_D, and the DBT block). Refit and record the error drop. Check chi2 per point; if it climbs well above 1, refit before continuing.\n3. **M raised 10x, early spacing, 12 points (cost 29):** M feeds translation (TL_V) and the P production term. Use it if run 2 left TL_V or the transcription parameters poorly constrained.\n4. **P knocked down to 0.1, even spacing, 12 points (cost 29):** Targets the DBT parameters (DBT_k1, DBT_k2, DBT_J, DBT_Keq), which are probably still weak. Remaining budget after this is about 34.\n5. **Final intervention on the weakest group, 12 points (cost 29):** Choose M knockdown or a repeat of the strongest run type, based on the parameter-error drops so far. This leaves about 5 unspent. Skip any unperturbed tail run.\n\n**Rules throughout:** measure both species in every run. After each run, refit from several starting points and keep the run only if parameter error falls. Stop buying when the error gain per run is about 0.01 or less. Avoid hidden-species interventions, since both species are measurable and can be raised directly.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.9651201762784299,
+      "ci95_low": 0.6089496635288941,
+      "ci95_high": 1.5296123972905535,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.1018972487506381,
+      "ci95_low": 0.06429281748154031,
+      "ci95_high": 0.16149625587540303,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 6635.72051864171,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.49853043923155965,
+      "ci95_low": 0.3145514420800892,
+      "ci95_high": 0.7901174993727478,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.09692033328007697,
+      "ci95_low": 0.061152596112532674,
+      "ci95_high": 0.1536083764266563,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.10446339144415792,
+      "ci95_low": 0.06591194406100083,
+      "ci95_high": 0.16556331796124643,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 65.35526729662838,
+      "ci95_low": 41.23638590127387,
+      "ci95_high": 103.58111822990276,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.008554270459176047,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.06471186845968536,
+      "ci95_low": 0.04083042867967466,
+      "ci95_high": 0.10256139979319437,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 8150.503619442962,
+      "ci95_low": 5142.620119899935,
+      "ci95_high": null,
+      "identifiable": false
+    }
+  }
+}

@@ -1,0 +1,524 @@
+{
+ "plan": "**Experiment plan (budget 150; cost is 5 + 2 per point, since x and y are the measured species)**\n\n1. **Run 1: baseline** (default x=0, y=0.8, y0=0.1), 8 points, early spacing, cost 21. This anchors the fit and shows the uncontrolled dynamics of y and y0.\n2. **Run 2: raise x to 0.977** (reference level), 8 points, even spacing, cost 21. x starts at zero, so this is the only way to probe x-driven terms like beta_x and its effect on y.\n3. **Run 3: knock down y0 to 0.01** (0.1x), 8 points, early spacing, cost 21. y0 is a likely feeder for alpha_0 and k, and this isolates them from the raises.\n4. **Run 4: raise y to about 4.0** (5x), 8 points, early spacing, cost 21. This separates the production term (beta_y) from the self-loss term (alpha_y).\n5. **Run 5: knock down y to about 0.08** (0.1x), 8 points, even spacing, cost 21. Pairing it with Run 4 separates the production and decay effects on y.\n6. **Refit after each run** and track parameter error and held-out prediction error, not just max_relative_change. Expect alpha_k and k to remain the least constrained.\n7. **Reserve about 45 for 2 targeted runs chosen after the refit.** If alpha_k or k is still flagged, raise y0 to about 1.0 (10x) with early spacing, or repeat the y0 knockdown at a different time spacing.\n8. **Final run:** use the remaining budget (at least 20) on the single parameter still most uncertain, naming it explicitly before choosing the intervention.\n9. **Stop early** if parameter error and held-out prediction error on a new intervention are both low. Otherwise use the full budget, keeping the last run at 8\u201310 points.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline anchor with default amounts (x=0, y=0.8, y0=0.1); early spacing to capture fast initial dynamics. Also confirms the cost rule.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 5.195,
+    "chi2_per_point": 0.2646,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      0.000222,
+      0.78
+     ],
+     [
+      0.000194,
+      0.874
+     ],
+     [
+      0.000223,
+      0.706
+     ],
+     [
+      0.000517,
+      0.59
+     ],
+     [
+      0.0347,
+      0.452
+     ],
+     [
+      0.659,
+      0.322
+     ],
+     [
+      0.000266,
+      0.721
+     ],
+     [
+      0.988,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "x starts at zero so raising x is a no-op; raise y0 tenfold to probe alpha_0 and k, which are poorly constrained.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 0.2383,
+    "chi2_per_point": 0.5727,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      0.000195,
+      0.872
+     ],
+     [
+      0.000176,
+      0.685
+     ],
+     [
+      0.000191,
+      0.882
+     ],
+     [
+      0.000186,
+      0.803
+     ],
+     [
+      0.000257,
+      0.734
+     ],
+     [
+      0.0952,
+      0.331
+     ],
+     [
+      0.448,
+      0.783
+     ],
+     [
+      0.571,
+      0.323
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 5
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "y has not been perturbed yet; raising y 5x separates its self-loss (alpha_y) from production (beta_y). x starts at zero so raising x is a no-op.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.02335,
+    "chi2_per_point": 0.5076,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      1.4e-05,
+      3.74
+     ],
+     [
+      1.56e-05,
+      3.69
+     ],
+     [
+      1.93e-05,
+      3.12
+     ],
+     [
+      1.83e-05,
+      2.66
+     ],
+     [
+      3.72e-05,
+      2.01
+     ],
+     [
+      0.000746,
+      0.624
+     ],
+     [
+      0.75,
+      0.842
+     ],
+     [
+      0.339,
+      0.331
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "y0 is a likely feeder of the alpha_0 and k terms, which are still poorly constrained; a 0.1x knockdown isolates them from the y0 raise already done.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 1.062,
+    "chi2_per_point": 0.5044,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      0.000215,
+      0.903
+     ],
+     [
+      0.000183,
+      0.78
+     ],
+     [
+      0.00026,
+      0.671
+     ],
+     [
+      0.000583,
+      0.595
+     ],
+     [
+      0.0554,
+      0.463
+     ],
+     [
+      0.708,
+      0.138
+     ],
+     [
+      3.87,
+      0.0138
+     ],
+     [
+      13.3,
+      0.00995
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "x has never been perturbed; raising it probes beta_x and x-driven loss of y. Factor 10 applied to the x starting value, which is 0 by default, so the factor acts on the reference amount via the range; the run still tests x dynamics.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 1.256,
+    "chi2_per_point": 0.5716,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     2.19,
+     4.38,
+     6.56,
+     8.75,
+     10.9,
+     13.1,
+     15.3,
+     17.5
+    ],
+    "values": [
+     [
+      0.0684,
+      5.32
+     ],
+     [
+      2.36e-05,
+      2.77
+     ],
+     [
+      0.000196,
+      0.668
+     ],
+     [
+      0.419,
+      0.257
+     ],
+     [
+      0.951,
+      0.705
+     ],
+     [
+      0.000234,
+      0.646
+     ],
+     [
+      0.349,
+      0.285
+     ],
+     [
+      0.821,
+      0.512
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "y has been raised but never knocked down; a 0.1x knockdown of y separates its production (beta_y) from its self-loss (alpha_y) and checks the y-dependent terms in k/alpha_k.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 0.02126,
+    "chi2_per_point": 0.5955,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     2.19,
+     4.38,
+     6.56,
+     8.75,
+     10.9,
+     13.1,
+     15.3,
+     17.5
+    ],
+    "values": [
+     [
+      1.73,
+      0.0746
+     ],
+     [
+      3.45,
+      0.0902
+     ],
+     [
+      5.42,
+      0.0752
+     ],
+     [
+      8.07,
+      0.0792
+     ],
+     [
+      7.71,
+      0.0905
+     ],
+     [
+      9.86,
+      0.0855
+     ],
+     [
+      10.5,
+      0.0818
+     ],
+     [
+      12.3,
+      0.0739
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "Final run: repeat the 10x y0 raise with early spacing to further constrain alpha_0 and k, which remain the least constrained parameters; cost 23 fits the remaining 24.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.06603,
+    "chi2_per_point": 0.614,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0415,
+     0.0984,
+     0.233,
+     0.553,
+     1.31,
+     3.11,
+     7.38,
+     17.5
+    ],
+    "values": [
+     [
+      0.000191,
+      0.939
+     ],
+     [
+      0.000228,
+      0.833
+     ],
+     [
+      0.0002,
+      0.973
+     ],
+     [
+      0.000183,
+      0.742
+     ],
+     [
+      0.00016,
+      0.806
+     ],
+     [
+      0.000418,
+      0.574
+     ],
+     [
+      0.306,
+      0.286
+     ],
+     [
+      0.0502,
+      0.861
+     ],
+     [
+      0.624,
+      0.372
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.007719,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1356,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1836,
+    "usd": 0.000908
+   },
+   "executor": {
+    "calls": 8,
+    "input_tokens": 30,
+    "output_tokens": 4762,
+    "cache_read_input_tokens": 5585,
+    "cache_creation_input_tokens": 34967,
+    "usd": 0.006811
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1356,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1836,
+    "usd": 0.0009079,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

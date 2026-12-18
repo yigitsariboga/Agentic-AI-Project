@@ -1,0 +1,105 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Prefer intervention experiments (raising a starting amount by roughly 5-10x, or knocking a species down to about 0.1x) over repeated reference-condition runs. In past runs, the baseline alone did little to pin parameters, while raising a measured or upstream species gave the largest error reduction. Start with one baseline, then spend the rest on interventions.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Intervention runs (sp2 raise, sp4 raise) cut parameter error from about 0.44 to 0.21, far more than the baseline. The 'about 0.45 to 0.03' figure does not carry over, so the specific numbers should go."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Pick each intervention by refitting after every run and checking which parameters are still poorly identified. Do not trust a sensitivity or covariance ranking alone to predict gains: check that parameter error or prediction error actually falls after each run, and switch targets if it does not.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The hidden-species raise (sp3) was predicted by sensitivity to help most, but parameter error stayed flat at 0.293 across both hidden-species runs. The claim that hidden-species interventions are worth buying is not supported here. Sensitivity rankings predicted gains that did not materialize."
+    }
+   ],
+   "removed": "m043",
+   "why": "The hidden-species raise (sp3) was predicted by sensitivity to help most, but parameter error stayed flat at 0.293 across both hidden-species runs. The claim that hidden-species interventions are worth buying is not supported here. Sensitivity rankings predicted gains that did not materialize."
+  },
+  {
+   "id": 3,
+   "text": "Budget in fixed-size runs (about 10 time points, 2 measured species) so that roughly 5-6 experiments fit the budget. Do not stop just because the fit barely moves between refits: also check that chi2 per point is near 1 and that the parameter error or prediction error on new experiments is still falling before stopping.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The stopping rule fired ('stable', max relative change under 1%) while chi2 per point rose to about 8 and parameter error stayed at 0.29. The fit had stalled, not converged, and 'still uncertain = 0' was overconfident. The budget-sizing part (fixed-size runs, about 6 experiments) was fine."
+    }
+   ],
+   "removed": "m043",
+   "why": "The stopping rule fired ('stable', max relative change under 1%) while chi2 per point rose to about 8 and parameter error stayed at 0.29. The fit had stalled, not converged, and 'still uncertain = 0' was overconfident. The budget-sizing part (fixed-size runs, about 6 experiments) was fine."
+  },
+  {
+   "id": 4,
+   "text": "Interventions on a species with a default of zero (or near zero) do nothing when scaled by a factor. Set an absolute level (for example, a known reference value times a multiple) and confirm the tool accepts it before buying.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 5,
+   "text": "Watch chi2 per point after each refit. If it climbs well above 1 while the fit stalls, suspect a local minimum or structural mismatch. Refit from several starting points, or buy an experiment that probes the mismatched species, rather than repeating similar runs.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 6,
+   "text": "Before each purchase, compare how much each candidate intervention changes the simulated measured trajectories relative to the noise (about 10%). Interventions that barely move the measured species will not constrain anything, whatever a ranking says.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Intervention runs (sp2 raise, sp4 raise) cut parameter error from about 0.44 to 0.21, far more than the baseline. The 'about 0.45 to 0.03' figure does not carry over, so the specific numbers should go.",
+    "new_text": "Prefer intervention experiments (raising a starting amount by roughly 5-10x, or knocking a species down to about 0.1x) over repeated reference-condition runs. In past runs, the baseline alone did little to pin parameters, while raising a measured or upstream species gave the largest error reduction. Start with one baseline, then spend the rest on interventions."
+   },
+   {
+    "id": 2,
+    "vote": -1,
+    "why": "The hidden-species raise (sp3) was predicted by sensitivity to help most, but parameter error stayed flat at 0.293 across both hidden-species runs. The claim that hidden-species interventions are worth buying is not supported here. Sensitivity rankings predicted gains that did not materialize.",
+    "new_text": "Pick each intervention by refitting after every run and checking which parameters are still poorly identified. Do not trust a sensitivity or covariance ranking alone to predict gains: check that parameter error or prediction error actually falls after each run, and switch targets if it does not."
+   },
+   {
+    "id": 3,
+    "vote": -1,
+    "why": "The stopping rule fired ('stable', max relative change under 1%) while chi2 per point rose to about 8 and parameter error stayed at 0.29. The fit had stalled, not converged, and 'still uncertain = 0' was overconfident. The budget-sizing part (fixed-size runs, about 6 experiments) was fine.",
+    "new_text": "Budget in fixed-size runs (about 10 time points, 2 measured species) so that roughly 5-6 experiments fit the budget. Do not stop just because the fit barely moves between refits: also check that chi2 per point is near 1 and that the parameter error or prediction error on new experiments is still falling before stopping."
+   }
+  ],
+  "new_lessons": [
+   "Interventions on a species with a default of zero (or near zero) do nothing when scaled by a factor. Set an absolute level (for example, a known reference value times a multiple) and confirm the tool accepts it before buying.",
+   "Watch chi2 per point after each refit. If it climbs well above 1 while the fit stalls, suspect a local minimum or structural mismatch. Refit from several starting points, or buy an experiment that probes the mismatched species, rather than repeating similar runs.",
+   "Before each purchase, compare how much each candidate intervention changes the simulated measured trajectories relative to the noise (about 10%). Interventions that barely move the measured species will not constrain anything, whatever a ranking says."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001415,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1871,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3831,
+    "usd": 0.001415
+   }
+  }
+ }
+}

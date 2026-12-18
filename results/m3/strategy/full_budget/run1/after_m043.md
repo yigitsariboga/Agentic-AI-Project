@@ -1,0 +1,8 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 2] Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit.
+- [id 2, score 2] Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most.
+- [id 3, score 2] Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result.
+- [id 4, score 1] Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.
+- [id 5, score 1] Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.
+- [id 6, score 1] Keep the final budget slot for the run that best reduces the widest remaining parameter intervals, even if its chi2 looks worse. The final purchase here raised chi2 per point to 10.6 yet gave the lowest parameter error of the run.

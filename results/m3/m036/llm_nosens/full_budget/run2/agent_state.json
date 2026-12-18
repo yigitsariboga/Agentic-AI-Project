@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so six runs use the full budget)**\n\n1. **Run 1, baseline:** M=1, P=1, 10 points, t in [0, 60], measure M and P. Use early spacing (about 5 points in the first 10 units, then sparse) to catch fast transients. Record parameter error and max relative change.\n2. **Run 2, raise M to 10x (M=10):** Tests the M-driven pathways (TC and mRNA/DBT terms) and pushes M toward saturation, which constrains TC_Pcrit, TC_Keq, and DBT_J. Use early spacing again.\n3. **Run 3, knock down M to 0.1x (M=0.1):** Probes the low-M regime and the opposite side of saturation. Compare the error drop against Run 2 before deciding the next step.\n4. **Run 4, raise P to 10x (P=10):** Excites the P-dependent feedback and protein-degradation terms (ProteinD_D, DBT_k2, DBT_Keq). Use even spacing if the P response is slow.\n5. **Run 5, knock down P to 0.1x (P=0.1):** Constrains the low-P regime and the P-side saturation. This covers both raise and knockdown for each measured species.\n6. **Run 6, decide by plateau:** If error and max relative change have fallen sharply through Run 5, use this run as a nonlinearity check at an intermediate level (e.g., M=3, P=0.3), since a repeat of a previous type adds little. If error is still dropping, spend it on whichever single-species intervention had the largest error drop, at the level not yet tried.\n7. **Spacing throughout:** Use 10 points per run, early spacing for the first ~10 units, even spacing for the rest. Measure both species in every run.\n8. **Judgment rules:** Do not judge an intervention by one step, since a knockdown or raise can temporarily worsen the fit. Check whether later runs recover the error. Judge progress by parameter error, not prediction fit, and treat max relative change near 0.001 as convergence, not accuracy.\n9. **Identifiability caveat:** DBT_Keq (initial 2000) and DBT_J (0.00985) are the most likely to stay poorly constrained. Prioritize Runs 2 and 3 for DBT_J and check whether Run 6 still leaves them unresolved.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at reference amounts to see the natural transients of both measured species before any intervention.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 21.23,
+    "chi2_per_point": 0.6437,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.01,
+      0.845
+     ],
+     [
+      1.13,
+      0.996
+     ],
+     [
+      0.875,
+      1.09
+     ],
+     [
+      1.07,
+      0.811
+     ],
+     [
+      1.05,
+      0.797
+     ],
+     [
+      0.836,
+      0.633
+     ],
+     [
+      2.23,
+      0.0724
+     ],
+     [
+      1.44,
+      2.96
+     ],
+     [
+      0.603,
+      0.284
+     ],
+     [
+      1.77,
+      2.91
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raise M 10x to probe the M-driven pathways and saturation, following the plan's Run 2.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 188.8,
+    "chi2_per_point": 0.6902,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      9.5,
+      1.31
+     ],
+     [
+      9.62,
+      1.65
+     ],
+     [
+      10.8,
+      2.28
+     ],
+     [
+      8.52,
+      4.55
+     ],
+     [
+      7.41,
+      6.47
+     ],
+     [
+      6.57,
+      11.9
+     ],
+     [
+      5.64,
+      16.7
+     ],
+     [
+      2.48,
+      18.3
+     ],
+     [
+      0.549,
+      6.73
+     ],
+     [
+      0.68,
+      2.11
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking M down to 0.1x probes the low-M regime and the opposite side of saturation from the M-raise run, which constrains TC and DBT_J.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 5.663,
+    "chi2_per_point": 0.7879,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.0798,
+      0.826
+     ],
+     [
+      0.0897,
+      0.953
+     ],
+     [
+      0.0903,
+      0.788
+     ],
+     [
+      0.0971,
+      0.66
+     ],
+     [
+      0.118,
+      0.148
+     ],
+     [
+      0.0985,
+      0.000285
+     ],
+     [
+      0.124,
+      0.000216
+     ],
+     [
+      0.123,
+      0.000274
+     ],
+     [
+      0.11,
+      0.00026
+     ],
+     [
+      0.099,
+      0.000237
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "The P-side interventions are still missing, and a 10x raise of measured P tests the protein-driven feedback and degradation terms (ProteinD_D, DBT_k2, DBT_Keq). Two runs remain after this, so I will use the last one to check the low-P side.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 1.76,
+    "chi2_per_point": 0.8299,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.01,
+      12.2
+     ],
+     [
+      0.891,
+      10.6
+     ],
+     [
+      0.921,
+      10.2
+     ],
+     [
+      1.05,
+      9.59
+     ],
+     [
+      0.843,
+      10.6
+     ],
+     [
+      0.791,
+      7.83
+     ],
+     [
+      0.507,
+      6.62
+     ],
+     [
+      0.235,
+      3.08
+     ],
+     [
+      1.23,
+      2.68
+     ],
+     [
+      0.68,
+      2.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Budget allows two more 10-point runs. P has only been raised so far, so a P knockdown to 0.1x tests the low-P regime and the other side of P-dependent feedback and degradation.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.7248,
+    "chi2_per_point": 0.8445,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.01,
+      0.115
+     ],
+     [
+      1.04,
+      0.111
+     ],
+     [
+      1.21,
+      0.0825
+     ],
+     [
+      1.74,
+      0.0924
+     ],
+     [
+      1.91,
+      0.0926
+     ],
+     [
+      2.55,
+      0.0926
+     ],
+     [
+      4.08,
+      0.113
+     ],
+     [
+      5.91,
+      0.107
+     ],
+     [
+      8.93,
+      0.115
+     ],
+     [
+      8.89,
+      0.107
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 3
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "All four measured-species raise/knockdown types are done, so the last affordable run is an intermediate-level nonlinearity check (M at 3x) to test the saturation fit away from the extremes.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 100.3,
+    "chi2_per_point": 0.8562,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      2.94,
+      0.89
+     ],
+     [
+      2.76,
+      0.958
+     ],
+     [
+      3.13,
+      1.37
+     ],
+     [
+      2.82,
+      1.35
+     ],
+     [
+      2.51,
+      2.16
+     ],
+     [
+      2.44,
+      2.95
+     ],
+     [
+      1.83,
+      3.73
+     ],
+     [
+      0.818,
+      3.45
+     ],
+     [
+      2.65,
+      1.24
+     ],
+     [
+      1.24,
+      3.33
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005594,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1363,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1811,
+    "usd": 0.000908
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 1982,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 29539,
+    "usd": 0.004686
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1363,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1811,
+    "usd": 0.0009083,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

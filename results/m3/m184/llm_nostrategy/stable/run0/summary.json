@@ -1,0 +1,186 @@
+{
+  "model": "m184",
+  "agent": "llm_nostrategy",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.03344348619968905,
+    0.050372139827413114,
+    31.22382793296587,
+    0.19984201997628498,
+    0.20164259978790186,
+    0.016788147285626196,
+    39.4825439053092,
+    0.06895536924327456,
+    0.9880751860878926,
+    0.22730867359928256,
+    0.15435441603307123,
+    0.27969864375636394
+  ],
+  "estimate": [
+    0.05121154854183442,
+    0.5381353519169395,
+    43.885503666020824,
+    0.13230268303936638,
+    0.16862323966575482,
+    0.10241333523349158,
+    14.865188772083702,
+    0.10256247758770784,
+    0.4508126848651006,
+    0.08574449524733005,
+    0.37314138899402616,
+    0.07945278598869666
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.4793166261955293,
+  "param_error_final": 0.0493920458801507,
+  "param_error_all_initial": 0.38954250525117695,
+  "param_error_all_final": 0.04917819049718548,
+  "heldout_error_initial": 0.639278336505717,
+  "heldout_error_final": 0.0207810784535529,
+  "not_identifiable_fim": [
+    "vM3"
+  ],
+  "n_identifiable_learned": 11,
+  "n_params": 12,
+  "llm_cost_usd": 0.007957745,
+  "llm_usage": {
+    "total_usd": 0.007958,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1311,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 939,
+        "usd": 0.000773
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 3902,
+        "cache_read_input_tokens": 23607,
+        "cache_creation_input_tokens": 39952,
+        "usd": 0.007184
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 150; cost = 5 per run + 1 per measured value)**\n\n1. **Baseline run (~29):** Default initial amounts, measure X and Y at 12 evenly spaced times to t_end=460. This fixes the overall timescale and gives the fit a reference trajectory.\n2. **Y-raised run (~25):** Set Y initial to about 10x (15) to probe the Y-dependent pathways (vM2, k2, kf). Measure X and Y at 10 \"early\" spaced times to catch fast transients.\n3. **Z-knockdown run (~25):** Drop Z to 0.1x (knockdown_level) and measure X and Y at 10 even times. Z is hidden, so this isolates the parameters that act through Z (vp, kp, kdeg, kf) by their effect on the visible species.\n4. **X-perturbed run (~25):** Raise X to about 10x (1.0), or knock it down to 0.1x, and measure X and Y at 10 early-spaced times. This targets the input/output terms (vin, kout) and the calcium-coupled terms (k_CaA, k_CaI, kip3).\n5. **Refit, then targeted follow-up (~21\u201325):** After fitting, check which parameters still have large uncertainty or are at bounds (likely vM3 or vM2 if saturating). Spend the remaining ~25 on one run that intervenes on the species most tied to those parameters, using 8\u201310 points on whichever of X or Y is most sensitive.\n6. **Spacing rule:** Use \"early\" spacing for any run that starts from a perturbed state, since fast initial changes carry the most information about rate constants. Use \"even\" spacing for the baseline and for slow late-time behavior.\n7. **Points per run:** Keep each run to about 8\u201312 time points per species (\u226420 total) so that each run costs about 25 and the budget covers five runs.\n8. **Budget check:** Stop early if a refit shows the parameters are already well constrained (small change in estimates between the last two fits), and save the remainder.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.05121154854183442,
+      "ci95_low": 0.032312302674674366,
+      "ci95_high": 0.08116483465934522,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.5381353519169395,
+      "ci95_low": 0.3395404526164264,
+      "ci95_high": 0.8528870558758231,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 43.885503666020824,
+      "ci95_low": 6.955383600800363,
+      "ci95_high": 69.55383600800366,
+      "identifiable": true
+    },
+    "k_CaA": {
+      "estimate": 0.13230268303936638,
+      "ci95_low": 0.052670646801438306,
+      "ci95_high": 0.2096856216934322,
+      "identifiable": true
+    },
+    "k_CaI": {
+      "estimate": 0.16862323966575482,
+      "ci95_low": 0.10639407151715187,
+      "ci95_high": 0.26724982463699365,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.10241333523349158,
+      "ci95_low": 0.06461844603828368,
+      "ci95_high": 0.16231419782879872,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 14.865188772083702,
+      "ci95_low": 5.917938241797858,
+      "ci95_high": 59.17938241797859,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.10256247758770784,
+      "ci95_low": 0.06471254850204948,
+      "ci95_high": 0.2576252958345688,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.4508126848651006,
+      "ci95_low": 0.2844435745004701,
+      "ci95_high": 0.7144899553178152,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.08574449524733005,
+      "ci95_low": 0.034135498393452354,
+      "ci95_high": 0.5410111902504993,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.37314138899402616,
+      "ci95_low": 0.23543629991532153,
+      "ci95_high": 0.9372887920487325,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.07945278598869666,
+      "ci95_low": 0.05013131885898116,
+      "ci95_high": 0.12592417963555508,
+      "identifiable": true
+    }
+  }
+}

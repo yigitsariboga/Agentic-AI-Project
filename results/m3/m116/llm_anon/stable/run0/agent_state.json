@@ -1,0 +1,508 @@
+{
+ "plan": "1. **Baseline (cost 25):** Run reference starting amounts on a fixed 10-point grid, using early-dense spacing to catch fast transients. Measure sp3 and sp6 only. Keep this grid for every later run.\n2. **Fit and rank (cost 0):** Refit all 17 parameters. Score candidate experiments by A-optimal predicted reduction in uncertainty, and keep the best-so-far parameter set.\n3. **First intervention (cost 25):** Knock down the upstream species that feeds the weakest parameters to 0.1x. Hidden species such as sp1, sp2, sp4 or sp5 are allowed, since they can expose confounded production and degradation terms.\n4. **Refit and check (cost 0):** Accept the run only if mean error falls. If it rises, do not build on that fit.\n5. **Second intervention (cost 25):** Knock down a different species (diversify, don't repeat), chosen by the refreshed ranking. Prefer a knockdown of a species that feeds the still-poor parameters.\n6. **Third intervention (cost 25):** Run a moderate raise (2\u20133x, not 5x or 10x) of a starting amount that feeds the remaining weak parameters, or a knockdown of sp3 or sp6, which can be measured directly.\n7. **Refit after each run:** Judge progress by mean error across parameters and by the drop on the last refit, not by max relative change, which stays large for weakly identified parameters.\n8. **Final buy (cost 25):** Only if the best candidate's predicted improvement is above about 20% of the current error on its parameters. Otherwise stop.\n9. **Budget split:** 6 runs \u00d7 25 = 150, using all of the budget. Each run is 5 + 2 species \u00d7 10 points.\n10. **Stopping rule:** Stop when predictions for new candidates agree with the data and mean error does not improve across two consecutive refits. Unspent budget costs nothing.\n11. **Do not:** Repeat the same knockdown at several magnitudes, change the time grid or point count mid-plan, or trust predicted improvement magnitudes (use A-optimal scores only to rank candidates).",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run from reference amounts on the fixed 10-point early-dense grid measuring the observable species sp3 and sp6, needed before any intervention can be ranked.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.5,
+    "chi2_per_point": 0.6477,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.07,
+      8.87
+     ],
+     [
+      7.42,
+      11.3
+     ],
+     [
+      6.37,
+      8.21
+     ],
+     [
+      6.4,
+      9.35
+     ],
+     [
+      5.74,
+      10.9
+     ],
+     [
+      6.93,
+      8.09
+     ],
+     [
+      6.85,
+      8.07
+     ],
+     [
+      6.01,
+      8.52
+     ],
+     [
+      5.82,
+      9.31
+     ],
+     [
+      5.98,
+      9.02
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp2"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Among the six candidate knockdowns, sp2 at 0.1x gives the largest predicted A-optimal reduction (about 1.1e12 down to 7e9), mainly on par1, par2, par3, par7, par8 and par10. It uses the same 10-point early grid as the baseline.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 3658.0,
+    "chi2_per_point": 0.5796,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.63,
+      10.3
+     ],
+     [
+      5.6,
+      9.28
+     ],
+     [
+      5.95,
+      10.9
+     ],
+     [
+      4.58,
+      8.98
+     ],
+     [
+      3.16,
+      10.0
+     ],
+     [
+      0.892,
+      10.3
+     ],
+     [
+      0.289,
+      9.5
+     ],
+     [
+      0.252,
+      9.94
+     ],
+     [
+      0.276,
+      10.9
+     ],
+     [
+      0.217,
+      9.94
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp5"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the sp5 knockdown best (A-optimal score falls from 2.1e7 to 1.2e6), and it is a different species from the earlier sp2 knockdown. Same 10-point early grid.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 2701.0,
+    "chi2_per_point": 0.7856,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.35,
+      9.54
+     ],
+     [
+      6.93,
+      11.0
+     ],
+     [
+      5.93,
+      9.83
+     ],
+     [
+      6.74,
+      8.13
+     ],
+     [
+      6.14,
+      6.62
+     ],
+     [
+      5.62,
+      6.88
+     ],
+     [
+      9.94,
+      3.42
+     ],
+     [
+      9.51,
+      1.92
+     ],
+     [
+      8.79,
+      1.79
+     ],
+     [
+      7.98,
+      1.97
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "A-optimal ranking: sp3 knockdown to 0.1x gives the largest predicted reduction (about 29.8e9 to 13.5e9), it is measurable, and it targets par1, par2, par3, par9 and par11 region.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 2.467,
+    "chi2_per_point": 0.6959,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      0.613,
+      9.92
+     ],
+     [
+      0.674,
+      10.0
+     ],
+     [
+      0.626,
+      9.62
+     ],
+     [
+      0.588,
+      9.99
+     ],
+     [
+      0.644,
+      8.73
+     ],
+     [
+      0.638,
+      8.71
+     ],
+     [
+      0.675,
+      9.06
+     ],
+     [
+      0.574,
+      9.88
+     ],
+     [
+      0.634,
+      9.03
+     ],
+     [
+      0.665,
+      10.2
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp1"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows sp1 knockdown gives the largest predicted improvement across the weak parameters (par1, par9, par10, par11, par12, par17), a species not yet knocked down; same 10-point early grid.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 37.41,
+    "chi2_per_point": 0.6997,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.95,
+      8.23
+     ],
+     [
+      5.84,
+      10.1
+     ],
+     [
+      6.03,
+      8.96
+     ],
+     [
+      4.97,
+      9.68
+     ],
+     [
+      3.97,
+      9.46
+     ],
+     [
+      2.14,
+      9.5
+     ],
+     [
+      0.108,
+      10.7
+     ],
+     [
+      0.119,
+      10.4
+     ],
+     [
+      0.101,
+      11.3
+     ],
+     [
+      0.113,
+      10.2
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 2.5
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Candidate sp2 raise at 2.5x (moderate, not 5x+) gives the largest A-optimal reduction (6.2e6 to 2.1e6), mainly on par1, par7, par8, par15, par17; uses the same 10-point early grid.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 84.87,
+    "chi2_per_point": 0.7812,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.01,
+      9.0
+     ],
+     [
+      6.27,
+      11.4
+     ],
+     [
+      6.34,
+      9.85
+     ],
+     [
+      7.79,
+      11.3
+     ],
+     [
+      7.69,
+      9.38
+     ],
+     [
+      8.6,
+      11.3
+     ],
+     [
+      7.52,
+      8.88
+     ],
+     [
+      7.34,
+      8.29
+     ],
+     [
+      7.21,
+      10.2
+     ],
+     [
+      8.27,
+      8.93
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.012235,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1282,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2296,
+    "usd": 0.000928
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 36,
+    "output_tokens": 5061,
+    "cache_read_input_tokens": 30984,
+    "cache_creation_input_tokens": 67700,
+    "usd": 0.011306
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1282,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2296,
+    "usd": 0.0009284,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,508 @@
+{
+ "plan": "1. **Baseline (25 units):** Run from reference amounts (sp1=1, sp2=1), measuring both sp1 and sp2 at 10 points with early-weighted spacing to catch fast transients. Fit all 10 parameters and record the mean error as the best-so-far.\n2. **Lock the grid:** Use this same 10-point, early-spacing, t_end=60 grid for every run so the fits stay comparable.\n3. **Run 2, knock down sp1 to 0.1x (25 units):** sp1 is the likely upstream species, and knocking it down separates production from degradation terms for the parameters it feeds.\n4. **Run 3, knock down sp2 to 0.1x (25 units):** This covers the second species and its outflow terms, which a baseline run confounds.\n5. **Refit after each run:** Track mean error and check whether it fell. Drop any run that makes the error worse, and do not build on that fit.\n6. **Run 4, raise sp1 about 3x (25 units):** Use a moderate raise, not 5-10x, because large raises distorted fits in earlier work.\n7. **Run 5, raise sp2 about 3x (25 units):** Pick this only if the sp2 knockdown was informative, otherwise swap in the species with the weakest-constrained parameters.\n8. **Rank before buying:** Use an A-optimal-style sensitivity score to choose runs 4-6 and prefer species that feed the least-identified parameters. Predicted magnitudes will be off, so use the ranking only.\n9. **Run 6 (optional, 25 units):** Spend the last 25 units only on the intervention with the largest error reduction so far, or on a new species if the last gain was negligible. Do not repeat the same knockdown.\n10. **Stopping rule:** Stop if the mean error does not improve across two consecutive refits, or if a candidate's predicted gain is under about 20% of its current error. Unspent budget costs nothing.\n11. **Budget split:** Six 10-point runs cost 6 \u00d7 25 = 150, exactly the budget. Stop earlier rather than buy a marginal final run.\n12. **Check fits:** Judge progress by mean error across parameters, not by max relative change, since weakly identified parameters can keep moving after the rest converge.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline from reference amounts with early-weighted grid to capture fast transients; this grid is kept fixed for all later runs.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 10.8,
+    "chi2_per_point": 0.7116,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.965,
+      0.947
+     ],
+     [
+      1.17,
+      1.2
+     ],
+     [
+      1.0,
+      0.858
+     ],
+     [
+      0.988,
+      0.941
+     ],
+     [
+      0.86,
+      0.988
+     ],
+     [
+      1.02,
+      0.511
+     ],
+     [
+      2.63,
+      0.0727
+     ],
+     [
+      1.46,
+      2.84
+     ],
+     [
+      0.562,
+      0.308
+     ],
+     [
+      1.66,
+      2.74
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp1"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the sp1 knockdown best (A-score 1.3e6 -> 551), far ahead of sp2 knockdown and sp1 3x raise; keeps the same 10-point early grid.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 21.07,
+    "chi2_per_point": 0.7227,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.0918,
+      1.07
+     ],
+     [
+      0.0939,
+      0.925
+     ],
+     [
+      0.106,
+      0.988
+     ],
+     [
+      0.0939,
+      0.631
+     ],
+     [
+      0.0925,
+      0.192
+     ],
+     [
+      0.0843,
+      0.000287
+     ],
+     [
+      0.108,
+      0.000262
+     ],
+     [
+      0.0946,
+      0.000274
+     ],
+     [
+      0.104,
+      0.0003
+     ],
+     [
+      0.0814,
+      0.000274
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 3
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the sp2 3x raise best (A-score 11400 -> 3050) among candidates; keeps the same 10-point early grid.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 4.341,
+    "chi2_per_point": 4.563,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.01,
+      3.1
+     ],
+     [
+      1.09,
+      3.62
+     ],
+     [
+      0.918,
+      3.29
+     ],
+     [
+      1.0,
+      2.84
+     ],
+     [
+      0.828,
+      2.51
+     ],
+     [
+      0.593,
+      3.01
+     ],
+     [
+      0.64,
+      1.77
+     ],
+     [
+      2.46,
+      0.13
+     ],
+     [
+      0.625,
+      2.13
+     ],
+     [
+      1.26,
+      0.0135
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 3
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the sp1 3x raise best (A-score 9250 -> 114) among candidates; moderate raise on same 10-point early grid.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 2.136,
+    "chi2_per_point": 11.57,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      2.92,
+      1.11
+     ],
+     [
+      3.19,
+      1.18
+     ],
+     [
+      2.92,
+      1.25
+     ],
+     [
+      2.66,
+      1.56
+     ],
+     [
+      2.73,
+      1.84
+     ],
+     [
+      2.34,
+      2.68
+     ],
+     [
+      1.81,
+      3.76
+     ],
+     [
+      0.78,
+      3.61
+     ],
+     [
+      2.44,
+      1.14
+     ],
+     [
+      1.19,
+      3.28
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp2"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knockdown of sp2 is the best remaining candidate by A-score (2450 -> 1980) and keeps the fixed 10-point early grid; the earlier fits are poorly constrained so a knockdown should expose the unidentified production/degradation terms.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 1048.0,
+    "chi2_per_point": 0.8344,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.991,
+      0.0884
+     ],
+     [
+      1.02,
+      0.108
+     ],
+     [
+      1.18,
+      0.0962
+     ],
+     [
+      1.21,
+      0.104
+     ],
+     [
+      1.55,
+      0.101
+     ],
+     [
+      2.89,
+      0.0977
+     ],
+     [
+      4.09,
+      0.107
+     ],
+     [
+      6.78,
+      0.104
+     ],
+     [
+      7.18,
+      0.113
+     ],
+     [
+      8.44,
+      0.102
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows an unperturbed run with even spacing gives the largest A-score drop (43.5 to 25.5, vs 37.8 for the knockdown), and it adds coverage of the slow late-time dynamics where par3, par7, par8, par10 are poorly constrained. This is the last affordable run (25 units).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.3286,
+    "chi2_per_point": 0.8172,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      2.23,
+      0.081
+     ],
+     [
+      1.56,
+      3.58
+     ],
+     [
+      0.845,
+      3.2
+     ],
+     [
+      0.581,
+      2.04
+     ],
+     [
+      2.28,
+      0.0562
+     ],
+     [
+      1.9,
+      3.56
+     ],
+     [
+      0.936,
+      2.98
+     ],
+     [
+      0.542,
+      1.59
+     ],
+     [
+      2.02,
+      0.0432
+     ],
+     [
+      1.89,
+      2.83
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009053,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1372,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2029,
+    "usd": 0.00094
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4668,
+    "cache_read_input_tokens": 29258,
+    "cache_creation_input_tokens": 43864,
+    "usd": 0.008113
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1372,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2029,
+    "usd": 0.00094,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

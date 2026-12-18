@@ -1,0 +1,511 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 1 per measured value; measure sp2 and sp4 only)**\n\n1. **Baseline (25):** Start from reference amounts, not defaults. At default, sp1, sp2, sp3, and sp5 start at zero, so a plain run would show little about their rates. Measure sp2 and sp4 at 10 evenly spaced times to t = 5.\n2. **Refit** all 11 parameters and rank them by local sensitivity or uncertainty. Use that ranking, not a fixed order, to choose the next interventions.\n3. **Run 2 (25):** Raise sp3 to about 3x, using early spacing (dense in t < 1). sp3 is hidden upstream, so this run should pin the fast production and early-chain rates that the baseline misses.\n4. **Run 3 (25):** Knock sp2 down to 0.1x, using even spacing. This tests how sp2 feeds sp4 and constrains its consumption and degradation rates.\n5. **Run 4 (25):** Knock sp4 down to 0.1x, or raise sp2 to about 3x, depending on which parameters remain least constrained after run 3. Use early spacing if the ranking flags fast-timescale parameters.\n6. **Run 5 (25):** Raise sp2 or sp3 to about 3x, or knock down sp3 to 0.1x, whichever parameter group is still worst after refitting. Use even spacing for slow approach to steady state.\n7. **Reserve (25):** Keep this for one final confirmation run at a new intervention condition. Do not use it for extra exploration.\n8. **Stopping rule:** Stop once consecutive refits agree within the 10% noise level. If the fit is stable early, the unspent budget goes to the confirmation run.\n9. **Spending check:** 25 + 4\u00d725 + 25 = 150, so the plan uses the full budget with one run's cost held in reserve.\n10. Use 10 time points per run for the baseline and intervention runs, and fewer than 20 to stay within cost.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline from default amounts; simulation shows sp2 and sp4 rise clearly, so the plain run carries information. Establishes the reference trajectory before interventions.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 14.66,
+    "chi2_per_point": 0.4741,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.096,
+      0.776
+     ],
+     [
+      0.3,
+      0.587
+     ],
+     [
+      0.212,
+      0.451
+     ],
+     [
+      0.236,
+      0.266
+     ],
+     [
+      0.105,
+      0.854
+     ],
+     [
+      0.242,
+      0.625
+     ],
+     [
+      0.221,
+      0.349
+     ],
+     [
+      0.205,
+      0.291
+     ],
+     [
+      0.0933,
+      0.835
+     ],
+     [
+      0.274,
+      0.599
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 3
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Ranking shows raising sp2 3x gives the largest predicted drop in total uncertainty (A-score 7.8e6 to 113), better than sp3 or knockdown options.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 4.987,
+    "chi2_per_point": 1.081,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.18,
+      0.404
+     ],
+     [
+      1.11,
+      0.449
+     ],
+     [
+      1.06,
+      0.514
+     ],
+     [
+      0.585,
+      0.832
+     ],
+     [
+      0.235,
+      0.927
+     ],
+     [
+      0.252,
+      0.934
+     ],
+     [
+      0.257,
+      0.74
+     ],
+     [
+      0.216,
+      0.486
+     ],
+     [
+      0.0668,
+      0.548
+     ],
+     [
+      0.232,
+      0.672
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 3
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising sp3 3x gives the largest predicted drop in total uncertainty (score 77.8 to 5.2), and sp3 is a hidden upstream species whose rates are poorly constrained.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 1.273,
+    "chi2_per_point": 2.352,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.00907,
+      0.306
+     ],
+     [
+      0.0205,
+      0.367
+     ],
+     [
+      0.0369,
+      0.336
+     ],
+     [
+      0.0591,
+      0.38
+     ],
+     [
+      0.0997,
+      0.347
+     ],
+     [
+      0.158,
+      0.335
+     ],
+     [
+      0.0939,
+      0.574
+     ],
+     [
+      0.271,
+      0.681
+     ],
+     [
+      0.124,
+      0.431
+     ],
+     [
+      0.306,
+      0.544
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp4"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking: knocking sp4 down to 0.1x with early spacing gives the largest predicted drop in total uncertainty (12300 to 9790), and it pins the poorly constrained sp4-related rates.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 6.604,
+    "chi2_per_point": 2.231,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.01,
+      0.0441
+     ],
+     [
+      0.0179,
+      0.0385
+     ],
+     [
+      0.0337,
+      0.0375
+     ],
+     [
+      0.0552,
+      0.036
+     ],
+     [
+      0.0521,
+      0.0418
+     ],
+     [
+      0.057,
+      0.0346
+     ],
+     [
+      0.0502,
+      0.0384
+     ],
+     [
+      0.0443,
+      0.0408
+     ],
+     [
+      0.045,
+      0.0308
+     ],
+     [
+      0.0531,
+      0.0342
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x raise of hidden sp3 as the best remaining experiment (A-score 32.9 to 5.5), targeting the unidentified par3 and par7 that govern the sp3 chain.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.01337,
+    "chi2_per_point": 3.174,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.011,
+      0.413
+     ],
+     [
+      0.0218,
+      0.396
+     ],
+     [
+      0.0424,
+      0.296
+     ],
+     [
+      0.129,
+      0.307
+     ],
+     [
+      0.238,
+      0.128
+     ],
+     [
+      0.0614,
+      0.371
+     ],
+     [
+      0.0736,
+      0.829
+     ],
+     [
+      0.192,
+      0.728
+     ],
+     [
+      0.0854,
+      0.603
+     ],
+     [
+      0.278,
+      0.703
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp4",
+     "factor": 3
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising sp4 3x gives the largest predicted drop in total uncertainty (0.162 to 0.125), mainly improving par7, the least constrained parameter. This uses the final 25 budget, so no separate reserve is kept.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 6.018e-07,
+    "chi2_per_point": 5.17,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0145,
+      0.908
+     ],
+     [
+      0.0274,
+      0.919
+     ],
+     [
+      0.0542,
+      1.17
+     ],
+     [
+      0.0689,
+      0.961
+     ],
+     [
+      0.076,
+      1.18
+     ],
+     [
+      0.106,
+      1.22
+     ],
+     [
+      0.312,
+      0.883
+     ],
+     [
+      0.244,
+      0.63
+     ],
+     [
+      0.23,
+      0.301
+     ],
+     [
+      0.198,
+      0.353
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009928,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1438,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1615,
+    "usd": 0.000921
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4874,
+    "cache_read_input_tokens": 31425,
+    "cache_creation_input_tokens": 50012,
+    "usd": 0.009006
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1438,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1615,
+    "usd": 0.0009213,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,629 @@
+{
+ "plan": "**Experiment plan (budget 210; each run costs 5 + 1 per measured value)**\n\n1. **Baseline first:** default initial amounts, all three measurable species (x1p, x2p, x3p), 8 evenly spaced points over 0 to 40. Cost 29. Use it only as the reference for later runs, then refit.\n2. **Rin raise:** set Rin to about 0.5 (default is 0), measure x1p, x2p, x3p at 8 early-spaced points. This tests the input branch that feeds R and the first production term (v1/v2). Cost 29.\n3. **R knockdown:** set R to 0.05 (0.1x), early spacing, same three species. This removes the R-driven production term, so v1 and v2 show as a clear change from baseline. Cost 29.\n4. **R raise:** set R to about 5 (10x), early spacing. This probes the saturation (Km) of the R-dependent terms. Cost 29.\n5. **x1 raise (10x, x1 = 10):** early spacing. This makes the x1 decay (v3/v4 family) dominate the early transient and constrains v3_k3 and v3_Km3. Cost 29.\n6. **x2 raise (10x) and x3 raise (10x):** early spacing, one run each, to constrain v5/v6 and v7/v8 respectively. Cost 58 total.\n7. **Reserve:** after each refit, buy a knockdown (0.1x) of x2 or x3 only if the corresponding parameters are still poorly constrained. Planned total is 7 runs = 203, leaving 7 unused.\n8. **Stopping rule:** stop once the refit's max relative parameter change is below about 0.1 and chi2 per point is near 1. Don't spend the remaining budget if the fit is already stable.\n9. **Spacing:** use \"early\" for all intervention runs to catch fast transients; use \"even\" only for the baseline.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference run with all measurable species over full time range, as the plan prescribes.",
+   "cost": 29.0,
+   "remaining_budget": 181.0,
+   "fit": {
+    "max_relative_change": 77.88,
+    "chi2_per_point": 0.2568,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.0,
+     10.0,
+     15.0,
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0454,
+      0.167,
+      0.489
+     ],
+     [
+      0.0125,
+      0.0955,
+      0.616
+     ],
+     [
+      0.00527,
+      0.0372,
+      0.412
+     ],
+     [
+      0.00287,
+      0.0167,
+      0.193
+     ],
+     [
+      0.00248,
+      0.00927,
+      0.0743
+     ],
+     [
+      0.00247,
+      0.00854,
+      0.038
+     ],
+     [
+      0.00261,
+      0.00824,
+      0.029
+     ],
+     [
+      0.00254,
+      0.00605,
+      0.0261
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Rin cannot be raised from 0 by a multiplier, so start with the R 10x raise to probe the R-dependent production and Km terms with early-dense sampling.",
+   "cost": 29.0,
+   "remaining_budget": 152.0,
+   "fit": {
+    "max_relative_change": 63.19,
+    "chi2_per_point": 0.5963,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.171,
+      0.00337,
+      3.84e-05
+     ],
+     [
+      0.488,
+      0.0252,
+      0.000763
+     ],
+     [
+      0.881,
+      0.184,
+      0.011
+     ],
+     [
+      1.04,
+      0.455,
+      0.169
+     ],
+     [
+      1.02,
+      1.01,
+      0.797
+     ],
+     [
+      0.985,
+      0.867,
+      0.946
+     ],
+     [
+      0.133,
+      0.789,
+      0.914
+     ],
+     [
+      0.00292,
+      0.0128,
+      0.125
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "R knockdown to 0.1x removes the R-driven production term (v1/v2), making its contribution visible against baseline.",
+   "cost": 29.0,
+   "remaining_budget": 123.0,
+   "fit": {
+    "max_relative_change": 52.88,
+    "chi2_per_point": 0.7914,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.00144,
+      2.8e-05,
+      3.56e-07
+     ],
+     [
+      0.00492,
+      0.00021,
+      7.03e-06
+     ],
+     [
+      0.0122,
+      0.00162,
+      0.000165
+     ],
+     [
+      0.0254,
+      0.0104,
+      0.00251
+     ],
+     [
+      0.0875,
+      0.0469,
+      0.0436
+     ],
+     [
+      0.129,
+      0.273,
+      0.34
+     ],
+     [
+      0.168,
+      0.521,
+      1.09
+     ],
+     [
+      0.188,
+      0.815,
+      1.06
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Rin cannot be raised from zero, and the R knockdown fit is still moving a lot. Raising x1 10x makes the x1 consumption term (v3/v4) dominate the early transient, which constrains v3_k3 and v3_Km3.",
+   "cost": 29.0,
+   "remaining_budget": 94.0,
+   "fit": {
+    "max_relative_change": 35.06,
+    "chi2_per_point": 0.7927,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0194,
+      0.000427,
+      3.84e-06
+     ],
+     [
+      0.051,
+      0.00226,
+      8.18e-05
+     ],
+     [
+      0.116,
+      0.0148,
+      0.00129
+     ],
+     [
+      0.173,
+      0.0725,
+      0.0176
+     ],
+     [
+      0.1,
+      0.188,
+      0.116
+     ],
+     [
+      0.0486,
+      0.175,
+      0.445
+     ],
+     [
+      0.00518,
+      0.047,
+      0.436
+     ],
+     [
+      0.00267,
+      0.00865,
+      0.0273
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "x2 raise 10x constrains the v5/v6 terms that the current runs leave loosely determined.",
+   "cost": 29.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 1.277,
+    "chi2_per_point": 0.7701,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0169,
+      0.000402,
+      4.03e-06
+     ],
+     [
+      0.0484,
+      0.00239,
+      6.48e-05
+     ],
+     [
+      0.116,
+      0.0137,
+      0.00134
+     ],
+     [
+      0.126,
+      0.0628,
+      0.0169
+     ],
+     [
+      0.0922,
+      0.198,
+      0.132
+     ],
+     [
+      0.0414,
+      0.238,
+      0.6
+     ],
+     [
+      0.0051,
+      0.053,
+      0.416
+     ],
+     [
+      0.00248,
+      0.00846,
+      0.0277
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "The x3 branch (v7/v8) is still weakly constrained; a 10x x3 raise should expose its consumption and production terms, as planned.",
+   "cost": 29.0,
+   "remaining_budget": 36.0,
+   "fit": {
+    "max_relative_change": 0.2614,
+    "chi2_per_point": 0.7178,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0172,
+      0.000271,
+      3.96e-06
+     ],
+     [
+      0.0375,
+      0.00234,
+      8.63e-05
+     ],
+     [
+      0.0949,
+      0.012,
+      0.00127
+     ],
+     [
+      0.14,
+      0.0673,
+      0.0176
+     ],
+     [
+      0.108,
+      0.144,
+      0.138
+     ],
+     [
+      0.0367,
+      0.209,
+      0.534
+     ],
+     [
+      0.00532,
+      0.0454,
+      0.416
+     ],
+     [
+      0.00218,
+      0.00756,
+      0.028
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x3"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "The x3 branch (v7/v8) is the least constrained group after the x3 raise; a 0.1x x3 knockdown isolates its production/consumption terms. This is the last affordable run of useful size (29 of 36 left).",
+   "cost": 29.0,
+   "remaining_budget": 7.0,
+   "fit": {
+    "max_relative_change": 0.4729,
+    "chi2_per_point": 0.7956,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0179,
+      0.000278,
+      2.39e-06
+     ],
+     [
+      0.039,
+      0.00233,
+      4.05e-05
+     ],
+     [
+      0.0829,
+      0.0142,
+      0.00063
+     ],
+     [
+      0.148,
+      0.0684,
+      0.00834
+     ],
+     [
+      0.122,
+      0.151,
+      0.0805
+     ],
+     [
+      0.0447,
+      0.243,
+      0.249
+     ],
+     [
+      0.00452,
+      0.0429,
+      0.187
+     ],
+     [
+      0.00318,
+      0.0103,
+      0.0137
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "Only 7 budget remains. The minimum experiment costs 5 plus 1 per measured value, so the most I could buy is 2 data points. That is too little to meaningfully constrain any parameter. The last fit is stable (max relative change 0.47 on the final run, and the x2 run gave 1.28 before that, with chi2 per point about 0.8), so I'm stopping here.",
+ "usage": {
+  "total_usd": 0.007584,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1456,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1640,
+    "usd": 0.000933
+   },
+   "executor": {
+    "calls": 8,
+    "input_tokens": 32,
+    "output_tokens": 3379,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 39666,
+    "usd": 0.006651
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1456,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1640,
+    "usd": 0.0009334,
+    "stop_reason": "end_turn"
+   }
+  ]
+ },
+ "finish_step_log": {
+  "tool_calls": [
+   "finish"
+  ],
+  "usd": 0.0008670249999999996,
+  "conversation": [
+   {
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "text": ""
+     },
+     {
+      "type": "tool_use",
+      "name": "finish",
+      "id": "toolu_01T7Wp1e6UUwBVKrzbasqP4D",
+      "input": {
+       "reason": "Only 7 budget remains. The minimum experiment costs 5 plus 1 per measured value, so the most I could buy is 2 data points. That is too little to meaningfully constrain any parameter. The last fit is stable (max relative change 0.47 on the final run, and the x2 run gave 1.28 before that, with chi2 per point about 0.8), so I'm stopping here."
+      }
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "tool_result",
+      "id": "toolu_01T7Wp1e6UUwBVKrzbasqP4D",
+      "content": "{\"done\": true}"
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 269,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5857,
+    "usd": 0.000867,
+    "stop_reason": "tool_use"
+   }
+  ],
+  "finish_reason": "Only 7 budget remains. The minimum experiment costs 5 plus 1 per measured value, so the most I could buy is 2 data points. That is too little to meaningfully constrain any parameter. The last fit is stable (max relative change 0.47 on the final run, and the x2 run gave 1.28 before that, with chi2 per point about 0.8), so I'm stopping here."
+ }
+}

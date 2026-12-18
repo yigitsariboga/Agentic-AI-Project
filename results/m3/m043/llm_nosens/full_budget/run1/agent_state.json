@@ -1,0 +1,511 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point run on Z and Y costs 25, so six runs use the full budget)**\n\n1. **Y raised 10x (Y0 = 3.6), measure Z and Y, 10 points, \"early\" spacing.** Y was the strongest lever in earlier models, and early sampling captures the fast initial response.\n2. **Z raised 10x (Z0 = 4.38), measure Z and Y, 10 points, \"early.\"** Tests the Z-driven feedback and the vin and v2 terms that act on Z.\n3. **Rho raised 10x (Rho0 = 8.91), measure Z and Y, 10 points, even.** Rho hidden feedback is only visible through its effect on the measured species, so this is the only way to constrain it.\n4. **Z knocked down to 0.1x, measure Z and Y, 10 points, even.** Reveals the Z-dependent terms in the opposite regime from run 2.\n5. **Y knocked down to 0.1x, measure Z and Y, 10 points, even.** Constrains the Y-dependent rates (v3, v5) at low Y.\n6. **Rho knocked down to 0.1x, measure Z and Y, 10 points, even.** Completes the hidden-species coverage (Rho up and down).\n\n**Sequencing:** Run 1 and run 2 first, then refit before buying the rest. Use the per-parameter uncertainty to decide the last one or two runs. If one parameter (for example a, v6_Kd, or v7_Kr) is still poorly constrained, choose the intervention that most affects it, and do not repeat an earlier perturbation.\n\n**Time spacing:** Use \"early\" for the perturbation runs (1 and 2) to catch fast transients, and \"even\" for the rest to cover the late-time approach to steady state up to t = 5.\n\n**Reserve:** No budget is held back. If you want a safety margin, drop one time point from the last run (cost 24) instead of cutting a run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Y 10x was the strongest lever in earlier models, and early sampling captures the fast initial response.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.4277,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0291,
+      3.53
+     ],
+     [
+      0.046,
+      4.03
+     ],
+     [
+      0.0736,
+      3.42
+     ],
+     [
+      0.126,
+      3.3
+     ],
+     [
+      0.331,
+      3.54
+     ],
+     [
+      0.312,
+      3.95
+     ],
+     [
+      0.299,
+      2.89
+     ],
+     [
+      0.33,
+      2.6
+     ],
+     [
+      0.313,
+      1.3
+     ],
+     [
+      0.218,
+      0.258
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Z 10x probes the Z-driven feedback and the vin and v2 terms acting on Z, a different species from the Y perturbation already run.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 37.63,
+    "chi2_per_point": 0.6161,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      4.17,
+      0.424
+     ],
+     [
+      3.59,
+      0.362
+     ],
+     [
+      3.48,
+      0.542
+     ],
+     [
+      2.52,
+      0.648
+     ],
+     [
+      1.26,
+      0.979
+     ],
+     [
+      0.307,
+      1.23
+     ],
+     [
+      0.253,
+      1.22
+     ],
+     [
+      0.249,
+      0.961
+     ],
+     [
+      0.245,
+      0.39
+     ],
+     [
+      0.241,
+      0.79
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Rho is a hidden species whose feedback is only visible through Z and Y; raising it 10x is a distinct perturbation not yet tried.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 32.88,
+    "chi2_per_point": 2.539,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.071,
+      0.696
+     ],
+     [
+      0.255,
+      0.615
+     ],
+     [
+      0.283,
+      0.382
+     ],
+     [
+      0.175,
+      0.304
+     ],
+     [
+      0.0784,
+      0.766
+     ],
+     [
+      0.259,
+      0.693
+     ],
+     [
+      0.234,
+      0.473
+     ],
+     [
+      0.202,
+      0.394
+     ],
+     [
+      0.0681,
+      0.709
+     ],
+     [
+      0.244,
+      0.727
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z knockdown probes the Z-dependent terms in the low-Z regime, opposite to the Z-raised run, and is a distinct perturbation not yet used.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.02234,
+    "chi2_per_point": 3.159,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0463,
+      0.702
+     ],
+     [
+      0.0367,
+      0.767
+     ],
+     [
+      0.0421,
+      0.783
+     ],
+     [
+      0.0414,
+      0.871
+     ],
+     [
+      0.0463,
+      1.1
+     ],
+     [
+      0.0375,
+      1.06
+     ],
+     [
+      0.0403,
+      0.927
+     ],
+     [
+      0.042,
+      0.962
+     ],
+     [
+      0.033,
+      0.981
+     ],
+     [
+      0.0374,
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Y knockdown is the next distinct perturbation in the plan, constraining the Y-dependent rates (v3, v5) at low Y.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.002885,
+    "chi2_per_point": 2.646,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0539,
+      0.0347
+     ],
+     [
+      0.0545,
+      0.036
+     ],
+     [
+      0.0542,
+      0.0302
+     ],
+     [
+      0.0481,
+      0.0361
+     ],
+     [
+      0.0604,
+      0.0362
+     ],
+     [
+      0.049,
+      0.0318
+     ],
+     [
+      0.0573,
+      0.0349
+     ],
+     [
+      0.0517,
+      0.0306
+     ],
+     [
+      0.0586,
+      0.0382
+     ],
+     [
+      0.0553,
+      0.0296
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Rho knockdown is the only distinct perturbation not yet tried on the hidden Rho species, and it exactly uses the remaining 25 budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 7.006,
+    "chi2_per_point": 2.483,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0754,
+      0.902
+     ],
+     [
+      0.0888,
+      1.76
+     ],
+     [
+      0.107,
+      1.96
+     ],
+     [
+      0.137,
+      2.51
+     ],
+     [
+      0.118,
+      3.3
+     ],
+     [
+      0.142,
+      3.44
+     ],
+     [
+      0.148,
+      3.51
+     ],
+     [
+      0.174,
+      3.25
+     ],
+     [
+      0.175,
+      3.14
+     ],
+     [
+      0.196,
+      3.3
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005036,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1307,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1332,
+    "usd": 0.00082
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 1947,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 25919,
+    "usd": 0.004216
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1307,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1332,
+    "usd": 0.0008204,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

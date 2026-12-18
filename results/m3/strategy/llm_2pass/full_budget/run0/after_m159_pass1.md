@@ -1,0 +1,5 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 1] Budget cost is 5 + (number of measured values), so measuring 2 species at 10 points costs 25, not 21. Recompute costs from n_points x species before committing to a plan.
+- [id 2, score 1] Start with one plain baseline run to get the overall dynamics, then use interventions (raise a starting amount about 10x, or knock one down to about 0.1x) to isolate parameters that plain runs leave poorly determined. Hidden species' initial amounts are especially valuable to perturb because they expose parameters no measured trajectory reveals.
+- [id 3, score 1] Refit after every experiment and track the max relative parameter change and the uncertainty per parameter. Once changes fall to a few percent, spend the remaining budget on the one intervention predicted to most reduce uncertainty, and use the full budget rather than stopping early. Mix even spacing for slow behaviour with early spacing after interventions to catch fast transients.

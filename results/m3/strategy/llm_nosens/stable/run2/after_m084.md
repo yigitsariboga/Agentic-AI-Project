@@ -1,0 +1,8 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 2] Start with one baseline run (no intervention, both measurable species, evenly spaced over the full time range), then refit before choosing anything else. The baseline alone rarely pins every parameter, so use it only as the reference for later interventions.
+- [id 2, score 2] Use initial-amount interventions, both raises (about 10x) and knockdowns (about 0.1x), on each species that drives a production or decay term. A 10x raise of a species makes its decay rate dominate early transients, and a knockdown removes an input so its production term shows up as a clear change from baseline. Between these, one run per parameter group usually gives a large drop in parameter error.
+- [id 3, score 1] Use early spacing for intervention runs to catch fast transients. Keep buying runs while the max relative change in parameters is still above about 0.1 or chi2 per point is well away from 1.
+- [id 4, score 1] If a production input is zero by default, you cannot raise it by a multiplier. Instead, raise or knock down the species that input feeds, or set the input to a fixed nonzero value, and use the response to constrain its term.
+- [id 5, score 1] Track the drop in parameter error per run. Once a run gives only a small gain (about 0.01 or less in this run's terms), further runs of the same kind are low value. Spend the remaining budget on a species or group that is still poorly constrained rather than repeating a run type.
+- [id 6, score 1] Measuring all measurable species in every run costs little extra (1 per value) and each run then constrains several parameter groups at once. Prefer full measurement over narrow measurement when the budget is limited.

@@ -1,0 +1,491 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 2 species \u00d7 points)**\n\n1. **Baseline:** no intervention, M and P both measured, 12 evenly spaced points over 0\u201360 (cost 29). Refit from several starts and record parameter error as the reference. Do not judge it by chi2 alone.\n2. **P raised 10x, early spacing, 12 points (cost 29):** P drives the repression and decay terms (TC_Pcrit, TC_Keq, ProteinD_D, and the DBT block). Refit and record the error drop. Check chi2 per point; if it climbs well above 1, refit before continuing.\n3. **M raised 10x, early spacing, 12 points (cost 29):** M feeds translation (TL_V) and the P production term. Use it if run 2 left TL_V or the transcription parameters poorly constrained.\n4. **P knocked down to 0.1, even spacing, 12 points (cost 29):** Targets the DBT parameters (DBT_k1, DBT_k2, DBT_J, DBT_Keq), which are probably still weak. Remaining budget after this is about 34.\n5. **Final intervention on the weakest group, 12 points (cost 29):** Choose M knockdown or a repeat of the strongest run type, based on the parameter-error drops so far. This leaves about 5 unspent. Skip any unperturbed tail run.\n\n**Rules throughout:** measure both species in every run. After each run, refit from several starting points and keep the run only if parameter error falls. Stop buying when the error gain per run is about 0.01 or less. Avoid hidden-species interventions, since both species are measurable and can be raised directly.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline run with both measurable species to get a reference fit and error before interventions.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 76.62,
+    "chi2_per_point": 12.17,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     5.0,
+     10.0,
+     15.0,
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0,
+     45.0,
+     50.0,
+     55.0,
+     60.0
+    ],
+    "values": [
+     [
+      1.65,
+      0.0151
+     ],
+     [
+      2.31,
+      2.29
+     ],
+     [
+      1.11,
+      3.64
+     ],
+     [
+      0.855,
+      2.3
+     ],
+     [
+      0.577,
+      1.29
+     ],
+     [
+      2.05,
+      0.0592
+     ],
+     [
+      1.74,
+      2.23
+     ],
+     [
+      1.09,
+      3.09
+     ],
+     [
+      0.717,
+      2.3
+     ],
+     [
+      0.508,
+      1.14
+     ],
+     [
+      2.63,
+      0.289
+     ],
+     [
+      1.34,
+      2.88
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline fit is poor (chi2 12/pt); raising P 10x probes the repression and decay terms that P drives, with early sampling to catch fast transients.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 20.1,
+    "chi2_per_point": 8.226,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.112,
+     0.211,
+     0.395,
+     0.74,
+     1.39,
+     2.6,
+     4.87,
+     9.12,
+     17.1,
+     32.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.95,
+      10.3
+     ],
+     [
+      0.963,
+      10.5
+     ],
+     [
+      1.08,
+      10.1
+     ],
+     [
+      0.869,
+      12.4
+     ],
+     [
+      0.783,
+      9.91
+     ],
+     [
+      0.756,
+      10.1
+     ],
+     [
+      0.793,
+      8.55
+     ],
+     [
+      0.557,
+      7.44
+     ],
+     [
+      0.361,
+      4.36
+     ],
+     [
+      0.275,
+      0.836
+     ],
+     [
+      0.931,
+      2.93
+     ],
+     [
+      0.691,
+      2.28
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "M feeds translation (TL_V) and P production, which the P raise did not constrain; early sampling captures fast transients.",
+   "cost": 29.0,
+   "remaining_budget": 63.0,
+   "fit": {
+    "max_relative_change": 276.6,
+    "chi2_per_point": 1.027,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.112,
+     0.211,
+     0.395,
+     0.74,
+     1.39,
+     2.6,
+     4.87,
+     9.12,
+     17.1,
+     32.0,
+     60.0
+    ],
+    "values": [
+     [
+      7.93,
+      1.08
+     ],
+     [
+      8.87,
+      1.53
+     ],
+     [
+      8.85,
+      1.79
+     ],
+     [
+      9.34,
+      2.71
+     ],
+     [
+      11.0,
+      3.33
+     ],
+     [
+      8.58,
+      6.74
+     ],
+     [
+      9.54,
+      8.03
+     ],
+     [
+      7.58,
+      14.7
+     ],
+     [
+      4.42,
+      16.7
+     ],
+     [
+      1.8,
+      12.3
+     ],
+     [
+      0.468,
+      5.01
+     ],
+     [
+      0.708,
+      2.35
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "The M-raise run brought chi2 to about 1.03, but the DBT block (k1, k2, J, Keq) is still weakly constrained. Holding P low tests the P-dependent decay and feedback terms that those parameters act on.",
+   "cost": 29.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 0.6981,
+    "chi2_per_point": 0.9676,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     5.0,
+     10.0,
+     15.0,
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0,
+     45.0,
+     50.0,
+     55.0,
+     60.0
+    ],
+    "values": [
+     [
+      4.01,
+      0.122
+     ],
+     [
+      5.16,
+      0.107
+     ],
+     [
+      6.44,
+      0.104
+     ],
+     [
+      8.27,
+      0.1
+     ],
+     [
+      7.53,
+      0.116
+     ],
+     [
+      8.44,
+      0.096
+     ],
+     [
+      7.56,
+      0.107
+     ],
+     [
+      6.75,
+      0.113
+     ],
+     [
+      6.9,
+      0.0856
+     ],
+     [
+      8.17,
+      0.0951
+     ],
+     [
+      8.58,
+      0.0959
+     ],
+     [
+      8.54,
+      0.0974
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 14,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (34) allows one final run of 14 points. M knockdown probes M-driven translation and transcription terms (TC_Vm, TL_V) that the earlier runs constrain least, and it uses both measured species.",
+   "cost": 33.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.2209,
+    "chi2_per_point": 0.8834,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.102,
+     0.174,
+     0.295,
+     0.503,
+     0.855,
+     1.45,
+     2.47,
+     4.21,
+     7.16,
+     12.2,
+     20.7,
+     35.3,
+     60.0
+    ],
+    "values": [
+     [
+      0.0971,
+      1.11
+     ],
+     [
+      0.0949,
+      1.05
+     ],
+     [
+      0.1,
+      0.747
+     ],
+     [
+      0.121,
+      0.773
+     ],
+     [
+      0.1,
+      0.664
+     ],
+     [
+      0.0907,
+      0.465
+     ],
+     [
+      0.0934,
+      0.0359
+     ],
+     [
+      0.0921,
+      0.000296
+     ],
+     [
+      0.112,
+      0.000317
+     ],
+     [
+      0.105,
+      0.000296
+     ],
+     [
+      0.0968,
+      0.000268
+     ],
+     [
+      0.099,
+      0.000272
+     ],
+     [
+      0.0975,
+      0.000312
+     ],
+     [
+      0.112,
+      0.000282
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.004707,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1139,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1912,
+    "usd": 0.000809
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 20,
+    "output_tokens": 1938,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 23417,
+    "usd": 0.003898
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1139,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1912,
+    "usd": 0.0008089,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

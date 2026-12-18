@@ -1,0 +1,486 @@
+{
+ "plan": "**Experiment plan (budget 150; cost per run = 5 + points \u00d7 2 measured species)**\n\n1. **Baseline (run 1):** M and P at 1.0, 10 evenly spaced points to t=60 (cost 25). Use it only to set time scales and check that both species move measurably.\n2. **Raise M 10x (run 2):** M0 = 10, 12 even points (cost 29). M is upstream of P and nonzero-start, so this should mainly constrain TL_V and the P degradation term (ProteinD_D). Refit and compare error with the baseline.\n3. **Knock P down to 0.1x (run 3):** P0 = 0.1, 12 even points (cost 29). This tests P-dependent feedback (TC_Pcrit, TC_Keq, DBT_J, DBT_Keq) and the loss of P-driven terms. Skip it if the refit shows it barely changes the trajectories.\n4. **Raise P 10x (run 4):** P0 = 10, 12 even points (cost 29). This complements run 3 for the P-dependent terms, and it is the lever to use instead of repeating M raises if error rises after run 2 or 3.\n5. **Targeted final run (run 5):** 15 points (cost 35), chosen from the latest refit. If mRNA parameters (TC_Vm, mRNAD_D) still move most, knock M to 0.1x. If the DBT parameters move most, use an early-spaced run to catch fast transients. Keep the late-time coverage with at least a few points after t=40.\n6. **Stopping rule:** after each refit, track parameter error, not just chi2. Stop if two consecutive refits fail to reduce error or if all parameter moves fall below the noise level, and keep the unspent budget (~3\u201340 units). Judge runs by parameter error, with prediction gains as a secondary signal.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline from reference state to set time scales and check both species move measurably.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 30.28,
+    "chi2_per_point": 0.8047,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      2.33,
+      0.0799
+     ],
+     [
+      1.97,
+      3.56
+     ],
+     [
+      0.949,
+      2.66
+     ],
+     [
+      0.562,
+      1.67
+     ],
+     [
+      2.07,
+      0.0641
+     ],
+     [
+      1.88,
+      2.5
+     ],
+     [
+      1.04,
+      2.64
+     ],
+     [
+      0.536,
+      1.58
+     ],
+     [
+      1.96,
+      0.038
+     ],
+     [
+      1.66,
+      2.74
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline is poorly identified; a 10x raise of the nonzero-start upstream species M should constrain TL_V and the P-degradation terms, as in the plan.",
+   "cost": 29.0,
+   "remaining_budget": 96.0,
+   "fit": {
+    "max_relative_change": 19.74,
+    "chi2_per_point": 0.7517,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     5.0,
+     10.0,
+     15.0,
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0,
+     45.0,
+     50.0,
+     55.0,
+     60.0
+    ],
+    "values": [
+     [
+      5.58,
+      16.6
+     ],
+     [
+      3.46,
+      17.6
+     ],
+     [
+      2.37,
+      18.4
+     ],
+     [
+      1.27,
+      11.8
+     ],
+     [
+      0.762,
+      9.25
+     ],
+     [
+      0.424,
+      5.98
+     ],
+     [
+      0.34,
+      3.05
+     ],
+     [
+      0.237,
+      0.955
+     ],
+     [
+      2.69,
+      0.705
+     ],
+     [
+      1.33,
+      2.96
+     ],
+     [
+      0.995,
+      2.71
+     ],
+     [
+      0.653,
+      2.25
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Knocking P down to 0.1x tests the P-dependent feedback terms (TC_Pcrit, TC_Keq, DBT_J, DBT_Keq), which the M raise did not constrain.",
+   "cost": 29.0,
+   "remaining_budget": 67.0,
+   "fit": {
+    "max_relative_change": 0.06314,
+    "chi2_per_point": 0.8191,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     5.0,
+     10.0,
+     15.0,
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0,
+     45.0,
+     50.0,
+     55.0,
+     60.0
+    ],
+    "values": [
+     [
+      3.98,
+      0.104
+     ],
+     [
+      6.31,
+      0.121
+     ],
+     [
+      6.41,
+      0.111
+     ],
+     [
+      7.91,
+      0.0972
+     ],
+     [
+      7.34,
+      0.0889
+     ],
+     [
+      6.22,
+      0.118
+     ],
+     [
+      9.02,
+      0.0989
+     ],
+     [
+      8.08,
+      0.0928
+     ],
+     [
+      7.5,
+      0.0885
+     ],
+     [
+      6.84,
+      0.0971
+     ],
+     [
+      8.47,
+      0.102
+     ],
+     [
+      7.37,
+      0.111
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "P is nonzero-start and the P-dependent feedback terms (TC_Pcrit, TC_Keq, DBT_J, DBT_Keq) are still poorly constrained; the P knockdown barely moved the fit, so a 10x P raise should probe them more strongly. Cost 29 leaves 38 for a final run.",
+   "cost": 29.0,
+   "remaining_budget": 38.0,
+   "fit": {
+    "max_relative_change": 12.18,
+    "chi2_per_point": 0.8048,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     5.0,
+     10.0,
+     15.0,
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0,
+     45.0,
+     50.0,
+     55.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.595,
+      7.16
+     ],
+     [
+      0.404,
+      4.31
+     ],
+     [
+      0.252,
+      1.79
+     ],
+     [
+      1.78,
+      0.0255
+     ],
+     [
+      2.02,
+      2.11
+     ],
+     [
+      1.23,
+      2.84
+     ],
+     [
+      0.81,
+      2.36
+     ],
+     [
+      0.465,
+      1.26
+     ],
+     [
+      2.51,
+      0.0993
+     ],
+     [
+      1.93,
+      2.75
+     ],
+     [
+      1.53,
+      2.99
+     ],
+     [
+      0.725,
+      2.17
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "Knocking M to 0.1x is the only remaining lever that isolates the M production/decay terms (TC_Vm, mRNAD_D, TL_V), which are still weakly constrained; the P raise was the last informative run. Cost 35 leaves 3.",
+   "cost": 35.0,
+   "remaining_budget": 3.0,
+   "fit": {
+    "max_relative_change": 5.507,
+    "chi2_per_point": 0.7304,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0,
+     44.0,
+     48.0,
+     52.0,
+     56.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.0949,
+      0.000244
+     ],
+     [
+      0.0934,
+      0.000298
+     ],
+     [
+      0.0976,
+      0.000265
+     ],
+     [
+      0.0844,
+      0.000286
+     ],
+     [
+      0.0815,
+      0.000277
+     ],
+     [
+      0.103,
+      0.000269
+     ],
+     [
+      0.0936,
+      0.000296
+     ],
+     [
+      0.106,
+      0.000286
+     ],
+     [
+      0.0897,
+      0.000313
+     ],
+     [
+      0.1,
+      0.000282
+     ],
+     [
+      0.112,
+      0.00025
+     ],
+     [
+      0.115,
+      0.000301
+     ],
+     [
+      0.122,
+      0.000248
+     ],
+     [
+      0.0962,
+      0.000222
+     ],
+     [
+      0.109,
+      0.000237
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00487,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1543,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1991,
+    "usd": 0.001021
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 20,
+    "output_tokens": 1657,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 24146,
+    "usd": 0.003849
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1543,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1991,
+    "usd": 0.0010208,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,511 @@
+{
+ "plan": "**Plan (6 runs \u00d7 10 points \u00d7 2 measured species = 25 each, 150 total)**\n\n1. **Run 1, baseline:** reference amounts (x=0.977, y=0.8, y0=0.1), even spacing over 0\u201317.5, measure x and y. This is the common anchor for the fit. Refit.\n2. **Run 2, knock down y to 0.1:** early spacing to catch the fast y decay and the production it drives. Refit and check which intervals are widest.\n3. **Run 3, knock down x to 0.1:** early spacing to isolate x's own production and decay, which constrain beta_x and the terms feeding y. Refit.\n4. **Run 4, raise y0 tenfold (to 1.0):** y0 starts at 0.1, so a knockdown is not informative here. A 10x raise tests the y0 pathway (alpha_0, k, alpha_k) through the visible y and x outputs. Use even spacing for this slower response. Refit.\n5. **Run 5, the next largest-CI intervention:** choose between a 10x raise of x (about 9.8) and a repeat of a knockdown, using the CI-based score. Do not repeat the same intervention on the same species back to back. Refit.\n6. **Run 6, final targeted check:** buy the candidate with the lowest predicted design score after the refit, typically the intervention aimed at the parameter with the widest remaining CI (for example a y knockdown or y0 raise at finer spacing in the active window).\n7. **Stopping rule:** if the error stops improving over two consecutive runs, switch intervention type rather than repeating the same kind. Keep the format fixed (10 points \u00d7 2 species) so the last purchase is exactly affordable.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference amounts gives a common anchor for the fit before choosing interventions.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.161,
+    "chi2_per_point": 0.4788,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.331,
+      0.22
+     ],
+     [
+      1.11,
+      0.487
+     ],
+     [
+      0.357,
+      0.996
+     ],
+     [
+      0.000796,
+      0.52
+     ],
+     [
+      0.413,
+      0.271
+     ],
+     [
+      0.803,
+      0.553
+     ],
+     [
+      0.323,
+      0.722
+     ],
+     [
+      0.00174,
+      0.527
+     ],
+     [
+      0.44,
+      0.264
+     ],
+     [
+      0.896,
+      0.576
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "The y0 raise gives the lowest predicted A-optimal score (0.066) and most reduces the widest uncertainty, k.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.3163,
+    "chi2_per_point": 0.6879,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.00222,
+      0.562
+     ],
+     [
+      0.442,
+      0.303
+     ],
+     [
+      0.969,
+      0.583
+     ],
+     [
+      0.219,
+      1.06
+     ],
+     [
+      0.00716,
+      0.523
+     ],
+     [
+      0.458,
+      0.322
+     ],
+     [
+      0.881,
+      0.633
+     ],
+     [
+      0.136,
+      0.89
+     ],
+     [
+      0.0217,
+      0.443
+     ],
+     [
+      0.641,
+      0.295
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Predicted A-optimal score drops most (0.041 to 0.025) and k, the widest interval (19%), is the main target; early spacing catches the fast y0-driven response.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.04032,
+    "chi2_per_point": 0.844,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000155,
+      0.686
+     ],
+     [
+      0.000172,
+      0.826
+     ],
+     [
+      0.00017,
+      0.755
+     ],
+     [
+      0.000179,
+      0.817
+     ],
+     [
+      0.000219,
+      0.659
+     ],
+     [
+      0.000229,
+      0.782
+     ],
+     [
+      0.00286,
+      0.426
+     ],
+     [
+      0.696,
+      0.294
+     ],
+     [
+      0.000479,
+      0.615
+     ],
+     [
+      0.595,
+      0.259
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Predicted A-optimal score drops most (0.0241 to 0.0189) with a 10x x raise, and it tightens beta_x, beta_y, and alpha_0 without repeating the y0 raise.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.05554,
+    "chi2_per_point": 0.82,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      3.7,
+      6.1
+     ],
+     [
+      1.33e-05,
+      4.41
+     ],
+     [
+      4.15e-05,
+      1.81
+     ],
+     [
+      0.000745,
+      0.606
+     ],
+     [
+      0.457,
+      0.297
+     ],
+     [
+      0.984,
+      0.554
+     ],
+     [
+      0.193,
+      0.931
+     ],
+     [
+      0.00466,
+      0.582
+     ],
+     [
+      0.423,
+      0.246
+     ],
+     [
+      0.843,
+      0.574
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Predicted A-optimal score is lowest (0.052) for a 10x y raise; k remains the widest interval and this run tightens alpha_y and beta_y.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.1077,
+    "chi2_per_point": 0.8001,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      6.98e-06,
+      9.08
+     ],
+     [
+      6.94e-06,
+      8.61
+     ],
+     [
+      7.62e-06,
+      6.19
+     ],
+     [
+      9.98e-06,
+      6.44
+     ],
+     [
+      9.81e-06,
+      5.5
+     ],
+     [
+      1.3e-05,
+      3.9
+     ],
+     [
+      3.34e-05,
+      2.26
+     ],
+     [
+      0.0386,
+      0.437
+     ],
+     [
+      0.392,
+      1.05
+     ],
+     [
+      0.0756,
+      0.432
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Last affordable run (25 of 25 left). Predicted A-optimal score is lowest (0.0471) for a y0 knockdown, which tightens alpha_0 and alpha_k and reduces the widest interval, k, most among the candidates.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2844,
+    "chi2_per_point": 0.7246,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.0002,
+      0.666
+     ],
+     [
+      0.000199,
+      0.666
+     ],
+     [
+      0.000255,
+      0.824
+     ],
+     [
+      0.000312,
+      0.616
+     ],
+     [
+      0.000733,
+      0.613
+     ],
+     [
+      0.0348,
+      0.408
+     ],
+     [
+      0.435,
+      0.185
+     ],
+     [
+      1.78,
+      0.0463
+     ],
+     [
+      6.16,
+      0.0111
+     ],
+     [
+      15.3,
+      0.0104
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009255,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1478,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1901,
+    "usd": 0.000977
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 40,
+    "output_tokens": 4785,
+    "cache_read_input_tokens": 47972,
+    "cache_creation_input_tokens": 43211,
+    "usd": 0.008278
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1478,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1901,
+    "usd": 0.000977,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,286 @@
+{
+  "model": "mapk",
+  "agent": "llm_sonnet",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "agent_finished",
+  "n_experiments": 9,
+  "budget_used": 203.0,
+  "budget": 210.0,
+  "param_ids": [
+    "J0_V1",
+    "J0_Ki",
+    "J0_K1",
+    "J1_V2",
+    "J1_KK2",
+    "J2_k3",
+    "J2_KK3",
+    "J3_k4",
+    "J3_KK4",
+    "J4_V5",
+    "J4_KK5",
+    "J5_V6",
+    "J5_KK6",
+    "J6_k7",
+    "J6_KK7",
+    "J7_k8",
+    "J7_KK8",
+    "J8_V9",
+    "J8_KK9",
+    "J9_V10",
+    "J9_KK10"
+  ],
+  "true_params": [
+    2.5,
+    9.0,
+    10.0,
+    0.25,
+    8.0,
+    0.025,
+    15.0,
+    0.025,
+    15.0,
+    0.75,
+    15.0,
+    0.75,
+    15.0,
+    0.025,
+    15.0,
+    0.025,
+    15.0,
+    0.5,
+    15.0,
+    0.5,
+    15.0
+  ],
+  "initial_guess": [
+    1.6721743099844524,
+    0.9066985168934361,
+    7.805956983241468,
+    0.3330700332938083,
+    10.7542719886881,
+    0.004197036821406549,
+    39.4825439053092,
+    0.01723884231081864,
+    29.64225558263678,
+    3.4096301039892385,
+    7.717720801653562,
+    2.622174785215912,
+    8.471110471579186,
+    0.09041778348787761,
+    39.458152592930574,
+    0.004490806466650355,
+    1.523863570784738,
+    0.24151895531143808,
+    77.44015265139335,
+    0.06102159384525461,
+    1.6361952758960543
+  ],
+  "estimate": [
+    2.5863656429633974,
+    9.021358872611962,
+    7.7952428147205115,
+    0.27099042478483426,
+    8.764540601885868,
+    0.021714729085425336,
+    18.130513898855707,
+    0.025513650429483024,
+    18.274389239788384,
+    0.7289934809261504,
+    16.282381597736613,
+    0.7401690342943031,
+    18.0907739083794,
+    0.024189396624201553,
+    10.99884139164485,
+    0.026429632062609183,
+    15.504800656503557,
+    0.49854259721955285,
+    13.78938068704347,
+    0.4924045779156965,
+    10.981624796437835
+  ],
+  "scored_params": [
+    "J0_V1",
+    "J0_Ki",
+    "J0_K1",
+    "J1_V2",
+    "J1_KK2",
+    "J2_k3",
+    "J2_KK3",
+    "J3_k4",
+    "J3_KK4",
+    "J4_V5",
+    "J4_KK5",
+    "J5_V6",
+    "J5_KK6",
+    "J6_k7",
+    "J6_KK7",
+    "J7_k8",
+    "J7_KK8",
+    "J8_V9",
+    "J8_KK9",
+    "J9_V10",
+    "J9_KK10"
+  ],
+  "param_error_initial": 0.502115117190211,
+  "param_error_final": 0.04472495915681284,
+  "param_error_all_initial": 0.502115117190211,
+  "param_error_all_final": 0.04472495915681284,
+  "heldout_error_initial": 1.5937051008372827,
+  "heldout_error_final": 0.07467187547337983,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 21,
+  "n_params": 21,
+  "llm_cost_usd": 0.4491726999999999,
+  "llm_usage": {
+    "total_usd": 0.449173,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 747,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2468,
+        "usd": 0.013648
+      },
+      "executor": {
+        "calls": 24,
+        "input_tokens": 68,
+        "output_tokens": 5275,
+        "cache_read_input_tokens": 110431,
+        "cache_creation_input_tokens": 144221,
+        "usd": 0.435525
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Start with one reference run (no intervention) using dense early time points. It is a cheap baseline, but on its own it usually leaves large uncertainty (tens of percent), so plan interventions right after it.\n- (score 4) Intervene on hidden or unmeasured source species (e.g. a starting amount that drives production) with a knockdown or large boost. These runs isolate the parameters that a plain trajectory cannot separate, and the fitted error kept falling after each one.\n- (score 4) When a species feeds the measured complex, a large boost (around 10x) of its starting amount was the most informative single intervention. Prefer boosts over knockdowns when the measured signal is small, because a knockdown can push the signal toward the noise floor.\n- (score 3) Refit after every run and judge each experiment by the change in parameter error, not the predicted design score. Interventions can sometimes worsen the fit, so check.\n- (score 3) Use the design-score sensitivity ranking to choose the intervention: in this run the predicted reduction for boosting the measured product species matched the real gain, so trust the ranking when the top option is a boost of a measured species.\n- (score 3) Small, cheap targeted runs (about 5 points on one measured species) late in the budget can still cut error noticeably. Save roughly 10-15 budget units for a final refinement run instead of spending everything on 35-cost runs.\n- (score 3) Each 15-point, two-species run costs about 35 units, so five such runs exhaust a 150 budget quickly. Prefer fewer full runs and more reduced-point runs aimed at the parameters that still have the largest relative uncertainty.\n- (score 2) A plain reference run can make the fit worse before interventions help, so do not treat the baseline's refit error as progress. Move to interventions quickly.\n- (score 2) Alternate interventions across different hidden or measured source species instead of repeating one type. Each new source gave a fresh drop in error.\n- (score 2) A rising chi2 per point after an intervention is not by itself a sign of a bad run. Judge the run by parameter error after refit, not by chi2.\n- (score 1) Keep the stop rule conditional: stop early only when the largest relative change falls to a few percent across the last refit. If it is still tens of percent or more, spend the next run on the parameter that stays weakest, such as the one with the largest uncertainty.\n- (score 1) Choose the intervention that boosts a hidden source feeding the measured system first, since it gave the largest error drop right after the baseline.\n- (score 1) Match the measured species to the intervention: a boosted run measuring only the species downstream of the boosted source is cheap and targeted, and works well for late refinement.\n- (score 1) Spend the largest share of the budget on the first few interventions (full-point runs) and keep a small reserve (about 5 to 10 percent) for late cheap targeted runs on the weakest parameter.",
+  "plan": "**Plan (budget 210, cost = 5 + species\u00d7points per run)**\n\nThis is the Huang-Ferrell MAPK cascade with 21 parameters. Only MKKK_P, MKK_PP and MAPK_PP can be measured, so interventions on the hidden species will matter most.\n\n1. **Reference run (~35):** no intervention, all 3 measurable species, 10 points with \"early\" spacing over 4000. This is the baseline and it catches the fast early dynamics. Expect it to leave large uncertainty, so move on quickly.\n2. **MKKK boost (10x, ~35):** this raises the hidden source feeding the whole cascade. Measure all 3 species, 10 points, early spacing. It should separate J0 (V1, Ki, K1) and J1 (V2, KK2) from the downstream parameters.\n3. **MKK boost (10x, ~35):** this exercises the J2\u2013J5 steps (k3, k4, V5, V6) through MKK_PP. Measure MKK_PP and MAPK_PP, 10 points each.\n4. **MAPK boost (10x) or MAPK_P boost (~30):** this targets the J6\u2013J9 parameters (k7, k8, V9, V10 and their KK values). Measure MAPK_PP, plus MKK_PP to check for coupling. Use even spacing to capture the slow phosphorylation and dephosphorylation.\n5. **Phosphatase-side knockdown (~25):** knock down MKK_PP or MAPK_PP (0.1x) with a reduced measurement set. This constrains the dephosphorylation constants (V5/V6/V9/V10). Prefer a boost if the signal gets too small.\n6. **Reserve (~30\u201340):** after each refit, find the parameters with the largest relative uncertainty (likely the KK values and the small k3, k4, k8). Spend 2\u20133 cheap runs of about 5 points on a single measured species, boosting the species just upstream of the weak step.\n\nAfter every run, refit and judge the run by the change in parameter error, not by chi2. Keep spending on the weakest parameters until the largest relative change falls to a few percent. Alternate the intervention source each time, and keep about 10% of the budget unspent until the final refinement runs.",
+  "profile_likelihood": {
+    "J0_V1": {
+      "estimate": 2.5863656429633974,
+      "ci95_low": 1.6318863979389928,
+      "ci95_high": 4.099113300747999,
+      "identifiable": true
+    },
+    "J0_Ki": {
+      "estimate": 9.021358872611962,
+      "ci95_low": 5.6920926378660734,
+      "ci95_high": 14.297890263951365,
+      "identifiable": true
+    },
+    "J0_K1": {
+      "estimate": 7.7952428147205115,
+      "ci95_low": 4.918465705954361,
+      "ci95_high": 12.354627270631946,
+      "identifiable": true
+    },
+    "J1_V2": {
+      "estimate": 0.27099042478483426,
+      "ci95_low": 0.17098339880179855,
+      "ci95_high": 0.4294908794636293,
+      "identifiable": true
+    },
+    "J1_KK2": {
+      "estimate": 8.764540601885868,
+      "ci95_low": 5.530051263754741,
+      "ci95_high": 13.89086073497794,
+      "identifiable": true
+    },
+    "J2_k3": {
+      "estimate": 0.021714729085425336,
+      "ci95_low": 0.01370106779984678,
+      "ci95_high": 0.03441552630362795,
+      "identifiable": true
+    },
+    "J2_KK3": {
+      "estimate": 18.130513898855707,
+      "ci95_low": 4.55417918588315,
+      "ci95_high": 45.54179185883151,
+      "identifiable": true
+    },
+    "J3_k4": {
+      "estimate": 0.025513650429483024,
+      "ci95_low": 0.016098025122982553,
+      "ci95_high": 0.040436410880520204,
+      "identifiable": true
+    },
+    "J3_KK4": {
+      "estimate": 18.274389239788384,
+      "ci95_low": 11.5303601067343,
+      "ci95_high": 28.962955102525232,
+      "identifiable": true
+    },
+    "J4_V5": {
+      "estimate": 0.7289934809261504,
+      "ci95_low": 0.4599637908685362,
+      "ci95_high": 1.1553768052683864,
+      "identifiable": true
+    },
+    "J4_KK5": {
+      "estimate": 16.282381597736613,
+      "ci95_low": 10.27348825472106,
+      "ci95_high": 25.805835751306866,
+      "identifiable": true
+    },
+    "J5_V6": {
+      "estimate": 0.7401690342943031,
+      "ci95_low": 0.4670150883448026,
+      "ci95_high": 1.1730888637235575,
+      "identifiable": true
+    },
+    "J5_KK6": {
+      "estimate": 18.0907739083794,
+      "ci95_low": 11.414506664822635,
+      "ci95_high": 45.441969515965766,
+      "identifiable": true
+    },
+    "J6_k7": {
+      "estimate": 0.024189396624201553,
+      "ci95_low": 0.015262477458584358,
+      "ci95_high": 0.03833761003943888,
+      "identifiable": true
+    },
+    "J6_KK7": {
+      "estimate": 10.99884139164485,
+      "ci95_low": 6.939799756831067,
+      "ci95_high": 27.62784045399865,
+      "identifiable": true
+    },
+    "J7_k8": {
+      "estimate": 0.026429632062609183,
+      "ci95_low": 0.016675970461812458,
+      "ci95_high": 0.041888143935281265,
+      "identifiable": true
+    },
+    "J7_KK8": {
+      "estimate": 15.504800656503557,
+      "ci95_low": 9.782867848922242,
+      "ci95_high": 24.573453010959085,
+      "identifiable": true
+    },
+    "J8_V9": {
+      "estimate": 0.49854259721955285,
+      "ci95_low": 0.3145591132519076,
+      "ci95_high": 0.7901367684851522,
+      "identifiable": true
+    },
+    "J8_KK9": {
+      "estimate": 13.78938068704347,
+      "ci95_low": 8.700511020323413,
+      "ci95_high": 21.854695579149947,
+      "identifiable": true
+    },
+    "J9_V10": {
+      "estimate": 0.4924045779156965,
+      "ci95_low": 0.31068628489157823,
+      "ci95_high": 0.7804086634752753,
+      "identifiable": true
+    },
+    "J9_KK10": {
+      "estimate": 10.981624796437835,
+      "ci95_low": 1.740470238203648,
+      "ci95_high": 43.71863575789992,
+      "identifiable": true
+    }
+  }
+}

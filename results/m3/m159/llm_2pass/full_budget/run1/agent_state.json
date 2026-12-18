@@ -1,0 +1,509 @@
+{
+ "plan": "1. **Budget:** 150 total. A run with 2 measured species and 10 time points costs 25, so plan 6 runs at most. Keep the last slot flexible.\n2. **Run 1 (baseline):** Start from reference amounts (x 0.919, y 0.807, y0 1.3), measure x and y at 10 even points over 0\u201355. This anchors the fit and gives the chi2 sanity check.\n3. **After each run:** Refit all 5 parameters from several starting points. Record the parameter spread and chi2 per point, and keep the best fit seen so far, not the latest.\n4. **Run 2 (hidden-species knockdown):** Knock y0 down to 0.1x and measure x and y at 10 early-spaced points (dense at 0\u20135, sparse to 55). y0 is hidden and feeds y through alpha_0, so this should expose alpha_0 and the coupling into y.\n5. **Run 3 (measured-species knockdown):** If run 2 lowered error, knock y down to 0.1x with early spacing to probe alpha_xy and beta_y. If run 2 did not help, try a knockdown of x instead, since its effect on y is saturating and informative.\n6. **Run 4 (contingent):** Raise y0 10x with even spacing only if y0 knockdown helped. This tests whether alpha_0 is linear or saturating. Otherwise, move to the next untested hidden-species knockdown.\n7. **Run 5 (repeat or new):** Repeat the single best intervention, with time points shifted, if error has plateaued over two runs. Otherwise try the highest-ranked untested intervention by observed refit gain, not predicted A-optimal score.\n8. **Run 6 (final, reserved):** If run 5 worsened error, spend the last slot on a repeat of the best earlier intervention (or a smaller 6\u20138 point run to save budget). If run 5 improved error, spend it on new information.\n9. **Rules for all runs:** Keep about 10 points per measured species per run. Do not repeat an intervention type that raised error. Watch for chi2 well above 1 (around 4\u20139), which signals misfit and means refitting from new starts before choosing the next run.\n10. **Final answer:** Report the best-fit parameters seen across all runs, along with their refit spread. Do not default to the final run's estimate if an earlier one fit better.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from reference amounts to anchor the fit and get a chi2 sanity check.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 5.721,
+    "chi2_per_point": 0.8077,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.802,
+      0.219
+     ],
+     [
+      0.135,
+      0.736
+     ],
+     [
+      0.101,
+      0.771
+     ],
+     [
+      0.119,
+      0.739
+     ],
+     [
+      0.123,
+      0.781
+     ],
+     [
+      0.14,
+      0.832
+     ],
+     [
+      0.145,
+      0.629
+     ],
+     [
+      0.172,
+      0.679
+     ],
+     [
+      0.177,
+      0.589
+     ],
+     [
+      0.165,
+      0.545
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows y0 knockdown (hidden species feeding y via alpha_0) is the top-ranked intervention, with alpha_0 and beta_y becoming identifiable; the baseline left those unidentified.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.1453,
+    "chi2_per_point": 0.6889,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0166,
+      0.000773
+     ],
+     [
+      0.0328,
+      0.0013
+     ],
+     [
+      0.0786,
+      0.00354
+     ],
+     [
+      0.166,
+      0.00682
+     ],
+     [
+      0.354,
+      0.0144
+     ],
+     [
+      0.83,
+      0.0245
+     ],
+     [
+      1.1,
+      0.0525
+     ],
+     [
+      1.13,
+      0.0966
+     ],
+     [
+      0.886,
+      0.131
+     ],
+     [
+      0.771,
+      0.123
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Knockdown of y0 helped (chi2 0.69); sensitivity ranks the 10x y0 raise highest for alpha_0 and alpha_y, testing whether alpha_0 coupling is linear.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.02637,
+    "chi2_per_point": 0.643,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0205,
+      3.92
+     ],
+     [
+      0.0192,
+      4.59
+     ],
+     [
+      0.0253,
+      3.59
+     ],
+     [
+      0.0253,
+      2.79
+     ],
+     [
+      0.0399,
+      2.41
+     ],
+     [
+      0.0569,
+      1.75
+     ],
+     [
+      0.0736,
+      1.25
+     ],
+     [
+      0.103,
+      0.988
+     ],
+     [
+      0.118,
+      0.662
+     ],
+     [
+      0.143,
+      0.668
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Current uncertainties are about 3-5%; a 10x raise of x has the largest predicted reduction in a-optimal score (0.0073 to 0.0045), and x feeds y through alpha_xy and beta_y.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.05224,
+    "chi2_per_point": 0.6384,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      9.73,
+      0.000634
+     ],
+     [
+      7.71,
+      0.00259
+     ],
+     [
+      8.88,
+      0.0109
+     ],
+     [
+      8.56,
+      0.0522
+     ],
+     [
+      7.45,
+      0.276
+     ],
+     [
+      0.73,
+      0.92
+     ],
+     [
+      0.0499,
+      1.71
+     ],
+     [
+      0.039,
+      2.29
+     ],
+     [
+      0.049,
+      1.44
+     ],
+     [
+      0.137,
+      0.658
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the y knockdown highest (a-optimal 0.00492 to 0.00415); it probes alpha_xy and beta_y through the measured y pathway, with uncertainties still ~2-4%.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.01146,
+    "chi2_per_point": 0.6617,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0162,
+      0.0779
+     ],
+     [
+      0.0349,
+      0.0807
+     ],
+     [
+      0.0735,
+      0.0676
+     ],
+     [
+      0.135,
+      0.0809
+     ],
+     [
+      0.338,
+      0.0812
+     ],
+     [
+      0.503,
+      0.0712
+     ],
+     [
+      0.923,
+      0.0783
+     ],
+     [
+      1.05,
+      0.0686
+     ],
+     [
+      1.24,
+      0.0857
+     ],
+     [
+      1.17,
+      0.0664
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Final run (25 budget left exactly). y0 knockdown has the largest predicted a-optimal gain (0.00415 to 0.00328), mainly for alpha_0 and alpha_y, and the earlier y0 knockdown improved the fit. Even spacing gives different time points from the early run.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.01939,
+    "chi2_per_point": 0.6964,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      1.23,
+      0.0512
+     ],
+     [
+      1.27,
+      0.0976
+     ],
+     [
+      1.08,
+      0.0985
+     ],
+     [
+      1.04,
+      0.114
+     ],
+     [
+      0.732,
+      0.137
+     ],
+     [
+      0.748,
+      0.134
+     ],
+     [
+      0.669,
+      0.13
+     ],
+     [
+      0.675,
+      0.118
+     ],
+     [
+      0.596,
+      0.116
+     ],
+     [
+      0.675,
+      0.125
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009028,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1967,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2011,
+    "usd": 0.001235
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4295,
+    "cache_read_input_tokens": 29132,
+    "cache_creation_input_tokens": 42801,
+    "usd": 0.007792
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1967,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2011,
+    "usd": 0.0012353,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

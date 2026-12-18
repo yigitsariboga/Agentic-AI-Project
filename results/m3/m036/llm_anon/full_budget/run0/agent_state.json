@@ -1,0 +1,522 @@
+{
+ "plan": "**Budget math:** each run costs 5 + 2 \u00d7 (points), since both species are measured. An 8-point run costs 21, so the budget (150) covers 7 runs of 8 points (147), leaving 3 unused. Keep every run at 8 points so the count holds.\n\n1. **Run 1, plain baseline:** sp1 and sp2 at default amounts (1.0, 1.0), 8 points evenly spaced over t = 0\u201360. Cost 21.\n2. **Run 2, early-dense:** same initial conditions, 8 points concentrated in roughly t = 0\u201310, sparse after. This captures the fast initial kinetics and sets the timescale. Cost 21.\n3. **Fit** all 10 parameters to the data so far, then recompute the A-optimal ranking of all candidate interventions.\n4. **Runs 3\u20134, large raises:** raise sp1 to about 5x, then sp2 to about 5x (or the top-ranked raise if the ranking clearly favors one). Use 8 points, spaced early-dense if the response is fast. Cost 21 each.\n5. **Run 5, knockdown:** knock down sp1 or sp2 to 0.1x, whichever the ranking favors. Cost 21.\n6. **Runs 6\u20137, top-ranked remainder:** after each fit, buy the single highest-scoring intervention, not a balanced set. Spread across species so no single target is repeated. Cost 21 each.\n7. **Track progress** by prediction error on candidate experiments and the per-parameter uncertainty ranking. Do not stop because the max relative parameter change is large; poorly identified parameters keep it high.\n8. **Judge perturbations by later fits:** a raise can make the immediate fit look worse, so assess it after the next run.\n9. **Final run:** the last 8-point run goes to whichever parameters remain most poorly identified. The leftover 3 budget units cannot buy another useful run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Plain baseline at default amounts sets the timescale of both species before any perturbation.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 17.29,
+    "chi2_per_point": 3.089,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      2.46,
+      0.809
+     ],
+     [
+      1.48,
+      3.95
+     ],
+     [
+      0.63,
+      1.83
+     ],
+     [
+      2.31,
+      0.0552
+     ],
+     [
+      1.35,
+      3.67
+     ],
+     [
+      0.796,
+      2.16
+     ],
+     [
+      0.921,
+      0.0521
+     ],
+     [
+      1.66,
+      2.58
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Early-dense baseline captures fast initial kinetics that the even-spaced baseline smeared out, and sets the short timescale before perturbations.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 6.723,
+    "chi2_per_point": 0.7142,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.915,
+      1.1
+     ],
+     [
+      0.931,
+      0.98
+     ],
+     [
+      1.04,
+      1.12
+     ],
+     [
+      0.886,
+      0.829
+     ],
+     [
+      0.864,
+      0.546
+     ],
+     [
+      1.99,
+      1.45
+     ],
+     [
+      0.677,
+      2.01
+     ],
+     [
+      1.64,
+      2.81
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp1"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Knocking sp1 down to 0.1x has the lowest predicted A-optimal score after the experiment (701, vs 834 for sp2 raise, 1280 for sp1 raise, 1950 for sp2 knockdown), so it is the most informative next run.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.02639,
+    "chi2_per_point": 0.6776,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      0.101,
+      0.000285
+     ],
+     [
+      0.11,
+      0.000334
+     ],
+     [
+      0.0943,
+      0.000306
+     ],
+     [
+      0.106,
+      0.000268
+     ],
+     [
+      0.0936,
+      0.000245
+     ],
+     [
+      0.077,
+      0.000324
+     ],
+     [
+      0.11,
+      0.000273
+     ],
+     [
+      0.0971,
+      0.000256
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 5
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Candidate sp1 raise 5x has the lowest predicted A-optimal score after (223 vs 232 for sp2 raise, 401 for sp2 knockdown), and reveals the sp1-linked parameters.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 0.111,
+    "chi2_per_point": 0.613,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      4.86,
+      1.17
+     ],
+     [
+      5.29,
+      1.38
+     ],
+     [
+      4.79,
+      1.81
+     ],
+     [
+      4.19,
+      3.12
+     ],
+     [
+      3.78,
+      4.97
+     ],
+     [
+      2.22,
+      7.18
+     ],
+     [
+      0.589,
+      3.69
+     ],
+     [
+      2.26,
+      1.08
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp2"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Knockdown of sp2 has the lowest predicted A-optimal score after (99 vs 169 for sp2 raise 10x) and tightens par2, par3, par1 and par5/par6.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.05406,
+    "chi2_per_point": 0.6079,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.991,
+      0.0884
+     ],
+     [
+      1.05,
+      0.108
+     ],
+     [
+      1.28,
+      0.0962
+     ],
+     [
+      1.53,
+      0.104
+     ],
+     [
+      2.44,
+      0.101
+     ],
+     [
+      5.37,
+      0.0977
+     ],
+     [
+      7.17,
+      0.107
+     ],
+     [
+      8.93,
+      0.104
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Among candidates, a 10x sp1 raise has the lowest predicted A-optimal score after the run (70 vs 81 for sp2 5x, 99 for sp2 10x), and it is a different perturbation from the earlier 5x sp1 raise.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 6.972,
+    "chi2_per_point": 0.6531,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      9.21,
+      1.22
+     ],
+     [
+      9.22,
+      2.09
+     ],
+     [
+      8.66,
+      3.04
+     ],
+     [
+      9.4,
+      6.98
+     ],
+     [
+      7.38,
+      11.8
+     ],
+     [
+      4.85,
+      21.7
+     ],
+     [
+      1.05,
+      10.4
+     ],
+     [
+      0.617,
+      1.99
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 5
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "A 5x sp2 raise has the lowest A-optimal score after the run (502 vs 780 for sp1 raise, 1130 for sp1 knockdown), and it targets a species not yet raised. The 9-point run costs 23, which fits the remaining 24.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 7.595,
+    "chi2_per_point": 0.7765,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.142,
+     0.337,
+     0.8,
+     1.9,
+     4.5,
+     10.7,
+     25.3,
+     60.0
+    ],
+    "values": [
+     [
+      1.01,
+      4.88
+     ],
+     [
+      1.08,
+      4.6
+     ],
+     [
+      1.06,
+      4.55
+     ],
+     [
+      0.835,
+      5.21
+     ],
+     [
+      0.703,
+      4.87
+     ],
+     [
+      0.772,
+      2.7
+     ],
+     [
+      0.377,
+      1.69
+     ],
+     [
+      1.21,
+      3.16
+     ],
+     [
+      0.439,
+      1.12
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009636,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1212,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1996,
+    "usd": 0.000856
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 38,
+    "output_tokens": 4576,
+    "cache_read_input_tokens": 29421,
+    "cache_creation_input_tokens": 49550,
+    "usd": 0.00878
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1212,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1996,
+    "usd": 0.0008559,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

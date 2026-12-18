@@ -1,0 +1,576 @@
+{
+ "plan": "**Experiment plan (budget 210; each run with 3 species \u00d7 10 points costs 35, so about 6 runs)**\n\n1. **Baseline (35):** Run at reference amounts, measure Ca_cyt, CaER, CaM at 10 points with \"early\" spacing over 0\u201330. This captures fast Ca transients (channel, leak, pump) and gives a reference for all parameters.\n2. **Raise Ca_cyt \u00d710 (35):** Starting high cytosolic Ca drives the pump and leak (v5_Kpump, v3_Kleak) and the v7 SERCA-type terms (v7_Kout, v7_K3, v7_Km) strongly, which a plain run barely excites. Use \"early\" spacing to resolve fast decay.\n3. **Knock down CaER to 0.1\u00d7 (35):** Removes the ER store driving release, which isolates the ER-release terms (v1_Kch, v1_K1) from the pump terms. Measure all three species.\n4. **Raise CaM \u00d75 (35):** Tests CaM-dependent coupling (v9_Kin, v9_K2) and separates CaM binding from the baseline Ca dynamics.\n5. **Knock down CaPr to 0.1\u00d7 (35), or raise Pr \u00d73 if CaPr knockdown shows little Ca effect:** Probes the hidden CaPr/Pr exchange (v11_Kminus, v12_Kplus) through its feedback on the measured Ca species. Hidden-species interventions are allowed, so use them here.\n6. **Final discriminating run (35):** After refitting, choose the intervention (likely the one with the largest remaining parameter uncertainty, e.g., Ca_cyt \u00d70.1 or CaER \u00d73) and measure with \"even\" spacing to cover the late-time approach to steady state.\n\n**Rules:** Refit after each run. Drop a species from a run if it adds little information, since each measured value costs 1. Keep at least 35 budget for the last run, and never exceed 20 points per experiment.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at reference amounts to capture fast Ca dynamics and set a reference for all parameters.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.33,
+    "chi2_per_point": 2.608,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.369,
+      0.638,
+      0.334
+     ],
+     [
+      0.375,
+      0.66,
+      0.332
+     ],
+     [
+      0.403,
+      0.63,
+      0.339
+     ],
+     [
+      0.316,
+      0.646,
+      0.337
+     ],
+     [
+      0.262,
+      0.611,
+      0.295
+     ],
+     [
+      0.137,
+      0.767,
+      0.278
+     ],
+     [
+      0.073,
+      1.07,
+      0.297
+     ],
+     [
+      0.286,
+      0.547,
+      0.485
+     ],
+     [
+      0.354,
+      0.625,
+      0.582
+     ],
+     [
+      0.23,
+      0.721,
+      0.582
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ca_cyt",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Ca_cyt x10 gives the largest reduction in the parameter uncertainty score (267000 to 19100), mainly for the pump, leak and v7 terms.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 539.7,
+    "chi2_per_point": 2.244,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.526,
+      1.08,
+      0.711
+     ],
+     [
+      0.551,
+      1.05,
+      0.845
+     ],
+     [
+      0.431,
+      1.08,
+      0.781
+     ],
+     [
+      0.439,
+      0.653,
+      1.11
+     ],
+     [
+      0.376,
+      0.733,
+      0.921
+     ],
+     [
+      0.364,
+      0.619,
+      0.942
+     ],
+     [
+      0.351,
+      0.687,
+      0.82
+     ],
+     [
+      0.301,
+      0.693,
+      0.662
+     ],
+     [
+      0.325,
+      0.835,
+      0.42
+     ],
+     [
+      0.321,
+      0.734,
+      0.245
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaER"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows CaER knockdown gives the largest drop in the uncertainty score (31600 to 1880), mainly for the ER release terms v1 and the v7 terms.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 11.07,
+    "chi2_per_point": 1.892,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.128,
+      0.0649,
+      0.26
+     ],
+     [
+      0.0919,
+      0.0686,
+      0.27
+     ],
+     [
+      0.0449,
+      0.076,
+      0.341
+     ],
+     [
+      0.0301,
+      0.0749,
+      0.299
+     ],
+     [
+      0.0455,
+      0.0596,
+      0.356
+     ],
+     [
+      0.0363,
+      0.0836,
+      0.273
+     ],
+     [
+      0.0355,
+      0.0653,
+      0.324
+     ],
+     [
+      0.0371,
+      0.0845,
+      0.308
+     ],
+     [
+      0.0353,
+      0.0628,
+      0.29
+     ],
+     [
+      0.0247,
+      0.0849,
+      0.28
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaPr"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows CaPr knockdown gives the largest reduction in the remaining uncertainty for v11_Kminus, v12_Kplus and v3_Kleak, which are the main open parameters; the v7 terms are hard to resolve with any single run.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 59.67,
+    "chi2_per_point": 1.134,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.351,
+      0.92,
+      0.263
+     ],
+     [
+      0.356,
+      0.705,
+      0.305
+     ],
+     [
+      0.331,
+      0.733,
+      0.281
+     ],
+     [
+      0.194,
+      0.77,
+      0.28
+     ],
+     [
+      0.00536,
+      0.826,
+      0.236
+     ],
+     [
+      0.0063,
+      0.648,
+      0.249
+     ],
+     [
+      0.00547,
+      0.774,
+      0.295
+     ],
+     [
+      0.00553,
+      0.883,
+      0.281
+     ],
+     [
+      0.00628,
+      0.864,
+      0.311
+     ],
+     [
+      0.00722,
+      1.3,
+      0.229
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaM",
+     "factor": 5
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows CaM x5 gives the largest reduction in the uncertainty score (25.4 to 13.2), helping v1, v7 and v9 terms.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 0.0129,
+    "chi2_per_point": 1.079,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.373,
+      0.865,
+      1.37
+     ],
+     [
+      0.449,
+      0.744,
+      1.19
+     ],
+     [
+      0.493,
+      0.673,
+      1.45
+     ],
+     [
+      0.36,
+      0.647,
+      1.34
+     ],
+     [
+      0.347,
+      0.793,
+      1.31
+     ],
+     [
+      0.389,
+      0.782,
+      1.56
+     ],
+     [
+      0.375,
+      0.751,
+      1.18
+     ],
+     [
+      0.335,
+      0.692,
+      0.97
+     ],
+     [
+      0.318,
+      0.793,
+      0.733
+     ],
+     [
+      0.318,
+      0.687,
+      0.412
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ca_cyt",
+     "factor": 0.1
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Ca_cyt x0.1 gives the largest drop in the remaining uncertainty score (34 to 18.6), mainly for v1_Kch, v1_K1, v12_Kplus and v7_K3. It uses the remaining 35 budget exactly.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.07622,
+    "chi2_per_point": 1.039,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.0397,
+      0.645,
+      0.27
+     ],
+     [
+      0.038,
+      0.822,
+      0.319
+     ],
+     [
+      0.0482,
+      0.691,
+      0.274
+     ],
+     [
+      0.0535,
+      0.858,
+      0.279
+     ],
+     [
+      0.0598,
+      0.783,
+      0.278
+     ],
+     [
+      0.0599,
+      1.08,
+      0.286
+     ],
+     [
+      0.371,
+      0.737,
+      0.466
+     ],
+     [
+      0.0698,
+      1.04,
+      0.479
+     ],
+     [
+      0.271,
+      0.715,
+      0.507
+     ],
+     [
+      0.35,
+      0.72,
+      0.719
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.009226,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1644,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1115,
+    "usd": 0.000962
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4096,
+    "cache_read_input_tokens": 25016,
+    "cache_creation_input_tokens": 47703,
+    "usd": 0.008264
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1644,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1115,
+    "usd": 0.0009618,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

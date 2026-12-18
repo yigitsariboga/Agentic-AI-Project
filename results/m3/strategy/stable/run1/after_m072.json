@@ -1,0 +1,173 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run that measures the observable species densely (about 12 points, early-weighted spacing so more than half the points fall in the fast-transient window), then use one perturbation per run. Judge each candidate perturbation by its realized error change, since a large predicted gain on a species that couples weakly can barely move the fit.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The dense early-spaced baseline was reasonable, but the 8x raise of measured Y made parameter error worse (0.433 to 0.471) before any later run recovered it. Its value was unclear here, so it neither clearly helped nor clearly misled."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The baseline dense early-weighted run was a sound start, but the claim that raising a measured species was most informative did not hold here. Raising R (not directly measured, enters through a tiny binding constant) gave almost no gain (0.26 to 0.249). The useful early move was raising G."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Interventions on hidden species are valuable, but knockdowns were not reliably helpful. In this run raising a hidden species' starting amount beat knocking it down. Try raising first when a hidden species couples to poorly determined parameters.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The biggest single gain came from the hidden-species intervention (raising hidden Rho, error 0.471 to 0.293). The knockdown of measured Y barely helped (0.293 to 0.280), so the advice to prefer hidden-species interventions held up."
+    },
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "Knocking down Gd (hidden) raised parameter error from 0.094 to 0.176. The hidden-species knockdown did not help in this run; the best hidden-species move was raising G 8x."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "A fit that reports small parameter change between refits does not guarantee accuracy. After each run, compare the new fit against earlier runs and re-check parameters that moved. Avoid spending the last budget on a run that only confirms a stable-looking fit. Keep a small reserve for a final run aimed at the worst-determined parameters, and cap points so total cost stays within budget (cost = 5 + 1 per measured value).",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The run followed this closely. Error rose after the Y-start run and a later run (Z start) raised chi2 per point to 5.36, yet error fell to 0.18 at the end. Comparing against earlier fits and keeping the last run targeted at poorly determined parameters paid off."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Error rose after the Gd knockdown while the reported change stayed moderate, so comparing each refit against earlier runs was needed. The cost cap and the reserve for the final run were followed, and the budget was used fully (149 of 150)."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Before spending budget, rank candidate interventions by predicted reduction in the parameter-covariance score (e.g. A-optimal) and pick the top one. Treat predicted gains as rough: check the realized error change after each run, since some high-ranked moves gave little.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The A-optimal ranking pointed to Ga and G interventions, and the top-ranked G raise gave the largest realized gain (0.249 to 0.094). The predicted R gain was much larger than what was realized, so the ranking is a guide, not a guarantee."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "A large jump in chi2 per point after an intervention (e.g. above 3) can signal model mismatch or a poorly constrained parameter rather than better precision. Inspect residuals and compare the fit to earlier runs before trusting it.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Chi2 per point stayed below about 1 in every run, so the chi2 jump warning never applied. The max_relative_change jumps did not track real error."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Interventions that raise a hidden species' starting amount (even one that defaults to zero) can be the most informative, since they expose couplings that baseline runs cannot. Prefer them over knocking down species when poorly determined parameters link to hidden pathways.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Raising the starting amount of a hidden species (G 8x) was the most informative run, cutting error from 0.176 to 0.094 after the baseline and R runs had changed little. Raising a species that is not itself measured can expose couplings baseline runs cannot."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "chi2 per point can stay flat (below about 1) while parameter error rises after an intervention, so chi2 alone is not a reliable stopping or acceptance signal. Track parameter-level change against earlier fits.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 8,
+   "text": "Check how strongly a candidate intervention's species couples to the measured output before buying it. A species that enters only through a very small rate or binding constant can show a big predicted covariance gain but barely move the fit when raised.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 9,
+   "text": "Spend the final reserve on the single worst-determined parameter group, with sampling windows matched to that group's sensitivity. Do not keep spending on the same pathway once it has been constrained.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 0,
+    "why": "The baseline dense early-weighted run was a sound start, but the claim that raising a measured species was most informative did not hold here. Raising R (not directly measured, enters through a tiny binding constant) gave almost no gain (0.26 to 0.249). The useful early move was raising G.",
+    "new_text": "Start with one baseline run that measures the observable species densely (about 12 points, early-weighted spacing so more than half the points fall in the fast-transient window), then use one perturbation per run. Judge each candidate perturbation by its realized error change, since a large predicted gain on a species that couples weakly can barely move the fit."
+   },
+   {
+    "id": 2,
+    "vote": -1,
+    "why": "Knocking down Gd (hidden) raised parameter error from 0.094 to 0.176. The hidden-species knockdown did not help in this run; the best hidden-species move was raising G 8x.",
+    "new_text": "Interventions on hidden species are valuable, but knockdowns were not reliably helpful. In this run raising a hidden species' starting amount beat knocking it down. Try raising first when a hidden species couples to poorly determined parameters."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Error rose after the Gd knockdown while the reported change stayed moderate, so comparing each refit against earlier runs was needed. The cost cap and the reserve for the final run were followed, and the budget was used fully (149 of 150).",
+    "new_text": "A fit that reports small parameter change between refits does not guarantee accuracy. After each run, compare the new fit against earlier runs and re-check parameters that moved. Avoid spending the last budget on a run that only confirms a stable-looking fit. Keep a small reserve for a final run aimed at the worst-determined parameters, and cap points so total cost stays within budget (cost = 5 + 1 per measured value)."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "The A-optimal ranking pointed to Ga and G interventions, and the top-ranked G raise gave the largest realized gain (0.249 to 0.094). The predicted R gain was much larger than what was realized, so the ranking is a guide, not a guarantee.",
+    "new_text": "Before spending budget, rank candidate interventions by predicted reduction in the parameter-covariance score (e.g. A-optimal) and pick the top one. Treat predicted gains as rough: check the realized error change after each run, since some high-ranked moves gave little."
+   },
+   {
+    "id": 5,
+    "vote": 0,
+    "why": "Chi2 per point stayed below about 1 in every run, so the chi2 jump warning never applied. The max_relative_change jumps did not track real error.",
+    "new_text": "A large jump in chi2 per point after an intervention (e.g. above 3) can signal model mismatch or a poorly constrained parameter rather than better precision. Inspect residuals and compare the fit to earlier runs before trusting it."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Raising the starting amount of a hidden species (G 8x) was the most informative run, cutting error from 0.176 to 0.094 after the baseline and R runs had changed little. Raising a species that is not itself measured can expose couplings baseline runs cannot.",
+    "new_text": "Interventions that raise a hidden species' starting amount (even one that defaults to zero) can be the most informative, since they expose couplings that baseline runs cannot. Prefer them over knocking down species when poorly determined parameters link to hidden pathways."
+   }
+  ],
+  "new_lessons": [
+   "chi2 per point can stay flat (below about 1) while parameter error rises after an intervention, so chi2 alone is not a reliable stopping or acceptance signal. Track parameter-level change against earlier fits.",
+   "Check how strongly a candidate intervention's species couples to the measured output before buying it. A species that enters only through a very small rate or binding constant can show a big predicted covariance gain but barely move the fit when raised.",
+   "Spend the final reserve on the single worst-determined parameter group, with sampling windows matched to that group's sensitivity. Do not keep spending on the same pathway once it has been constrained."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001768,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2559,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3902,
+    "usd": 0.001768
+   }
+  }
+ }
+}

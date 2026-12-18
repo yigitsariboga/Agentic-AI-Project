@@ -1,0 +1,577 @@
+{
+ "plan": "1. **Budget format:** Use 10 time points \u00d7 all 3 measurable species (MKKK_P, MKK_PP, MAPK_PP) per run. Each run costs 5 + 30 = 35, so 210 buys exactly 6 identical runs, with no leftover for the final purchase.\n2. **Run 1 (baseline):** Reference starting amounts, even spacing over 0\u20134000. This anchors the fit, and all three measured outputs carry information about the upstream and downstream cascade.\n3. **Run 2 (hidden-source knockdown):** Set MKKK to 0.1, early spacing (dense at start). This isolates the J0 production and decay that feed MKKK_P, which is otherwise only seen indirectly.\n4. **Run 3 (raise a key downstream pool):** Set MAPK to 10x (2800), even spacing. It probes the saturating J8/J9 terms (J9_KK10 = 101 is poorly constrained) without repeating run 2's type.\n5. **Run 4 (intermediate knockdown):** Set MKK_P to 0.1, early spacing. This isolates J1/J2 and J3 behavior, which the baseline mixes together.\n6. **Run 5 (upstream raise):** Set MKKK_P to 10x, even spacing. It pins J0_Ki and the J2/J3 feedback that the earlier runs only partly constrain.\n7. **Refit after each run:** Let the widest 95% confidence interval pick the next experiment, and rank candidates by predicted design score before buying.\n8. **Run 6 (final, reserved):** Choose the single candidate with the lowest predicted design score after the refit, typically a targeted knockdown or 10x raise of MKK_PP or MAPK_PP, using the same 10 \u00d7 3 format.\n9. **Switching rule:** If the fit error does not improve over two consecutive runs, switch intervention type rather than repeating a knockdown or raise on the same species.\n10. **Spacing rule:** Use early spacing for knockdowns and fast decay, and even spacing for saturating or slow responses.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference amounts to anchor the fit with all three measurable outputs.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 76.12,
+    "chi2_per_point": 0.415,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      48.6,
+      226.0,
+      341.0
+     ],
+     [
+      5.39,
+      124.0,
+      334.0
+     ],
+     [
+      4.38,
+      0.822,
+      236.0
+     ],
+     [
+      22.4,
+      5.37,
+      51.1
+     ],
+     [
+      29.3,
+      101.0,
+      279.0
+     ],
+     [
+      3.58,
+      3.93,
+      235.0
+     ],
+     [
+      12.8,
+      1.85,
+      80.7
+     ],
+     [
+      45.1,
+      79.1,
+      220.0
+     ],
+     [
+      4.56,
+      23.9,
+      280.0
+     ],
+     [
+      6.44,
+      0.756,
+      146.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking down the hidden source MKKK isolates J0 production and decay, which feed the measured MKKK_P output. This is the strongest early intervention per the strategy notes.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 27.62,
+    "chi2_per_point": 0.6696,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      11.2,
+      9.6,
+      9.35
+     ],
+     [
+      14.4,
+      9.51,
+      9.41
+     ],
+     [
+      16.3,
+      9.85,
+      6.9
+     ],
+     [
+      29.3,
+      7.14,
+      7.26
+     ],
+     [
+      52.5,
+      20.3,
+      6.17
+     ],
+     [
+      73.7,
+      73.1,
+      56.8
+     ],
+     [
+      36.3,
+      166.0,
+      279.0
+     ],
+     [
+      1.41,
+      1.9,
+      237.0
+     ],
+     [
+      22.1,
+      121.0,
+      264.0
+     ],
+     [
+      22.7,
+      3.66,
+      15.5
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising MAPK 10x probes the saturating J8/J9 terms (J9_KK10 is poorly constrained) and uses a different intervention type from the MKKK knockdown.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 10.2,
+    "chi2_per_point": 0.7415,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      34.3,
+      222.0,
+      1020.0
+     ],
+     [
+      0.33,
+      71.2,
+      2540.0
+     ],
+     [
+      0.246,
+      0.00155,
+      3110.0
+     ],
+     [
+      0.222,
+      0.00116,
+      2520.0
+     ],
+     [
+      0.369,
+      0.0011,
+      2770.0
+     ],
+     [
+      0.327,
+      0.00186,
+      1930.0
+     ],
+     [
+      0.362,
+      0.00179,
+      2090.0
+     ],
+     [
+      0.442,
+      0.00292,
+      1790.0
+     ],
+     [
+      0.522,
+      0.00282,
+      1520.0
+     ],
+     [
+      0.502,
+      0.00516,
+      1320.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_PP",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Simulated design score drops most (3660 to 1420) for a 10x raise of MKK_PP, which constrains the poorly known J6/J7/J9 saturation terms.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 216.7,
+    "chi2_per_point": 0.7497,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      6.38,
+      10.2,
+      218.0
+     ],
+     [
+      15.0,
+      2.13,
+      77.1
+     ],
+     [
+      46.9,
+      106.0,
+      235.0
+     ],
+     [
+      5.23,
+      21.0,
+      269.0
+     ],
+     [
+      7.72,
+      0.952,
+      91.6
+     ],
+     [
+      59.7,
+      60.8,
+      91.2
+     ],
+     [
+      8.08,
+      58.1,
+      298.0
+     ],
+     [
+      5.42,
+      0.615,
+      153.0
+     ],
+     [
+      49.7,
+      26.3,
+      44.7
+     ],
+     [
+      17.9,
+      102.0,
+      244.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_PP",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "A 10x raise of MAPK_PP gives the lowest predicted design score (2.85 vs ~10 for alternatives) and is the only option that strongly constrains the poorly known J9_V10 and J9_KK10 saturation terms.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 0.5897,
+    "chi2_per_point": 0.7868,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      50.2,
+      96.3,
+      122.0
+     ],
+     [
+      5.82,
+      46.1,
+      314.0
+     ],
+     [
+      4.47,
+      0.186,
+      224.0
+     ],
+     [
+      18.7,
+      3.92,
+      50.4
+     ],
+     [
+      31.6,
+      126.0,
+      323.0
+     ],
+     [
+      2.77,
+      2.86,
+      391.0
+     ],
+     [
+      5.98,
+      0.448,
+      151.0
+     ],
+     [
+      47.1,
+      30.8,
+      41.7
+     ],
+     [
+      13.8,
+      100.0,
+      430.0
+     ],
+     [
+      3.01,
+      0.37,
+      292.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK_P",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Of the affordable final candidates, a 10x raise of MKKK_P gives the lowest predicted design score (2.17 vs 2.39 and 2.55), and it constrains J0 and the J2/J3 feedback that remain uncertain. It costs exactly the remaining 35.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2009,
+    "chi2_per_point": 0.7467,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      102.0,
+      11.2,
+      9.01
+     ],
+     [
+      92.1,
+      19.3,
+      10.5
+     ],
+     [
+      114.0,
+      27.1,
+      9.77
+     ],
+     [
+      133.0,
+      69.4,
+      18.6
+     ],
+     [
+      148.0,
+      142.0,
+      89.8
+     ],
+     [
+      115.0,
+      322.0,
+      296.0
+     ],
+     [
+      93.9,
+      302.0,
+      261.0
+     ],
+     [
+      16.5,
+      224.0,
+      296.0
+     ],
+     [
+      26.2,
+      6.84,
+      53.8
+     ],
+     [
+      4.92,
+      7.33,
+      294.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.012336,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1407,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2578,
+    "usd": 0.001026
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3886,
+    "cache_read_input_tokens": 42778,
+    "cache_creation_input_tokens": 71482,
+    "usd": 0.011309
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1407,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2578,
+    "usd": 0.0010262,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

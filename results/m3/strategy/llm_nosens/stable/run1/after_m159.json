@@ -1,0 +1,240 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not assume knockdowns are the best lever. Judge each intervention by how much the parameter error drops after refitting. If several knockdowns leave the error flat, switch to a 5x raise of a species not yet raised, since raises can reach saturation constants that knockdowns miss.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Knockdowns of Rho, Z and Y did not reduce parameter error (0.611 -> 0.566 -> 0.561 -> 0.572). The big drop (0.567 -> 0.226) came from a 5x raise of Y in the final run, so knockdowns were not clearly the best value here."
+    }
+   ],
+   "removed": "m043",
+   "why": "Knockdowns of Rho, Z and Y did not reduce parameter error (0.611 -> 0.566 -> 0.561 -> 0.572). The big drop (0.567 -> 0.226) came from a 5x raise of Y in the final run, so knockdowns were not clearly the best value here."
+  },
+  {
+   "id": 2,
+   "text": "Do not treat a small max_relative_change between fits as proof of convergence. Refit after every run and track parameter error or prediction error on held-out interventions, not only the fit change.",
+   "score": 4,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after each run was essential. The fit change stayed large on the final run (46.6), and that run gave the largest accuracy gain, so judging convergence by a small change alone would have been wrong."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The agent refit after every run and tracked parameter error, which steadily fell from 0.893 to 0.029. The small-change warning was not the deciding factor, but refitting and checking error worked."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Refitting and tracking parameter error and held-out prediction error was the right check. The final run ended with parameter error 0.012 and new-experiment prediction error 0.017, so the stable stop was justified by those metrics."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Spread the budget over about 5-6 distinct interventions (baseline, each species raised, each species knocked down) with 6-8 points each. Keep a final run of about 9 points for whichever intervention is most promising, rather than always capping at 8.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The budget was spread over 7 runs of about 21 each. Error stayed flat for six of them and only fell on the last, slightly larger 9-point run, so the 6-8 point cap is not clearly the right rule."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Six interventions at 6-7 points each, plus a final run, covered the space and ended with parameter error 0.029. The final run was 7 points, not the 8-9 suggested, and that was still enough."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The run used only 4 interventions at 8 points each and stopped at 84 of 150 budget. That worked here, but the 5-6 intervention spread was not tested, so the advice is neither confirmed nor contradicted."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "A baseline run with no intervention is a useful anchor but alone may not pin down every parameter, so pair it early with an intervention run. Its effect on fit error varies by model; judge it by the refit, not in advance.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "After the baseline run, parameter error rose from 0.412 to 0.893, so the baseline alone worsened the fit. It was only a small share of the budget and was paired with a raise right after."
+    },
+    {
+     "after": "m159",
+     "vote": -1,
+     "why": "This run contradicts it. The baseline run cut parameter error from 0.499 to 0.123, so it did not worsen the fit. Advice should be to pair the baseline with an intervention, not to avoid it."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Raise each species not yet raised at least once, and knock down each species that feeds a production or binding step to about 0.1x. Knockdowns of upstream feeders often isolate parameters that raises cannot.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The agent did raise every species, but the biggest gain came from a knockdown, which this lesson did not mention. The raise-based gain was smaller."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Knocking down the species that feeds production (y0) to about 0.1x gave the largest gain here, error 0.123 to 0.013. The raise of x helped less. The advice to include knockdowns is supported."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Keep a reserve of about 20-25 for a final run aimed at the parameter that is still poorly constrained after the last refit. Name that parameter explicitly, then choose the intervention that isolates it.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "A reserve was kept, but the last run was a Gd raise chosen by coverage, not targeted at the parameter the refit showed as most uncertain. Two parameters were still uncertain at the end."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No reserve was spent: the agent stopped at stable with 66 budget left, so this lesson neither applied nor was tested."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Cost per run appears to be about 2 per measured point plus 5 (7 points = 19, 6 points = 17, 8 points = 21). Use this to plan the exact number of points that fits the remaining budget.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Cost was exactly 21 for 8 points each run, matching 5 + 2 per measured point, so the cost model is confirmed."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Knockdowns (to about 0.1x) of species that feed a binding or complex-forming step are high-value and often reveal parameters that raises cannot. Include at least one knockdown per such species in the plan.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The y0 feeder knockdown was the most informative run and reduced error sharply. Supports including feeder knockdowns in the plan."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Plan the budget so the final two or three runs are chosen after a refit, each aimed at a specific parameter still flagged as uncertain. Do not fill the remaining budget with coverage runs for species that have already been tested.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Refitting after each run and choosing the next experiment from the refit worked well. The agent did not need coverage runs for already-tested species and stopped once the fit was stable and predictions were accurate."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Stop once refit parameter error and held-out prediction error on new interventions are both low, even if budget remains. Spending the rest adds little when predictions already match, and this run finished at 84 of 150 with error 0.012.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 11,
+   "text": "Use early spacing for raises and knockdowns that change fast dynamics, and even spacing for baseline and slow-decay checks. Early spacing gave informative fits for the perturbed runs here.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 12,
+   "text": "When a species appears in both a production term and a decay or self-loss term, a knockdown and a raise of that species together separate the two effects better than a single run.",
+   "score": 1,
+   "added": "m159"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Refitting and tracking parameter error and held-out prediction error was the right check. The final run ended with parameter error 0.012 and new-experiment prediction error 0.017, so the stable stop was justified by those metrics."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "The run used only 4 interventions at 8 points each and stopped at 84 of 150 budget. That worked here, but the 5-6 intervention spread was not tested, so the advice is neither confirmed nor contradicted."
+   },
+   {
+    "id": 4,
+    "vote": -1,
+    "why": "This run contradicts it. The baseline run cut parameter error from 0.499 to 0.123, so it did not worsen the fit. Advice should be to pair the baseline with an intervention, not to avoid it.",
+    "new_text": "A baseline run with no intervention is a useful anchor but alone may not pin down every parameter, so pair it early with an intervention run. Its effect on fit error varies by model; judge it by the refit, not in advance."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Knocking down the species that feeds production (y0) to about 0.1x gave the largest gain here, error 0.123 to 0.013. The raise of x helped less. The advice to include knockdowns is supported.",
+    "new_text": "Raise each species not yet raised at least once, and knock down each species that feeds a production or binding step to about 0.1x. Knockdowns of upstream feeders often isolate parameters that raises cannot."
+   },
+   {
+    "id": 6,
+    "vote": 0,
+    "why": "No reserve was spent: the agent stopped at stable with 66 budget left, so this lesson neither applied nor was tested."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "Cost was exactly 21 for 8 points each run, matching 5 + 2 per measured point, so the cost model is confirmed."
+   },
+   {
+    "id": 8,
+    "vote": 1,
+    "why": "The y0 feeder knockdown was the most informative run and reduced error sharply. Supports including feeder knockdowns in the plan."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "Refitting after each run and choosing the next experiment from the refit worked well. The agent did not need coverage runs for already-tested species and stopped once the fit was stable and predictions were accurate."
+   }
+  ],
+  "new_lessons": [
+   "Stop once refit parameter error and held-out prediction error on new interventions are both low, even if budget remains. Spending the rest adds little when predictions already match, and this run finished at 84 of 150 with error 0.012.",
+   "Use early spacing for raises and knockdowns that change fast dynamics, and even spacing for baseline and slow-decay checks. Early spacing gave informative fits for the perturbed runs here.",
+   "When a species appears in both a production term and a decay or self-loss term, a knockdown and a raise of that species together separate the two effects better than a single run."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001551,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2169,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3725,
+    "usd": 0.001551
+   }
+  }
+ }
+}

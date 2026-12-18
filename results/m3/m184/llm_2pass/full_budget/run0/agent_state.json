@@ -1,0 +1,491 @@
+{
+ "plan": "1. Cost check: each run measures X and Y only, so cost = 5 + 2 \u00d7 points. Use 12 points (29 each) for four runs, then one 14-point run (33) for a total of 149 of 150.\n2. Run 1 (baseline, plain, even spacing, 12 points, measure X and Y): cost 29, remaining 121. This gives the overall dynamics for the first fit.\n3. Refit all 12 parameters and record chi2 per point, max relative parameter change, and per-parameter uncertainty. Do not stop early because one fit's max change is large.\n4. Before each intervention, score every candidate (raise to about 10x or knock down to 0.1x, for X, Y, and Z) by predicted uncertainty reduction under the current fit. Pick the top-ranked one and write it down before running it.\n5. Hidden species Z starts at 0.1, so a knockdown is nearly a no-op. If Z ranks highest, raise it to a nonzero reference value (about 1.0) rather than knocking it down.\n6. Runs 2 to 4 (interventions, early spacing, 12 points, measure X and Y): cost 29 each, remaining 34 after run 4. Do not repeat the same perturbation on the same species; diversify across the top-ranked targets.\n7. Refit after each run and track mean log-error and predicted-prediction error across runs, not one fit's max change.\n8. Run 5 (final, 14 points, top-ranked candidate after the latest refit, early spacing if it is an intervention): cost 33, total 149 of 150.\n9. Expect diminishing returns after the first intervention, so the largest gains should come from the first two or three perturbations.\n10. Final fit uses all five runs; report final parameter error, chi2 per point, and the residual uncertainty for the poorest-identified parameters.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline run with even spacing to see overall dynamics of X and Y before any perturbation; cost 29.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 13.07,
+    "chi2_per_point": 0.4587,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     38.3,
+     76.7,
+     115.0,
+     153.0,
+     192.0,
+     230.0,
+     268.0,
+     307.0,
+     345.0,
+     383.0,
+     422.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0344,
+      0.692
+     ],
+     [
+      0.0338,
+      2.62
+     ],
+     [
+      0.0381,
+      3.02
+     ],
+     [
+      0.0526,
+      4.52
+     ],
+     [
+      0.152,
+      0.549
+     ],
+     [
+      0.0272,
+      0.896
+     ],
+     [
+      0.0333,
+      2.11
+     ],
+     [
+      0.0379,
+      3.36
+     ],
+     [
+      0.0619,
+      4.66
+     ],
+     [
+      0.105,
+      0.375
+     ],
+     [
+      0.0275,
+      1.31
+     ],
+     [
+      0.0338,
+      2.33
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising hidden Z 10x as the best candidate (post-score 828, lowest of X, Y, Z options); executing exactly this: Z initial x10, early spacing, X and Y measured, 12 points, cost 29.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 24.28,
+    "chi2_per_point": 0.6122,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.353,
+      1.27
+     ],
+     [
+      0.351,
+      1.1
+     ],
+     [
+      0.375,
+      1.2
+     ],
+     [
+      0.299,
+      0.856
+     ],
+     [
+      0.242,
+      0.738
+     ],
+     [
+      0.154,
+      0.506
+     ],
+     [
+      0.124,
+      0.34
+     ],
+     [
+      0.0776,
+      0.417
+     ],
+     [
+      0.0254,
+      1.6
+     ],
+     [
+      0.0313,
+      3.53
+     ],
+     [
+      0.0236,
+      1.02
+     ],
+     [
+      0.0304,
+      2.41
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks knocking Y down to 0.1x best (post-score 11.3, vs 15.6 for Y raise and 22.2 for X raise); executing exactly this knockdown of Y, early spacing, X and Y, 12 points, cost 29.",
+   "cost": 29.0,
+   "remaining_budget": 63.0,
+   "fit": {
+    "max_relative_change": 214.1,
+    "chi2_per_point": 0.7442,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0107,
+      0.155
+     ],
+     [
+      0.0115,
+      0.182
+     ],
+     [
+      0.00971,
+      0.166
+     ],
+     [
+      0.0107,
+      0.146
+     ],
+     [
+      0.00906,
+      0.133
+     ],
+     [
+      0.0071,
+      0.176
+     ],
+     [
+      0.00977,
+      0.148
+     ],
+     [
+      0.00858,
+      0.139
+     ],
+     [
+      0.00792,
+      0.133
+     ],
+     [
+      0.00719,
+      0.146
+     ],
+     [
+      0.00888,
+      0.153
+     ],
+     [
+      0.00772,
+      0.166
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks knocking X down to 0.1x best (post-score 12.7, vs 23.4 for Y raise and 27.9 for X raise); cost 29, leaves 34 for a final 14-point run (33).",
+   "cost": 29.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 17.4,
+    "chi2_per_point": 0.81,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00977,
+      1.14
+     ],
+     [
+      0.0107,
+      0.882
+     ],
+     [
+      0.00999,
+      0.545
+     ],
+     [
+      0.00937,
+      0.326
+     ],
+     [
+      0.0103,
+      0.208
+     ],
+     [
+      0.0102,
+      0.221
+     ],
+     [
+      0.0108,
+      0.265
+     ],
+     [
+      0.00916,
+      0.304
+     ],
+     [
+      0.0101,
+      0.279
+     ],
+     [
+      0.0106,
+      0.314
+     ],
+     [
+      0.0136,
+      0.287
+     ],
+     [
+      0.0104,
+      0.276
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 14,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising Y 10x best (post-score 7.16, vs 17.2 for X raise, 29 for Z raise, 29 for baseline). Executing exactly Y initial x10, early spacing, X and Y, 14 points, cost 33 (remaining 1 after).",
+   "cost": 33.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.1232,
+    "chi2_per_point": 0.6914,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.783,
+     1.33,
+     2.26,
+     3.85,
+     6.56,
+     11.2,
+     19.0,
+     32.3,
+     54.9,
+     93.4,
+     159.0,
+     270.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.46,
+      11.7
+     ],
+     [
+      1.47,
+      14.0
+     ],
+     [
+      1.56,
+      12.1
+     ],
+     [
+      1.36,
+      12.3
+     ],
+     [
+      1.27,
+      10.8
+     ],
+     [
+      1.45,
+      8.78
+     ],
+     [
+      1.09,
+      6.99
+     ],
+     [
+      0.833,
+      3.62
+     ],
+     [
+      0.304,
+      1.12
+     ],
+     [
+      0.0984,
+      0.387
+     ],
+     [
+      0.0272,
+      1.3
+     ],
+     [
+      0.0455,
+      4.0
+     ],
+     [
+      0.0293,
+      1.07
+     ],
+     [
+      0.0234,
+      1.15
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008587,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1396,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2184,
+    "usd": 0.000971
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 30,
+    "output_tokens": 3986,
+    "cache_read_input_tokens": 28228,
+    "cache_creation_input_tokens": 42698,
+    "usd": 0.007616
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1396,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2184,
+    "usd": 0.0009714,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

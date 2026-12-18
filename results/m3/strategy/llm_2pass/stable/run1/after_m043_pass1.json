@@ -1,0 +1,101 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Prefer perturbation experiments over repeated plain baselines. After one or two baseline runs, spend the remaining budget on starting-amount changes (raise or knock down a species, including hidden ones that can be intervened on but not measured). These expose parameters a default trajectory cannot. Knockdowns of intervenable hidden species were the largest single improvements in the last run.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Perturbations drove most of the gain. Parameter error fell from 0.315 to 0.222 after the Z knockdown and from 0.222 to 0.126 after the Rho knockdown, while plain baselines contributed little. The Rho knockdown on a hidden species was the single biggest improvement."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Rank candidate experiments by a predicted-uncertainty score (for example, A-optimal) before buying, and refit after every purchase. Track parameter error or prediction error on held-out candidate experiments rather than relying only on the max parameter change, which can stay large (over 10%) even when predictions are good. Stop early only if predicted errors on candidates are small and the most recent purchases no longer reduce them.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Ranking candidates by an A-optimal score and refitting after each purchase worked well; the score tracked real improvements. But the stop rule never triggered: max relative parameter change stayed between 1% and 28% through all six runs, so it is a noisy criterion in log-space and the agent used the full budget."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use early-dense time spacing to catch fast transients, but alternate it with even spacing rather than relying on it alone. Early spacing gave only a modest gain on its own, while its combination with knockdowns and raised starting amounts gave most of the improvement. Keep about 10 points per measured species and split the budget evenly across roughly six runs.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The agent alternated early-dense and even spacing with about 10 points per species across six runs of 25 cost each. Early spacing alone gave small gains; the large improvements came from perturbations that the spacing supported, consistent with the lesson."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Watch the fit's chi-squared per point after each purchase. Values well above 1 (here 2 to 5) suggest model mismatch or underestimated noise, so check residuals for a structural problem before spending more budget on the same kind of experiment.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 5,
+   "text": "A raise of a species that is already well identified can add little or even worsen the fit (here a 10x Rho raise increased parameter error slightly). Before buying, prefer interventions that move the parameter with the largest remaining predicted error, and reject candidates whose predicted gain is small.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 6,
+   "text": "Fit in log-space, since parameters can span several orders of magnitude and initial guesses may be off by up to 10x. Log-space fitting keeps relative errors comparable across parameters and makes the mean |log10 error| a fair summary of how well each parameter is identified.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Perturbations drove most of the gain. Parameter error fell from 0.315 to 0.222 after the Z knockdown and from 0.222 to 0.126 after the Rho knockdown, while plain baselines contributed little. The Rho knockdown on a hidden species was the single biggest improvement.",
+    "new_text": "Prefer perturbation experiments over repeated plain baselines. After one or two baseline runs, spend the remaining budget on starting-amount changes (raise or knock down a species, including hidden ones that can be intervened on but not measured). These expose parameters a default trajectory cannot. Knockdowns of intervenable hidden species were the largest single improvements in the last run."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Ranking candidates by an A-optimal score and refitting after each purchase worked well; the score tracked real improvements. But the stop rule never triggered: max relative parameter change stayed between 1% and 28% through all six runs, so it is a noisy criterion in log-space and the agent used the full budget.",
+    "new_text": "Rank candidate experiments by a predicted-uncertainty score (for example, A-optimal) before buying, and refit after every purchase. Track parameter error or prediction error on held-out candidate experiments rather than relying only on the max parameter change, which can stay large (over 10%) even when predictions are good. Stop early only if predicted errors on candidates are small and the most recent purchases no longer reduce them."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "The agent alternated early-dense and even spacing with about 10 points per species across six runs of 25 cost each. Early spacing alone gave small gains; the large improvements came from perturbations that the spacing supported, consistent with the lesson.",
+    "new_text": "Use early-dense time spacing to catch fast transients, but alternate it with even spacing rather than relying on it alone. Early spacing gave only a modest gain on its own, while its combination with knockdowns and raised starting amounts gave most of the improvement. Keep about 10 points per measured species and split the budget evenly across roughly six runs."
+   }
+  ],
+  "new_lessons": [
+   "Watch the fit's chi-squared per point after each purchase. Values well above 1 (here 2 to 5) suggest model mismatch or underestimated noise, so check residuals for a structural problem before spending more budget on the same kind of experiment.",
+   "A raise of a species that is already well identified can add little or even worsen the fit (here a 10x Rho raise increased parameter error slightly). Before buying, prefer interventions that move the parameter with the largest remaining predicted error, and reject candidates whose predicted gain is small.",
+   "Fit in log-space, since parameters can span several orders of magnitude and initial guesses may be off by up to 10x. Log-space fitting keeps relative errors comparable across parameters and makes the mean |log10 error| a fair summary of how well each parameter is identified."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001392,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1833,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3802,
+    "usd": 0.001392
+   }
+  }
+ }
+}

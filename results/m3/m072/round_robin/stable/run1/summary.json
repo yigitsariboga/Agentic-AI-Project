@@ -1,0 +1,125 @@
+{
+  "model": "m072",
+  "agent": "round_robin",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    1.6273289753139872e-18,
+    0.039199369894961714,
+    0.5611723237488343,
+    0.00012505691372518977,
+    0.5845881756799345,
+    7.337655630122058e-06,
+    0.004855589155716605,
+    0.03498141122269185
+  ],
+  "estimate": [
+    3.219632558147062e-19,
+    0.010253470462381165,
+    3.9139214396714457,
+    0.00037234203581447216,
+    3.856008969596113,
+    9.449597832457517e-05,
+    0.00408264412597803,
+    1.009846889355236
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4120142558118253,
+  "param_error_final": 0.49680137523190454,
+  "param_error_all_initial": 0.4012734741144404,
+  "param_error_all_final": 0.44975802615167215,
+  "heldout_error_initial": 0.47390176655273525,
+  "heldout_error_final": 0.010499768293304217,
+  "not_identifiable_fim": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_6_k1"
+  ],
+  "n_identifiable_learned": 2,
+  "n_params": 8,
+  "llm_cost_usd": 0.0,
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.219632558147062e-19,
+      "ci95_low": 3.21963255814707e-20,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_0_k2": {
+      "estimate": 0.010253470462381165,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 3.9139214396714457,
+      "ci95_low": 2.46951747807919,
+      "ci95_high": 6.203147445562875,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.00037234203581447216,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 3.856008969596113,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 9.449597832457517e-05,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_5_k1": {
+      "estimate": 0.00408264412597803,
+      "ci95_low": null,
+      "ci95_high": 0.006470554882503932,
+      "identifiable": false
+    },
+    "reaction_6_k1": {
+      "estimate": 1.009846889355236,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    }
+  }
+}

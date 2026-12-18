@@ -1,0 +1,169 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one unperturbed reference run measuring the observable species over the full time horizon (about 10 evenly spaced points). It shows the overall dynamics, but it usually leaves some parameters weakly constrained, so plan perturbations next.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The unperturbed reference run gave the baseline dynamics and was needed for later fits. It did not constrain the parameters well alone (error rose to 0.912 after step 0), which is consistent with the lesson's own caveat."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The reference run over the full horizon was done first and gave a usable baseline (error 0.678 to start, max rel change 39% after it), though it left several parameters weakly constrained, as the lesson predicted."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Follow the reference run with interventions that change the system: raise a starting amount (about 5x) to excite fast transients, or knock a species down (to about 0.1x) to isolate its own decay and production terms. Vary one species per run, and include hidden species as intervention targets even though they cannot be measured. Each such run should reduce the parameter error sharply, as the reference run alone did not.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Raising a binding partner 5x gave the largest gain (0.912 to 0.174), but not every intervention helped. Ga knockdown raised error (0.103 to 0.184) and the final G raise also worsened it (0.191). The claim that each such run sharply reduces error is too strong. Reword to say the gains are uneven and should be checked after each refit."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Interventions drove nearly all the improvement (0.678 to 0.053). Raising X, raising Y, knocking down X, and raising hidden Z all reduced error. The exception was a Z knockdown, which increased error, so the lesson should say knockdowns are not always helpful."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use about 10 points per run (cost ~25 of a 150 budget) so that 4 to 5 experiments fit. Use early-dense spacing for perturbation runs where fast transients carry information, and even spacing for source or y0-style runs. Stop once the fit's max relative change falls below a few percent across two consecutive refits; this run stabilized after 5 experiments and used 125 of 150, so a reserve is rarely needed.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The cost arithmetic (25 per 10-point, 2-species run, 5 runs fit in 150) was correct. The stopping rule did not apply: max relative change stayed in the hundreds to thousands and never fell below a few percent, so the run used the whole budget. The 'stabilized after 5' claim was wrong for this run."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Six 10-point runs at cost 25 used the full 150 budget. The fit never stabilized (max rel change 0.64 at the end), so the claim that 5 runs suffice and leave 125 used did not hold here."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Do not treat a small max-relative-change as a stop signal unless it has actually dropped below a few percent across consecutive refits. If it stays large (hundreds or more) after several runs, some parameters are still unidentifiable, so plan the next run around the parameter with the largest uncertainty rather than assuming convergence.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The max rel change stayed large (39%, 106%, 4.3, 6, 0.8, 0.6) across runs, and the agent kept running experiments instead of stopping early. Continuing was correct, since error kept falling."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Start perturbations with the species whose amount most directly drives the unidentified reaction, such as a binding partner raised to about 5x. In this run that gave the largest error reduction, while knocking down downstream or hidden species gave smaller or even negative gains. Check the parameter error after each run and reorder the remaining plan if a run does not help.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Raising the driver species gave a large first gain, and the Z knockdown (hidden, downstream) gave a negative gain. However, the largest single gain came from raising Y, so the rule should be to pick the species that most strongly excites the unconstrained parameters."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Keep budget reserve in mind but do not spend the last 25 on a low-information run. When the final run is a knockdown or source raise of a species that is already well constrained, the fit can get worse, so choose the last intervention for the least-constrained parameter only.",
+   "score": 0,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "The final run was a raise of hidden Z (not a knockdown of a constrained species), and it cut error from 0.109 to 0.053. Spending the last 25 on the least-constrained target was clearly useful, so the warning against a final run is misleading."
+    }
+   ],
+   "removed": "m184",
+   "why": "The final run was a raise of hidden Z (not a knockdown of a constrained species), and it cut error from 0.109 to 0.053. Spending the last 25 on the least-constrained target was clearly useful, so the warning against a final run is misleading."
+  },
+  {
+   "id": 7,
+   "text": "Do not assume the fit has converged just because the budget is nearly spent. If the max relative change is still above about 0.5 after the planned runs, keep using the remaining budget on the parameter with the largest uncertainty.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 8,
+   "text": "Knocking down a hidden or downstream species can increase error. Raising a hidden species' starting amount (about 10x) was more informative than knocking it down, so prefer raises for hidden targets.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 9,
+   "text": "Re-check the ranking of remaining interventions after every refit. The most useful run was not always the one planned in advance (a Y raise beat the planned X raise), so choose each next run from the current uncertainty.",
+   "score": 1,
+   "added": "m184"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The reference run over the full horizon was done first and gave a usable baseline (error 0.678 to start, max rel change 39% after it), though it left several parameters weakly constrained, as the lesson predicted."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Interventions drove nearly all the improvement (0.678 to 0.053). Raising X, raising Y, knocking down X, and raising hidden Z all reduced error. The exception was a Z knockdown, which increased error, so the lesson should say knockdowns are not always helpful."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "Six 10-point runs at cost 25 used the full 150 budget. The fit never stabilized (max rel change 0.64 at the end), so the claim that 5 runs suffice and leave 125 used did not hold here."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "The max rel change stayed large (39%, 106%, 4.3, 6, 0.8, 0.6) across runs, and the agent kept running experiments instead of stopping early. Continuing was correct, since error kept falling."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Raising the driver species gave a large first gain, and the Z knockdown (hidden, downstream) gave a negative gain. However, the largest single gain came from raising Y, so the rule should be to pick the species that most strongly excites the unconstrained parameters."
+   },
+   {
+    "id": 6,
+    "vote": -1,
+    "why": "The final run was a raise of hidden Z (not a knockdown of a constrained species), and it cut error from 0.109 to 0.053. Spending the last 25 on the least-constrained target was clearly useful, so the warning against a final run is misleading."
+   }
+  ],
+  "new_lessons": [
+   "Do not assume the fit has converged just because the budget is nearly spent. If the max relative change is still above about 0.5 after the planned runs, keep using the remaining budget on the parameter with the largest uncertainty.",
+   "Knocking down a hidden or downstream species can increase error. Raising a hidden species' starting amount (about 10x) was more informative than knocking it down, so prefer raises for hidden targets.",
+   "Re-check the ranking of remaining interventions after every refit. The most useful run was not always the one planned in advance (a Y raise beat the planned X raise), so choose each next run from the current uncertainty."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.00142,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1791,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4191,
+    "usd": 0.00142
+   }
+  }
+ }
+}

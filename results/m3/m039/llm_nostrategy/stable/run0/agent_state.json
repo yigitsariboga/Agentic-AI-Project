@@ -1,0 +1,605 @@
+{
+ "plan": "**Experiment plan (budget 210; cost = 5 + number of measured values)**\n\n1. **Baseline (cost 50):** default initial amounts, t_end = 30, 15 points, \"early\" spacing, measure Ca_cyt, CaER, and CaM. This gives the reference trajectory and shows the fast transients.\n2. **CaER loading (cost 41):** raise CaER \u00d75, 12 points, \"early\" spacing, measure CaER and Ca_cyt. This targets the ER release/leak/pump parameters (v3, v5, v7) through the large driving gradient.\n3. **Cytosolic pulse (cost 41):** raise Ca_cyt \u00d710 at t=0, 12 points, \"early\" spacing, measure Ca_cyt and CaM. This probes the channel and buffering parameters (v1_Kch, v1_K1) and the pump saturation (v5), which the baseline barely excites.\n4. **Protein-side intervention (cost 41):** raise CaPr \u00d73 (or knock Pr down to 0.1\u00d7 if CaPr rises are uninformative), 12 points, even spacing, measure Ca_cyt and CaM. This tests the CaPr/Pr binding constants (v11_Kminus, v12_Kplus) through any feedback onto calcium.\n5. **Refinement (cost 35):** after refitting, choose the experiment that most reduces the largest remaining parameter uncertainty. Default: CaER knockdown to 0.1\u00d7 with 10 points, even spacing, measuring all three species. This checks leak and ER-side parameters, with the rest of the budget as a safety margin.\n\n**Process:** After each experiment, refit in log-parameter space, since true values may be up to 10\u00d7 from the guesses. Compare the fitted residuals to the ~10% noise. Use the parameter covariance or sensitivity ranking to pick the next experiment. Keep at least 35 budget units for step 5 unless the fit has already converged.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Baseline reference trajectory with early sampling to capture fast transients; all parameters are currently unidentifiable without data.",
+   "cost": 50.0,
+   "remaining_budget": 160.0,
+   "fit": {
+    "max_relative_change": 15.95,
+    "chi2_per_point": 3.381,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0491,
+     0.0805,
+     0.132,
+     0.216,
+     0.354,
+     0.579,
+     0.949,
+     1.55,
+     2.55,
+     4.17,
+     6.83,
+     11.2,
+     18.3,
+     30.0
+    ],
+    "values": [
+     [
+      0.353,
+      0.716,
+      0.346
+     ],
+     [
+      0.45,
+      0.758,
+      0.259
+     ],
+     [
+      0.379,
+      0.742,
+      0.273
+     ],
+     [
+      0.427,
+      0.806,
+      0.263
+     ],
+     [
+      0.384,
+      0.623,
+      0.296
+     ],
+     [
+      0.299,
+      0.659,
+      0.314
+     ],
+     [
+      0.278,
+      0.685,
+      0.358
+     ],
+     [
+      0.233,
+      0.752,
+      0.264
+     ],
+     [
+      0.0929,
+      0.86,
+      0.305
+     ],
+     [
+      0.0587,
+      1.08,
+      0.346
+     ],
+     [
+      0.351,
+      0.835,
+      0.618
+     ],
+     [
+      0.268,
+      0.742,
+      0.513
+     ],
+     [
+      0.206,
+      0.676,
+      0.364
+     ],
+     [
+      0.312,
+      0.62,
+      0.464
+     ],
+     [
+      0.254,
+      0.739,
+      0.527
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 5
+    },
+    "measure": [
+     "CaER",
+     "Ca_cyt"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Raising CaER x5 creates a large ER-to-cytosol gradient, which should identify the ER leak, pump, and release parameters (v3, v5, v7) that the baseline does not excite.",
+   "cost": 29.0,
+   "remaining_budget": 131.0,
+   "fit": {
+    "max_relative_change": 175.8,
+    "chi2_per_point": 1.889,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0562,
+     0.105,
+     0.197,
+     0.37,
+     0.693,
+     1.3,
+     2.43,
+     4.56,
+     8.54,
+     16.0,
+     30.0
+    ],
+    "values": [
+     [
+      1.74,
+      0.871
+     ],
+     [
+      1.4,
+      0.652
+     ],
+     [
+      1.2,
+      0.686
+     ],
+     [
+      0.833,
+      0.499
+     ],
+     [
+      0.709,
+      0.494
+     ],
+     [
+      0.611,
+      0.462
+     ],
+     [
+      0.775,
+      0.416
+     ],
+     [
+      0.678,
+      0.431
+     ],
+     [
+      0.74,
+      0.465
+     ],
+     [
+      0.578,
+      0.415
+     ],
+     [
+      0.696,
+      0.35
+     ],
+     [
+      0.722,
+      0.405
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaER"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaM",
+     "CaER"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "CaER knockdown is predicted to cut the poorly identified ER-side parameter uncertainty (v3, v7) far more than any other candidate (score 417000 -> 7550).",
+   "cost": 41.0,
+   "remaining_budget": 90.0,
+   "fit": {
+    "max_relative_change": 133.4,
+    "chi2_per_point": 1.336,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0562,
+     0.105,
+     0.197,
+     0.37,
+     0.693,
+     1.3,
+     2.43,
+     4.56,
+     8.54,
+     16.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.163,
+      0.3,
+      0.0839
+     ],
+     [
+      0.123,
+      0.273,
+      0.0843
+     ],
+     [
+      0.0608,
+      0.281,
+      0.0711
+     ],
+     [
+      0.035,
+      0.223,
+      0.0894
+     ],
+     [
+      0.0405,
+      0.286,
+      0.0738
+     ],
+     [
+      0.0341,
+      0.259,
+      0.0673
+     ],
+     [
+      0.0297,
+      0.28,
+      0.0764
+     ],
+     [
+      0.0369,
+      0.251,
+      0.0841
+     ],
+     [
+      0.0428,
+      0.265,
+      0.0652
+     ],
+     [
+      0.0345,
+      0.317,
+      0.0778
+     ],
+     [
+      0.0313,
+      0.252,
+      0.0725
+     ],
+     [
+      0.0269,
+      0.326,
+      0.0744
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ca_cyt",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaM"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Raising Ca_cyt x10 drives channel, buffering (v1_Kch, v1_K1) and pump saturation (v5) that the baseline and CaER experiments barely excite. Cost 29 of remaining 90.",
+   "cost": 29.0,
+   "remaining_budget": 61.0,
+   "fit": {
+    "max_relative_change": 342.1,
+    "chi2_per_point": 1.257,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0562,
+     0.105,
+     0.197,
+     0.37,
+     0.693,
+     1.3,
+     2.43,
+     4.56,
+     8.54,
+     16.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.538,
+      0.77
+     ],
+     [
+      0.567,
+      0.847
+     ],
+     [
+      0.495,
+      0.887
+     ],
+     [
+      0.424,
+      0.985
+     ],
+     [
+      0.415,
+      0.893
+     ],
+     [
+      0.368,
+      0.892
+     ],
+     [
+      0.363,
+      0.896
+     ],
+     [
+      0.303,
+      0.905
+     ],
+     [
+      0.327,
+      0.719
+     ],
+     [
+      0.332,
+      0.636
+     ],
+     [
+      0.412,
+      0.4
+     ],
+     [
+      0.304,
+      0.249
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaER"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaM",
+     "CaER"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows CaER knockdown gives the largest drop in the score for the poorly identified ER-side parameters (v3_Kleak, v7_Kout, v7_Km), at cost 35 of the remaining 61.",
+   "cost": 35.0,
+   "remaining_budget": 26.0,
+   "fit": {
+    "max_relative_change": 15.27,
+    "chi2_per_point": 1.058,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     3.0,
+     6.0,
+     9.0,
+     12.0,
+     15.0,
+     18.0,
+     21.0,
+     24.0,
+     27.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.034,
+      0.253,
+      0.071
+     ],
+     [
+      0.0374,
+      0.277,
+      0.0731
+     ],
+     [
+      0.0283,
+      0.292,
+      0.0619
+     ],
+     [
+      0.0326,
+      0.287,
+      0.0743
+     ],
+     [
+      0.0294,
+      0.297,
+      0.0804
+     ],
+     [
+      0.0315,
+      0.246,
+      0.0862
+     ],
+     [
+      0.0295,
+      0.279,
+      0.0848
+     ],
+     [
+      0.0259,
+      0.312,
+      0.0832
+     ],
+     [
+      0.0339,
+      0.242,
+      0.0731
+     ],
+     [
+      0.0217,
+      0.291,
+      0.0653
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 10
+    },
+    "measure": [
+     "CaER",
+     "Ca_cyt"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Remaining uncertainty is in the ER-side parameters (v3_Kleak, v7_Kout, v7_K3, v7_Km); a 10x CaER load gives the largest drive through them among affordable options (score 123 -> 110), and costs 25 of the remaining 26.",
+   "cost": 25.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 12.85,
+    "chi2_per_point": 0.8783,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      4.44,
+      4.5
+     ],
+     [
+      3.29,
+      4.09
+     ],
+     [
+      1.27,
+      0.7
+     ],
+     [
+      0.9,
+      0.665
+     ],
+     [
+      0.76,
+      0.522
+     ],
+     [
+      0.836,
+      0.627
+     ],
+     [
+      0.735,
+      0.493
+     ],
+     [
+      0.721,
+      0.457
+     ],
+     [
+      0.708,
+      0.553
+     ],
+     [
+      0.801,
+      0.476
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009333,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1823,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1115,
+    "usd": 0.001051
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4429,
+    "cache_read_input_tokens": 35068,
+    "cache_creation_input_tokens": 45707,
+    "usd": 0.008282
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1823,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1115,
+    "usd": 0.0010513,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

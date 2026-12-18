@@ -1,0 +1,313 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + points \u00d7 measured species)**\n\n1. **Baseline run:** default starts (M=1, P=1), t_end=60, 8 points, even spacing, measure both M and P. Cost 21, leaving 129. This gives the reference trajectory and a first fit.\n2. **Raise P 10x** (P\u2080=10), both species measured, early spacing to catch fast transients. Cost 21, leaving 108. P feeds the most reactions (repression, degradation, and DBT-type terms), so this should excite the TC_Pcrit/TC_Keq and ProteinD_D group.\n3. **Knock M down to 0.1**, both species, even spacing. Cost 21, leaving 87. This tests the M-driven transcription and translation terms (TC_Vm, TL_V, mRNAD_D).\n4. **Raise M 10x**, both species, early spacing. Cost 21, leaving 66. Alternates type and separates M-side from P-side effects.\n5. **Knock P down to 0.1**, both species, even spacing. Cost 21, leaving 45. Isolates the DBT parameters (DBT_k1, DBT_k2, DBT_J, DBT_Keq), which are the least identifiable.\n6. **Refit-chosen run:** after each refit, pick the raise or knockdown that targets the parameter with the largest relative uncertainty. Use both species, 8 points. Cost 21, leaving 24.\n7. **Final prediction check:** a new intervention type on the weakest parameter group, measuring only the species that group affects (8 points, one species, cost 13). Leftover 11 can fund a short 5-point single-species run (cost 10) if the refit still moves.\n8. Refit after every run. Check that estimates stay sane, since 10x changes can push values to extreme relative shifts. Do not drop an intervention type after one worse fit; a later run of a different type often recovers it.\n9. Stop early only if estimates stop moving across two or three refits and the final check predicts well. Otherwise spend the full budget.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference trajectory with default starts gives the first fit and shows which parameters are poorly constrained.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 47.52,
+    "chi2_per_point": 0.7337,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      2.57,
+      0.722
+     ],
+     [
+      1.42,
+      3.27
+     ],
+     [
+      0.552,
+      2.33
+     ],
+     [
+      2.5,
+      0.0476
+     ],
+     [
+      1.64,
+      2.96
+     ],
+     [
+      0.653,
+      2.68
+     ],
+     [
+      0.783,
+      0.0519
+     ],
+     [
+      1.63,
+      2.7
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising P 10x excites the P-side repression and degradation terms (TC_Pcrit, TC_Keq, ProteinD_D) that the baseline left poorly constrained.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 776.9,
+    "chi2_per_point": 0.732,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.95,
+      10.3
+     ],
+     [
+      0.959,
+      10.4
+     ],
+     [
+      1.06,
+      9.99
+     ],
+     [
+      0.805,
+      11.8
+     ],
+     [
+      0.619,
+      8.29
+     ],
+     [
+      0.381,
+      5.47
+     ],
+     [
+      2.57,
+      1.01
+     ],
+     [
+      0.631,
+      2.62
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Holding M low tests the M-driven transcription and translation terms (TC_Vm, TL_V, mRNAD_D), which the two default-start runs did not excite.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 4.957e-07,
+    "chi2_per_point": 0.8669,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      0.0798,
+      0.000235
+     ],
+     [
+      0.0897,
+      0.000283
+     ],
+     [
+      0.0903,
+      0.000257
+     ],
+     [
+      0.0971,
+      0.000275
+     ],
+     [
+      0.118,
+      0.000223
+     ],
+     [
+      0.0985,
+      0.000285
+     ],
+     [
+      0.124,
+      0.000216
+     ],
+     [
+      0.123,
+      0.000274
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising M 10x is the best-scoring candidate by sensitivity (score drop 4870 to 1510 vs 1620 for P knockdown), and it excites the M-side transcription/translation parameters.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 0.04253,
+    "chi2_per_point": 0.8045,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      10.1,
+      1.55
+     ],
+     [
+      8.89,
+      1.83
+     ],
+     [
+      9.08,
+      2.98
+     ],
+     [
+      9.89,
+      5.71
+     ],
+     [
+      7.04,
+      13.3
+     ],
+     [
+      4.54,
+      16.9
+     ],
+     [
+      0.984,
+      11.3
+     ],
+     [
+      0.516,
+      2.45
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.004519,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1461,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1766,
+    "usd": 0.000952
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 18,
+    "output_tokens": 1495,
+    "cache_read_input_tokens": 5491,
+    "cache_creation_input_tokens": 22107,
+    "usd": 0.003568
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1461,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1766,
+    "usd": 0.0009517,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

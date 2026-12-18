@@ -1,0 +1,512 @@
+{
+ "plan": "1. **Goal:** Pin down the six parameters by choosing experiments that each isolate one part of the model. Budget is 150, and each 10-point, 2-species experiment costs 25, so plan for about 5-6 experiments.\n2. **E1 (baseline):** Default start (x=0, y=0.8, y0=0.1). Measure x and y at 10 evenly spaced times over 0-17.5 (cost 25). This gives the unperturbed dynamics and the x production rate (beta_x) from zero.\n3. **E2 (x raised):** Start x at the reference 0.977 and measure x and y, 10 points with \"early\" spacing (cost 25). This separates x decay from x-driven y production and catches fast initial changes.\n4. **E3 (y0 knocked down):** Set y0 to the knockdown level of 0.1 times its default, with x=0 and y=0.8. Measure x and y, 10 points even (cost 25). This isolates alpha_0 and the y0-dependent terms, since y0 is not directly measurable.\n5. **E4 (y raised \u00d710):** Start y near 8 (upper factor bound) and measure x and y, 8 points early (cost 21). This exposes beta_y and alpha_y (y degradation or feedback).\n6. **Use large amplitudes for k and alpha_k:** k is tiny (5.85e-5), so its term is invisible at normal levels. Drive the species that k/alpha_k multiply to their high end (factor 10) to make the term measurable.\n7. **Refit after each experiment** and check which parameters still have wide uncertainty or are pinned to bounds.\n8. **E5 (targeted):** Spend the remaining ~54 on whichever parameters are still poorly determined. Likely candidate is an x knockdown (x at 0.1 level, y=0.8, 10 points, cost 25) for x-dependent terms, or a repeat of the high-amplitude run for k/alpha_k.\n9. **Final check:** Use any leftover budget (\u226525) on one more high-information run, or a validation run from a new initial condition, then do a final fit.\n10. **Spacing rule:** Use \"early\" spacing whenever a fast transient is expected right after the intervention, and \"even\" for slow, long-term behavior.\n11. **Stopping rule:** Stop when additional experiments no longer shift the estimates, or when the budget is under 21 (the cheapest useful run).",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from default initial conditions to see unperturbed x and y dynamics; sensitivity says all parameters are unidentified without data.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.428,
+    "chi2_per_point": 0.5857,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.359,
+      0.255
+     ],
+     [
+      0.87,
+      0.545
+     ],
+     [
+      0.345,
+      0.856
+     ],
+     [
+      0.000728,
+      0.562
+     ],
+     [
+      0.358,
+      0.308
+     ],
+     [
+      0.895,
+      0.635
+     ],
+     [
+      0.342,
+      0.832
+     ],
+     [
+      0.00208,
+      0.611
+     ],
+     [
+      0.506,
+      0.279
+     ],
+     [
+      0.937,
+      0.503
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising y0 \u00d710 gives the largest reduction in overall uncertainty (score 0.165 to 0.041), and it is the best way to constrain alpha_0 and k-related terms.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.2633,
+    "chi2_per_point": 0.583,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000195,
+      0.872
+     ],
+     [
+      0.000177,
+      0.684
+     ],
+     [
+      0.000194,
+      0.877
+     ],
+     [
+      0.000185,
+      0.804
+     ],
+     [
+      0.000188,
+      0.81
+     ],
+     [
+      0.000273,
+      0.634
+     ],
+     [
+      0.00214,
+      0.519
+     ],
+     [
+      0.537,
+      0.317
+     ],
+     [
+      0.000476,
+      0.713
+     ],
+     [
+      0.637,
+      0.286
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising x tenfold gives the largest predicted reduction in the overall uncertainty score (0.041 to 0.031) and constrains beta_x, alpha_0 and alpha_k, while k remains the hardest parameter.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.7717,
+    "chi2_per_point": 0.5729,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      8.79,
+      0.75
+     ],
+     [
+      9.56,
+      0.752
+     ],
+     [
+      11.0,
+      0.675
+     ],
+     [
+      8.51,
+      0.715
+     ],
+     [
+      9.67,
+      1.13
+     ],
+     [
+      8.98,
+      2.36
+     ],
+     [
+      3.44,
+      5.24
+     ],
+     [
+      1.65e-05,
+      4.16
+     ],
+     [
+      0.179,
+      0.292
+     ],
+     [
+      0.802,
+      0.669
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising y x10 gives the largest predicted gain for k (the least-identified parameter, 0.84 relative uncertainty) while also tightening the others.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.05212,
+    "chi2_per_point": 0.5905,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      7.61e-06,
+      9.03
+     ],
+     [
+      6.12e-06,
+      7.86
+     ],
+     [
+      7.3e-06,
+      6.95
+     ],
+     [
+      7.77e-06,
+      6.77
+     ],
+     [
+      1.03e-05,
+      7.01
+     ],
+     [
+      1.23e-05,
+      4.71
+     ],
+     [
+      3.3e-05,
+      1.94
+     ],
+     [
+      0.0401,
+      0.405
+     ],
+     [
+      0.264,
+      0.923
+     ],
+     [
+      0.0611,
+      0.455
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 0.1
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows y0 x0.1 gives the largest remaining reduction in k uncertainty (0.725 -> 0.674) among candidates, while other parameters stay well pinned.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.2629,
+    "chi2_per_point": 0.6258,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000201,
+      0.762
+     ],
+     [
+      0.000213,
+      0.776
+     ],
+     [
+      0.000237,
+      0.629
+     ],
+     [
+      0.000277,
+      0.699
+     ],
+     [
+      0.000862,
+      0.598
+     ],
+     [
+      0.0298,
+      0.372
+     ],
+     [
+      0.405,
+      0.229
+     ],
+     [
+      0.945,
+      0.514
+     ],
+     [
+      0.18,
+      0.361
+     ],
+     [
+      0.882,
+      0.478
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows this run gives the largest drop in the overall uncertainty score (0.377 to 0.326) and the best reduction for k among affordable options; it uses the exact remaining budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2646,
+    "chi2_per_point": 0.6443,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      3.7e-05,
+      1.87
+     ],
+     [
+      0.00579,
+      0.568
+     ],
+     [
+      0.736,
+      0.233
+     ],
+     [
+      1.12,
+      0.696
+     ],
+     [
+      0.000144,
+      0.981
+     ],
+     [
+      0.036,
+      0.47
+     ],
+     [
+      0.58,
+      0.314
+     ],
+     [
+      0.741,
+      0.632
+     ],
+     [
+      0.00859,
+      0.713
+     ],
+     [
+      0.0666,
+      0.39
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008295,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1908,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 834,
+    "usd": 0.001059
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 38,
+    "output_tokens": 4715,
+    "cache_read_input_tokens": 32354,
+    "cache_creation_input_tokens": 36416,
+    "usd": 0.007237
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1908,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 834,
+    "usd": 0.0010587,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

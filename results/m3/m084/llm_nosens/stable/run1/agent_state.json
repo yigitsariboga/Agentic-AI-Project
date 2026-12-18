@@ -1,0 +1,593 @@
+{
+ "plan": "**Experiment plan (budget 210; cost = 5 + 3 per time point, since 3 species are measured)**\n\n1. **Baseline, default amounts, 10 points, even spacing (35).** Anchors the fit and shows the slow decay of x1p, x2p, x3p.\n2. **Rin raised (about 10x of its 0 start, or near the reference 0.5), 8 points, early spacing (29).** Rin feeds the cascade, so this tests the v1/v2 input and production terms.\n3. **R knocked down to 0.1x, 8 points, early spacing (29).** R is an upstream feeder with a production step, so this isolates v1 (Vm1, Km1) from the baseline.\n4. **x1 raised (about 5x), 8 points, early spacing (29).** Tests the x1 to x1p conversion (v3/v4 region) with fast early changes.\n5. **x2 knocked down to 0.1x, 8 points, even spacing (29).** Isolates the x2 feeder step (v5/v6), which the raises alone may not reveal.\n6. **x3 raised (about 5x), 8 points, even spacing (29).** Covers the last species raise and constrains the x3p terms (v7/v8).\n7. **Refit after each run, and track parameter error and held-out prediction error, not just max_relative_change.** Stop early if both are low.\n8. **Final targeted run, up to 8 points (29, remaining budget about 30).** Choose the intervention after the refit that targets the most uncertain parameter, such as a knockdown of x1 or x3 if their Km terms stay poorly constrained.\n9. **Use the last 2\u20133 choices only after a refit, each aimed at one named parameter.** Avoid coverage runs for species already tested.\n10. **Ignore the strategy note's \"2 per point + 5\" cost; use the task rule of 5 + 1 per measured value.**",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor with default amounts to see the slow decay of x1p, x2p, x3p before perturbing.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.5439,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0646,
+      0.198,
+      0.304
+     ],
+     [
+      0.0229,
+      0.125,
+      0.538
+     ],
+     [
+      0.00806,
+      0.0706,
+      0.478
+     ],
+     [
+      0.00449,
+      0.0361,
+      0.402
+     ],
+     [
+      0.003,
+      0.0183,
+      0.201
+     ],
+     [
+      0.003,
+      0.0133,
+      0.0901
+     ],
+     [
+      0.00277,
+      0.00822,
+      0.0501
+     ],
+     [
+      0.00242,
+      0.00861,
+      0.0389
+     ],
+     [
+      0.00251,
+      0.00789,
+      0.0309
+     ],
+     [
+      0.0024,
+      0.00893,
+      0.0213
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Rin starts at 0, so raising it does nothing; R is the upstream feeder of the v1 production step, and a knockdown isolates v1 parameters from the baseline.",
+   "cost": 29.0,
+   "remaining_budget": 146.0,
+   "fit": {
+    "max_relative_change": 1701.0,
+    "chi2_per_point": 0.5304,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.00181,
+      3.56e-05,
+      3.67e-07
+     ],
+     [
+      0.00408,
+      0.000239,
+      8.17e-06
+     ],
+     [
+      0.0126,
+      0.00159,
+      0.000142
+     ],
+     [
+      0.0312,
+      0.0124,
+      0.00203
+     ],
+     [
+      0.0655,
+      0.0572,
+      0.0337
+     ],
+     [
+      0.139,
+      0.271,
+      0.394
+     ],
+     [
+      0.179,
+      0.577,
+      0.983
+     ],
+     [
+      0.152,
+      0.735,
+      0.884
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 5
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising x1 tests the x1-to-x1p conversion (v3/v4) with fast early dynamics; x1 has not been perturbed yet.",
+   "cost": 29.0,
+   "remaining_budget": 117.0,
+   "fit": {
+    "max_relative_change": 163.1,
+    "chi2_per_point": 0.637,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.017,
+      0.000328,
+      4.13e-06
+     ],
+     [
+      0.0452,
+      0.00267,
+      6.71e-05
+     ],
+     [
+      0.0911,
+      0.0127,
+      0.00135
+     ],
+     [
+      0.151,
+      0.0708,
+      0.0189
+     ],
+     [
+      0.102,
+      0.183,
+      0.139
+     ],
+     [
+      0.0478,
+      0.185,
+      0.493
+     ],
+     [
+      0.00488,
+      0.0541,
+      0.455
+     ],
+     [
+      0.00306,
+      0.00718,
+      0.0343
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x2"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Rin starts at 0 so raising it does nothing. x2 feeds the x2-to-x2p step (v5/v6) and has not been perturbed; a knockdown isolates those parameters.",
+   "cost": 29.0,
+   "remaining_budget": 88.0,
+   "fit": {
+    "max_relative_change": 126.4,
+    "chi2_per_point": 0.7022,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0185,
+      0.000202,
+      1.8e-06
+     ],
+     [
+      0.0442,
+      0.00116,
+      3.67e-05
+     ],
+     [
+      0.0905,
+      0.00726,
+      0.000716
+     ],
+     [
+      0.16,
+      0.0299,
+      0.0103
+     ],
+     [
+      0.0908,
+      0.0846,
+      0.0686
+     ],
+     [
+      0.0384,
+      0.0761,
+      0.248
+     ],
+     [
+      0.00412,
+      0.0252,
+      0.146
+     ],
+     [
+      0.00245,
+      0.00457,
+      0.0126
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 5
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "x3 has not been perturbed yet; raising it constrains the v7/v8 x3p production and decay terms, which the baseline and x1/R/x2 runs leave weakly determined.",
+   "cost": 29.0,
+   "remaining_budget": 59.0,
+   "fit": {
+    "max_relative_change": 1.208,
+    "chi2_per_point": 0.7545,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.0,
+     10.0,
+     15.0,
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0443,
+      0.19,
+      0.481
+     ],
+     [
+      0.0124,
+      0.106,
+      0.558
+     ],
+     [
+      0.0042,
+      0.0432,
+      0.512
+     ],
+     [
+      0.00307,
+      0.0165,
+      0.2
+     ],
+     [
+      0.00279,
+      0.0104,
+      0.0917
+     ],
+     [
+      0.00219,
+      0.0092,
+      0.0509
+     ],
+     [
+      0.00259,
+      0.00658,
+      0.0354
+     ],
+     [
+      0.00312,
+      0.00632,
+      0.0277
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 5
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "x2 has not been raised yet; raising it tests the x2 to x2p step (v5/v6) with fast early dynamics. Cost 29 leaves 30 for a final targeted run.",
+   "cost": 29.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 2.504,
+    "chi2_per_point": 0.7505,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.018,
+      0.000322,
+      4.34e-06
+     ],
+     [
+      0.0492,
+      0.00255,
+      7.31e-05
+     ],
+     [
+      0.116,
+      0.0145,
+      0.00123
+     ],
+     [
+      0.154,
+      0.0674,
+      0.0194
+     ],
+     [
+      0.0888,
+      0.178,
+      0.13
+     ],
+     [
+      0.0357,
+      0.172,
+      0.465
+     ],
+     [
+      0.00449,
+      0.0472,
+      0.414
+     ],
+     [
+      0.00264,
+      0.00894,
+      0.0348
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x3"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "x3 has been raised but never knocked down; its feeder knockdown should isolate the v7/v8 terms whose Km values (Km7, Km8) are still poorly constrained. Cost 29 leaves 1 unit, so this is the last affordable run.",
+   "cost": 29.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 1.581,
+    "chi2_per_point": 0.7264,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0172,
+      0.000375,
+      2.56e-06
+     ],
+     [
+      0.0451,
+      0.00234,
+      4.75e-05
+     ],
+     [
+      0.0958,
+      0.0123,
+      0.00055
+     ],
+     [
+      0.137,
+      0.0594,
+      0.00817
+     ],
+     [
+      0.102,
+      0.151,
+      0.0645
+     ],
+     [
+      0.0416,
+      0.198,
+      0.315
+     ],
+     [
+      0.00478,
+      0.0426,
+      0.171
+     ],
+     [
+      0.00269,
+      0.00849,
+      0.0139
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007873,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1536,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2103,
+    "usd": 0.001031
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 28,
+    "output_tokens": 4382,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 37186,
+    "usd": 0.006842
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1536,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2103,
+    "usd": 0.0010313,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

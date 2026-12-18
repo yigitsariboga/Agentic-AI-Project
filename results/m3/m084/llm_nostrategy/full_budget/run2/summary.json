@@ -1,0 +1,231 @@
+{
+  "model": "m084",
+  "agent": "llm_nostrategy",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    0.01,
+    0.1,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    0.19167120496798784,
+    0.0033533146597649805,
+    0.01937863362170192,
+    0.5628541232468072,
+    0.05126744274878701,
+    0.04922179270404751,
+    0.43299024908387873,
+    0.19697116406313714,
+    0.999290834156057,
+    0.14600551146209975,
+    1.3759630952237738,
+    0.17897913695986273,
+    0.8245161690138497,
+    0.2434672201425901,
+    0.9620080870726506
+  ],
+  "estimate": [
+    0.9798578815254118,
+    0.09089644510235545,
+    0.010815459872726913,
+    0.09388999325176707,
+    1.0287095720314374,
+    0.18439849192067442,
+    0.3248305260616699,
+    1.1204033612564412,
+    0.9934523181403768,
+    0.10341835257907671,
+    0.3147048211326514,
+    1.0480230590775397,
+    1.109679469388873,
+    0.09703400919080944,
+    0.2821711864585808,
+    0.8586795584887401
+  ],
+  "scored_params": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "param_error_initial": 0.49658425639139925,
+  "param_error_final": 0.04270815202375155,
+  "param_error_all_initial": 0.49658425639139925,
+  "param_error_all_final": 0.04270815202375155,
+  "heldout_error_initial": 1.161191178671876,
+  "heldout_error_final": 0.04278042509752877,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 16,
+  "n_params": 16,
+  "llm_cost_usd": 0.011254269999999999,
+  "llm_usage": {
+    "total_usd": 0.011254,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1864,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1314,
+        "usd": 0.001097
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 3926,
+        "cache_read_input_tokens": 31102,
+        "cache_creation_input_tokens": 63040,
+        "usd": 0.010158
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "1. Budget: 6 experiments of 10 time points each, measuring x1p, x2p, x3p (cost 5 + 30 = 35 each, total 210). Refit after each one and adjust the remaining experiments.\n2. Experiment 1 (baseline, default amounts, even spacing, t = 0 to 40): sets the reference trajectory and shows the overall timescale. R and Rin are hidden, so v1 and v2 must be inferred from the x-products.\n3. Experiment 2 (baseline, \"early\" spacing): dense sampling at the start to resolve fast transients and the initial slopes of x1p, x2p and x3p, which constrain the Vm and k values.\n4. Experiment 3 (R raised to about 5, roughly 10x default, even spacing): pushes the R-dependent flux (v1, and the Rin pathway) toward saturation, which separates Vm1 from Km1.\n5. Experiment 4 (x1p started high, e.g. 1.0, even spacing): drives the x1p-consuming reactions (v2, and the downstream v3/v4 terms) and isolates Vm2/Km2, which the baseline barely excites.\n6. Experiment 5 (x2 knocked down to 0.1): removes the x2-dependent flux so the remaining signal reveals the Km values of the x2-related steps (v4/v5 region).\n7. Experiment 6 (x3p started high, or x3 knocked down, even spacing): probes the x3p-degradation step (v8, Vm8/Km8) and checks the v6/v7 terms.\n8. Order is adaptive: if the refit still leaves a parameter poorly constrained (large spread), swap the planned experiment for one that intervenes on the species linked to that parameter.\n9. Parameters with large initial-guess errors (up to 10x) should be targeted first, since they dominate the fit residuals.\n10. Do not use all 20 allowed points; with 3 measured species, 10 points per run balances information against the 5-unit overhead.\n11. Keep the knockdown level at 0.1 and the high-start level at about 10x default, to stay within the factor range [0.1, 10] and avoid unphysical extremes.\n12. Final check: confirm that the last fit's residuals are near the 10% noise level before reporting parameter values.",
+  "profile_likelihood": {
+    "v1_Vm1": {
+      "estimate": 0.9798578815254118,
+      "ci95_low": 0.6182485268952616,
+      "ci95_high": 1.5529700860089934,
+      "identifiable": true
+    },
+    "v1_Km1": {
+      "estimate": 0.09089644510235545,
+      "ci95_low": 0.05735177962447187,
+      "ci95_high": 0.1440611570616385,
+      "identifiable": true
+    },
+    "v2_Vm2": {
+      "estimate": 0.010815459872726913,
+      "ci95_low": 0.006824093840627863,
+      "ci95_high": 0.017141348725621224,
+      "identifiable": true
+    },
+    "v2_Km2": {
+      "estimate": 0.09388999325176707,
+      "ci95_low": 0.05924058081539823,
+      "ci95_high": 0.14880561114494553,
+      "identifiable": true
+    },
+    "v3_k3": {
+      "estimate": 1.0287095720314374,
+      "ci95_low": 0.6490718598103118,
+      "ci95_high": 1.6303947977322106,
+      "identifiable": true
+    },
+    "v3_Km3": {
+      "estimate": 0.18439849192067442,
+      "ci95_low": null,
+      "ci95_high": 0.7341036187287162,
+      "identifiable": false
+    },
+    "v4_Vm4": {
+      "estimate": 0.3248305260616699,
+      "ci95_low": 0.20495420612997542,
+      "ci95_high": 0.514821689458703,
+      "identifiable": true
+    },
+    "v4_Km4": {
+      "estimate": 1.1204033612564412,
+      "ci95_low": 0.7069267295650468,
+      "ci95_high": 1.7757196600658836,
+      "identifiable": true
+    },
+    "v5_k5": {
+      "estimate": 0.9934523181403768,
+      "ci95_low": 0.6268260365215442,
+      "ci95_high": 1.5745158160553956,
+      "identifiable": true
+    },
+    "v5_Km5": {
+      "estimate": 0.10341835257907671,
+      "ci95_low": 0.0652525691138106,
+      "ci95_high": 0.16390704297812192,
+      "identifiable": true
+    },
+    "v6_Vm6": {
+      "estimate": 0.3147048211326514,
+      "ci95_low": 0.19856531823697193,
+      "ci95_high": 0.49877352864783164,
+      "identifiable": true
+    },
+    "v6_Km6": {
+      "estimate": 1.0480230590775397,
+      "ci95_low": 0.6612578463095731,
+      "ci95_high": 1.661004611874264,
+      "identifiable": true
+    },
+    "v7_k7": {
+      "estimate": 1.109679469388873,
+      "ci95_low": 0.7001604112297931,
+      "ci95_high": 1.7587234368482854,
+      "identifiable": true
+    },
+    "v7_Km7": {
+      "estimate": 0.09703400919080944,
+      "ci95_low": 0.061224320763299804,
+      "ci95_high": 0.15378854060372302,
+      "identifiable": true
+    },
+    "v8_Vm8": {
+      "estimate": 0.2821711864585808,
+      "ci95_low": 0.1780379824967316,
+      "ci95_high": 0.4472111925268803,
+      "identifiable": true
+    },
+    "v8_Km8": {
+      "estimate": 0.8586795584887401,
+      "ci95_low": 0.5417901739834802,
+      "ci95_high": 1.3609153867543187,
+      "identifiable": true
+    }
+  }
+}

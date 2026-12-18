@@ -1,0 +1,184 @@
+{
+  "model": "m184",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.03344348619968905,
+    0.050372139827413114,
+    31.22382793296587,
+    0.19984201997628498,
+    0.20164259978790186,
+    0.016788147285626196,
+    39.4825439053092,
+    0.06895536924327456,
+    0.9880751860878926,
+    0.22730867359928256,
+    0.15435441603307123,
+    0.27969864375636394
+  ],
+  "estimate": [
+    0.048734835185189646,
+    0.5044947669925142,
+    107.81465655905552,
+    0.07451400400148717,
+    0.23176853438282777,
+    0.09704857706202029,
+    10.18333896031292,
+    0.08534435299392916,
+    0.44173606629871487,
+    0.06227054254127559,
+    0.3296975349146022,
+    0.08395158820982966
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.4793166261955293,
+  "param_error_final": 0.052900825109701496,
+  "param_error_all_initial": 0.38954250525117695,
+  "param_error_all_final": 0.1166284843442732,
+  "heldout_error_initial": 0.639278336505717,
+  "heldout_error_final": 0.01432135071926498,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 12,
+  "n_params": 12,
+  "llm_cost_usd": 0.0055435499999999995,
+  "llm_usage": {
+    "total_usd": 0.005544,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1094,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1607,
+        "usd": 0.000748
+      },
+      "executor": {
+        "calls": 6,
+        "input_tokens": 24,
+        "output_tokens": 2653,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 27731,
+        "usd": 0.004795
+      }
+    }
+  },
+  "strategy_used": "- (score 2) Start with one unperturbed reference run measuring the observable species over the full time horizon (about 10 evenly spaced points). It shows the overall dynamics, but it usually leaves some parameters weakly constrained, so plan perturbations next.\n- (score 1) Follow the reference run with interventions that change the system: raise a starting amount (about 5x) to excite fast transients, or knock a species down (to about 0.1x) to isolate its own decay and production terms. Vary one species per run, and include hidden species as intervention targets even though they cannot be measured. Each such run should reduce the parameter error sharply, as the reference run alone did not.\n- (score 1) Use about 10 points per run (cost ~25 of a 150 budget) so that 4 to 5 experiments fit. Use early-dense spacing for perturbation runs where fast transients carry information, and even spacing for source or y0-style runs. Stop once the fit's max relative change falls below a few percent across two consecutive refits; this run stabilized after 5 experiments and used 125 of 150, so a reserve is rarely needed.\n- (score 1) Do not treat a small max-relative-change as a stop signal unless it has actually dropped below a few percent across consecutive refits. If it stays large (hundreds or more) after several runs, some parameters are still unidentifiable, so plan the next run around the parameter with the largest uncertainty rather than assuming convergence.\n- (score 1) Start perturbations with the species whose amount most directly drives the unidentified reaction, such as a binding partner raised to about 5x. In this run that gave the largest error reduction, while knocking down downstream or hidden species gave smaller or even negative gains. Check the parameter error after each run and reorder the remaining plan if a run does not help.\n- (score 1) Keep budget reserve in mind but do not spend the last 25 on a low-information run. When the final run is a knockdown or source raise of a species that is already well constrained, the fit can get worse, so choose the last intervention for the least-constrained parameter only.",
+  "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25)**\n\n1. **Run 1, reference:** Default amounts (X=0.1, Y=1.5, Z=0.1), measure X and Y at 10 even points over 0\u2013460. This shows the overall dynamics and costs 25.\n2. **Refit after Run 1** and note which parameters have the largest relative uncertainty. Expect vM2, vM3, and the k_Ca/kip3 group to be weakly constrained.\n3. **Run 2, excite the fast transients:** Raise the species most directly driving the unidentified reaction (likely X, the binding partner) to about 5x (0.5). Use early-dense spacing (about 6 points in the first ~20% of the horizon, the rest sparse), measuring X and Y. Cost 25.\n4. **Run 3:** Raise Y to about 5x, early-dense spacing, to probe the Y production and decay terms (vp, kp, kdeg). Cost 25.\n5. **Run 4:** Knock Z down to 0.1x, even or early spacing, to isolate the terms that involve the hidden species. Include Z as an intervention target even though it is unmeasured. If this run does not reduce error, reorder the remaining runs. Cost 25.\n6. **Check after each run:** Track the parameter error and the max relative change across refits. Do not stop on a small change alone; it must stay below a few percent across two consecutive refits. If any parameter stays at hundreds of percent change, plan the next run around that parameter.\n7. **Run 5 (reserve decision, cost 25):** Spend only on the least-constrained parameter after the refit (for example, a Y or X perturbation that targets vM2 or kf). Do not run a knockdown of a well-constrained species as the final run, since that can make the fit worse.\n8. **Budget split:** About 125 for Runs 1\u20135 and a reserve of about 25 for one further targeted run, if the fit has not stabilized. Stop once the fit has stabilized, which previously happened after about 5 experiments.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.048734835185189646,
+      "ci95_low": 0.030749602192127152,
+      "ci95_high": 0.07723950852072141,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.5044947669925142,
+      "ci95_low": 0.31831467848575057,
+      "ci95_high": 0.7995703218386914,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 107.81465655905552,
+      "ci95_low": 42.92178786692264,
+      "ci95_high": 270.81817292855686,
+      "identifiable": true
+    },
+    "k_CaA": {
+      "estimate": 0.07451400400148717,
+      "ci95_low": 0.04701515809136485,
+      "ci95_high": 0.29664559299644033,
+      "identifiable": true
+    },
+    "k_CaI": {
+      "estimate": 0.23176853438282777,
+      "ci95_low": 0.14623605898825537,
+      "ci95_high": 0.3673283723700333,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.09704857706202029,
+      "ci95_low": 0.061233512468633726,
+      "ci95_high": 0.15381162912363375,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 10.18333896031292,
+      "ci95_low": 4.054060260277368,
+      "ci95_high": 25.579390961872903,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.08534435299392916,
+      "ci95_low": 0.05384864633142978,
+      "ci95_high": 0.13526168407507655,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.44173606629871487,
+      "ci95_low": 0.27871661535296377,
+      "ci95_high": 0.7001044843413844,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.06227054254127559,
+      "ci95_low": 0.024790349499938403,
+      "ci95_high": 0.15641653089217028,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.3296975349146022,
+      "ci95_low": 0.20802508111138318,
+      "ci95_high": 0.5225353786573633,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.08395158820982966,
+      "ci95_low": 0.05296987116176883,
+      "ci95_high": 0.1330543006500577,
+      "identifiable": true
+    }
+  }
+}

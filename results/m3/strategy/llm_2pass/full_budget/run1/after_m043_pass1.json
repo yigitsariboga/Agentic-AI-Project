@@ -1,0 +1,100 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not rely on a plain baseline run alone. Perturbation experiments (raising a species 10x or knocking it down to about 0.1x) expose parameters the reference trajectory cannot. Check parameter error after each run: a perturbation can also destabilise the fit, so keep it only if the refit stays consistent.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Perturbations helped early (error fell from 0.44 to 0.16 over the first five steps), but the final 10x raise made parameter error worse (0.16 to 0.47). Perturbations help only when the refit stays stable, so the lesson is mixed rather than clearly followed."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Include at least one intervention on a hidden (unmeasured) species. Its effect shows up only through measured species, and it was the main handle on the parameters that were otherwise unidentifiable.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Knocking down the hidden species gave the largest single drop in parameter error (0.33 to 0.16), the clearest success in this run. The hidden-species handle was the main way to identify otherwise weak parameters."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Before each run, refit all parameters and use a sensitivity or uncertainty estimate to rank candidate interventions. Treat the predicted gain as a guess: verify it against the refit afterward, and if a run worsens the fit, do not repeat that kind of intervention. Keep about 10 points per measured species per run and mix early and even spacing.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Following the sensitivity ranking produced good early gains but did not guarantee improvement: the last run was chosen by predicted a-optimal score and yet raised parameter error. The 10-points-per-species and mixed-spacing parts were applied without visible effect either way."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Watch the fit quality after each run. A chi2 per point well above 1 (here 4 to 9) signals model misfit or a stuck optimizer, so refit from several starting points before choosing the next experiment.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 5,
+   "text": "Prefer knockdowns of hidden species that feed measured ones over large raises of measured species. In this run, the hidden-species knockdown gave the biggest improvement while the 10x raises of measured species mostly increased error.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 6,
+   "text": "Reserve budget for verification: if the final planned run is predicted to help but the fit after it degrades, the last spend is wasted. Consider a smaller final run or a repeat of the best earlier intervention instead of a new one.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 0,
+    "why": "Perturbations helped early (error fell from 0.44 to 0.16 over the first five steps), but the final 10x raise made parameter error worse (0.16 to 0.47). Perturbations help only when the refit stays stable, so the lesson is mixed rather than clearly followed.",
+    "new_text": "Do not rely on a plain baseline run alone. Perturbation experiments (raising a species 10x or knocking it down to about 0.1x) expose parameters the reference trajectory cannot. Check parameter error after each run: a perturbation can also destabilise the fit, so keep it only if the refit stays consistent."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Knocking down the hidden species gave the largest single drop in parameter error (0.33 to 0.16), the clearest success in this run. The hidden-species handle was the main way to identify otherwise weak parameters."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "Following the sensitivity ranking produced good early gains but did not guarantee improvement: the last run was chosen by predicted a-optimal score and yet raised parameter error. The 10-points-per-species and mixed-spacing parts were applied without visible effect either way.",
+    "new_text": "Before each run, refit all parameters and use a sensitivity or uncertainty estimate to rank candidate interventions. Treat the predicted gain as a guess: verify it against the refit afterward, and if a run worsens the fit, do not repeat that kind of intervention. Keep about 10 points per measured species per run and mix early and even spacing."
+   }
+  ],
+  "new_lessons": [
+   "Watch the fit quality after each run. A chi2 per point well above 1 (here 4 to 9) signals model misfit or a stuck optimizer, so refit from several starting points before choosing the next experiment.",
+   "Prefer knockdowns of hidden species that feed measured ones over large raises of measured species. In this run, the hidden-species knockdown gave the biggest improvement while the 10x raises of measured species mostly increased error.",
+   "Reserve budget for verification: if the final planned run is predicted to help but the fit after it degrades, the last spend is wasted. Consider a smaller final run or a repeat of the best earlier intervention instead of a new one."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001353,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1772,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3735,
+    "usd": 0.001353
+   }
+  }
+ }
+}

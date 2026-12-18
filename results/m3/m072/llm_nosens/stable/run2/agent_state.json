@@ -1,0 +1,490 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 1 per value; measure both RL and Ga every run)**\n\n1. **Baseline, even spacing, 20 points, RL and Ga** (cost 45). Refit all 8 parameters. This is the reference for all later runs. Check chi2 per point and which parameters remain loose.\n2. **Raise R about 10x (to 100,000), early spacing, 15 points** (cost 35). A higher R should speed up RL formation and expose the L-binding pair (reaction_0_k1, reaction_0_k2), whose tiny k1 is hard to see in a plain run. Early sampling catches the fast transient. Refit and compare parameter error with the baseline.\n3. **Raise Ga about 5x (to about 22,700), early spacing, 12 points** (cost 29). This targets the Ga decay and feedback terms that the baseline and run 2 may still leave loose. Refit. If Ga's effect is already well fit, skip this and use the budget elsewhere.\n4. **Remaining budget \u2248 41: one targeted run on the weakest group.** Choose from the parameters still poorly constrained after step 3. Use a knockdown (0.1x) of the species feeding that term, such as G or Gbg for reaction_2/reaction_4, or a raise of Gd. Use a small run (about 5\u20138 points, cost 15\u201321) to keep budget in reserve.\n5. **Stop rules:** after each run, track the drop in parameter error. Stop when a run gains about 0.01 or less. Also stop if chi2 per point rises well above 1 (a sign of misfit). Do not repeat a run type that has already given little gain. Compare parameter error from several starting points before trusting any refit that moved parameters a lot.\n6. **Avoid** hidden-species raises unless the measured-species runs leave a clear gap, and never spend on a knockdown whose input is already well constrained by the baseline.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference run with both measurable species over the full time range, to fit all 8 parameters before choosing interventions.",
+   "cost": 45.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.8481,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     65.0,
+     130.0,
+     195.0,
+     260.0,
+     325.0,
+     390.0,
+     455.0,
+     520.0,
+     585.0,
+     650.0,
+     715.0,
+     780.0,
+     845.0,
+     910.0,
+     975.0,
+     1040.0,
+     1100.0,
+     1170.0,
+     1240.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8010.0,
+      3590.0
+     ],
+     [
+      7240.0,
+      3730.0
+     ],
+     [
+      4560.0,
+      3620.0
+     ],
+     [
+      4610.0,
+      2420.0
+     ],
+     [
+      3860.0,
+      2280.0
+     ],
+     [
+      2630.0,
+      2280.0
+     ],
+     [
+      2290.0,
+      1600.0
+     ],
+     [
+      2010.0,
+      1570.0
+     ],
+     [
+      1860.0,
+      1360.0
+     ],
+     [
+      1710.0,
+      1380.0
+     ],
+     [
+      1510.0,
+      1220.0
+     ],
+     [
+      1080.0,
+      1160.0
+     ],
+     [
+      1180.0,
+      908.0
+     ],
+     [
+      1220.0,
+      857.0
+     ],
+     [
+      1200.0,
+      1160.0
+     ],
+     [
+      1280.0,
+      909.0
+     ],
+     [
+      967.0,
+      932.0
+     ],
+     [
+      1040.0,
+      976.0
+     ],
+     [
+      977.0,
+      820.0
+     ],
+     [
+      986.0,
+      977.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Raising R 10x speeds RL formation and should expose the L-binding pair (reaction_0), which the baseline barely constrains; early sampling catches the transient.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 9502.0,
+    "chi2_per_point": 0.8674,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.13,
+     3.49,
+     5.71,
+     9.36,
+     15.3,
+     25.1,
+     41.1,
+     67.3,
+     110.0,
+     181.0,
+     296.0,
+     485.0,
+     794.0,
+     1300.0
+    ],
+    "values": [
+     [
+      87800.0,
+      5580.0
+     ],
+     [
+      94900.0,
+      7900.0
+     ],
+     [
+      109000.0,
+      8900.0
+     ],
+     [
+      88100.0,
+      11400.0
+     ],
+     [
+      81000.0,
+      9370.0
+     ],
+     [
+      81400.0,
+      9940.0
+     ],
+     [
+      92800.0,
+      9220.0
+     ],
+     [
+      76500.0,
+      9600.0
+     ],
+     [
+      67600.0,
+      8420.0
+     ],
+     [
+      68900.0,
+      8380.0
+     ],
+     [
+      45900.0,
+      7730.0
+     ],
+     [
+      31000.0,
+      6990.0
+     ],
+     [
+      16400.0,
+      6930.0
+     ],
+     [
+      4630.0,
+      3550.0
+     ],
+     [
+      1610.0,
+      1110.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ga",
+     "factor": 5
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Raising Ga 5x probes the Ga decay and feedback terms (reaction_3, reaction_5) that the baseline and R-raise runs leave loosely constrained; cost 29 leaves 41 for one targeted run.",
+   "cost": 29.0,
+   "remaining_budget": 41.0,
+   "fit": {
+    "max_relative_change": 3.367,
+    "chi2_per_point": 1.008,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.44,
+     4.56,
+     8.55,
+     16.0,
+     30.0,
+     56.3,
+     105.0,
+     198.0,
+     370.0,
+     694.0,
+     1300.0
+    ],
+    "values": [
+     [
+      7330.0,
+      17500.0
+     ],
+     [
+      8790.0,
+      19600.0
+     ],
+     [
+      8850.0,
+      15800.0
+     ],
+     [
+      9390.0,
+      14100.0
+     ],
+     [
+      11100.0,
+      8930.0
+     ],
+     [
+      8820.0,
+      9180.0
+     ],
+     [
+      10100.0,
+      6040.0
+     ],
+     [
+      8490.0,
+      6440.0
+     ],
+     [
+      5590.0,
+      4500.0
+     ],
+     [
+      3020.0,
+      2450.0
+     ],
+     [
+      1770.0,
+      1550.0
+     ],
+     [
+      1170.0,
+      1040.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "G"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Simulated G knockdown gives a large, informative Ga response (Ga falls from ~4500 to ~60), constraining the G-fed production and Ga decay terms that remain loose; a 12-point run leaves budget for a small final run.",
+   "cost": 29.0,
+   "remaining_budget": 12.0,
+   "fit": {
+    "max_relative_change": 1.363,
+    "chi2_per_point": 0.9648,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.44,
+     4.56,
+     8.55,
+     16.0,
+     30.0,
+     56.3,
+     105.0,
+     198.0,
+     370.0,
+     694.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9370.0,
+      67.5
+     ],
+     [
+      8850.0,
+      129.0
+     ],
+     [
+      9290.0,
+      235.0
+     ],
+     [
+      10700.0,
+      366.0
+     ],
+     [
+      9030.0,
+      580.0
+     ],
+     [
+      9340.0,
+      541.0
+     ],
+     [
+      7500.0,
+      571.0
+     ],
+     [
+      5590.0,
+      513.0
+     ],
+     [
+      4190.0,
+      285.0
+     ],
+     [
+      2970.0,
+      189.0
+     ],
+     [
+      1590.0,
+      96.8
+     ],
+     [
+      1060.0,
+      65.2
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 3,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget is 12, enough for a tiny run (cost 11: 3 points x 2 species). An early unperturbed sample is the cheapest way to add information on the fast initial transient.",
+   "cost": 11.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 103.7,
+    "chi2_per_point": 0.9581,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     41.1,
+     1300.0
+    ],
+    "values": [
+     [
+      8920.0,
+      871.0
+     ],
+     [
+      8170.0,
+      4920.0
+     ],
+     [
+      1050.0,
+      720.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005534,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1208,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2045,
+    "usd": 0.00086
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 22,
+    "output_tokens": 2616,
+    "cache_read_input_tokens": 5256,
+    "cache_creation_input_tokens": 26490,
+    "usd": 0.004674
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1208,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2045,
+    "usd": 0.00086,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

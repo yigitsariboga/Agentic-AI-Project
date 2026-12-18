@@ -1,0 +1,510 @@
+{
+ "plan": "**Plan: 6 experiments, 10 time points each, X and Y measured (cost 6 \u00d7 25 = 150)**\n\n1. **Exp 1, baseline (reference amounts):** Measure X and Y at 10 points with \"early\" spacing (about 0.5 to 460, dense early) to capture fast transients. Cost 25. This fixes the overall timescale and the fitted values for the easiest parameters.\n2. **Exp 2, Z knockdown (Z \u00d7 0.1, X and Y at reference):** Z is hidden, so this reveals how it feeds back on X and Y. It should constrain the Z-linked rates (kout, kdeg, kf, vp, kp). Use \"even\" spacing. Cost 25.\n3. **Exp 3, raise X (X \u00d7 10):** Pushes the X-driven branch (vin, vM2, k2, kip3) into a regime the baseline does not excite. Use \"early\" spacing to catch the fast initial response. Cost 25.\n4. **Exp 4, knock down Y (Y \u00d7 0.1):** Isolates Y-dependent terms (k_CaA, k_CaI, vM3). Use \"early\" spacing. Cost 25.\n5. **Exp 5, raise Z (Z \u00d7 10, hidden-species intervention):** Tests Z-driven terms that a plain run cannot separate. Use \"even\" spacing. Cost 25.\n6. **Exp 6, targeted refinement:** After fitting Exps 1 to 5, check which parameters still have the widest confidence intervals. Repeat the intervention (knockdown or raised start) that is most sensitive to them. Use the remaining 25 for this.\n\n**Checks:** After each fit, compare residuals to the 10% noise level. If a fit is still poor, spend the refinement slot on the species that best separates the remaining ambiguity, not on another baseline.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at reference amounts to set the timescale and fit the easiest parameters.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 53.5,
+    "chi2_per_point": 11.84,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.329,
+      1.24
+     ],
+     [
+      0.27,
+      1.35
+     ],
+     [
+      0.256,
+      1.05
+     ],
+     [
+      0.274,
+      0.828
+     ],
+     [
+      0.193,
+      0.64
+     ],
+     [
+      0.109,
+      0.533
+     ],
+     [
+      0.0246,
+      1.0
+     ],
+     [
+      0.038,
+      3.23
+     ],
+     [
+      0.0814,
+      0.479
+     ],
+     [
+      0.0346,
+      2.45
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising X by 10x cuts the a-optimal score far more than the Z knockdown (6630 vs 86000), and it excites the X-driven parameters.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 58.3,
+    "chi2_per_point": 6.387,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.427,
+      2.17
+     ],
+     [
+      0.399,
+      1.61
+     ],
+     [
+      0.443,
+      1.85
+     ],
+     [
+      0.397,
+      1.34
+     ],
+     [
+      0.288,
+      0.83
+     ],
+     [
+      0.159,
+      0.358
+     ],
+     [
+      0.0313,
+      0.704
+     ],
+     [
+      0.0305,
+      2.86
+     ],
+     [
+      0.1,
+      0.444
+     ],
+     [
+      0.0325,
+      2.35
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Y knockdown gives the lowest a-optimal score after (420 vs 517 for Z knockdown and 436 for Z raise), and it constrains vp, kp, and k2 which are poorly determined.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 5.349,
+    "chi2_per_point": 5.405,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00948,
+      0.142
+     ],
+     [
+      0.0102,
+      0.144
+     ],
+     [
+      0.0115,
+      0.129
+     ],
+     [
+      0.00862,
+      0.13
+     ],
+     [
+      0.0094,
+      0.153
+     ],
+     [
+      0.00917,
+      0.156
+     ],
+     [
+      0.0084,
+      0.158
+     ],
+     [
+      0.00866,
+      0.169
+     ],
+     [
+      0.00782,
+      0.144
+     ],
+     [
+      0.00817,
+      0.166
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising Y x10 gives the lowest a-optimal score after (2.16 vs 564 for Z knockdown), mainly pinning vp and kp which are still unidentifiable.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 336.8,
+    "chi2_per_point": 0.7454,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.62,
+      15.2
+     ],
+     [
+      1.33,
+      13.0
+     ],
+     [
+      1.55,
+      11.1
+     ],
+     [
+      1.44,
+      9.92
+     ],
+     [
+      1.3,
+      8.4
+     ],
+     [
+      0.591,
+      3.17
+     ],
+     [
+      0.123,
+      0.387
+     ],
+     [
+      0.0244,
+      1.64
+     ],
+     [
+      0.341,
+      1.55
+     ],
+     [
+      0.0208,
+      1.61
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity says raising Z x10 gives the largest a-optimal improvement (275 to 149), targeting the poorly identified vp, kp, kdeg and the Z-linked terms.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 134.9,
+    "chi2_per_point": 0.7345,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.379,
+      1.11
+     ],
+     [
+      0.369,
+      1.09
+     ],
+     [
+      0.337,
+      0.817
+     ],
+     [
+      0.249,
+      0.774
+     ],
+     [
+      0.212,
+      0.511
+     ],
+     [
+      0.0991,
+      0.311
+     ],
+     [
+      0.0543,
+      0.564
+     ],
+     [
+      0.0293,
+      2.13
+     ],
+     [
+      0.112,
+      0.411
+     ],
+     [
+      0.03,
+      1.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks a Z knockdown as the best final experiment (a-optimal score 14.1 -> 12.5), mainly tightening kp, vp, k2 and vM3 that remain poorly determined.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.578,
+    "chi2_per_point": 0.7446,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0376,
+      2.94
+     ],
+     [
+      0.0472,
+      5.07
+     ],
+     [
+      0.0582,
+      5.31
+     ],
+     [
+      0.0739,
+      6.54
+     ],
+     [
+      0.0625,
+      8.39
+     ],
+     [
+      0.0723,
+      8.65
+     ],
+     [
+      0.0707,
+      8.83
+     ],
+     [
+      0.0761,
+      8.37
+     ],
+     [
+      0.0706,
+      8.49
+     ],
+     [
+      0.0829,
+      9.39
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008128,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1313,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.000775
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4185,
+    "cache_read_input_tokens": 23200,
+    "cache_creation_input_tokens": 40201,
+    "usd": 0.007353
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1313,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.0007748,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

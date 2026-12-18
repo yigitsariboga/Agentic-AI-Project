@@ -1,0 +1,527 @@
+{
+ "plan": "**Experiment plan (budget 150; each experiment costs 5 + 1 per measured value)**\n\n1. **Baseline (M=1, P=1), even spacing, 12 points per species, t=0\u201360.** Cost 29. Gives the reference trajectory and first estimates of the degradation rates (mRNAD_D, ProteinD_D) and the overall transcription/translation balance.\n2. **Knock down P to 0.1, early spacing, 10 points per species.** Cost 25. P's feedback on transcription (TC_Pcrit, TC_Keq) shows up as a change in M's rise rate, so this should isolate the repression parameters.\n3. **Knock down M to 0.1, early spacing, 10 points per species.** Cost 25. P's production rate depends on M, so this isolates TL_V and ProteinD_D, since P's decay is then visible without the mRNA supply.\n4. **Raise P to 10 (or M to 10, whichever the refit shows is less constrained), 10 points per species, even spacing.** Cost 25. Probes the saturation/Hill shape of the feedback and the DBT block (DBT_k1, DBT_k2, DBT_J, DBT_Keq), which is poorly constrained at low concentrations.\n5. **Refit after each run and check parameter uncertainties.** Spend the remaining budget on whichever experiment targets the least-constrained parameters. Prefer a knockdown or high-start run over a repeat baseline.\n6. **Final experiment: 2 species \u00d7 10 points (cost 25) if budget allows, then the last 21 on 2 species \u00d7 8 points** (cost 21). This uses the budget exactly (29+25+25+25+25+21 = 150).\n7. **Spacing:** use \"early\" when a fast transient is expected (after knockdowns or high starts) and \"even\" for slow late-time behaviour. Keep total points per experiment at or below 20.\n8. **Hidden-species note:** both species are measurable, so no hidden-state interventions are needed. Any DBT-related parameter that stays unidentified should be checked with a high-start run before spending the last budget.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline trajectory with no intervention gives the reference dynamics needed before any perturbation experiments.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 76.62,
+    "chi2_per_point": 12.17,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     5.0,
+     10.0,
+     15.0,
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0,
+     45.0,
+     50.0,
+     55.0,
+     60.0
+    ],
+    "values": [
+     [
+      1.65,
+      0.0151
+     ],
+     [
+      2.31,
+      2.29
+     ],
+     [
+      1.11,
+      3.64
+     ],
+     [
+      0.855,
+      2.3
+     ],
+     [
+      0.577,
+      1.29
+     ],
+     [
+      2.05,
+      0.0592
+     ],
+     [
+      1.74,
+      2.23
+     ],
+     [
+      1.09,
+      3.09
+     ],
+     [
+      0.717,
+      2.3
+     ],
+     [
+      0.508,
+      1.14
+     ],
+     [
+      2.63,
+      0.289
+     ],
+     [
+      1.34,
+      2.88
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Knocking P down to 0.1 removes its feedback on transcription, so M's rise isolates TC_Pcrit, TC_Keq and TC_Vm. P is clamped, so measuring only M is cheaper and loses nothing.",
+   "cost": 17.0,
+   "remaining_budget": 104.0,
+   "fit": {
+    "max_relative_change": 14.21,
+    "chi2_per_point": 0.9674,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.112,
+     0.211,
+     0.395,
+     0.74,
+     1.39,
+     2.6,
+     4.87,
+     9.12,
+     17.1,
+     32.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.998
+     ],
+     [
+      1.12
+     ],
+     [
+      1.13
+     ],
+     [
+      1.36
+     ],
+     [
+      1.7
+     ],
+     [
+      2.02
+     ],
+     [
+      2.45
+     ],
+     [
+      4.95
+     ],
+     [
+      4.6
+     ],
+     [
+      7.42
+     ],
+     [
+      7.07
+     ],
+     [
+      9.37
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising M to 10 gives the largest predicted reduction in the overall uncertainty score, and it constrains the degradation and DBT parameters that remain poorly determined.",
+   "cost": 25.0,
+   "remaining_budget": 79.0,
+   "fit": {
+    "max_relative_change": 18.31,
+    "chi2_per_point": 1.049,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      4.38,
+      13.8
+     ],
+     [
+      2.7,
+      17.7
+     ],
+     [
+      1.5,
+      12.8
+     ],
+     [
+      0.884,
+      9.46
+     ],
+     [
+      0.593,
+      4.64
+     ],
+     [
+      0.285,
+      2.84
+     ],
+     [
+      1.15,
+      0.00391
+     ],
+     [
+      2.45,
+      2.34
+     ],
+     [
+      1.22,
+      3.03
+     ],
+     [
+      0.631,
+      1.85
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows M knockdown gives the largest reduction in uncertainty for TL_V, ProteinD_D and TC_Vm, with the DBT block also improving. Measuring both species keeps P's production and decay observable.",
+   "cost": 25.0,
+   "remaining_budget": 54.0,
+   "fit": {
+    "max_relative_change": 16.64,
+    "chi2_per_point": 0.9595,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.102,
+      1.18
+     ],
+     [
+      0.0903,
+      0.995
+     ],
+     [
+      0.0947,
+      0.881
+     ],
+     [
+      0.111,
+      0.66
+     ],
+     [
+      0.0959,
+      0.212
+     ],
+     [
+      0.104,
+      0.000264
+     ],
+     [
+      0.0918,
+      0.000294
+     ],
+     [
+      0.0811,
+      0.000312
+     ],
+     [
+      0.0824,
+      0.000236
+     ],
+     [
+      0.0972,
+      0.000262
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity analysis shows a high-P start gives the largest predicted reduction in the score, mainly for the DBT block and TC_Keq, which are still poorly identified.",
+   "cost": 25.0,
+   "remaining_budget": 29.0,
+   "fit": {
+    "max_relative_change": 52.34,
+    "chi2_per_point": 0.9705,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.965,
+      11.5
+     ],
+     [
+      0.937,
+      11.0
+     ],
+     [
+      0.976,
+      8.1
+     ],
+     [
+      1.14,
+      8.87
+     ],
+     [
+      0.881,
+      8.45
+     ],
+     [
+      0.688,
+      7.55
+     ],
+     [
+      0.515,
+      7.0
+     ],
+     [
+      0.267,
+      2.91
+     ],
+     [
+      1.66,
+      3.6
+     ],
+     [
+      0.737,
+      2.59
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a low-M start gives the largest reduction in the overall score (516 to 265), mainly for TC_Keq and the DBT block. It uses the last budget on both species.",
+   "cost": 29.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 2.11,
+    "chi2_per_point": 0.9353,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.112,
+     0.211,
+     0.395,
+     0.74,
+     1.39,
+     2.6,
+     4.87,
+     9.12,
+     17.1,
+     32.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.1,
+      0.817
+     ],
+     [
+      0.0968,
+      0.806
+     ],
+     [
+      0.115,
+      0.972
+     ],
+     [
+      0.116,
+      0.691
+     ],
+     [
+      0.136,
+      0.6
+     ],
+     [
+      0.342,
+      0.145
+     ],
+     [
+      1.53,
+      0.0101
+     ],
+     [
+      2.52,
+      0.5
+     ],
+     [
+      1.97,
+      2.71
+     ],
+     [
+      0.916,
+      2.92
+     ],
+     [
+      1.78,
+      1.91
+     ],
+     [
+      1.36,
+      3.17
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007831,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1384,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 930,
+    "usd": 0.000809
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 3807,
+    "cache_read_input_tokens": 27415,
+    "cache_creation_input_tokens": 38729,
+    "usd": 0.007022
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1384,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 930,
+    "usd": 0.0008086,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

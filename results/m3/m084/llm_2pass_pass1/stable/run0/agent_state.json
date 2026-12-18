@@ -1,0 +1,576 @@
+{
+ "plan": "**Budget:** 210 total. With 3 measured species, a 10-point run costs 5 + 30 = 35, so the budget covers six 10-point runs exactly. Plan for one baseline plus up to five targeted runs, with no reserve unless a refit shows large uncertainty.\n\n1. **Run 1, baseline:** default amounts, all three measurable species (x1p, x2p, x3p), 10 points, \"early\" spacing to catch fast initial changes. Cost 35. Fit all 16 parameters and check the scale of each species.\n2. **Run 2, Rin at reference level:** set Rin to 0.499 (nonzero, since its default is 0) and measure the same three species. This separates the R/Rin feed terms (v1, v2) from the downstream chain.\n3. **Run 3, x1p at reference level:** set x1p to 0.136 (nonzero, because a factor on a zero start stays zero). This probes the x1p consumption terms (v3, v4) that a plain run cannot separate.\n4. **Run 4, moderate knockdown of x2:** set x2 to 0.3x (moderate first, not the extreme 0.1x). Use this to isolate the v5/v6 terms that feed x2p.\n5. **Run 5, moderate raise of x3:** set x3 to 3x. Use this to expose the v7/v8 terms, again at a moderate level.\n6. **After each run:** refit all parameters, then compute the A-optimal or expected-information score from the current fit. Target the least-identified parameter for the next run, and prefer 3x or 0.3x over 10x or 0.1x.\n7. **Stopping rule:** stop when the parameters with small uncertainty stop moving between refits, and the top-ranked score is no longer much larger than the others. Do not stop just because the last refit's max relative change looks small, and do not spend budget just to use it up.\n8. **Checkpoint:** before stopping, confirm that the uncertainty of the most uncertain parameter has dropped. If it has not, use the remaining budget on it, since one more 10-point run costs 35 and fits within the remaining budget.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to get a first fit and check species scales.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.66,
+    "chi2_per_point": 0.4619,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0169,
+      0.000305,
+      4.62e-06
+     ],
+     [
+      0.0437,
+      0.00146,
+      3.34e-05
+     ],
+     [
+      0.0708,
+      0.00618,
+      0.000324
+     ],
+     [
+      0.135,
+      0.0263,
+      0.00265
+     ],
+     [
+      0.147,
+      0.0629,
+      0.0208
+     ],
+     [
+      0.0956,
+      0.138,
+      0.108
+     ],
+     [
+      0.0561,
+      0.195,
+      0.388
+     ],
+     [
+      0.0168,
+      0.139,
+      0.482
+     ],
+     [
+      0.00338,
+      0.0245,
+      0.228
+     ],
+     [
+      0.00241,
+      0.00871,
+      0.0295
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 3.0
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising x3 to 3x gives the largest A-optimal score drop (4.1e9 to 1.5e5) among candidates, since x1p and Rin start at zero and cannot be raised by a factor.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 9965.0,
+    "chi2_per_point": 0.4571,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.016,
+      0.000354,
+      3.9e-06
+     ],
+     [
+      0.0357,
+      0.00152,
+      4.71e-05
+     ],
+     [
+      0.0652,
+      0.00588,
+      0.000349
+     ],
+     [
+      0.122,
+      0.0201,
+      0.00339
+     ],
+     [
+      0.145,
+      0.0691,
+      0.0219
+     ],
+     [
+      0.104,
+      0.154,
+      0.126
+     ],
+     [
+      0.0479,
+      0.2,
+      0.366
+     ],
+     [
+      0.0151,
+      0.137,
+      0.686
+     ],
+     [
+      0.00337,
+      0.023,
+      0.287
+     ],
+     [
+      0.00233,
+      0.00803,
+      0.0297
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 3.0
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising R (nonzero start 0.5) has by far the best A-optimal score (1000 vs ~2e5 for other options), since x1p, Rin, x2p, x3p start at zero and cannot be raised by a factor.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 101.7,
+    "chi2_per_point": 0.5713,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0541,
+      0.00101,
+      1.31e-05
+     ],
+     [
+      0.136,
+      0.00417,
+      0.000129
+     ],
+     [
+      0.244,
+      0.0191,
+      0.00104
+     ],
+     [
+      0.393,
+      0.0637,
+      0.012
+     ],
+     [
+      0.8,
+      0.306,
+      0.0813
+     ],
+     [
+      0.756,
+      0.748,
+      0.469
+     ],
+     [
+      0.455,
+      0.939,
+      0.987
+     ],
+     [
+      0.207,
+      0.774,
+      1.08
+     ],
+     [
+      0.0186,
+      0.268,
+      0.792
+     ],
+     [
+      0.00297,
+      0.0112,
+      0.0653
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x2"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking down x2 gives the largest A-optimal score drop among feasible options (6.45 to 4.05) and targets v5/v6 terms that are least identified; x1p cannot be raised from zero.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 0.8034,
+    "chi2_per_point": 0.6419,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0171,
+      0.000186,
+      2.31e-06
+     ],
+     [
+      0.0378,
+      0.000788,
+      2.08e-05
+     ],
+     [
+      0.065,
+      0.00344,
+      0.0002
+     ],
+     [
+      0.102,
+      0.0133,
+      0.00147
+     ],
+     [
+      0.145,
+      0.0364,
+      0.011
+     ],
+     [
+      0.104,
+      0.0826,
+      0.0537
+     ],
+     [
+      0.0624,
+      0.111,
+      0.249
+     ],
+     [
+      0.0162,
+      0.0717,
+      0.252
+     ],
+     [
+      0.00328,
+      0.0127,
+      0.101
+     ],
+     [
+      0.00229,
+      0.00321,
+      0.0128
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 3.0
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising x1 to 3x gives the largest A-optimal drop (4.5 to 1.13), targeting v3_Km3 and v1/v4 terms that are poorly identified.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 0.6312,
+    "chi2_per_point": 0.6939,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0177,
+      0.000302,
+      3.88e-06
+     ],
+     [
+      0.0413,
+      0.00149,
+      3.88e-05
+     ],
+     [
+      0.0626,
+      0.00681,
+      0.000308
+     ],
+     [
+      0.125,
+      0.0262,
+      0.00319
+     ],
+     [
+      0.135,
+      0.0835,
+      0.0246
+     ],
+     [
+      0.116,
+      0.143,
+      0.131
+     ],
+     [
+      0.0635,
+      0.222,
+      0.409
+     ],
+     [
+      0.017,
+      0.168,
+      0.668
+     ],
+     [
+      0.00434,
+      0.0225,
+      0.243
+     ],
+     [
+      0.00219,
+      0.00913,
+      0.0235
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x3"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Final affordable run (35 of 35 left). Knocking down x3 gives the largest A-optimal improvement (1.04 to 0.86), mainly cutting v7_Km7 uncertainty from 0.35 to 0.09.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.3147,
+    "chi2_per_point": 0.6976,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0162,
+      0.00031,
+      2.01e-06
+     ],
+     [
+      0.0439,
+      0.0013,
+      2.21e-05
+     ],
+     [
+      0.0732,
+      0.00752,
+      0.000196
+     ],
+     [
+      0.119,
+      0.0266,
+      0.00208
+     ],
+     [
+      0.132,
+      0.0711,
+      0.0116
+     ],
+     [
+      0.0962,
+      0.142,
+      0.0673
+     ],
+     [
+      0.0642,
+      0.201,
+      0.165
+     ],
+     [
+      0.0183,
+      0.151,
+      0.327
+     ],
+     [
+      0.00366,
+      0.0247,
+      0.0965
+     ],
+     [
+      0.00248,
+      0.00779,
+      0.0136
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.014022,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1379,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2156,
+    "usd": 0.000959
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 38,
+    "output_tokens": 5034,
+    "cache_read_input_tokens": 51954,
+    "cache_creation_input_tokens": 80177,
+    "usd": 0.013062
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1379,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2156,
+    "usd": 0.0009594,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

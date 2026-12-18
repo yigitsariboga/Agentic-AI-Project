@@ -1,0 +1,491 @@
+{
+ "plan": "**Experiment plan (budget 150; cost per run = 5 + 2 species \u00d7 points)**\n\n1. **Baseline run:** measure M and P at 12 points over 0\u201360, early-weighted so about 7 points fall in the fast-transient window (0\u2013~10). Cost 5 + 24 = 29. Fit all 10 parameters and record the parameter covariance.\n2. **Rank interventions before buying:** both species are measurable and intervenable, so there are no hidden species. Compare raise-M and raise-P (10\u00d7 default, i.e. 10.0) by predicted A-optimal covariance gain, but treat the predictions as rough.\n3. **Run 2, top-ranked raise (likely 10\u00d7 M or 10\u00d7 P):** same 12-point early-weighted design, cost 29. Refit and compare each parameter against the baseline fit.\n4. **Run 3, the other species raised to 10\u00d7:** cost 29. Check realized error change, since predicted gains for well-measured species tend to overstate improvement.\n5. **Knockdowns (0.1\u00d7) only if raises leave a clear weak group:** prefer them only for a parameter cluster that the raises did not fix. Skip them otherwise.\n6. **Reserve (~30 unspent, about 20%):** after runs 1\u20133 (cumulative 87), hold back roughly 29\u201334 for one final run aimed at the worst-determined parameter group, with sampling windows matched to its sensitivity (fast window for TC_* and DBT_k1, later window for the slow DBT_k2/DBT_Keq and mRNA/protein degradation terms).\n7. **Stopping rule:** if the last refit moves no parameter by more than about its standard error, or realized error change is near zero or negative, stop and keep the unspent budget rather than buying confirmation runs.\n8. **Acceptance check:** after each run, compare the new fit with earlier fits, inspect residuals if chi\u00b2 per point exceeds about 3, and do not rely on chi\u00b2 alone.\n9. **Budget split:** baseline 29 + two raises 58 = 87 committed, final targeted run 29 (cumulative 116), leaving 34 as a reserve or for one extra run only if the fit is still moving.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline run measuring both observable species densely with early spacing to capture the fast transient and fit all 10 parameters.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 98.86,
+    "chi2_per_point": 6.491,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.112,
+     0.211,
+     0.395,
+     0.74,
+     1.39,
+     2.6,
+     4.87,
+     9.12,
+     17.1,
+     32.0,
+     60.0
+    ],
+    "values": [
+     [
+      1.09,
+      0.981
+     ],
+     [
+      0.89,
+      1.12
+     ],
+     [
+      0.849,
+      0.944
+     ],
+     [
+      0.987,
+      0.898
+     ],
+     [
+      0.932,
+      0.983
+     ],
+     [
+      0.945,
+      1.03
+     ],
+     [
+      0.902,
+      0.623
+     ],
+     [
+      1.71,
+      0.0311
+     ],
+     [
+      2.52,
+      1.79
+     ],
+     [
+      1.09,
+      2.81
+     ],
+     [
+      2.41,
+      0.995
+     ],
+     [
+      1.81,
+      3.17
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline is poorly determined (all parameters uncertain); raising M 10x gives the largest predicted A-optimal gain and similar to raising P, so start here.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 162.3,
+    "chi2_per_point": 0.6174,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.112,
+     0.211,
+     0.395,
+     0.74,
+     1.39,
+     2.6,
+     4.87,
+     9.12,
+     17.1,
+     32.0,
+     60.0
+    ],
+    "values": [
+     [
+      9.98,
+      1.37
+     ],
+     [
+      9.13,
+      1.27
+     ],
+     [
+      10.1,
+      2.08
+     ],
+     [
+      9.69,
+      2.66
+     ],
+     [
+      9.44,
+      4.1
+     ],
+     [
+      10.2,
+      5.47
+     ],
+     [
+      7.14,
+      9.79
+     ],
+     [
+      5.85,
+      15.9
+     ],
+     [
+      4.39,
+      19.4
+     ],
+     [
+      1.92,
+      13.7
+     ],
+     [
+      0.421,
+      4.06
+     ],
+     [
+      0.639,
+      1.96
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Raising P 10x has the largest predicted A-optimal gain (5570 to 1130) and P couples strongly to the poorly determined DBT and TC parameters.",
+   "cost": 29.0,
+   "remaining_budget": 63.0,
+   "fit": {
+    "max_relative_change": 7.464,
+    "chi2_per_point": 0.7412,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.112,
+     0.211,
+     0.395,
+     0.74,
+     1.39,
+     2.6,
+     4.87,
+     9.12,
+     17.1,
+     32.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.895,
+      9.43
+     ],
+     [
+      0.969,
+      9.5
+     ],
+     [
+      1.11,
+      8.49
+     ],
+     [
+      0.844,
+      8.41
+     ],
+     [
+      0.941,
+      9.69
+     ],
+     [
+      0.898,
+      9.43
+     ],
+     [
+      0.734,
+      8.7
+     ],
+     [
+      0.605,
+      7.76
+     ],
+     [
+      0.361,
+      4.34
+     ],
+     [
+      0.239,
+      0.946
+     ],
+     [
+      1.07,
+      3.44
+     ],
+     [
+      0.593,
+      2.98
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows lowering initial P to 0.1x gives the largest A-optimal gain (2290 to 35), far above raising M, and it constrains the DBT and TC parameters that remain poorly determined.",
+   "cost": 29.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 21.38,
+    "chi2_per_point": 0.8043,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.112,
+     0.211,
+     0.395,
+     0.74,
+     1.39,
+     2.6,
+     4.87,
+     9.12,
+     17.1,
+     32.0,
+     60.0
+    ],
+    "values": [
+     [
+      1.11,
+      0.0797
+     ],
+     [
+      0.913,
+      0.0445
+     ],
+     [
+      1.13,
+      0.0115
+     ],
+     [
+      1.26,
+      0.00968
+     ],
+     [
+      1.72,
+      0.0187
+     ],
+     [
+      1.84,
+      0.0463
+     ],
+     [
+      2.43,
+      0.421
+     ],
+     [
+      2.11,
+      1.83
+     ],
+     [
+      1.1,
+      3.19
+     ],
+     [
+      0.585,
+      2.67
+     ],
+     [
+      1.48,
+      2.82
+     ],
+     [
+      1.22,
+      2.96
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 14,
+    "spacing": "even"
+   },
+   "reason": "Remaining budget (34) allows one 14-point run; a no-intervention even-spaced run covers the late window and gives the largest predicted A-optimal reduction (910 to 486), mainly for DBT_k2, DBT_Keq and DBT_k1.",
+   "cost": 33.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.1096,
+    "chi2_per_point": 0.8237,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.29,
+     8.57,
+     12.9,
+     17.1,
+     21.4,
+     25.7,
+     30.0,
+     34.3,
+     38.6,
+     42.9,
+     47.1,
+     51.4,
+     55.7,
+     60.0
+    ],
+    "values": [
+     [
+      1.13,
+      0.203
+     ],
+     [
+      2.31,
+      1.53
+     ],
+     [
+      1.52,
+      2.59
+     ],
+     [
+      0.892,
+      3.13
+     ],
+     [
+      0.752,
+      2.36
+     ],
+     [
+      0.448,
+      1.0
+     ],
+     [
+      2.37,
+      0.0533
+     ],
+     [
+      1.9,
+      1.96
+     ],
+     [
+      1.42,
+      3.43
+     ],
+     [
+      0.889,
+      2.39
+     ],
+     [
+      0.653,
+      2.39
+     ],
+     [
+      0.416,
+      0.583
+     ],
+     [
+      2.47,
+      0.666
+     ],
+     [
+      1.85,
+      2.47
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00789,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1283,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2164,
+    "usd": 0.000912
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 32,
+    "output_tokens": 3400,
+    "cache_read_input_tokens": 38814,
+    "cache_creation_input_tokens": 39090,
+    "usd": 0.006978
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1283,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2164,
+    "usd": 0.0009124,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,534 @@
+{
+ "plan": "1. **Baseline (run 1):** Start from the reference amounts (sp1=0.5, sp2=0.499, sp3=1, sp4=0.136, sp5=1, sp6=0.201, sp7=1, sp8=0.562), not the defaults, so all rate parameters are excited in one run. Measure sp4, sp6, sp8 at 20 evenly spaced points over 0\u201340. Cost: 5 + 60 = 65. Refit all 16 parameters.\n2. **Early-dense check (run 2):** Repeat the same reference start with 20 points, dense over 0\u20135 and sparse out to 40. Cost: 65. This should sharpen the fast initial rates. Refit and compare parameter uncertainty with run 1. Remaining budget: 80.\n3. **Interventions (runs 3\u20134, budget permitting):** Target parameters that still look poorly determined after the refit. Use single-species changes only: knock down to 0.1x or raise to 3\u20135x. Prefer hidden species (sp1, sp2, sp3, sp5, sp7) for the knockdowns or elevations, since they cannot be measured directly. Use about 10 points over 0\u201340 on sp4, sp6, sp8, so each run costs 5 + 30 = 35. Two such runs use 70 of the remaining 80.\n4. **Stopping rule:** After each run, refit and check how much the parameter estimates and the prediction error change. If they have stopped moving, stop and keep the leftover budget (about 10). Do not spend it on low-information runs.\n5. **Sanity checks:** Make sure each intervention's knockdown or elevation is applied to the correct species and that the timing grid captures the response; if a run gives little new information, skip the next planned one.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from reference amounts with all three measurable species over the full horizon; sensitivity shows all parameters currently unidentified, so this is needed first.",
+   "cost": 65.0,
+   "remaining_budget": 145.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.5256,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0,
+     22.0,
+     24.0,
+     26.0,
+     28.0,
+     30.0,
+     32.0,
+     34.0,
+     36.0,
+     38.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.102,
+      0.133,
+      0.14
+     ],
+     [
+      0.0593,
+      0.179,
+      0.381
+     ],
+     [
+      0.0378,
+      0.159,
+      0.552
+     ],
+     [
+      0.0191,
+      0.132,
+      0.601
+     ],
+     [
+      0.0115,
+      0.0927,
+      0.517
+     ],
+     [
+      0.00764,
+      0.0752,
+      0.454
+     ],
+     [
+      0.00566,
+      0.0535,
+      0.41
+     ],
+     [
+      0.00419,
+      0.0276,
+      0.332
+     ],
+     [
+      0.00312,
+      0.0213,
+      0.241
+     ],
+     [
+      0.00257,
+      0.0186,
+      0.213
+     ],
+     [
+      0.00317,
+      0.0137,
+      0.112
+     ],
+     [
+      0.00274,
+      0.0112,
+      0.1
+     ],
+     [
+      0.00242,
+      0.00934,
+      0.0637
+     ],
+     [
+      0.00291,
+      0.0101,
+      0.0503
+     ],
+     [
+      0.00277,
+      0.00811,
+      0.0422
+     ],
+     [
+      0.00231,
+      0.00839,
+      0.0336
+     ],
+     [
+      0.00263,
+      0.00794,
+      0.0294
+     ],
+     [
+      0.00288,
+      0.00743,
+      0.024
+     ],
+     [
+      0.00265,
+      0.00719,
+      0.0255
+     ],
+     [
+      0.00265,
+      0.00739,
+      0.0239
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 5
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising sp1 to 5x with early-dense sampling gives by far the largest drop in the parameter-uncertainty score (about 2e3 vs 1.4e6 for a plain early run), so it is the most informative next run.",
+   "cost": 65.0,
+   "remaining_budget": 80.0,
+   "fit": {
+    "max_relative_change": 166.9,
+    "chi2_per_point": 0.6943,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0575,
+     0.0828,
+     0.119,
+     0.171,
+     0.246,
+     0.354,
+     0.51,
+     0.733,
+     1.05,
+     1.52,
+     2.18,
+     3.14,
+     4.52,
+     6.5,
+     9.34,
+     13.4,
+     19.3,
+     27.8,
+     40.0
+    ],
+    "values": [
+     [
+      0.0854,
+      0.00169,
+      1.92e-05
+     ],
+     [
+      0.135,
+      0.0037,
+      6.01e-05
+     ],
+     [
+      0.164,
+      0.00875,
+      0.000145
+     ],
+     [
+      0.268,
+      0.0121,
+      0.000561
+     ],
+     [
+      0.37,
+      0.0292,
+      0.00133
+     ],
+     [
+      0.543,
+      0.0502,
+      0.00411
+     ],
+     [
+      0.726,
+      0.11,
+      0.0114
+     ],
+     [
+      0.829,
+      0.212,
+      0.032
+     ],
+     [
+      1.05,
+      0.455,
+      0.0808
+     ],
+     [
+      1.08,
+      0.637,
+      0.196
+     ],
+     [
+      1.09,
+      0.851,
+      0.643
+     ],
+     [
+      1.03,
+      1.15,
+      1.04
+     ],
+     [
+      0.986,
+      0.883,
+      1.28
+     ],
+     [
+      0.873,
+      1.02,
+      0.983
+     ],
+     [
+      0.545,
+      0.887,
+      1.16
+     ],
+     [
+      0.299,
+      0.937,
+      0.942
+     ],
+     [
+      0.106,
+      0.735,
+      1.01
+     ],
+     [
+      0.0199,
+      0.328,
+      1.07
+     ],
+     [
+      0.00424,
+      0.0672,
+      0.589
+     ],
+     [
+      0.00244,
+      0.0101,
+      0.0877
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a sp3 knockdown gives the largest drop in the parameter-uncertainty score (70.4 to 52.5), and it targets poorly determined par2, par3, par5, par6 that a plain run cannot separate.",
+   "cost": 35.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.6806,
+    "chi2_per_point": 0.7676,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.025,
+      0.0904,
+      0.161
+     ],
+     [
+      0.0109,
+      0.0658,
+      0.254
+     ],
+     [
+      0.00409,
+      0.0367,
+      0.258
+     ],
+     [
+      0.00182,
+      0.0172,
+      0.137
+     ],
+     [
+      0.00205,
+      0.00728,
+      0.0873
+     ],
+     [
+      0.00147,
+      0.00668,
+      0.0359
+     ],
+     [
+      0.00141,
+      0.00422,
+      0.0261
+     ],
+     [
+      0.00152,
+      0.00499,
+      0.0185
+     ],
+     [
+      0.00156,
+      0.00359,
+      0.0152
+     ],
+     [
+      0.00129,
+      0.00479,
+      0.0143
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp1"
+    },
+    "measure": [
+     "sp4",
+     "sp6",
+     "sp8"
+    ],
+    "n_points": 13,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows an sp1 knockdown gives the largest drop in the uncertainty score (53.5 to 44.6) among candidates; using 13 points uses the remaining budget (44 of 45).",
+   "cost": 44.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 1.761,
+    "chi2_per_point": 0.8427,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     3.08,
+     6.15,
+     9.23,
+     12.3,
+     15.4,
+     18.5,
+     21.5,
+     24.6,
+     27.7,
+     30.8,
+     33.8,
+     36.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.095,
+      0.136,
+      0.0855
+     ],
+     [
+      0.145,
+      0.265,
+      0.461
+     ],
+     [
+      0.172,
+      0.427,
+      0.842
+     ],
+     [
+      0.191,
+      0.562,
+      0.923
+     ],
+     [
+      0.156,
+      0.658,
+      0.785
+     ],
+     [
+      0.195,
+      0.549,
+      0.832
+     ],
+     [
+      0.169,
+      0.662,
+      0.99
+     ],
+     [
+      0.167,
+      0.722,
+      0.949
+     ],
+     [
+      0.18,
+      0.627,
+      1.07
+     ],
+     [
+      0.187,
+      0.755,
+      0.803
+     ],
+     [
+      0.215,
+      0.796,
+      0.919
+     ],
+     [
+      0.17,
+      0.675,
+      0.886
+     ],
+     [
+      0.175,
+      0.568,
+      0.979
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007221,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 860,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1414,
+    "usd": 0.000607
+   },
+   "executor": {
+    "calls": 8,
+    "input_tokens": 24,
+    "output_tokens": 3264,
+    "cache_read_input_tokens": 19758,
+    "cache_creation_input_tokens": 38257,
+    "usd": 0.006614
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 860,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1414,
+    "usd": 0.0006071,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

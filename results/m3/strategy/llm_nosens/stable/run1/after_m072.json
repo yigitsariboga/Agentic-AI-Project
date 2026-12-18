@@ -1,0 +1,161 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not assume knockdowns are the best lever. Judge each intervention by how much the parameter error drops after refitting. If several knockdowns leave the error flat, switch to a 5x raise of a species not yet raised, since raises can reach saturation constants that knockdowns miss.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Knockdowns of Rho, Z and Y did not reduce parameter error (0.611 -> 0.566 -> 0.561 -> 0.572). The big drop (0.567 -> 0.226) came from a 5x raise of Y in the final run, so knockdowns were not clearly the best value here."
+    }
+   ],
+   "removed": "m043",
+   "why": "Knockdowns of Rho, Z and Y did not reduce parameter error (0.611 -> 0.566 -> 0.561 -> 0.572). The big drop (0.567 -> 0.226) came from a 5x raise of Y in the final run, so knockdowns were not clearly the best value here."
+  },
+  {
+   "id": 2,
+   "text": "Do not treat a small max_relative_change between fits as proof of convergence. Refit after every run and track parameter error or prediction error on held-out interventions, not only the fit change.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after each run was essential. The fit change stayed large on the final run (46.6), and that run gave the largest accuracy gain, so judging convergence by a small change alone would have been wrong."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The agent refit after every run and tracked parameter error, which steadily fell from 0.893 to 0.029. The small-change warning was not the deciding factor, but refitting and checking error worked."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Spread the budget over about 5-6 distinct interventions (baseline, each species raised, each species knocked down) with 6-8 points each. Keep a final run of about 9 points for whichever intervention is most promising, rather than always capping at 8.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The budget was spread over 7 runs of about 21 each. Error stayed flat for six of them and only fell on the last, slightly larger 9-point run, so the 6-8 point cap is not clearly the right rule."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Six interventions at 6-7 points each, plus a final run, covered the space and ended with parameter error 0.029. The final run was 7 points, not the 8-9 suggested, and that was still enough."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "A baseline run with no intervention can worsen the fit (parameter error rose from 0.344 to 0.611 after the first run), since it constrains only some parameters. Do not spend a large share of the budget on the baseline alone. Pair it early with a raised-amount run.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "After the baseline run, parameter error rose from 0.412 to 0.893, so the baseline alone worsened the fit. It was only a small share of the budget and was paired with a raise right after."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Raise each species not yet raised at least once, and also knock down the species that feeds a binding or complex-forming step to about 0.1x. In this run the RL knockdown produced the largest single gain (parameter error 0.565 to 0.112), more than any raise.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The agent did raise every species, but the biggest gain came from a knockdown, which this lesson did not mention. The raise-based gain was smaller."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Keep a reserve of about 20-25 for a final run aimed at the parameter that is still poorly constrained after the last refit. Name that parameter explicitly, then choose the intervention that isolates it.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "A reserve was kept, but the last run was a Gd raise chosen by coverage, not targeted at the parameter the refit showed as most uncertain. Two parameters were still uncertain at the end."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Cost per run appears to be about 2 per measured point plus 5 (7 points = 19, 6 points = 17, 8 points = 21). Use this to plan the exact number of points that fits the remaining budget.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 8,
+   "text": "Knockdowns (to about 0.1x) of species that feed a binding or complex-forming step are high-value and often reveal parameters that raises cannot. Include at least one knockdown per such species in the plan.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 9,
+   "text": "Plan the budget so the final two or three runs are chosen after a refit, each aimed at a specific parameter still flagged as uncertain. Do not fill the remaining budget with coverage runs for species that have already been tested.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "The agent refit after every run and tracked parameter error, which steadily fell from 0.893 to 0.029. The small-change warning was not the deciding factor, but refitting and checking error worked."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Six interventions at 6-7 points each, plus a final run, covered the space and ended with parameter error 0.029. The final run was 7 points, not the 8-9 suggested, and that was still enough."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "After the baseline run, parameter error rose from 0.412 to 0.893, so the baseline alone worsened the fit. It was only a small share of the budget and was paired with a raise right after."
+   },
+   {
+    "id": 5,
+    "vote": 0,
+    "new_text": "Raise each species not yet raised at least once, and also knock down the species that feeds a binding or complex-forming step to about 0.1x. In this run the RL knockdown produced the largest single gain (parameter error 0.565 to 0.112), more than any raise.",
+    "why": "The agent did raise every species, but the biggest gain came from a knockdown, which this lesson did not mention. The raise-based gain was smaller."
+   },
+   {
+    "id": 6,
+    "vote": 0,
+    "new_text": "Keep a reserve of about 20-25 for a final run aimed at the parameter that is still poorly constrained after the last refit. Name that parameter explicitly, then choose the intervention that isolates it.",
+    "why": "A reserve was kept, but the last run was a Gd raise chosen by coverage, not targeted at the parameter the refit showed as most uncertain. Two parameters were still uncertain at the end."
+   }
+  ],
+  "new_lessons": [
+   "Cost per run appears to be about 2 per measured point plus 5 (7 points = 19, 6 points = 17, 8 points = 21). Use this to plan the exact number of points that fits the remaining budget.",
+   "Knockdowns (to about 0.1x) of species that feed a binding or complex-forming step are high-value and often reveal parameters that raises cannot. Include at least one knockdown per such species in the plan.",
+   "Plan the budget so the final two or three runs are chosen after a refit, each aimed at a specific parameter still flagged as uncertain. Do not fill the remaining budget with coverage runs for species that have already been tested."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001505,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1900,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4439,
+    "usd": 0.001505
+   }
+  }
+ }
+}

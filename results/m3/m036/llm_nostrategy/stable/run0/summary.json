@@ -1,0 +1,169 @@
+{
+  "model": "m036",
+  "agent": "llm_nostrategy",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.668869723993781,
+    0.010074427965482623,
+    156.11913966482936,
+    0.6661400665876166,
+    0.13442839985860125,
+    0.016788147285626196,
+    26.3216959368728,
+    0.020686610772982367,
+    0.09880751860878927,
+    909.2346943971302
+  ],
+  "estimate": [
+    0.9613369674820713,
+    0.1230736882838223,
+    3213.881886434295,
+    0.5017829753171963,
+    0.10317402947732435,
+    0.10204059765773761,
+    14.859446700736214,
+    0.002990839421734607,
+    0.06062695080894204,
+    383.52270528845645
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.4149704052742968,
+  "param_error_final": 0.18566294220598203,
+  "param_error_all_initial": 0.3842307493809674,
+  "param_error_all_final": 0.2876966396127947,
+  "heldout_error_initial": 0.9430345597725124,
+  "heldout_error_final": 0.026132180154416963,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.00680959,
+  "llm_usage": {
+    "total_usd": 0.00681,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1334,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 929,
+        "usd": 0.000784
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 32,
+        "output_tokens": 3245,
+        "cache_read_input_tokens": 18299,
+        "cache_creation_input_tokens": 33739,
+        "usd": 0.006026
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 150; cost = 5 per run + 1 per value)**\n\n1. **Baseline (default M=1, P=1):** measure M and P, 10 points, even spacing over 0\u201360. Cost 25. This gives reference dynamics and a first fit of mRNA and protein decay and synthesis.\n2. **Raise P to 10x (P\u2080=10), measure M and P, early spacing, 10 points.** Cost 25. High P drives the repression term, so this isolates TC_Pcrit, TC_Keq and the DBT terms, and the early dense points catch fast P-driven changes.\n3. **Raise M to 10x (M\u2080=10), measure M and P, early spacing, 10 points.** Cost 25. Excess mRNA shows translation output directly, which constrains TL_V and ProteinD_D without repression confounding it.\n4. **Knock down P to 0.1 (intervene on P), measure M and P, even spacing, 10 points.** Cost 25. Removing repression reveals basal transcription (TC_Vm) and the feedback strength.\n5. **Knock down M to 0.1, measure P (and M), even spacing, 10 points.** Cost 25. Starves translation, so the P decline rate isolates mRNAD_D/ProteinD_D from the synthesis terms.\n6. **Reserve (cost ~25):** a final run chosen from the refit. If DBT_J or DBT_Keq remain poorly constrained, repeat run 2 or 3 with P or M at 0.3x or 3x and more points late in time (t 30\u201360).\n\nNotes: Re-fit after each run and check which parameters still have wide confidence intervals before buying the next experiment. Keep total spend \u2264150 (runs 1\u20135 cost 125; the reserve uses the remaining 25). Measure both species in every run, since each measured value costs the same and the coupling between M and P is what identifies the parameters.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.9613369674820713,
+      "ci95_low": 0.6065626201531296,
+      "ci95_high": 1.5236164154235456,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.1230736882838223,
+      "ci95_low": 0.0776542475349436,
+      "ci95_high": 0.19505865073211107,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 3213.881886434295,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.5017829753171963,
+      "ci95_low": 0.3166036536115085,
+      "ci95_high": 0.7952724216731073,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.10317402947732435,
+      "ci95_low": 0.06509841165833376,
+      "ci95_high": 0.16351981695739362,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.10204059765773761,
+      "ci95_low": 0.06438326452729796,
+      "ci95_high": 0.1617234485824118,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 14.859446700736214,
+      "ci95_low": 1.485944670073621,
+      "ci95_high": 148.59446700736217,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.002990839421734607,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.06062695080894204,
+      "ci95_low": 0.015228801512078033,
+      "ci95_high": 0.09608724161676703,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 383.52270528845645,
+      "ci95_low": null,
+      "ci95_high": 2419.8646767666432,
+      "identifiable": false
+    }
+  }
+}
