@@ -9,7 +9,23 @@
 \usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.geometric,chains,decorations.pathreplacing}
+\usepackage{balance}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+
+% ---- shared diagram styles -------------------------------------------------
+\tikzset{
+  llm/.style={draw=orange!60!black, rounded corners=2pt, fill=orange!18,
+              align=center, inner sep=3pt, font=\sffamily\scriptsize},
+  mem/.style={draw=blue!55!black, rounded corners=2pt, fill=blue!12,
+              align=center, inner sep=3pt, font=\sffamily\scriptsize},
+  code/.style={draw=black!55, rounded corners=2pt, fill=black!7,
+               align=center, inner sep=3pt, font=\sffamily\scriptsize},
+  lab/.style={draw=black!55, rounded corners=2pt, fill=green!10,
+              align=center, inner sep=3pt, font=\sffamily\scriptsize},
+  arr/.style={-{Stealth[length=4pt]}, semithick},
+  lbl/.style={font=\sffamily\tiny, inner sep=1.5pt},
+}
 \usepackage{url}
 \usepackage{cite}
 
@@ -136,6 +152,20 @@ models.
 \section{Problem Setup: the Virtual Laboratory}
 \label{sec:setup}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/experiment_anatomy.png}
+\caption{What the agent can and cannot see, on the development model (MAPK cascade).
+(a) The hidden system runs eight species, but only three phosphorylated forms are
+measurable (coloured); the rest (dotted) are invisible to every agent.
+(b) One bought experiment: the chosen species at ten time points with 10\% proportional
+noise, costing $5 + 3 \times 10 = 35$ of a budget of 210.
+(c) The same observable under an intervention (the initial amount of MKKK multiplied by
+0.3) with time points dense at the start: a different intervention makes a different set
+of parameters identifiable, which is exactly what the agent has to choose.}
+\label{fig:anatomy}
+\end{figure*}
+
 \textbf{Task.} A model is an ODE system $\dot{x} = f(x,\theta)$ with species
 $x \in \mathbb{R}^{n_x}$ and positive parameters $\theta \in \mathbb{R}^{n_\theta}$,
 loaded from SBML with libRoadRunner~\cite{somogyi2015} (local parameters are
@@ -154,7 +184,8 @@ multiplying the starting amount of one species by a factor in $[0.1, 10]$, or a
 knock-down that holds one species at 10\% of its reference amount; (b)~the species
 to measure; (c)~the number of time points (2 to 20) over $[0, t_{\text{end}}]$;
 and (d)~their spacing, either \emph{even} or \emph{early} (geometric from
-$t_{\text{end}}/1000$, dense at the start). For species that start at zero, the
+$t_{\text{end}}/1000$, dense at the start). Fig.~\ref{fig:anatomy} illustrates all
+four choices on the development model. For species that start at zero, the
 reference amount is their peak in the unperturbed run. Some bookkeeping species
 cannot be changed.
 
@@ -209,41 +240,73 @@ After each run a profile likelihood check~\cite{raue2009} is stored for analysis
 \section{The Ask, Fit, Reflect Agent}
 \label{sec:agent}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\resizebox{\columnwidth}{!}{%
-\begin{tikzpicture}[
-  font=\sffamily\small, node distance=5mm and 12mm,
-  llm/.style={draw, rounded corners, fill=orange!20, minimum width=26mm, minimum height=8mm, align=center},
-  mem/.style={draw, rounded corners, fill=blue!12, minimum width=26mm, minimum height=8mm, align=center},
-  code/.style={draw, rounded corners, fill=gray!15, minimum width=26mm, minimum height=8mm, align=center},
-  arr/.style={-{Stealth}, thick}]
-\node[mem]  (strat) {Lessons\\ \scriptsize scored, best first};
-\node[llm, right=of strat] (plan) {Planner\\ \scriptsize once per model};
-\node[llm, below=of plan] (exec) {Executor\\ \scriptsize ReAct, $\le$6 tool calls};
-\node[code, left=of exec] (tools) {Free tools\\ \scriptsize \code{sensitivity}, \code{simulate}};
-\node[code, below=of exec] (runner) {Runner\\ \scriptsize buy, refit, stop rule};
-\node[code, left=of runner] (lab) {Virtual lab (hidden)\\ \scriptsize true $\theta^\star$, noise, cost};
-\node[code, below=of runner] (eval) {Evaluation\\ \scriptsize $E_\theta$, $E_{\text{pred}}$, budget};
-\node[llm, left=of eval] (refl) {Reflector\\ \scriptsize training models only};
-\draw[arr] (strat) -- (plan);
-\draw[arr] (plan) -- node[right,font=\scriptsize]{plan} (exec);
-\draw[arr] (exec.west) to[bend left=15] (tools.east);
-\draw[arr] (tools.east) to[bend left=15] (exec.west);
-\draw[arr] (exec) -- node[right,font=\scriptsize]{experiment $e$} (runner);
-\draw[arr] (runner.west) to[bend left=15] (lab.east);
-\draw[arr] (lab.east) to[bend left=15] (runner.west);
-\draw[arr] (runner) -- (eval);
-\draw[arr] (eval) -- (refl);
-\draw[arr] (refl.west) -- ++(-5mm,0) |- node[pos=0.25,above,sloped,font=\scriptsize]{votes, new lessons} (strat.west);
-\draw[arr, dashed] (strat.south) to[bend right=10] (exec.north west);
-\end{tikzpicture}}
-\caption{Architecture. Orange: LLM roles; blue: learned memory; grey: code.
-The executor only chooses experiments; buying, fitting and stopping are done by the
-same runner for every agent. After each training model, the reflector votes on the
-lessons and may add new ones; on test models the lessons are frozen.}
+\begin{tikzpicture}[font=\sffamily\scriptsize, node distance=6mm and 9mm]
+
+% ---------------- left: one calibration step ------------------------------
+\node[mem] (less) {\textbf{Lessons}\\[-1pt]\tiny scored list, best first};
+\node[llm, below=7mm of less] (plan) {\textbf{Planner}\\[-1pt]\tiny once per model};
+\node[llm, below=7mm of plan] (exec) {\textbf{Executor}\\[-1pt]\tiny ReAct, $\le 6$ tool calls};
+\node[code, left=10mm of exec, align=center] (tools)
+      {\textbf{Free tools}\\[-1pt]\tiny \code{sensitivity}\\[-2pt]\tiny \code{simulate}};
+\node[code, below=7mm of exec] (runner) {\textbf{Runner}\\[-1pt]\tiny buy $\rightarrow$ refit $\rightarrow$ stop?};
+\node[lab, left=10mm of runner] (vlab) {\textbf{Virtual lab}\\[-1pt]\tiny hidden $\theta^\star$, noise, cost};
+\node[code, below=7mm of runner] (est) {\textbf{Estimate} $\hat\theta$\\[-1pt]\tiny multi-start least squares};
+
+\draw[arr] (less) -- (plan);
+\draw[arr] (plan) -- node[lbl,right]{plan} (exec);
+\draw[arr, dashed] (less.west) -- ++(-6mm,0) |- node[lbl,pos=0.75,above]{lessons} (exec.west);
+\draw[arr] ([yshift=1.2mm]exec.west) -- node[lbl,above]{query} ([yshift=1.2mm]tools.east);
+\draw[arr] ([yshift=-1.2mm]tools.east) -- node[lbl,below]{free answer} ([yshift=-1.2mm]exec.west);
+\draw[arr] (exec) -- node[lbl,right]{experiment $e$ + reason} (runner);
+\draw[arr] ([yshift=1.2mm]runner.west) -- node[lbl,above]{$e$} ([yshift=1.2mm]vlab.east);
+\draw[arr] ([yshift=-1.2mm]vlab.east) -- node[lbl,below]{noisy data, cost} ([yshift=-1.2mm]runner.west);
+\draw[arr] (runner) -- (est);
+\draw[arr] (est.east) -- ++(7mm,0) |- node[lbl,pos=0.25,right,align=left]{next step\\(budget left)} (exec.east);
+
+\begin{scope}[on background layer]
+\node[draw=black!25, dashed, rounded corners, fit=(less)(tools)(vlab)(est),
+      inner sep=4pt, label={[font=\sffamily\scriptsize\bfseries]above:(a) one calibration step}] (box1) {};
+\end{scope}
+
+% ---------------- right: the curriculum -----------------------------------
+\node[code, right=18mm of box1.east, anchor=west, minimum height=6mm] (m1) {train 1};
+\node[code, right=7mm of m1, minimum height=6mm] (m2) {train 2};
+\node[right=5mm of m2, font=\sffamily\scriptsize] (dots) {$\cdots$};
+\node[code, right=5mm of dots, minimum height=6mm] (m5) {train 5};
+\node[code, fill=blue!6, right=9mm of m5, minimum height=6mm] (test) {5 test models\\[-2pt]\tiny + dev model};
+
+\node[llm, below=6mm of m1] (r1) {reflect};
+\node[llm, below=6mm of m2] (r2) {reflect};
+\node[llm, below=6mm of m5] (r5) {reflect};
+\node[mem, below=6mm of test, fill=blue!12] (frozen) {lessons frozen\\[-2pt]\tiny no more reflection};
+
+\foreach \a/\b in {m1/m2, m2/dots, dots/m5, m5/test} \draw[arr] (\a) -- (\b);
+\foreach \m/\r in {m1/r1, m2/r2, m5/r5} {\draw[arr] (\m) -- (\r);}
+\draw[arr] (r1.east) -- ++(3mm,0) |- (m2.south west);
+\draw[arr] (r5.east) -- ++(3mm,0) |- (frozen.west);
+
+\node[mem, below=7mm of r2, minimum width=46mm] (lesson)
+     {\textbf{update\_lessons}: vote $+1$ / $0$ / $-1$ on \emph{every} lesson,\\[-2pt]
+      reword or merge, add $\le 3$ new; score $0 \Rightarrow$ removed};
+\draw[arr, dashed] (r1) -- (lesson);
+\draw[arr, dashed] (r2) -- (lesson);
+\draw[arr, dashed] (r5) -- (lesson);
+
+\begin{scope}[on background layer]
+\node[draw=black!25, dashed, rounded corners, fit=(m1)(test)(lesson)(frozen),
+      inner sep=4pt, label={[font=\sffamily\scriptsize\bfseries]above:(b) one run: learn on five models, then freeze}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{The agent. Orange: LLM roles; blue: learned memory; grey: code; green: the
+hidden lab. (a) Within a model, the executor may call the free tools as often as it
+likes and then names one experiment; the runner buys it, refits all parameters with the
+same fitter every agent uses, and applies the stopping rule, so agents differ only in
+\emph{which} experiments they choose. (b) Across models, the reflector rewrites a scored
+lesson list after each training model; the list is frozen on the test models.}
 \label{fig:arch}
-\end{figure}
+\end{figure*}
 
 The agent separates \emph{deciding} from \emph{computing}: the LLM decides what to
 measure and why, and numerical code computes simulations, fits and
@@ -314,7 +377,8 @@ shows each run step by step.
 \section{Baselines and Ablations}
 \label{sec:baselines}
 
-All baselines use the same lab, budget, fitter and stopping rules.
+All baselines use the same lab, budget, fitter and stopping rules; they differ only in
+how the next experiment is chosen (Fig.~\ref{fig:conditions}).
 
 \textbf{Random design.} Intervention type, species, factor (log-uniform),
 measured subset, number of points (2--20) and spacing are drawn at random among
@@ -339,6 +403,48 @@ $\mathcal{C}$ contains every intervention (none; each species $\times0.2$, $\tim
 knocked down) $\times$ both spacings $\times$ $\{5,10,20\}$ points $\times$ measuring
 all visible species or one alone. Like the LLM agent, it does not know $\theta^\star$:
 its FIM is evaluated at the current, possibly wrong, estimate.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize, x=7.3mm, y=4.6mm]
+\def\yes#1#2{\fill[blue!55!black] (#1,#2) circle (1.05mm);}
+\def\no#1#2{\draw[black!35] (#1,#2) circle (1.05mm);}
+\def\part#1#2{\fill[orange!75!black] (#1,#2) circle (1.05mm);}
+% column headers
+\foreach \x/\t in {1/{LLM}, 2/{lessons}, 3/{\code{sensitivity}}, 4/{real names}, 5/{FIM rule}}
+  \node[rotate=38, anchor=west, font=\sffamily\tiny] at (\x,0.55) {\t};
+% rows
+\foreach \y/\t in {0/{LLM agent (full)}, -1/{LLM, no lessons}, -2/{LLM, no sensitivity},
+                   -3/{LLM, names hidden}, -4/{LLM, two passes}, -5/{LLM, Sonnet},
+                   -6/{A-optimal}, -7/{random}, -8/{round-robin}}
+  \node[anchor=east, font=\sffamily\tiny] at (0.45,\y) {\t};
+% LLM column
+\foreach \y in {0,-1,-2,-3,-4,-5} {\yes{1}{\y}}
+\foreach \y in {-6,-7,-8} {\no{1}{\y}}
+% lessons
+\yes{2}{0}\no{2}{-1}\yes{2}{-2}\yes{2}{-3}\part{2}{-4}\yes{2}{-5}
+\foreach \y in {-6,-7,-8} {\no{2}{\y}}
+% sensitivity tool
+\yes{3}{0}\yes{3}{-1}\no{3}{-2}\yes{3}{-3}\yes{3}{-4}\yes{3}{-5}
+\yes{3}{-6}\no{3}{-7}\no{3}{-8}
+% real names
+\foreach \y in {0,-1,-2,-4,-5,-6,-7,-8} {\yes{4}{\y}}
+\no{4}{-3}
+% FIM decision rule
+\foreach \y in {0,-1,-2,-3,-4,-5,-7,-8} {\no{5}{\y}}
+\yes{5}{-6}
+\draw[black!20] (0.6,0.4) rectangle (5.4,-8.5);
+\node[anchor=west, font=\sffamily\tiny] at (0.6,-9.4)
+  {\tikz\fill[blue!55!black] (0,0) circle (0.9mm); yes \quad
+   \tikz\draw[black!35] (0,0) circle (0.9mm); no \quad
+   \tikz\fill[orange!75!black] (0,0) circle (0.9mm); two training passes};
+\end{tikzpicture}
+\caption{The nine conditions. Every condition uses the same lab, budget, fitter and
+stopping rules and differs only in how the next experiment is chosen. ``FIM rule'' marks
+the classical A-optimal criterion; ``lessons'' marks agents that read the reflector's
+scored list.}
+\label{fig:conditions}
+\end{figure}
 
 \textbf{Ablations.} \emph{No lessons}: the agent never reflects and always starts
 with an empty list, which isolates the effect of self-improvement (Q2). \emph{No
@@ -533,6 +639,18 @@ round-robin reached it in only 8 of 15 runs.
 ($p = 0.49$ full budget, $p = 0.72$ stable). We take this as evidence that the agent's
 performance does not come from recognising well-known published models.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/diagnostics.png}
+\caption{(a) Every run, fit quality against accuracy. Runs to the right of the dashed
+line fit the bought data worse than the noise allows; all of them are on oscillating
+models, where a small change of a rate shifts the phase of later peaks.
+(b) Accuracy against money on the development model under the stable rule: the larger
+LLM buys better experiments, at about 28 times the price, and the classical rule needs
+no LLM at all.}
+\label{fig:diag}
+\end{figure}
+
 \textbf{A larger LLM designs better experiments, expensively.} On the development
 model (MAPK), Claude Sonnet~5.5 as planner and executor reached
 $E_\theta = 0.051 \pm 0.013$ against $0.092 \pm 0.025$ for Haiku~5.5, using the same
@@ -543,7 +661,19 @@ cost. A-optimal reached 0.033 on the same model at no monetary cost.
 run (\$0.21 of it for the reflector). Monetary cost is therefore not what limits this
 kind of agent; the experiment budget is.
 
-\textbf{Per-model variation.} Means hide large differences between models. On the two
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/per_model.png}
+\caption{Parameter error per model, full budget, mean over three repeats with the
+standard deviation as a whisker; the dotted line is the error of the starting guess.
+Model-to-model differences are far larger than the differences between agents: every
+agent solves the p53 models, and none solves the crosstalk model 116 or the calcium
+spiking model 098 well except A-optimal.}
+\label{fig:permodel}
+\end{figure*}
+
+\textbf{Per-model variation.} Means hide large differences between models
+(Fig.~\ref{fig:permodel}). On the two
 p53 models and the circadian clock every agent ends below 0.2, while on the crosstalk
 model 116 and the calcium spiking model 098 the LLM agent stays at 0.35 and 0.28 and
 A-optimal at 0.12 and 0.08. The hardest cases for the agent are the models with the
@@ -561,16 +691,20 @@ denser reward or model-specific memory might still show an effect.
 
 \textbf{Fitting oscillators.} In oscillating models a small change of a rate
 shifts the phase of all later peaks, so the region around $\theta^\star$ where a
-local optimiser converges is very narrow. In the final study, 21 of 155 runs ended with
-$\chi^2$ per point above 2, mostly on oscillating models and, notably, for the
-A-optimal agent, whose large informative datasets are also the hardest to fit; the
-median run is near 0.9, i.e.\ as good as the noise allows. In a preliminary run the
+local optimiser converges is very narrow. In the final study, 96 of 561 runs
+ended with $\chi^2$ per point above 2 (Fig.~\ref{fig:diag}a), while the median run is
+at 0.81, i.e.\ as good as the noise allows. Every one of those 96 runs is on an
+oscillating model, and more than half on the two calcium models 043 and 039; they are
+spread over all agents, with the fewest for the plain LLM agent (6) and the most for
+A-optimal and round-robin (14 each), whose larger datasets are also the hardest to
+fit. In a preliminary run the
 stuck estimates fitted the data much worse than the true parameters
 (e.g.\ $\chi^2 = 427$ vs.\ 51 in model 098): on 098 a start at $1.02\,\theta^\star$
 converged and a start at $1.1\,\theta^\star$ did not.
 More function evaluations, more random starts, differential evolution, staged
 time windows and shorter experiments did not fix this, so we kept the fitter and
-report the effect. In these cases the prediction error stayed low (about 0.1--0.2),
+report the effect. In these cases the prediction error stayed usable (median 0.154 against 0.037 over all
+runs),
 which is why both metrics are reported. On three other runs the estimate fitted the
 data \emph{better} than the truth, i.e.\ the data were insufficient, a design problem
 that a better agent should avoid.
@@ -614,6 +748,7 @@ denser learning signal than one score per model, use more training tasks, and te
 same loop on real experimental data.
 
 % =====================================================================
+\balance
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

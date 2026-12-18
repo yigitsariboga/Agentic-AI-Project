@@ -29,3 +29,17 @@ sonuç bölümü. Tam deney bitince doldurulacak.
 | 13 | Hangi grafikler | ikisi de / sadece bar / sadece eğri | İkisi de (Şekil 2 bar, Şekil 3 bütçe eğrisi) | Claude (önerilen) | Biri son durumu, diğeri bütçenin nasıl harcandığını gösteriyor; ikisi farklı soruları yanıtlıyor |
 | 14 | Fit sorunları (21/155 kötü uyum) | yaz / yazma | Tartışma bölümünde sayısıyla yaz | Claude (önerilen) | Denetim thread'inde senin kararın bu yöndeydi; medyan değerinin iyi olduğunu da belirttim |
 | 15 | Sayfa sayısı | 6 / 8+ | 6 sayfa | Claude (önerilen) | Tüm bölümler ve 2 tablo + 3 şekil sığdı, fazlası gereksiz |
+
+## Görsel düzenleme turu (2026-12-18)
+
+Yiğit: "daha fazla görsel anlatım, bazı yerlerde sayfa düzeni iyi değil".
+
+| # | Soru | Seçenekler | Seçim | Kim | Neden |
+|---|------|-----------|-------|-----|-------|
+| 16 | Kaç yeni görsel | 1-2 / 4-5 / 8+ | 4 yeni görsel (toplam 7 şekil) | Claude (önerilen) | Her bölümde bir görsel oluyor; daha fazlası metni bölerdi |
+| 17 | Deney anlatımı | sadece metin / gerçek simülasyondan örnek şekil | Gerçek MAPK simülasyonundan 3 panelli şekil (görünen/gizli tür, gürültülü ölçüm + maliyet, müdahale) | Claude (önerilen) | Biyoloji bilmeyen okur için "ajan ne alıyor" tek bakışta anlaşılıyor; veriler gerçek koddan |
+| 18 | Mimari şekli | eskisini bırak / tek sütun yeniden çiz / iki sütun genişliğinde yeniden çiz | İki sütun genişliğinde, (a) tek adım + (b) eğitim-test döngüsü | Claude (önerilen) | Eski şekil küçük ve sıkışıktı; öğrenme döngüsü hiç görünmüyordu |
+| 19 | Dokuz koşulu anlatma | paragraf / nokta matrisi şeması | Nokta matrisi (Şekil 3) | Claude (önerilen) | Hangi koşulda neyin açık/kapalı olduğu metinden takip edilemiyordu |
+| 20 | Teşhis grafikleri | yok / takılan fitler / takılan fitler + maliyet | İkisi birden (Şekil 6) | Claude (önerilen) | Sınırlılık bölümündeki iddiaları kanıtlıyor; maliyet paneli Sonnet-Haiku farkını tek bakışta veriyor |
+| 21 | Takılan fit sayısı | denetimdeki 21/155 / tüm veriden yeniden hesapla | Yeniden hesapladım: 561 koşudan 96'sı, hepsi salınımlı modellerde, medyan 0.81 | Claude (önerilen) | Eski sayı kısmi veridendi; makalede tam veri olmalı |
+| 22 | Sayfa sayısı | 6 / 8 | 8 sayfa (7 şekil, 2 tablo) | Claude (önerilen) | Görseller eklenince metin daha rahat yerleşti; ders sınır koymuyor |
