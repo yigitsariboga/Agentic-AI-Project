@@ -1,0 +1,438 @@
+{
+ "plan": "1. **Baseline (about 25 budget):** Run the reference start (Z=0.15, Y=1.6) to t_end=5, measuring Z at 20 evenly spaced points. This gives the overall time scale and a first fit of all nine parameters.\n2. **Early-dense check:** If the baseline shows fast transients near t=0, add one run with \"early\" spacing (about 15 points) to resolve the fast rates (v0, v1, kf) before deciding on further runs.\n3. **Y knockdown (about 20 budget):** Start with Y at 0.1\u00d71.6 and Z at reference, 15 points. Y is intervenable but not measurable, so this run isolates how Y feeds back on Z, which informs Vm3, Kr, Ka and k.\n4. **Y elevated (about 20 budget):** Start with Y at about 10\u00d71.6 (or 3\u20135\u00d7 if the response saturates), 15 points. This tests saturation in the Vm2/K2 and Ka terms.\n5. **Z elevated (about 20 budget):** Start with Z at about 5\u201310\u00d7 reference, 15 points. This probes the Z-dependent consumption and conversion terms (Vm2, K2, Kr) that a plain run barely excites.\n6. **Z knockdown (optional, about 15):** Only if budget remains and the fit still has large uncertainty on v0 or v1. Set Z to 0.1\u00d70.15 to expose the production rate v0 directly.\n7. **Refit after each run:** Check parameter confidence and sensitivity to each new run, then pick the next experiment that most reduces uncertainty in the least-determined parameters.\n8. **Budget split:** About 25 on baseline, about 60 across two to three intervention runs, and the remainder held as reserve. Keep each run at 15\u201320 points so the 5-per-run overhead stays small.\n9. **Time spacing:** Use even spacing by default; switch to early spacing only for runs where the transient is fast relative to t_end=5.\n10. **Stopping rule:** Stop when additional runs no longer move the fitted parameters appreciably, or when the budget runs out.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference start to establish time scale and first fit of all parameters.",
+   "cost": 25.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 3.04,
+    "chi2_per_point": 6.167,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0
+    ],
+    "values": [
+     [
+      0.234
+     ],
+     [
+      0.246
+     ],
+     [
+      0.327
+     ],
+     [
+      0.362
+     ],
+     [
+      0.334
+     ],
+     [
+      1.13
+     ],
+     [
+      0.217
+     ],
+     [
+      0.223
+     ],
+     [
+      0.217
+     ],
+     [
+      0.295
+     ],
+     [
+      0.299
+     ],
+     [
+      0.252
+     ],
+     [
+      0.346
+     ],
+     [
+      0.354
+     ],
+     [
+      0.238
+     ],
+     [
+      0.199
+     ],
+     [
+      0.216
+     ],
+     [
+      0.248
+     ],
+     [
+      0.252
+     ],
+     [
+      0.275
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 5
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Elevating Z excites the Z-dependent terms (v1, Vm2, K2, Ka) that the baseline barely constrains; sensitivity analysis shows the largest reduction in the parameter-uncertainty score for this run.",
+   "cost": 20.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 6.52,
+    "chi2_per_point": 7.176,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00819,
+     0.0134,
+     0.022,
+     0.036,
+     0.0589,
+     0.0965,
+     0.158,
+     0.259,
+     0.424,
+     0.695,
+     1.14,
+     1.86,
+     3.05,
+     5.0
+    ],
+    "values": [
+     [
+      0.907
+     ],
+     [
+      1.27
+     ],
+     [
+      1.25
+     ],
+     [
+      1.4
+     ],
+     [
+      1.41
+     ],
+     [
+      1.33
+     ],
+     [
+      0.793
+     ],
+     [
+      0.392
+     ],
+     [
+      0.201
+     ],
+     [
+      0.227
+     ],
+     [
+      0.195
+     ],
+     [
+      0.271
+     ],
+     [
+      0.354
+     ],
+     [
+      0.237
+     ],
+     [
+      0.227
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising Y (x5) gives by far the largest reduction in parameter uncertainty (score 243 -> 19.8), constraining Vm2, K2, Kr, kf and Ka.",
+   "cost": 20.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 67.32,
+    "chi2_per_point": 1.287,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.333,
+     0.667,
+     1.0,
+     1.33,
+     1.67,
+     2.0,
+     2.33,
+     2.67,
+     3.0,
+     3.33,
+     3.67,
+     4.0,
+     4.33,
+     4.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.646
+     ],
+     [
+      0.225
+     ],
+     [
+      0.262
+     ],
+     [
+      0.314
+     ],
+     [
+      0.267
+     ],
+     [
+      0.352
+     ],
+     [
+      1.32
+     ],
+     [
+      0.207
+     ],
+     [
+      0.218
+     ],
+     [
+      0.225
+     ],
+     [
+      0.213
+     ],
+     [
+      0.361
+     ],
+     [
+      0.459
+     ],
+     [
+      0.21
+     ],
+     [
+      0.221
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z x10 with early sampling gives the largest drop in the design score among affordable options (416 -> 240), constraining v1, Vm2, K2, Vm3 that are still unidentified.",
+   "cost": 15.0,
+   "remaining_budget": 10.0,
+   "fit": {
+    "max_relative_change": 6.727e-05,
+    "chi2_per_point": 1.287,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.86
+     ],
+     [
+      2.17
+     ],
+     [
+      2.14
+     ],
+     [
+      1.73
+     ],
+     [
+      1.06
+     ],
+     [
+      0.282
+     ],
+     [
+      0.204
+     ],
+     [
+      0.257
+     ],
+     [
+      0.27
+     ],
+     [
+      0.209
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 5,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (10) only affords one 5-point run; sensitivity shows Y x10 with early sampling gives the largest drop in design score among options.",
+   "cost": 10.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 39.78,
+    "chi2_per_point": 0.7951,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0281,
+     0.158,
+     0.889,
+     5.0
+    ],
+    "values": [
+     [
+      0.218
+     ],
+     [
+      3.03
+     ],
+     [
+      4.62
+     ],
+     [
+      0.245
+     ],
+     [
+      0.218
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006201,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1241,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 838,
+    "usd": 0.000726
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 32,
+    "output_tokens": 3289,
+    "cache_read_input_tokens": 25989,
+    "cache_creation_input_tokens": 28543,
+    "usd": 0.005475
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1241,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 838,
+    "usd": 0.0007256,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

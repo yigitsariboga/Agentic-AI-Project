@@ -1,0 +1,98 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Run one baseline experiment from the reference state first, then expect its refit to be poorly identified (large relative jumps in some couplings). Use it only to set time scales, not as the main source of parameter estimates.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The baseline refit was poorly identified (max relative change 77.8, and parameter error rose from 0.439 to 0.912 after it). It was useful only for time scales and for checking that the measured species respond."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Design interventions that isolate one term at a time: raise a single species by about 5-10x with the others zeroed (or knock a species down toward 0.1x), so that its decay and production terms dominate the measured trajectory. Each such run cut the parameter error substantially in this run, while the early-spacing runs gave the fastest gains.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Knockdowns and raises isolated individual terms. The R knockdown cut parameter error from 0.912 to 0.043, the largest single gain. Later single-species interventions kept lowering error, though with diminishing returns."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Measure every species you can afford at each run (the marginal cost is small), and refit after each experiment. Stop once refit changes fall well below the noise level or the parameter error stops improving; spend a late, cheap check on whichever coupling still moves most, using even spacing so late-time plateaus are covered.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Measuring both species every run and refitting after each one worked well, and error fell steadily to 0.02. The stopping and late-check part was not exercised because the full budget was spent, so that part is unverified."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Before planning raises, check which species start at zero by default. Raising a zero-start species does nothing, so intervene on species with nonzero starting amounts, or knock down a reactant to test its association term.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 5,
+   "text": "Knocking down an upstream reactant to about 0.1x was the single most informative early intervention. It slowed production of a downstream complex and exposed the association rate that the baseline barely constrained.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 6,
+   "text": "Once error drops to about 0.05 or below and refits barely move, spend leftover budget on a few cheap late-time checks of the least-constrained coupling, rather than running more full-size interventions.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The baseline refit was poorly identified (max relative change 77.8, and parameter error rose from 0.439 to 0.912 after it). It was useful only for time scales and for checking that the measured species respond."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Knockdowns and raises isolated individual terms. The R knockdown cut parameter error from 0.912 to 0.043, the largest single gain. Later single-species interventions kept lowering error, though with diminishing returns."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Measuring both species every run and refitting after each one worked well, and error fell steadily to 0.02. The stopping and late-check part was not exercised because the full budget was spent, so that part is unverified."
+   }
+  ],
+  "new_lessons": [
+   "Before planning raises, check which species start at zero by default. Raising a zero-start species does nothing, so intervene on species with nonzero starting amounts, or knock down a reactant to test its association term.",
+   "Knocking down an upstream reactant to about 0.1x was the single most informative early intervention. It slowed production of a downstream complex and exposed the association rate that the baseline barely constrained.",
+   "Once error drops to about 0.05 or below and refits barely move, spend leftover budget on a few cheap late-time checks of the least-constrained coupling, rather than running more full-size interventions."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.000995,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1078,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3643,
+    "usd": 0.000995
+   }
+  }
+ }
+}

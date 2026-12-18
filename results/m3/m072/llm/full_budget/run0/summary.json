@@ -1,0 +1,146 @@
+{
+  "model": "m072",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    2.220647483659353e-18,
+    0.0010074427965482623,
+    3.122382793296587,
+    0.0005329120532700933,
+    1.3442839985860124,
+    1.6788147285626196e-06,
+    0.01052867837474912,
+    0.07585090616760201
+  ],
+  "estimate": [
+    3.3128198653022936e-18,
+    0.016444512487690913,
+    3.9476615042670242,
+    0.045804436003013635,
+    58.16038245151189,
+    1.0992943004143911e-05,
+    0.0035816790052928126,
+    0.1195087287002701
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4392924868295467,
+  "param_error_final": 0.05796259955746862,
+  "param_error_all_initial": 0.3611051877363297,
+  "param_error_all_final": 0.5214062999613378,
+  "heldout_error_initial": 0.9287615404112313,
+  "heldout_error_final": 0.005234992014647092,
+  "not_identifiable_fim": [
+    "reaction_0_k2",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_5_k1"
+  ],
+  "n_identifiable_learned": 4,
+  "n_params": 8,
+  "llm_cost_usd": 0.0123322,
+  "llm_usage": {
+    "total_usd": 0.012332,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1783,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1352,
+        "usd": 0.001061
+      },
+      "executor": {
+        "calls": 14,
+        "input_tokens": 42,
+        "output_tokens": 5752,
+        "cache_read_input_tokens": 39385,
+        "cache_creation_input_tokens": 63978,
+        "usd": 0.011271
+      }
+    }
+  },
+  "strategy_used": "- (score 1) Do not rely on a single unperturbed baseline run. A baseline fit alone can be unstable (parameters shifted by several-fold between fits), so the next experiment should be an intervention that changes the system.\n- (score 1) Knocking down a species that feeds production of another species (a source term) gave the largest single drop in parameter error in this run, so test knockdowns of likely source species early, before spending on higher-factor initial-condition changes.\n- (score 1) Once the basic structure is identified, vary the starting amounts of each species across both high (about 5-10x) and low (about 0.1-0.2x) levels, and use time spacing matched to the fast transient. Each such run gave smaller refinements, so plan for diminishing returns after about three interventions.",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + 2 species \u00d7 8 points = 21, so about 6 runs plus a small reserve)**\n\n1. **Run 1: knock down G to 0.1x (7000 \u2192 700), early spacing, 8 points each for RL and Ga.** G feeds Ga production, so this is the strongest source-term test and should expose reaction_1_v and its downstream coupling.\n2. **Run 2: knock down RL to 0.1x, early spacing, RL and Ga.** The recovery of RL and Ga should separate reaction_0_k2 (RL dissociation) from reaction_0_k1 (binding, weak because L is huge).\n3. **Run 3: knock down Gbg to 0.1x, even spacing.** Tests whether Gbg participates in the Ga/Gd recombination terms (reaction_2 and reaction_5/6) that the baseline cannot separate.\n4. **Run 4: raise R 10x (10000 \u2192 100000), early spacing.** A higher receptor pool increases binding flux, which sharpens the estimate of reaction_0_k1 and the RL-limited Ga production.\n5. **Run 5: raise Ga 10x (to about 45,000) or knock it to 0.1x, early spacing.** Ga is the measured fast-decaying species, so this isolates the hydrolysis rate (reaction_3_k1, currently 1.34) and the Ga decay terms.\n6. **Run 6: even spacing out to t = 1300 with Gd raised or lowered (about 0.1\u201310x), RL and Ga.** Pins the slow rates (reaction_4_k1, reaction_6_k1) that only show late in the run.\n7. **Reserve (about 20\u201325 budget):** spend only if the fit is still unstable after run 6, using a short late-time run on whichever species has the largest remaining uncertainty.\n\n**Rules:** refit after each run and check that parameters stop shifting by several-fold. Expect diminishing returns after about three interventions, so stop early if the estimates converge.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.3128198653022936e-18,
+      "ci95_low": 2.0902480249523706e-18,
+      "ci95_high": 8.321427269688254e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.016444512487690913,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 3.9476615042670242,
+      "ci95_low": 2.4908060196390065,
+      "ci95_high": 6.256621844253606,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.045804436003013635,
+      "ci95_low": null,
+      "ci95_high": 0.182350744159585,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 58.16038245151189,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 1.0992943004143911e-05,
+      "ci95_low": 6.93607812591676e-06,
+      "ci95_high": 1.7422640532380703e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.0035816790052928126,
+      "ci95_low": 0.0008996770895417742,
+      "ci95_high": 0.005676578673069471,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.1195087287002701,
+      "ci95_low": 0.07540491010292628,
+      "ci95_high": 0.1894085705567402,
+      "identifiable": true
+    }
+  }
+}

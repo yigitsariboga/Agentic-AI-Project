@@ -1,0 +1,156 @@
+{
+  "model": "m098",
+  "agent": "llm_2pass",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 4,
+  "budget_used": 90.0,
+  "budget": 90.0,
+  "param_ids": [
+    "v0",
+    "v1",
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "true_params": [
+    1.0,
+    7.3,
+    65.0,
+    1.0,
+    500.0,
+    2.0,
+    0.9,
+    1.0,
+    10.0
+  ],
+  "initial_guess": [
+    0.4901593299138516,
+    28.615540023322048,
+    9.119050260918558,
+    0.3126422843129744,
+    292.29408783996723,
+    1.4675311260244115,
+    1.0925075600362362,
+    0.3180128292971986,
+    4.747030217635218
+  ],
+  "estimate": [
+    1.1134107715081722,
+    14.71852570731799,
+    2.7044186183898082,
+    0.004427453290652654,
+    95.64030199081776,
+    1.7733422431686239,
+    0.6331300680026297,
+    0.7539060771869899,
+    18.260268916904987
+  ],
+  "scored_params": [
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "param_error_initial": 0.3758319977415443,
+  "param_error_final": 0.7203130640362051,
+  "param_error_all_initial": 0.39264064407210336,
+  "param_error_all_final": 0.599265368596287,
+  "heldout_error_initial": 0.6947748764650091,
+  "heldout_error_final": 0.08896736240058192,
+  "not_identifiable_fim": [
+    "v0",
+    "v1",
+    "K2"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 9,
+  "llm_cost_usd": 0.005331375000000001,
+  "llm_usage": {
+    "total_usd": 0.005331,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1092,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2028,
+        "usd": 0.0008
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 22,
+        "output_tokens": 2298,
+        "cache_read_input_tokens": 16890,
+        "cache_creation_input_tokens": 25691,
+        "usd": 0.004531
+      }
+    }
+  },
+  "strategy_used": "- (score 10) Include at least one intervention on a hidden (unmeasured) species. Its effect shows up only through measured species, and it was the main handle on the parameters that were otherwise unidentifiable.\n- (score 9) Do not rely on a plain baseline run alone. Perturbation experiments (raising a species 10x or knocking it down to about 0.1x) expose parameters the reference trajectory cannot. Check parameter error after each run: a perturbation can also destabilise the fit, so keep it only if the refit stays consistent.\n- (score 9) Prefer knockdowns of hidden species that feed measured ones over large raises of measured species. In this run, the hidden-species knockdown gave the biggest improvement while the 10x raises of measured species mostly increased error.\n- (score 8) Before each run, refit all parameters and use a sensitivity or uncertainty estimate to rank candidate interventions. Treat the predicted gain as a guess: verify it against the refit afterward, and if a run worsens the fit, do not repeat that kind of intervention. Keep about 10 points per measured species per run and mix early and even spacing.\n- (score 7) Chi2 per point near 0.7-0.8 with about 10% noise means the model fits within noise. Use it as a sanity check, not as a trigger for extra refits, unless it rises well above 1.\n- (score 7) Track parameter error (or a proxy such as refit spread) after every run and report the best fit seen, not the last one. Late runs can nudge the estimate away from the truth once error is already near 0.01.\n- (score 7) Use early-spaced time points for knockdown runs, where the fast transient is informative, and even spacing for raises. Keep the total runs to about 10 points per measured species.\n- (score 6) Reserve budget for verification: if the final planned run is predicted to help but the fit after it degrades, the last spend is wasted. Consider a smaller final run or a repeat of the best earlier intervention instead of a new one.\n- (score 6) Start with one baseline run to anchor the fit. Then try knockdowns of hidden species that feed measured outputs, but expect that some will not help; judge each by the refit error, not by the predicted gain.\n- (score 5) Once parameter error is already small (here about 0.03 after the first two or three perturbations), later runs bring only marginal gains. Spend the last run on a verification or a repeat of the best intervention rather than a new type.\n- (score 5) Rank candidate knockdowns by the refit error reduction you actually observe, not only by predicted a-optimal scores. In this run the top-ranked knockdowns of two hidden species raised error, while lower-ranked ones lowered it.\n- (score 3) If an intervention on a hidden species does not reduce parameter error, move on to a different hidden species rather than repeating or raising the same one. Hidden-species knockdowns that sit next to saturating (Km-type) terms were the most informative here.\n- (score 2) When every run is an intervention, keep one budget slot for a repeat of the best-performing intervention only if the last run's refit worsened error. If the final run improved error, spend the whole budget on new information.\n- (score 2) After the first large win (a hidden-species knockdown), error plateaued. Further runs of the same type, or of measured-species raises, gave flat or worse results. When error stops improving across two runs, switch to a different hidden species rather than repeating.\n- (score 1) Watch the fit quality after each run. A chi2 per point well above 1 (here 4 to 9) signals model misfit or a stuck optimizer, so refit from several starting points before choosing the next experiment.",
+  "plan": "**Experiment plan (budget 90; cost = 5 per run + 1 per measured Z value)**\n\n1. **Run 1, baseline:** Measure Z only, reference amounts (Z=0.15, Y=1.6), 20 points evenly spaced on [0, 5]. Cost 25. This anchors the fit and gives the reference trajectory.\n2. **Refit and check:** Refit all 9 parameters and check chi2 per point (expect about 0.7-0.8) and the refit spread for each parameter. Use these to rank the next candidates.\n3. **Run 2, hidden-species knockdown:** Set Y to 0.1x (initial Y=0.16), measure Z, 20 points with early spacing (dense in 0-1, sparse to 5). Cost 25. Y is hidden and feeds Z, so this should expose the saturating (Km-type) terms that the baseline cannot.\n4. **Refit and judge by observed error:** Keep Run 2 only if parameter error drops and the refit stays consistent (chi2 near 1). If error rises, do not repeat a Y knockdown.\n5. **Run 3, second intervention:** Choose between a Z knockdown (Z=0.015, early spacing, 20 points, cost 25) and a Y raise (10x, even spacing) based on the refit ranking. Prefer the Z knockdown, since the strategy notes favour knockdowns over raises of measured species. Cost 25.\n6. **Refit and track best fit:** After each run, record the parameter error or refit spread and report the best fit seen, not the last one.\n7. **Run 4, final spend (cost 15, 10 points):** Use the remaining budget on a verification or repeat of the best intervention so far, with a smaller point count (10 Z values, early spacing if it was a knockdown). Do not start a new intervention type with the last spend.\n8. **Final check:** Compare all fits and keep the parameter set with the lowest error. If the last run worsened the fit, discard it and keep the earlier best estimate.\n\nTotal: 4 runs, 70 measured points, 90 budget used.",
+  "profile_likelihood": {
+    "v0": {
+      "estimate": 1.1134107715081722,
+      "ci95_low": 0.44325681190890487,
+      "ci95_high": 1.7646371521761786,
+      "identifiable": true
+    },
+    "v1": {
+      "estimate": 14.71852570731799,
+      "ci95_low": 9.28676189495282,
+      "ci95_high": 23.327291196592178,
+      "identifiable": true
+    },
+    "Vm2": {
+      "estimate": 2.7044186183898082,
+      "ci95_low": 1.7063727898220264,
+      "ci95_high": 4.286214657851097,
+      "identifiable": true
+    },
+    "K2": {
+      "estimate": 0.004427453290652654,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "Vm3": {
+      "estimate": 95.64030199081776,
+      "ci95_low": 38.07509001644647,
+      "ci95_high": 151.57966355017214,
+      "identifiable": true
+    },
+    "Kr": {
+      "estimate": 1.7733422431686239,
+      "ci95_low": 1.118903312604224,
+      "ci95_high": 7.059802628508527,
+      "identifiable": true
+    },
+    "Ka": {
+      "estimate": 0.6331300680026297,
+      "ci95_low": 0.39947806641750344,
+      "ci95_high": 1.5903508271965434,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.7539060771869899,
+      "ci95_low": 0.4756825764493827,
+      "ci95_high": 1.8937264459186143,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 18.260268916904987,
+      "ci95_low": 11.521450785304587,
+      "ci95_high": 28.940575898911984,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,509 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline (about 29):** M=1, P=1, measure M and P at 12 even points over 0\u201360. This shows the overall mRNA and protein dynamics and the feedback timescale.\n2. **Early-dense baseline (about 25):** M=1, P=1, 10 points with \"early\" spacing over 0\u201310. This pins down fast transients and the early translation and degradation rates (TL_V, mRNAD_D, DBT_k1).\n3. **P knockdown (about 25):** P=0.1 (knockdown_level), M=1, 10 even points. Removing the protein weakens its repression of transcription, so this isolates TC_Pcrit and TC_Keq and the basal TC_Vm.\n4. **High-P run (about 25):** P=10 (initial_factor 10), M=1, 10 early-spaced points. A high protein level engages the DBT saturation term, which fixes DBT_J, DBT_k2 and DBT_Keq.\n5. **High-M, P-free run (about 25):** M=10, P=0.1, 10 points. This drives translation directly, so ProteinD_D and TL_V are measured with little feedback.\n6. **Refit and reserve (about 21):** Refit all parameters after each run. Spend the remaining ~21 on one run (8 points, 5 + 16) aimed at whichever parameters still have the widest uncertainty, such as a second M-high or P-high condition.\n7. **Spacing rule:** Use \"early\" spacing whenever the fit is still changing quickly, and \"even\" spacing for slow late-time confirmation.\n8. **Stop rule:** If a run's fit barely moves a parameter, don't repeat that condition. Redirect budget to the intervention that targets the least-identified parameter.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline dynamics of M and P to see the feedback timescale and start identifying all parameters.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 18.31,
+    "chi2_per_point": 6.154,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     5.0,
+     10.0,
+     15.0,
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0,
+     45.0,
+     50.0,
+     55.0,
+     60.0
+    ],
+    "values": [
+     [
+      1.58,
+      0.0169
+     ],
+     [
+      2.39,
+      2.76
+     ],
+     [
+      1.27,
+      2.86
+     ],
+     [
+      0.79,
+      2.67
+     ],
+     [
+      0.473,
+      1.59
+     ],
+     [
+      2.5,
+      0.0478
+     ],
+     [
+      2.05,
+      2.24
+     ],
+     [
+      1.11,
+      2.95
+     ],
+     [
+      0.669,
+      2.49
+     ],
+     [
+      0.475,
+      1.08
+     ],
+     [
+      3.01,
+      0.282
+     ],
+     [
+      1.81,
+      2.42
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Early-dense baseline gives the largest uncertainty reduction (score 1530 to 75) and pins the fast transient parameters, especially DBT_k1 and mRNA/protein rates.",
+   "cost": 25.0,
+   "remaining_budget": 96.0,
+   "fit": {
+    "max_relative_change": 15.38,
+    "chi2_per_point": 10.58,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.915,
+      1.1
+     ],
+     [
+      0.932,
+      0.983
+     ],
+     [
+      1.04,
+      1.14
+     ],
+     [
+      0.909,
+      0.896
+     ],
+     [
+      0.868,
+      0.892
+     ],
+     [
+      0.777,
+      0.613
+     ],
+     [
+      2.59,
+      0.0798
+     ],
+     [
+      1.44,
+      3.09
+     ],
+     [
+      0.627,
+      0.336
+     ],
+     [
+      1.41,
+      2.81
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Knocking P down removes feedback repression and isolates TC_Pcrit, TC_Keq and basal TC_Vm, as the plan suggests.",
+   "cost": 25.0,
+   "remaining_budget": 71.0,
+   "fit": {
+    "max_relative_change": 12.44,
+    "chi2_per_point": 0.8838,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      4.42,
+      0.104
+     ],
+     [
+      6.86,
+      0.121
+     ],
+     [
+      6.81,
+      0.111
+     ],
+     [
+      8.27,
+      0.0972
+     ],
+     [
+      7.57,
+      0.0889
+     ],
+     [
+      6.35,
+      0.118
+     ],
+     [
+      9.14,
+      0.0989
+     ],
+     [
+      8.15,
+      0.0928
+     ],
+     [
+      7.55,
+      0.0885
+     ],
+     [
+      6.87,
+      0.0971
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "High-P run engages the DBT saturation/degradation terms (DBT_J, DBT_k2, DBT_Keq), which are the least identified parameters; sensitivity shows the largest uncertainty reduction.",
+   "cost": 25.0,
+   "remaining_budget": 46.0,
+   "fit": {
+    "max_relative_change": 306.8,
+    "chi2_per_point": 0.7725,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.972,
+      10.5
+     ],
+     [
+      1.06,
+      10.5
+     ],
+     [
+      0.971,
+      9.78
+     ],
+     [
+      0.883,
+      9.76
+     ],
+     [
+      0.903,
+      8.03
+     ],
+     [
+      0.771,
+      7.14
+     ],
+     [
+      0.595,
+      5.65
+     ],
+     [
+      0.266,
+      2.7
+     ],
+     [
+      1.5,
+      2.84
+     ],
+     [
+      0.742,
+      2.47
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising M to 10 drives translation and the protein feedback; sensitivity shows the largest reduction in TC/TL/mRNA and DBT uncertainty among the remaining options.",
+   "cost": 25.0,
+   "remaining_budget": 21.0,
+   "fit": {
+    "max_relative_change": 40.16,
+    "chi2_per_point": 0.7568,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      9.44,
+      1.12
+     ],
+     [
+      9.22,
+      1.69
+     ],
+     [
+      9.5,
+      2.13
+     ],
+     [
+      7.96,
+      3.69
+     ],
+     [
+      7.17,
+      6.23
+     ],
+     [
+      7.79,
+      10.5
+     ],
+     [
+      5.14,
+      17.4
+     ],
+     [
+      2.91,
+      17.5
+     ],
+     [
+      0.558,
+      7.92
+     ],
+     [
+      0.637,
+      2.21
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows starting with low P (0.1) gives the largest score reduction (3940 to 822) and mainly tightens DBT_k1, DBT_J and DBT_Keq; this costs exactly 21, the remaining budget.",
+   "cost": 21.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 49.09,
+    "chi2_per_point": 0.794,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      1.58,
+      2.77
+     ],
+     [
+      0.778,
+      3.43
+     ],
+     [
+      0.45,
+      0.819
+     ],
+     [
+      2.12,
+      2.8
+     ],
+     [
+      0.981,
+      3.14
+     ],
+     [
+      0.574,
+      1.67
+     ],
+     [
+      2.32,
+      1.37
+     ],
+     [
+      1.11,
+      2.97
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007449,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1343,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 929,
+    "usd": 0.000788
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 3708,
+    "cache_read_input_tokens": 26757,
+    "cache_creation_input_tokens": 36284,
+    "usd": 0.006661
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1343,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 929,
+    "usd": 0.000788,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

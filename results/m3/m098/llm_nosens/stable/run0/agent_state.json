@@ -1,0 +1,377 @@
+{
+ "plan": "**Experiment plan (budget 90; each run = 5 + 10 Z points \u00d7 1 = 15, so 6 runs fit exactly)**\n\n1. **Run 1, reference:** Unperturbed start (Z=0.15, Y=1.6), measure Z only at 10 even points over 0\u20135. This gives the baseline dynamics and shows which parameters are weakly constrained.\n2. **Run 2, hidden-upstream raise:** Raise Y about 10x (to about 16), measure Z at 10 early-dense points. Y is hidden, so raising it is the strongest test of Y-driven terms (Vm2, K2, Vm3, Ka) and it is planned early, per the notes.\n3. **Run 3, Z raise:** Raise Z about 5x (to about 0.75) with early spacing to excite fast transients and probe the Z consumption/conversion terms (Vm3, Kr, kf, k). If the error rises, treat it as a warning and do not repeat it at this size.\n4. **Run 4, Z knockdown:** Set Z to 0.1x (0.015) with even spacing to isolate production (v0, v1) from Z's own decay. Use this if Run 3 shows Z terms are still poorly fixed.\n5. **Run 5, refit-driven choice:** After refitting, pick the parameter group with the largest uncertainty. If Y-related terms are still loose, use a milder Y change (0.3x or 3x) with early spacing; otherwise, a second Y raise or a Z raise at 2\u20133x.\n6. **Run 6, final run:** Spend the last slot on the largest remaining uncertainty, since the final run is often the most valuable.\n7. **Convergence check:** Judge by the trend in parameter error over at least two consecutive refits, not by the max relative change alone. Do not stop while the max change stays above about 0.5, and do not assume convergence because the budget is nearly spent.\n8. **Ranking:** After each refit, re-rank the remaining candidates by the error they actually reduce, and adjust the plan rather than following it blindly.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Unperturbed reference run gives baseline dynamics of the only measurable species before planning perturbations.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 80.81,
+    "chi2_per_point": 10.28,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.25
+     ],
+     [
+      0.283
+     ],
+     [
+      1.52
+     ],
+     [
+      0.271
+     ],
+     [
+      0.257
+     ],
+     [
+      0.256
+     ],
+     [
+      0.417
+     ],
+     [
+      0.219
+     ],
+     [
+      0.227
+     ],
+     [
+      0.33
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Hidden upstream species Y raised 10x to excite its terms (Vm2, K2, Vm3, Ka); the reference run alone left these weakly constrained. Early spacing captures the fast transient.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 194.5,
+    "chi2_per_point": 0.7677,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.211
+     ],
+     [
+      0.358
+     ],
+     [
+      1.33
+     ],
+     [
+      10.7
+     ],
+     [
+      8.45
+     ],
+     [
+      2.98
+     ],
+     [
+      0.223
+     ],
+     [
+      0.227
+     ],
+     [
+      0.383
+     ],
+     [
+      0.235
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 5
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising measured Z 5x excites its consumption and conversion terms (Vm3, Kr, kf, k), which the Y raise did not probe well. Early spacing captures the fast transient.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.7921,
+    "chi2_per_point": 0.6326,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.0
+     ],
+     [
+      1.3
+     ],
+     [
+      1.55
+     ],
+     [
+      1.47
+     ],
+     [
+      0.718
+     ],
+     [
+      0.255
+     ],
+     [
+      0.234
+     ],
+     [
+      0.248
+     ],
+     [
+      0.21
+     ],
+     [
+      0.214
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z knockdown to 0.1x isolates Z's production terms (v0, v1) from its own consumption; the Z raise and Y raise so far did not separate these, and budget allows three more 10-point runs.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 0.0,
+    "chi2_per_point": 0.5019,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0147
+     ],
+     [
+      0.0158
+     ],
+     [
+      0.0161
+     ],
+     [
+      0.0158
+     ],
+     [
+      0.015
+     ],
+     [
+      0.015
+     ],
+     [
+      0.0141
+     ],
+     [
+      0.0153
+     ],
+     [
+      0.0154
+     ],
+     [
+      0.0132
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 3
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Y is hidden and its raise (10x) was informative; a milder 3x Y raise with early spacing probes Y-driven terms (Vm2, K2, Ka, k) with less risk of overshoot, and leaves budget for one final run.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 0.06444,
+    "chi2_per_point": 0.7169,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.167
+     ],
+     [
+      0.179
+     ],
+     [
+      0.238
+     ],
+     [
+      0.446
+     ],
+     [
+      2.87
+     ],
+     [
+      1.06
+     ],
+     [
+      0.179
+     ],
+     [
+      0.254
+     ],
+     [
+      0.833
+     ],
+     [
+      0.231
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.004724,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1163,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1945,
+    "usd": 0.000825
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 20,
+    "output_tokens": 1883,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 23647,
+    "usd": 0.003899
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1163,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1945,
+    "usd": 0.000825,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

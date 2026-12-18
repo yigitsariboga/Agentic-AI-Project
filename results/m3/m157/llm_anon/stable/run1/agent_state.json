@@ -1,0 +1,480 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point run with 2 measured species costs 5 + 20 = 25, so about 6 runs fit)**\n\n1. **Baseline (reference amounts, even spacing, 10 points, t to 17.5): cost 25.** Use it as the anchor for every later comparison. Use sp1 = 0.977 from the reference amounts, not the default of 0.\n2. **Before buying anything else, check that sp1 interventions are supported.** Its default is 0, so a 0.1x\u201310x factor does nothing. Confirm that the tool accepts an absolute or reference-level sp1 setting. If it doesn't, skip sp1 scaling.\n3. **Experiment 2: raise sp2 about 5\u201310x, early spacing, 10 points: cost 25.** sp2 is non-zero, measurable, and upstream, so the simulated change should be large. Early sampling captures the fast transient.\n4. **Experiment 3: knock down sp3 to 0.1x, even spacing, 10 points: cost 25.** sp3 is intervenable but not measurable, so this run probes it only through its effects on sp1 and sp2. Confirm the simulated change in sp1/sp2 exceeds the ~10% noise before buying.\n5. **Experiment 4: a second branch, chosen by the refit.** If par5 or par6 remains poorly identified, use a sp1 intervention (only if step 2 confirmed it works), otherwise a second sp2 level (e.g., 0.1x knockdown, early sampling). Cost 25.\n6. **After each purchase, refit from several starting points and compare parameter error and chi\u00b2 per point.** Do not repeat an intervention that raised error after refit.\n7. **Reserve about 25 for one verification run,** only if the refit has not yet stabilized. Stop early if the last two refits agree and predicted changes on candidate experiments are below noise.\n\nPlanned split: baseline 25, sp2 raise 25, sp3 knockdown 25, branch test 25, reserve 25 (about 125 used, 25 unused).",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor at reference conditions to compare all later interventions against.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.428,
+    "chi2_per_point": 0.5857,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.359,
+      0.255
+     ],
+     [
+      0.87,
+      0.545
+     ],
+     [
+      0.345,
+      0.856
+     ],
+     [
+      0.000728,
+      0.562
+     ],
+     [
+      0.358,
+      0.308
+     ],
+     [
+      0.895,
+      0.635
+     ],
+     [
+      0.342,
+      0.832
+     ],
+     [
+      0.00208,
+      0.611
+     ],
+     [
+      0.506,
+      0.279
+     ],
+     [
+      0.937,
+      0.503
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Simulated 10x sp2 raise gives large changes in sp1 and sp2 (sp1 rises to ~8 scale differences), and sensitivity shows it cuts the A-optimal score from 0.165 to 0.082.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.06927,
+    "chi2_per_point": 0.5597,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      7.22e-06,
+      8.57
+     ],
+     [
+      6.75e-06,
+      6.59
+     ],
+     [
+      7.8e-06,
+      8.12
+     ],
+     [
+      8.28e-06,
+      6.85
+     ],
+     [
+      9.94e-06,
+      5.9
+     ],
+     [
+      1.69e-05,
+      3.53
+     ],
+     [
+      3.31e-05,
+      1.92
+     ],
+     [
+      0.0398,
+      0.437
+     ],
+     [
+      0.383,
+      1.0
+     ],
+     [
+      0.076,
+      0.383
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Simulated sp3 knockdown changes sp1 and sp2 strongly (sp1 rises from 0.4 to 14), and sensitivity gives the largest A-optimal gain among the candidates tested; it probes the mid-pathway branch separate from the sp2 raise.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.3701,
+    "chi2_per_point": 0.5012,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000183,
+      0.747
+     ],
+     [
+      0.00021,
+      0.744
+     ],
+     [
+      0.00027,
+      0.647
+     ],
+     [
+      0.000276,
+      0.602
+     ],
+     [
+      0.000787,
+      0.607
+     ],
+     [
+      0.0338,
+      0.44
+     ],
+     [
+      0.379,
+      0.215
+     ],
+     [
+      1.81,
+      0.055
+     ],
+     [
+      4.97,
+      0.0107
+     ],
+     [
+      12.9,
+      0.0111
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "sp3 raise is the only candidate that substantially reduces par5 uncertainty (0.946 to 0.75 predicted) with large simulated changes in sp1 and sp2 well above noise.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.3349,
+    "chi2_per_point": 0.5922,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.00245,
+      0.621
+     ],
+     [
+      0.38,
+      0.29
+     ],
+     [
+      0.842,
+      0.525
+     ],
+     [
+      0.229,
+      0.807
+     ],
+     [
+      0.00898,
+      0.591
+     ],
+     [
+      0.452,
+      0.325
+     ],
+     [
+      0.789,
+      0.592
+     ],
+     [
+      0.144,
+      0.817
+     ],
+     [
+      0.0185,
+      0.466
+     ],
+     [
+      0.512,
+      0.34
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "par5 (relative uncertainty 0.62) is the only poorly constrained parameter; sensitivity ranks a dense early reference run highest for reducing its uncertainty (A-score 0.39 -> 0.26), better than any intervention tested.",
+   "cost": 45.0,
+   "remaining_budget": 5.0,
+   "fit": {
+    "max_relative_change": 0.2604,
+    "chi2_per_point": 0.6654,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0252,
+     0.0362,
+     0.0521,
+     0.0749,
+     0.108,
+     0.155,
+     0.223,
+     0.321,
+     0.461,
+     0.664,
+     0.955,
+     1.37,
+     1.98,
+     2.84,
+     4.09,
+     5.88,
+     8.46,
+     12.2,
+     17.5
+    ],
+    "values": [
+     [
+      0.0002,
+      0.763
+     ],
+     [
+      0.000206,
+      0.786
+     ],
+     [
+      0.000209,
+      0.654
+     ],
+     [
+      0.000192,
+      0.774
+     ],
+     [
+      0.000254,
+      0.764
+     ],
+     [
+      0.000223,
+      0.655
+     ],
+     [
+      0.000294,
+      0.696
+     ],
+     [
+      0.000322,
+      0.581
+     ],
+     [
+      0.000513,
+      0.678
+     ],
+     [
+      0.001,
+      0.476
+     ],
+     [
+      0.00688,
+      0.612
+     ],
+     [
+      0.0364,
+      0.406
+     ],
+     [
+      0.161,
+      0.286
+     ],
+     [
+      0.462,
+      0.215
+     ],
+     [
+      0.753,
+      0.331
+     ],
+     [
+      0.956,
+      0.574
+     ],
+     [
+      0.0194,
+      0.855
+     ],
+     [
+      0.282,
+      0.325
+     ],
+     [
+      0.313,
+      0.904
+     ],
+     [
+      0.902,
+      0.504
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007731,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1277,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1960,
+    "usd": 0.000884
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 32,
+    "output_tokens": 4214,
+    "cache_read_input_tokens": 36448,
+    "cache_creation_input_tokens": 34981,
+    "usd": 0.006847
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1277,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1960,
+    "usd": 0.0008839,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,523 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline (default ICs, even spacing, t = 0 to 5):** measure Z and Y at 10 points. Cost 25. This gives a reference trajectory and shows which timescales are active.\n2. **Early-dense baseline:** same ICs, \"early\" spacing, 8 points on Z and Y. Cost 21. Captures fast initial transients that the even grid misses, which helps pin the vin_v0/vin_v1 input terms and the v2 kinetics.\n3. **Knock down Z (Z0 = 0.1 \u00d7 reference, even, 8 points):** cost 21. Isolates Z-dependent terms (v2_K2, v2_Vm2) and reveals how Z feeds EC and Rho.\n4. **Knock down Y (Y0 = 0.1 \u00d7 default, early, 8 points):** cost 21. Y is the substrate of the v3 Michaelis-Menten term, so this separates v3_Vm3 from v3_Ky.\n5. **Raise Rho (Rho0 = 10 \u00d7 reference, even, 8 points):** cost 21. Rho drives the v6/v7 pathway, so this constrains v7_Kr and v6_Kd, which currently sit at very different scales.\n6. **Raise Y (Y0 = 10 \u00d7 default, even, 8 points):** cost 21. Tests saturation of the v3 term and helps separate v5_K and v4_Kf effects.\n7. **Reserve (~20):** spend on the single most informative follow-up after refitting. Likely a Rho knockdown (0.1\u00d7) if v6/v7 remain poorly constrained, or a repeat of the most sensitive intervention at a different time grid.\n\n**Notes:** Run experiments 1\u20132 first, then refit before choosing the rest. Large initial guesses for a (26800) and v6_Kd (22700) need interventions to be identified, so prioritize steps 5 and 7 for them. Keep the total at about 130\u2013150 and stop when the refit parameter uncertainties stop shrinking.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Reference trajectory under default initial conditions to see which timescales and parameters are active.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 29.87,
+    "chi2_per_point": 0.5446,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.092,
+      0.87
+     ],
+     [
+      0.311,
+      0.709
+     ],
+     [
+      0.242,
+      0.354
+     ],
+     [
+      0.218,
+      0.309
+     ],
+     [
+      0.0863,
+      1.06
+     ],
+     [
+      0.295,
+      0.504
+     ],
+     [
+      0.259,
+      0.35
+     ],
+     [
+      0.208,
+      0.279
+     ],
+     [
+      0.087,
+      0.906
+     ],
+     [
+      0.256,
+      0.563
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Early-dense baseline to capture fast initial transients that drive the poorly identified input terms vin_v0, vin_v1 and a.",
+   "cost": 21.0,
+   "remaining_budget": 104.0,
+   "fit": {
+    "max_relative_change": 8.058,
+    "chi2_per_point": 0.7668,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.0104,
+      0.396
+     ],
+     [
+      0.0257,
+      0.356
+     ],
+     [
+      0.0534,
+      0.433
+     ],
+     [
+      0.059,
+      0.424
+     ],
+     [
+      0.0666,
+      0.683
+     ],
+     [
+      0.154,
+      0.825
+     ],
+     [
+      0.222,
+      0.331
+     ],
+     [
+      0.254,
+      0.578
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Rho raise gives the largest reduction in the a-optimal score (105 -> 19.8) and constrains v6/v7 and vin terms that are poorly identified.",
+   "cost": 21.0,
+   "remaining_budget": 83.0,
+   "fit": {
+    "max_relative_change": 0.5368,
+    "chi2_per_point": 1.007,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.0931,
+      0.898
+     ],
+     [
+      0.25,
+      0.7
+     ],
+     [
+      0.219,
+      0.388
+     ],
+     [
+      0.0822,
+      0.729
+     ],
+     [
+      0.259,
+      0.528
+     ],
+     [
+      0.173,
+      0.452
+     ],
+     [
+      0.0796,
+      0.578
+     ],
+     [
+      0.256,
+      0.608
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Raising Y gives the largest predicted reduction in the a-optimal score among candidates (8.7 -> 3.9), constraining v3 and vin terms.",
+   "cost": 21.0,
+   "remaining_budget": 62.0,
+   "fit": {
+    "max_relative_change": 0.01627,
+    "chi2_per_point": 5.272,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.295,
+      2.93
+     ],
+     [
+      0.312,
+      2.31
+     ],
+     [
+      0.28,
+      1.67
+     ],
+     [
+      0.253,
+      1.23
+     ],
+     [
+      0.267,
+      0.716
+     ],
+     [
+      0.248,
+      0.438
+     ],
+     [
+      0.235,
+      0.302
+     ],
+     [
+      0.187,
+      0.285
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising Z gives the largest predicted drop in the a-optimal score (4.88 -> 2.1) and informs a, vin, v2 and v5 terms; simulation shows a clear transient.",
+   "cost": 21.0,
+   "remaining_budget": 41.0,
+   "fit": {
+    "max_relative_change": 45.58,
+    "chi2_per_point": 4.723,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      3.94,
+      0.345
+     ],
+     [
+      3.53,
+      0.477
+     ],
+     [
+      2.87,
+      0.555
+     ],
+     [
+      1.21,
+      0.958
+     ],
+     [
+      0.196,
+      1.48
+     ],
+     [
+      0.276,
+      1.11
+     ],
+     [
+      0.227,
+      0.527
+     ],
+     [
+      0.24,
+      0.861
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Rho knockdown gives the largest predicted reduction in the a-optimal score (745 -> 648) among affordable candidates, constraining v6_Kd, a and v3 terms.",
+   "cost": 21.0,
+   "remaining_budget": 20.0,
+   "fit": {
+    "max_relative_change": 14.99,
+    "chi2_per_point": 2.35,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.0707,
+      1.08
+     ],
+     [
+      0.0868,
+      2.24
+     ],
+     [
+      0.099,
+      2.58
+     ],
+     [
+      0.135,
+      3.57
+     ],
+     [
+      0.15,
+      3.36
+     ],
+     [
+      0.196,
+      4.32
+     ],
+     [
+      0.206,
+      3.43
+     ],
+     [
+      0.205,
+      3.13
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 7,
+    "spacing": "early"
+   },
+   "reason": "Best remaining score reduction (2.17 to 1.94) among affordable options; Rho-raised early sampling also helps vin_v0, the only poorly identified parameter. Cost 19 of remaining 20.",
+   "cost": 19.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.0002756,
+    "chi2_per_point": 3.05,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0158,
+     0.05,
+     0.158,
+     0.5,
+     1.58,
+     5.0
+    ],
+    "values": [
+     [
+      0.0115,
+      0.351
+     ],
+     [
+      0.0345,
+      0.331
+     ],
+     [
+      0.116,
+      0.307
+     ],
+     [
+      0.119,
+      0.276
+     ],
+     [
+      0.0667,
+      0.799
+     ],
+     [
+      0.272,
+      0.32
+     ],
+     [
+      0.257,
+      0.729
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011165,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1259,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1069,
+    "usd": 0.000764
+   },
+   "executor": {
+    "calls": 16,
+    "input_tokens": 46,
+    "output_tokens": 5312,
+    "cache_read_input_tokens": 55681,
+    "cache_creation_input_tokens": 57469,
+    "usd": 0.010401
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1259,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1069,
+    "usd": 0.0007635,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

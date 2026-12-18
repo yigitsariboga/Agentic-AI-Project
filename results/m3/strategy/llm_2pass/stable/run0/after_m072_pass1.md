@@ -1,0 +1,8 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 2] Start with a baseline run at default amounts (measure all observable species, about 10 points, early spacing) to get a first fit and check the scale of each species.
+- [id 2, score 2] Follow the baseline with intervention runs that knock down or raise each species in turn (including hidden ones, via their starting amounts). Each perturbation exposes different rate terms that a plain run cannot separate, and this reduced parameter error from about 0.3 to about 0.01 in four runs.
+- [id 3, score 1] Refit after every run. Stop when the well-identified estimates stop moving, judging by parameters whose uncertainty is already small; a few poorly identified parameters with large relative changes should not block stopping. Do not buy runs just to spend the budget.
+- [id 4, score 1] Rank candidate interventions by an expected-information or A-optimal score computed from the current fit, and target the least-identified parameter. Knocking down the species that feeds that parameter's rate gave the biggest gain in this run (error 0.435 to 0.063).
+- [id 5, score 1] Prefer interventions on hidden or upstream species (for example, a knockdown of a G-protein-like pool that feeds a downstream complex) over raising already-measured species. Late runs that only raised an observed complex to 10x gave small gains (0.063 to 0.044) at full cost.
+- [id 6, score 1] Plan the budget as a baseline plus about four or five targeted perturbations at 10 points each. Keep a reserve, and check after each run whether the most uncertain parameter's uncertainty actually dropped before buying another.

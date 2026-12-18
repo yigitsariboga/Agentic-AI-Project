@@ -1,0 +1,579 @@
+{
+ "plan": "**Experiment plan (budget 210; each run with 3 measured species and 10 time points costs 35, so 6 runs fit exactly)**\n\n1. **Run 1:** Raise Ca_cyt 10x, with 10 points on \"early\" spacing. This is a strong, measured-species intervention that excites the cytosolic Ca\u00b2\u207a channel and pump terms (v1_Kch, v1_K1, v3_Kleak, v5_Kpump).\n2. **Refit after Run 1,** then check per-step error and the widest-uncertainty parameters. Do not judge the run by this first refit alone, since early fits can get worse.\n3. **Run 2:** Raise CaER 10x, early spacing. This targets the ER release/leak terms (v7_Kout, v7_K3, v7_Km), which the Ca_cyt raise does not reach.\n4. **Run 3:** Raise CaM 10x, even spacing over 30 time units, to constrain the CaM binding terms (v9_Kin, v9_K2, v11_Kminus).\n5. **Run 4:** Raise Pr 10x (hidden species, default 34.5 to about 345). This is the hidden-species raise that exposes feedback parameters, including v12_Kplus, which measured-species raises cannot reach.\n6. **Run 5:** Knock down CaPr to 0.1x, or raise it if the refit shows v12_Kplus is still poorly constrained. Pick whichever the refit favours, since CaPr is the saturating input to the Pr conversion.\n7. **Before each purchase,** check that the planned intervention targets a parameter that is still uncertain, and avoid repeating the same perturbation.\n8. **Run 6 (reserve):** Hold until the last refit, then spend it on the widest remaining parameter. Use a knockdown of the species that feeds it (for example 0.1x Ca_cyt or CaER) if a saturating term is the problem.\n9. **Stop rule:** Keep buying while error drops by more than about 0.05 per run. If several consecutive refits change by less than 0.01, stop and keep the reserve.\n10. **Diagnostics:** If the max relative parameter change jumps into the thousands, respond with a targeted run on that parameter's species rather than trusting the jump.\n11. **Measurement:** Record all three measurable species (Ca_cyt, CaER, CaM) at every run, using 10 points per run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ca_cyt",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Strong 10x raise of a measured species to excite the cytosolic Ca channel and pump terms (v1, v3, v5), as the plan's first run.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 28.32,
+    "chi2_per_point": 0.5055,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.604,
+      1.03,
+      0.654
+     ],
+     [
+      0.589,
+      0.818,
+      0.792
+     ],
+     [
+      0.481,
+      0.787,
+      0.898
+     ],
+     [
+      0.449,
+      0.761,
+      1.24
+     ],
+     [
+      0.359,
+      0.705,
+      1.15
+     ],
+     [
+      0.373,
+      0.801,
+      0.952
+     ],
+     [
+      0.351,
+      0.63,
+      0.851
+     ],
+     [
+      0.3,
+      0.732,
+      0.79
+     ],
+     [
+      0.299,
+      0.7,
+      0.518
+     ],
+     [
+      0.276,
+      0.808,
+      0.231
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "CaER raise targets ER release/leak parameters (v7_Kout, v7_K3, v7_Km) that the Ca_cyt raise does not reach.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 499.2,
+    "chi2_per_point": 0.6756,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      4.67,
+      5.2,
+      1.76
+     ],
+     [
+      2.84,
+      3.61,
+      3.68
+     ],
+     [
+      0.664,
+      1.39,
+      6.18
+     ],
+     [
+      0.541,
+      1.0,
+      5.55
+     ],
+     [
+      0.472,
+      0.723,
+      6.33
+     ],
+     [
+      0.544,
+      0.819,
+      7.16
+     ],
+     [
+      0.534,
+      0.711,
+      6.34
+     ],
+     [
+      0.433,
+      0.747,
+      5.19
+     ],
+     [
+      0.524,
+      0.721,
+      4.25
+     ],
+     [
+      0.421,
+      0.66,
+      4.04
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaM",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "CaM binding terms (v9_Kin, v9_K2, v11_Kminus) are still uncertain and no run has raised CaM yet; a 10x CaM raise probes them directly.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 2.168,
+    "chi2_per_point": 0.7133,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.37,
+      0.711,
+      2.83
+     ],
+     [
+      0.423,
+      0.838,
+      2.49
+     ],
+     [
+      0.389,
+      0.633,
+      2.92
+     ],
+     [
+      0.444,
+      0.744,
+      2.98
+     ],
+     [
+      0.408,
+      0.753,
+      2.77
+     ],
+     [
+      0.48,
+      0.632,
+      2.61
+     ],
+     [
+      0.388,
+      0.79,
+      2.7
+     ],
+     [
+      0.455,
+      0.601,
+      2.62
+     ],
+     [
+      0.368,
+      0.667,
+      1.59
+     ],
+     [
+      0.354,
+      0.744,
+      0.897
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Pr",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Pr is a hidden species never raised yet; its raise can expose the feedback parameters (v12_Kplus, v9 terms) that measured-species raises cannot reach.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 600.1,
+    "chi2_per_point": 0.8095,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.146,
+      0.869,
+      0.242
+     ],
+     [
+      0.0444,
+      0.737,
+      0.268
+     ],
+     [
+      0.0168,
+      0.751,
+      0.306
+     ],
+     [
+      0.0202,
+      0.671,
+      0.324
+     ],
+     [
+      0.0158,
+      0.78,
+      0.277
+     ],
+     [
+      0.0171,
+      0.645,
+      0.292
+     ],
+     [
+      0.0148,
+      1.08,
+      0.258
+     ],
+     [
+      0.0168,
+      1.24,
+      0.263
+     ],
+     [
+      0.0187,
+      1.36,
+      0.298
+     ],
+     [
+      0.0208,
+      2.6,
+      0.254
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaPr",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "CaPr is the only hidden species not yet intervened on; a 10x raise tests the v12_Kplus conversion term and the Pr-linked feedback. Costs 35, leaving 35 for one more run.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 0.4703,
+    "chi2_per_point": 0.838,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.49,
+      0.727,
+      0.312
+     ],
+     [
+      0.505,
+      0.745,
+      0.311
+     ],
+     [
+      0.444,
+      0.752,
+      0.551
+     ],
+     [
+      0.51,
+      0.672,
+      0.678
+     ],
+     [
+      0.536,
+      0.729,
+      1.26
+     ],
+     [
+      0.443,
+      0.812,
+      2.67
+     ],
+     [
+      0.547,
+      0.632,
+      5.29
+     ],
+     [
+      0.696,
+      0.633,
+      8.94
+     ],
+     [
+      0.58,
+      0.747,
+      15.9
+     ],
+     [
+      0.553,
+      0.76,
+      20.6
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaER"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Last affordable run (35 left). CaER is the ER-release input for the v7 terms (Kout, K3, Km), which are still poorly fit; a CaER knockdown to 0.1x probes the saturating release term from the opposite side of the earlier CaER raise.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1871,
+    "chi2_per_point": 0.8261,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.166,
+      0.0709,
+      0.299
+     ],
+     [
+      0.101,
+      0.0821,
+      0.272
+     ],
+     [
+      0.0558,
+      0.0752,
+      0.267
+     ],
+     [
+      0.0421,
+      0.0747,
+      0.309
+     ],
+     [
+      0.0331,
+      0.0777,
+      0.265
+     ],
+     [
+      0.0337,
+      0.0621,
+      0.26
+     ],
+     [
+      0.0333,
+      0.0736,
+      0.28
+     ],
+     [
+      0.0356,
+      0.0803,
+      0.355
+     ],
+     [
+      0.0351,
+      0.0823,
+      0.289
+     ],
+     [
+      0.0275,
+      0.0902,
+      0.239
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006371,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1548,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2172,
+    "usd": 0.001046
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2498,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 32590,
+    "usd": 0.005325
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1548,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2172,
+    "usd": 0.0010459,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

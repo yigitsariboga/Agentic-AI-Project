@@ -1,0 +1,181 @@
+{
+  "model": "m039",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "true_params": [
+    4100.0,
+    5.0,
+    0.05,
+    20.0,
+    125.0,
+    5.0,
+    0.00625,
+    300.0,
+    0.8,
+    0.01,
+    0.1
+  ],
+  "initial_guess": [
+    2742.365868374502,
+    0.5037213982741311,
+    0.039029784916207344,
+    26.645602663504665,
+    168.03549982325154,
+    0.8394073642813098,
+    0.0164510599605455,
+    206.86610772982365,
+    1.5809202977406283,
+    0.04546173471985651,
+    0.05145147201102375
+  ],
+  "estimate": [
+    2467.0727287608056,
+    3.9651587401349206,
+    0.05466260389079895,
+    19.89934652840476,
+    192.70931125324566,
+    6.748111793195158,
+    0.0053996200817431105,
+    315.47066775350424,
+    0.81374028874835,
+    0.00909459378178931,
+    0.08736074942827667
+  ],
+  "scored_params": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "param_error_initial": 0.3755372444999955,
+  "param_error_final": 0.07937077197414431,
+  "param_error_all_initial": 0.3755372444999955,
+  "param_error_all_final": 0.07937077197414431,
+  "heldout_error_initial": 0.6496549853004628,
+  "heldout_error_final": 0.2470402626394839,
+  "not_identifiable_fim": [
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 11,
+  "llm_cost_usd": 0.009785455,
+  "llm_usage": {
+    "total_usd": 0.009785,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1453,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2167,
+        "usd": 0.000998
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 4037,
+        "cache_read_input_tokens": 30478,
+        "cache_creation_input_tokens": 51688,
+        "usd": 0.008788
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Start with one baseline run from reference starting amounts, measuring the observable species with dense early time points to capture fast transients. Then spend the next runs on interventions (knocking a species down to about 0.1x, or raising one several-fold) because plain runs confound production and degradation terms that interventions separate.\n- (score 5) Rank candidate experiments by predicted reduction in parameter uncertainty (an A-optimal-style score) before buying, and prefer interventions on species that feed into the poorly constrained parameters. Refit after every run and check how much the estimates moved.\n- (score 4) Prioritize knockdowns (to about 0.1x) of species that feed the weakest parameters. A knockdown exposes production and degradation terms that raising a starting amount can leave confounded, and it produced the biggest error reduction in this run.\n- (score 3) Knockdowns of unmeasured species can be the most informative experiments. Knocking down a hidden species changed the measured outputs enough to pin down its linked parameters, so do not skip hidden species when ranking interventions.\n- (score 3) A large max relative parameter change after an intervention (hundreds of percent) usually means the earlier fit was poorly constrained, not that the new data is wrong. Judge progress by the mean error across parameters and by how much the error fell on the last refit.\n- (score 2) Diversify interventions across different species rather than repeating the same species at several magnitudes. In this run, sp5 at 5x, 10x and sp4 at 10x gave small gains each, while a knockdown of an upstream species gave the largest gain.\n- (score 2) Keep the time grid and point count identical across all runs. Changing from 8 to 9 points in the final run made the data set inconsistent and may have contributed to the last error increase.\n- (score 1) Stop buying experiments when predictions for new candidate experiments agree with the data and the parameter error stops improving across two consecutive refits. Do not rely on max relative change alone: weakly identified parameters can keep moving by tens of percent even after the rest have converged. Unspent budget costs nothing, so stopping early is fine.\n- (score 1) Spacing choice (early vs even) mattered little for the measured species in this run, so spend effort on which intervention to run rather than on time-grid tuning. Keep the same 10-point grid across runs to keep fits comparable.\n- (score 1) Once an intervention gives essentially zero error reduction on refit, switch to a different species or stop. Spending the last budget unit on a repeat of the same knockdown bought nothing.\n- (score 1) A several-fold raise of a starting amount can badly distort the fit (here a 5x raise pushed mean error from 0.146 to 0.498). Check each raise's refit error before building on it, and prefer knockdowns or moderate raises (about 2-3x) when the fit is still rough.\n- (score 1) Use sensitivity/A-optimal scores to order candidate experiments, not to estimate the size of the improvement: predicted magnitudes were off by orders of magnitude, while the ranking was useful.\n- (score 1) Keep track of the best-so-far parameter set. If a refit after a run makes mean error worse, do not build further runs on that fit; prefer stopping or switching to a different species, since the last run in this case undid part of the gain.\n- (score 1) Stop once the candidate's predicted improvement is small (under roughly 20 percent of the current error on the candidate's parameters). Unspent budget costs nothing, and a marginal final buy can worsen the fit.",
+  "plan": "**Experiment plan (budget 210; each 10-point, 3-species run costs 35, so about 6 runs total)**\n\n1. **Baseline (35):** Run at reference amounts, measure sp1, sp2, sp3 at 10 time points with early spacing to capture fast transients. This fixes the time grid for every later run.\n2. **Knockdown of sp4 to 0.1x (35):** sp4 starts large (85.5) and likely drives several parameters (par1, par8, par5 are large). Its knockdown separates production from degradation terms. This is the first intervention because the strategy notes rank knockdowns of upstream species highest.\n3. **Knockdown of sp5 to 0.1x (35):** Tests a second upstream/feedback node with a different starting amount. Refit after runs 2 and 3 and record the mean error and the largest parameter moves.\n4. **Choose run 4 from the refit (35):** Rank candidates (knockdowns of sp1, sp2, sp3, sp4 or sp5 again, or a 2\u20133x raise of sp1 or sp2) by an A-optimal-style score on the currently weakest parameters. Prefer knockdowns over large raises. Skip any raise above about 3x, since a 5x raise degraded fits in earlier models.\n5. **Run 5 (35):** Repeat step 4 on the next-best candidate, ideally on a different species than the previous intervention. Include hidden species (sp4, sp5) as candidates.\n6. **Run 6 (35), only if still improving:** Use it on the best remaining candidate for a poorly constrained parameter.\n7. **Keep the same 10-point early grid and t_end = 30 for every run.** Changing point counts makes the data sets inconsistent.\n8. **Refit after every run** and keep the best-so-far parameter set. If a refit increases mean error, do not build on it; switch species or stop.\n9. **Stop rule:** Stop when mean error fails to drop over two consecutive refits, or when a candidate's predicted gain is under about 20% of the current error on its parameters. Do not judge by max relative parameter change alone, since weakly identified parameters can keep moving. Unspent budget costs nothing.\n10. **Do not repeat the same knockdown** after it has given near-zero gain on refit.",
+  "profile_likelihood": {
+    "v1_Kch": {
+      "estimate": 2467.0727287608056,
+      "ci95_low": 1556.617657578422,
+      "ci95_high": 6197.006512921585,
+      "identifiable": true
+    },
+    "v1_K1": {
+      "estimate": 3.9651587401349206,
+      "ci95_low": 2.501846029117958,
+      "ci95_high": 9.960028438126528,
+      "identifiable": true
+    },
+    "v3_Kleak": {
+      "estimate": 0.05466260389079895,
+      "ci95_low": null,
+      "ci95_high": 0.1373062530242807,
+      "identifiable": false
+    },
+    "v5_Kpump": {
+      "estimate": 19.89934652840476,
+      "ci95_low": 12.55563884245342,
+      "ci95_high": 31.53833884729339,
+      "identifiable": true
+    },
+    "v7_Kout": {
+      "estimate": 192.70931125324566,
+      "ci95_low": 121.59135528495491,
+      "ci95_high": 767.1895864234282,
+      "identifiable": true
+    },
+    "v7_K3": {
+      "estimate": 6.748111793195158,
+      "ci95_low": null,
+      "ci95_high": 26.864716925676117,
+      "identifiable": false
+    },
+    "v7_Km": {
+      "estimate": 0.0053996200817431105,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v9_Kin": {
+      "estimate": 315.47066775350424,
+      "ci95_low": 49.99873137436904,
+      "ci95_high": 499.9873137436905,
+      "identifiable": true
+    },
+    "v9_K2": {
+      "estimate": 0.81374028874835,
+      "ci95_low": 0.5134354116852046,
+      "ci95_high": 3.239558439189915,
+      "identifiable": true
+    },
+    "v11_Kminus": {
+      "estimate": 0.00909459378178931,
+      "ci95_low": 0.005738300741683862,
+      "ci95_high": 0.01441395977295705,
+      "identifiable": true
+    },
+    "v12_Kplus": {
+      "estimate": 0.08736074942827667,
+      "ci95_low": 0.05512090647106501,
+      "ci95_high": 0.1384574570571768,
+      "identifiable": true
+    }
+  }
+}

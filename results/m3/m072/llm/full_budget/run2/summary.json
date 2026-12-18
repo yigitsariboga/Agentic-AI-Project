@@ -1,0 +1,144 @@
+{
+  "model": "m072",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 4,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    4.5850538889079455e-19,
+    0.019167120496798785,
+    1.3413258639059922,
+    7.751453448680768e-05,
+    0.5628541232468072,
+    5.126744274878701e-06,
+    0.0006562905693873001,
+    0.04762892739922666
+  ],
+  "estimate": [
+    3.1564660176916223e-18,
+    0.00745520924820843,
+    4.342412513464907,
+    0.00775145344868077,
+    0.005628541232468077,
+    1.1109755512368509e-05,
+    0.004010478484106601,
+    0.12772951232736865
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.5092533768761246,
+  "param_error_final": 0.04948124737971593,
+  "param_error_all_initial": 0.5022251571818435,
+  "param_error_all_final": 0.4792268480334364,
+  "heldout_error_initial": 0.5193059191116749,
+  "heldout_error_final": 0.01669573054846925,
+  "not_identifiable_fim": [
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 8,
+  "llm_cost_usd": 0.008995395000000002,
+  "llm_usage": {
+    "total_usd": 0.008995,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1684,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1975,
+        "usd": 0.001089
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 30,
+        "output_tokens": 3930,
+        "cache_read_input_tokens": 43812,
+        "cache_creation_input_tokens": 44000,
+        "usd": 0.007906
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Interventions on hidden or unmeasured species are worth buying even when they cannot be measured directly. Rank candidate interventions by a sensitivity or identifiability estimate before buying, and prefer the one that most reduces the widest-uncertainty parameter. Expect noisy intermediate refits; judge an intervention by the refit after several runs, not one.\n- (score 4) After the first two or three informative experiments, returns diminish quickly. Refit after each run and spend the remaining budget on the one intervention that most reduces the widest-uncertainty parameter, rather than following a fixed pre-written schedule. Use early, dense sampling for fast transients and even spacing for slow dynamics.\n- (score 3) Early on, knock down the species that drives the whole cascade (the true upstream input) to about 0.1x and compare against baseline. In past runs this was often the largest single gain, but a knockdown of a secondary source may help little, so check the sensitivity ranking first.\n- (score 3) Do not overspend on early intervention runs that look informative by sensitivity but leave the error unchanged; a run that raised error after refit (x1 knockdown) cost budget without gain. After each run, if error does not fall, reconsider which parameter is actually uncertain before buying the next run.\n- (score 2) Sensitivity or design-score rankings are predictions only. Before repeating an intervention type, confirm on refit that error actually fell; in this run two top-ranked picks raised error.\n- (score 2) Test raising a hidden intermediate's starting amount (not only knockdowns or downstream raises) early, since it can be the single largest source of parameter information.\n- (score 1) Do not repeat a plain (no-intervention) run once the refit has stopped moving. A late plain run with even spacing changed nothing and used the last budget; spend it on an untested intervention of a hidden species instead.\n- (score 1) Budget accounting: each run costs a fixed overhead plus a per-measured-value charge. Compute the number of runs that fit, then size the final run's point count to use the exact remaining budget.\n- (score 1) Judge every intervention by the error after its refit, not by the sensitivity score. Expect the refit to move a lot after large raises (fit jumps of 100x or more), so confirm with a second look before discarding or repeating.\n- (score 1) Combine the three intervention types across the budget: a knockdown of the main upstream driver, a starting-amount raise of a hidden intermediate, and a final smaller raise on whichever species still shows the widest uncertainty. Avoid spending two runs on the same intervention type unless the refit error keeps falling.",
+  "plan": "1. **Budget:** 150 total. A 20-point run on 2 measured species costs 5 + 40 = 45, so three full runs cost 135. The remaining 15 buys one 5-point run (5 + 2\u00d75 = 15), which uses the budget exactly.\n2. **Run 1 (plain baseline, 20 points, early spacing):** Measure RL and Ga with dense early sampling to catch the fast L+R\u2192RL binding transient (reaction_0), then sparser points out to t = 1300 for the slower Ga/hydrolysis dynamics. Refit all parameters.\n3. **Run 2 (knock R to 0.1x, 20 points, early spacing):** R is the receptor that feeds RL, so this should expose reaction_0_k1 and reaction_0_k2, which the baseline may leave poorly identified. Confirm on refit that error falls before repeating this type.\n4. **Run 3 (raise hidden Gbg to about 10x, 20 points, even spacing):** Gbg recombines with Ga (reaction_3, k1 = 0.563), a hidden-species intervention the strategy notes favour. Gbg is not measured, but its effect shows up in Ga. Judge the run by refit error, not the sensitivity score.\n5. **Run 4 (final, 5 points, 2 species = 15):** Spend it on whichever parameter still has the widest uncertainty after the refit. If Ga hydrolysis (reaction_6_k1) or the G/Gd steps (reaction_2, reaction_4, reaction_5) still look loose, use a Ga or Gd starting-amount raise, sampled at a few points where the change is largest.\n6. **Do not** repeat a plain run once the fit stops moving. Each new run should target an untested intervention on a hidden species.\n7. **Checks:** Refit after every run. If error does not fall after Run 2 or Run 3, re-rank parameter uncertainty before spending the remaining budget. Expect large fit jumps (\u2265100x) after big raises and confirm them with a second look before discarding a result.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.1564660176916223e-18,
+      "ci95_low": 1.9915954164646804e-18,
+      "ci95_high": 5.002661503674283e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.00745520924820843,
+      "ci95_low": 0.00470391902979377,
+      "ci95_high": 0.011815710385858675,
+      "identifiable": true
+    },
+    "reaction_1_v": {
+      "estimate": 4.342412513464907,
+      "ci95_low": 2.739877068133379,
+      "ci95_high": 6.882260031448485,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.00775145344868077,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.005628541232468077,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 1.1109755512368509e-05,
+      "ci95_low": 7.009781835908224e-06,
+      "ci95_high": 1.7607775881460177e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.004010478484106601,
+      "ci95_low": 0.0025304408544268523,
+      "ci95_high": 0.0063561800479723166,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.12772951232736865,
+      "ci95_low": 0.08059187390982665,
+      "ci95_high": 0.2024376345640245,
+      "identifiable": true
+    }
+  }
+}

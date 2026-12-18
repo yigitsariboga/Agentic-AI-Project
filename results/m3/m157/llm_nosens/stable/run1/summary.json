@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "stable",
+  "n_experiments": 7,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.44114339692246646,
+    4.311930688445789,
+    0.11223446474976687,
+    0.2501138274503795,
+    5.845881756799345e-05,
+    1.2474014571207497
+  ],
+  "estimate": [
+    0.8885465800486433,
+    1.1218581692268865,
+    0.8014418367381094,
+    0.8035525939665025,
+    0.00010807786980105142,
+    1.664029101929181
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.4380750820180728,
+  "param_error_final": 0.009973117122544345,
+  "param_error_all_initial": 0.4380750820180728,
+  "param_error_all_final": 0.009973117122544345,
+  "heldout_error_initial": 1.1853826564599441,
+  "heldout_error_final": 0.01222267301779353,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.007718625,
+  "llm_usage": {
+    "total_usd": 0.007719,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1356,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1836,
+        "usd": 0.000908
+      },
+      "executor": {
+        "calls": 8,
+        "input_tokens": 30,
+        "output_tokens": 4762,
+        "cache_read_input_tokens": 5585,
+        "cache_creation_input_tokens": 34967,
+        "usd": 0.006811
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Do not treat a small max_relative_change between fits as proof of convergence. Refit after every run and track parameter error or prediction error on held-out interventions, not only the fit change.\n- (score 3) Spread the budget over about 5-6 distinct interventions (baseline, each species raised, each species knocked down) with 6-8 points each. Keep a final run of about 9 points for whichever intervention is most promising, rather than always capping at 8.\n- (score 3) Raise each species not yet raised at least once, and knock down each species that feeds a production or binding step to about 0.1x. Knockdowns of upstream feeders often isolate parameters that raises cannot.\n- (score 3) Knockdowns (to about 0.1x) of species that feed a binding or complex-forming step are high-value and often reveal parameters that raises cannot. Include at least one knockdown per such species in the plan.\n- (score 2) A baseline run with no intervention is a useful anchor but alone may not pin down every parameter, so pair it early with an intervention run. Its effect on fit error varies by model; judge it by the refit, not in advance.\n- (score 2) Plan the budget so the final two or three runs are chosen after a refit, each aimed at a specific parameter still flagged as uncertain. Do not fill the remaining budget with coverage runs for species that have already been tested.\n- (score 2) Use early spacing for raises and knockdowns that change fast dynamics, and even spacing for baseline and slow-decay checks. Early spacing gave informative fits for the perturbed runs here.\n- (score 1) Keep a reserve of about 20-25 for a final run aimed at the parameter that is still poorly constrained after the last refit. Name that parameter explicitly, then choose the intervention that isolates it.\n- (score 1) Cost per run is 5 plus (number of measured species) per point (here 3 species: 10 points = 35, 8 points = 29). Confirm from the first run's cost before planning the exact point count for the remaining budget.\n- (score 1) Stop once refit parameter error and held-out prediction error on new interventions are both low, even if budget remains. Spending the rest adds little when predictions already match, and this run finished at 84 of 150 with error 0.012.\n- (score 1) When a species appears in both a production term and a decay or self-loss term, a knockdown and a raise of that species together separate the two effects better than a single run.\n- (score 1) Starting amounts matter: if a species starts at zero, raising it does nothing, so use a knockdown of its upstream feeder or raise a species that starts above zero instead.\n- (score 1) Parameter error often drops most on the first perturbation of each new species and then plateaus; when about 3 parameters remain uncertain near the end, choose the last run to target one of them by name.\n- (score 1) Using nearly all the budget was fine here (parameter error 0.08, prediction error 0.013), but reserve roughly 20-25 for a post-refit targeted run so that the final choice can respond to what the last fit still leaves uncertain.",
+  "plan": "**Experiment plan (budget 150; cost is 5 + 2 per point, since x and y are the measured species)**\n\n1. **Run 1: baseline** (default x=0, y=0.8, y0=0.1), 8 points, early spacing, cost 21. This anchors the fit and shows the uncontrolled dynamics of y and y0.\n2. **Run 2: raise x to 0.977** (reference level), 8 points, even spacing, cost 21. x starts at zero, so this is the only way to probe x-driven terms like beta_x and its effect on y.\n3. **Run 3: knock down y0 to 0.01** (0.1x), 8 points, early spacing, cost 21. y0 is a likely feeder for alpha_0 and k, and this isolates them from the raises.\n4. **Run 4: raise y to about 4.0** (5x), 8 points, early spacing, cost 21. This separates the production term (beta_y) from the self-loss term (alpha_y).\n5. **Run 5: knock down y to about 0.08** (0.1x), 8 points, even spacing, cost 21. Pairing it with Run 4 separates the production and decay effects on y.\n6. **Refit after each run** and track parameter error and held-out prediction error, not just max_relative_change. Expect alpha_k and k to remain the least constrained.\n7. **Reserve about 45 for 2 targeted runs chosen after the refit.** If alpha_k or k is still flagged, raise y0 to about 1.0 (10x) with early spacing, or repeat the y0 knockdown at a different time spacing.\n8. **Final run:** use the remaining budget (at least 20) on the single parameter still most uncertain, naming it explicitly before choosing the intervention.\n9. **Stop early** if parameter error and held-out prediction error on a new intervention are both low. Otherwise use the full budget, keeping the last run at 8\u201310 points.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8885465800486433,
+      "ci95_low": 0.5606349905944494,
+      "ci95_high": 1.4082514259036987,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1218581692268865,
+      "ci95_low": 0.7078446513388076,
+      "ci95_high": 1.7780253753145805,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.8014418367381094,
+      "ci95_low": 0.5056756130636061,
+      "ci95_high": 1.2701997111997607,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8035525939665025,
+      "ci95_low": 0.5070074108392754,
+      "ci95_high": 1.273545035961979,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00010807786980105142,
+      "ci95_low": null,
+      "ci95_high": 0.0004302657494594583,
+      "identifiable": false
+    },
+    "alpha_k": {
+      "estimate": 1.664029101929181,
+      "ci95_low": 1.049931383290997,
+      "ci95_high": 2.637308395704739,
+      "identifiable": true
+    }
+  }
+}

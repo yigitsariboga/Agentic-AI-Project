@@ -1,0 +1,353 @@
+{
+ "plan": "**Plan: 6 experiments, 10 time points \u00d7 2 measured species (x, y) each, 25 budget units apiece = 150 total**\n\n1. **Exp 1 (baseline, reference amounts, even spacing, t=0\u201355):** Gives the overall dynamics and a first fit. Refit after this run.\n2. **Exp 2 (y0 knockdown to 0.1\u00d7, even spacing):** Removes most of the y0-driven input, so the y-production term (alpha_0) shows up as a clear change from baseline.\n3. **Exp 3 (y0 raised to 10\u00d7, early spacing):** Gives a strong, well-separated signal for alpha_0 and the y-production response, with extra resolution at the start.\n4. **Exp 4 (y knocked down to 0.1\u00d7, early spacing):** Isolates how x responds to y (alpha_xy) and the decay of y (beta_y, alpha_y), since y is at its lowest and its own terms matter less.\n5. **Exp 5 (x raised to 10\u00d7, early spacing):** Reveals beta_x directly, because x decays from a large value and its decay rate dominates early on.\n6. **Exp 6 (reserve, chosen after refit):** Re-run whichever parameter is still least certain, such as a y-high run (y at 10\u00d7) if beta_y/alpha_y remain poorly constrained, or a late-time run if the fit is still weak at long times.\n\n**Spacing and budget notes:** Use \"early\" spacing for the intervention runs (2 of 3 concentrated at the start) to catch fast transients, and \"even\" for the baseline and knockdown runs. Stay at 10 points per run so every experiment costs exactly 25; if the refit is already tight after Exp 5, skip Exp 6 and keep the remaining budget unused rather than adding noise-only data. Refit all five parameters after each run and redirect the next experiment toward whichever parameter has the widest uncertainty.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference conditions gives overall dynamics and a first fit of all parameters.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 4.553,
+    "chi2_per_point": 0.644,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.739,
+      0.188
+     ],
+     [
+      0.172,
+      0.658
+     ],
+     [
+      0.105,
+      0.897
+     ],
+     [
+      0.13,
+      0.684
+     ],
+     [
+      0.142,
+      0.688
+     ],
+     [
+      0.126,
+      0.724
+     ],
+     [
+      0.137,
+      0.546
+     ],
+     [
+      0.144,
+      0.585
+     ],
+     [
+      0.154,
+      0.558
+     ],
+     [
+      0.158,
+      0.624
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Knocking down y0 removes most of the y-production input, so alpha_0 and the y-production response become visible against the baseline.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.263,
+    "chi2_per_point": 0.6858,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      1.13,
+      0.0568
+     ],
+     [
+      1.2,
+      0.0913
+     ],
+     [
+      1.11,
+      0.108
+     ],
+     [
+      0.777,
+      0.147
+     ],
+     [
+      0.669,
+      0.127
+     ],
+     [
+      0.66,
+      0.139
+     ],
+     [
+      0.764,
+      0.131
+     ],
+     [
+      0.663,
+      0.139
+     ],
+     [
+      0.645,
+      0.124
+     ],
+     [
+      0.775,
+      0.127
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising y0 tenfold gives a strong, well-separated signal for alpha_0 and the y-production response, with extra early resolution.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.03242,
+    "chi2_per_point": 1.002,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0131,
+      0.0606
+     ],
+     [
+      0.0313,
+      0.156
+     ],
+     [
+      0.0634,
+      0.301
+     ],
+     [
+      0.109,
+      0.675
+     ],
+     [
+      0.101,
+      1.11
+     ],
+     [
+      0.0374,
+      2.66
+     ],
+     [
+      0.0282,
+      3.25
+     ],
+     [
+      0.0243,
+      4.73
+     ],
+     [
+      0.0386,
+      2.51
+     ],
+     [
+      0.153,
+      0.517
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising x tenfold should expose beta_x (x decay) directly, which is still poorly constrained relative to the other parameters.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.06997,
+    "chi2_per_point": 0.8541,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      9.39,
+      0.000678
+     ],
+     [
+      8.32,
+      0.00274
+     ],
+     [
+      8.75,
+      0.0123
+     ],
+     [
+      10.1,
+      0.0537
+     ],
+     [
+      6.76,
+      0.272
+     ],
+     [
+      0.89,
+      0.789
+     ],
+     [
+      0.0498,
+      1.89
+     ],
+     [
+      0.033,
+      2.61
+     ],
+     [
+      0.0536,
+      1.22
+     ],
+     [
+      0.156,
+      0.555
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.003044,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1329,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.000768
+   },
+   "executor": {
+    "calls": 4,
+    "input_tokens": 16,
+    "output_tokens": 1117,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 13729,
+    "usd": 0.002276
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1329,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.0007675,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

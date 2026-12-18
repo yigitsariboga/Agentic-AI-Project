@@ -1,0 +1,158 @@
+{
+  "model": "m098",
+  "agent": "llm_2pass",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 90.0,
+  "budget": 90.0,
+  "param_ids": [
+    "v0",
+    "v1",
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "true_params": [
+    1.0,
+    7.3,
+    65.0,
+    1.0,
+    500.0,
+    2.0,
+    0.9,
+    1.0,
+    10.0
+  ],
+  "initial_guess": [
+    0.668869723993781,
+    0.7354332414802315,
+    50.73872039106954,
+    1.3322801331752332,
+    672.1419992930062,
+    0.3357629457125239,
+    2.368952634318552,
+    0.6895536924327456,
+    19.76150372175785
+  ],
+  "estimate": [
+    3.011468174661499,
+    2.145965978317587,
+    148.28648215388307,
+    1.4401645061104884,
+    877.4618852295459,
+    2.3406903516863333,
+    0.9354547481294168,
+    0.943393854629939,
+    12.133539760778765
+  ],
+  "scored_params": [
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "param_error_initial": 0.2876033463705414,
+  "param_error_final": 0.13646389769046666,
+  "param_error_all_initial": 0.3538512767090935,
+  "param_error_all_final": 0.21841395437406186,
+  "heldout_error_initial": 0.5543944840481683,
+  "heldout_error_final": 0.07097111384718413,
+  "not_identifiable_fim": [
+    "v0",
+    "v1",
+    "Vm2",
+    "K2",
+    "Vm3"
+  ],
+  "n_identifiable_learned": 4,
+  "n_params": 9,
+  "llm_cost_usd": 0.00843265,
+  "llm_usage": {
+    "total_usd": 0.008433,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1384,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2063,
+        "usd": 0.00095
+      },
+      "executor": {
+        "calls": 13,
+        "input_tokens": 38,
+        "output_tokens": 3719,
+        "cache_read_input_tokens": 42420,
+        "cache_creation_input_tokens": 41559,
+        "usd": 0.007482
+      }
+    }
+  },
+  "strategy_used": "- (score 9) Start with a baseline run at default amounts (measure all observable species, about 10 points, early spacing) to get a first fit and check the scale of each species.\n- (score 8) A low chi2 per point does not mean parameters are identified. In this run chi2 stayed near 0.6-0.8 while parameter error still moved a lot, so judge progress by parameter uncertainty and the A-optimal score, not by fit quality alone.\n- (score 7) Follow the baseline with intervention runs that knock down or raise each species in turn (including hidden ones, via their starting amounts). Each perturbation exposes different rate terms that a plain run cannot separate, and this reduced parameter error from about 0.3 to about 0.01 in four runs.\n- (score 6) Rank candidate interventions by an expected-information or A-optimal score computed from the current fit, and target the least-identified parameter. Knocking down the species that feeds that parameter's rate gave the biggest gain in this run (error 0.435 to 0.063).\n- (score 6) Plan the budget as a baseline plus about four to six targeted perturbations at 10 points each. Keep a reserve only if the last run's gain is uncertain, and check after each run whether the most uncertain parameter's uncertainty dropped.\n- (score 6) Before a raise intervention, check that the species' starting amount is nonzero. A factor multiplies the starting value, so a species at zero stays at zero. Set an explicit nonzero value instead, such as a reference level from the model.\n- (score 6) Prefer moderate perturbations (about 3x or 0.3x) before extreme ones (10x or 0.1x), and refit after each. In this run a 10x raise of an observed species gave a max relative change near 1000 and pushed the fit far from the truth, which made later refits less reliable.\n- (score 5) Knocking down an observed or hidden species (e.g. to 0.3x) is a cheap way to separate the rate terms that consume or feed it; pick the knockdown whose species appears in the least-identified parameter's rate, as this run's x2 and x3 knockdowns did.\n- (score 4) When a fit after a perturbation shows a huge max relative change (above about 100), treat the fit as unstable: check whether chi2 is still near 1 and whether parameter error fell, and avoid trusting that refit's large moves until a follow-up run confirms them.\n- (score 4) Before buying any run, check that the default starting amounts are nonzero for the species you need. If species start at zero, the baseline and raises carry no information; use reference levels from the model instead.\n- (score 4) Use early spacing for a baseline run to capture fast initial decay, and even spacing for perturbation runs that drive a species to a new level; both worked without extra tuning.\n- (score 3) Refit after every run. Stop when the well-identified estimates stop moving, judging by parameters whose uncertainty is already small; a few poorly identified parameters with large relative changes should not block stopping. Do not buy runs just to spend the budget.\n- (score 3) Do not stop while mean parameter error or prediction error on new experiments is still rising or unstable. Use the remaining budget on the top-ranked uncertain parameter, or run a check that separates the fit from the uncertainty before stopping.\n- (score 3) Re-run the A-optimal ranking before every purchase instead of following a pre-written experiment sequence; the executed runs diverged from the plan once the fit changed, and the ranked choice did better.\n- (score 1) Stop once every parameter's relative uncertainty is small (a few percent) and the top A-optimal score is no longer clearly ahead of the rest. Unspent budget is fine; do not buy runs only to use the budget.",
+  "plan": "1. **Baseline (cost 15):** Run at default amounts (Z=0.15, Y=1.6, both nonzero), measure Z at 10 early-spaced points over t_end=5. Fit all nine parameters and record each parameter's uncertainty and the A-optimal ranking.\n2. **Refit check:** Confirm the scale of Z and that chi2 is near 1. Identify the least-identified parameter and which species (Z or hidden Y) appears in its rate term.\n3. **Y knockdown 0.3x (cost 15):** Set Y=0.48, measure Z at 10 even-spaced points. Y is hidden, so this is the cheapest way to separate the rate terms that consume or feed it. Refit and compare uncertainties.\n4. **Y raise 3x (cost 15):** Set Y=4.8 (moderate, not 10x), 10 even points. Use this to pull apart terms that Y drives, such as the saturating or Michaelis-type parts. Refit.\n5. **Z perturbation (cost 15):** Re-run the A-optimal ranking. If Z drives the least-identified parameter, do Z raise 3x (Z=0.45) or Z knockdown 0.3x (Z=0.045), 10 even points. Refit.\n6. **Final targeted run (cost 15, optional):** Buy one more perturbation aimed at the top-ranked uncertain parameter, again at 3x or 0.3x. Total spend is 90, the full budget.\n7. **Refit after every run:** Track each parameter's relative uncertainty, not chi2 alone. Expect chi2 near 0.6\u20130.8 even when identification is still improving.\n8. **Stop rule:** Stop once all parameters have small relative uncertainty and the top A-optimal score is no longer clearly ahead of the rest. Unspent budget is acceptable; do not buy runs just to use it.\n9. **Instability guard:** If any refit shows max relative change above about 100, treat it as unstable and confirm with a follow-up run before trusting the large moves.\n10. **Spacing:** Use early spacing for the baseline (fast initial decay) and even spacing for perturbation runs that drive a species to a new level.\n11. **Budget economy:** If a run's ranking shows little gain, drop points (fewer than 10) to save cost, since each run costs 5 plus 1 per value.",
+  "profile_likelihood": {
+    "v0": {
+      "estimate": 3.011468174661499,
+      "ci95_low": 1.900107962471034,
+      "ci95_high": 4.772855409334305,
+      "identifiable": true
+    },
+    "v1": {
+      "estimate": 2.145965978317587,
+      "ci95_low": 1.3540129950241044,
+      "ci95_high": 5.390422823417127,
+      "identifiable": true
+    },
+    "Vm2": {
+      "estimate": 148.28648215388307,
+      "ci95_low": 59.03391184161407,
+      "ci95_high": 235.01823609969566,
+      "identifiable": true
+    },
+    "K2": {
+      "estimate": 1.4401645061104884,
+      "ci95_low": 0.9086823723901027,
+      "ci95_high": 2.282506921758635,
+      "identifiable": true
+    },
+    "Vm3": {
+      "estimate": 877.4618852295459,
+      "ci95_low": 553.6410209870185,
+      "ci95_high": 1390.6833685444021,
+      "identifiable": true
+    },
+    "Kr": {
+      "estimate": 2.3406903516863333,
+      "ci95_low": 1.4768757685504184,
+      "ci95_high": 3.7097442040470794,
+      "identifiable": true
+    },
+    "Ka": {
+      "estimate": 0.9354547481294168,
+      "ci95_low": 0.5902320437611248,
+      "ci95_high": 1.4825958621657382,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.943393854629939,
+      "ci95_low": 0.5952412813162398,
+      "ci95_high": 1.4951784980126397,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 12.133539760778765,
+      "ci95_low": 7.65574602660581,
+      "ci95_high": 19.23036456731451,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,512 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline run (default: x=0, y=0.8, y0=0.1):** measure x and y at 10 even time points over 0\u201317.5. Cost 25. This gives a reference trajectory and shows the overall timescales.\n2. **Early-spaced follow-up on the same baseline:** measure x and y at about 10 points, weighted toward t < 3 with \"early\" spacing. Cost 25. This catches fast initial changes in y that the even grid misses.\n3. **Reference x run (x=0.977, y=0.8, y0=0.1):** measure x and y at 10 even points. Cost 25. Starting x at a nonzero value excites beta_x (x decay/growth) and its coupling to y, which a zero-start run cannot isolate.\n4. **Knock down y (set y to 0.1\u00d7 its default, i.e. 0.08):** measure x and y at about 8 early-weighted points. Cost about 21. This isolates beta_y and alpha_y, since the y-driven terms become small and their contribution is clearer.\n5. **Raise y0 (e.g. 10\u00d7 to ~1.0, or knock y0 down to 0.1\u00d7 if raising shows no effect):** measure x and y at about 8 points. Cost about 21. This targets alpha_0 and the y0-dependent terms (k, alpha_k), which are weakly visible at baseline because k \u2248 5.6e-5.\n6. **Reserve (about 25\u201330):** spend on whichever parameter the refit still shows as poorly determined (check confidence or sensitivity after runs 1\u20135). Typically one more even run or one more intervention near the most sensitive regime.\n\n**Splitting rule:** keep roughly 60% of the budget for the first four runs so the fit is stable, and hold back about 20% for a targeted run chosen after refitting. Use \"early\" spacing whenever a run starts from a state with fast transients, and \"even\" spacing for slow late-time behavior. Keep each run to 8\u201312 points so the 5-unit overhead does not dominate.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline trajectory to see overall timescales of x and y at default initial conditions.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.161,
+    "chi2_per_point": 0.4788,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.331,
+      0.22
+     ],
+     [
+      1.11,
+      0.487
+     ],
+     [
+      0.357,
+      0.996
+     ],
+     [
+      0.000796,
+      0.52
+     ],
+     [
+      0.413,
+      0.271
+     ],
+     [
+      0.803,
+      0.553
+     ],
+     [
+      0.323,
+      0.722
+     ],
+     [
+      0.00174,
+      0.527
+     ],
+     [
+      0.44,
+      0.264
+     ],
+     [
+      0.896,
+      0.576
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising y0 is the best single experiment by the sensitivity score and most reduces the poorly determined k (0.38 relative uncertainty), plus alpha_0 and alpha_k.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.3163,
+    "chi2_per_point": 0.6879,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.00222,
+      0.562
+     ],
+     [
+      0.442,
+      0.303
+     ],
+     [
+      0.969,
+      0.583
+     ],
+     [
+      0.219,
+      1.06
+     ],
+     [
+      0.00716,
+      0.523
+     ],
+     [
+      0.458,
+      0.322
+     ],
+     [
+      0.881,
+      0.633
+     ],
+     [
+      0.136,
+      0.89
+     ],
+     [
+      0.0217,
+      0.443
+     ],
+     [
+      0.641,
+      0.295
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising x gives the largest predicted reduction in the uncertainty of k and the other parameters (A-optimal score 0.041 -> 0.029); early spacing captures the fast x transient.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.4475,
+    "chi2_per_point": 0.9695,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      7.79,
+      0.676
+     ],
+     [
+      8.74,
+      0.806
+     ],
+     [
+      8.79,
+      0.729
+     ],
+     [
+      9.41,
+      0.827
+     ],
+     [
+      11.2,
+      0.899
+     ],
+     [
+      8.59,
+      2.35
+     ],
+     [
+      4.48,
+      3.91
+     ],
+     [
+      2.07e-05,
+      3.67
+     ],
+     [
+      0.222,
+      0.288
+     ],
+     [
+      0.859,
+      0.519
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "k is the only poorly determined parameter (relative uncertainty 0.70); the x-raised experiment has the largest k sensitivity, and even spacing gives the best predicted reduction in k's uncertainty.",
+   "cost": 29.0,
+   "remaining_budget": 46.0,
+   "fit": {
+    "max_relative_change": 0.4307,
+    "chi2_per_point": 0.9141,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     1.46,
+     2.92,
+     4.38,
+     5.83,
+     7.29,
+     8.75,
+     10.2,
+     11.7,
+     13.1,
+     14.6,
+     16.0,
+     17.5
+    ],
+    "values": [
+     [
+      5.78,
+      5.25
+     ],
+     [
+      1.06e-05,
+      5.37
+     ],
+     [
+      2.24e-05,
+      2.89
+     ],
+     [
+      8.27e-05,
+      1.24
+     ],
+     [
+      0.00608,
+      0.584
+     ],
+     [
+      0.497,
+      0.246
+     ],
+     [
+      0.869,
+      0.527
+     ],
+     [
+      0.443,
+      0.962
+     ],
+     [
+      0.000215,
+      0.627
+     ],
+     [
+      0.0868,
+      0.368
+     ],
+     [
+      0.642,
+      0.293
+     ],
+     [
+      0.877,
+      0.588
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity analysis shows k is the only poorly determined parameter (rel. unc. 0.77), and this early-spaced y0-raised run gives the largest predicted reduction in the A-optimal score among affordable options.",
+   "cost": 25.0,
+   "remaining_budget": 21.0,
+   "fit": {
+    "max_relative_change": 0.2787,
+    "chi2_per_point": 0.8694,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000188,
+      0.924
+     ],
+     [
+      0.000182,
+      0.893
+     ],
+     [
+      0.000189,
+      0.669
+     ],
+     [
+      0.000223,
+      0.755
+     ],
+     [
+      0.000186,
+      0.754
+     ],
+     [
+      0.000211,
+      0.701
+     ],
+     [
+      0.00216,
+      0.612
+     ],
+     [
+      0.52,
+      0.317
+     ],
+     [
+      0.000487,
+      0.748
+     ],
+     [
+      0.633,
+      0.323
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows k is the only poorly determined parameter (rel. unc. 0.59); an x-raised even run gives the largest A-optimal improvement (0.349 -> 0.219) and fits the remaining 21 budget exactly.",
+   "cost": 21.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2101,
+    "chi2_per_point": 0.8402,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     2.19,
+     4.38,
+     6.56,
+     8.75,
+     10.9,
+     13.1,
+     15.3,
+     17.5
+    ],
+    "values": [
+     [
+      0.0682,
+      4.65
+     ],
+     [
+      2.2e-05,
+      2.38
+     ],
+     [
+      0.000211,
+      0.876
+     ],
+     [
+      0.472,
+      0.226
+     ],
+     [
+      0.813,
+      0.722
+     ],
+     [
+      0.000278,
+      0.706
+     ],
+     [
+      0.363,
+      0.266
+     ],
+     [
+      0.833,
+      0.574
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007553,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1136,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 834,
+    "usd": 0.000673
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 38,
+    "output_tokens": 4200,
+    "cache_read_input_tokens": 34548,
+    "cache_creation_input_tokens": 35450,
+    "usd": 0.006881
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1136,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 834,
+    "usd": 0.0006727,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

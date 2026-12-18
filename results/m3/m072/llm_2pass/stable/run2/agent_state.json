@@ -1,0 +1,510 @@
+{
+ "plan": "**Budget plan:** 150 total. Each run uses 10 time points \u00d7 2 measured species (RL, Ga) = 20 values + 5 = 25 per run, so 6 runs fit exactly. Refit after each run.\n\n1. **Run 1, baseline (25):** No intervention, early-dense spacing (about 6 points in the first ~15% of t_end, the rest sparse to t=1300). Measure RL and Ga. This captures the fast ligand-binding transient and sets the reference fit.\n2. **Run 2, raise R 10x (25):** R is the most upstream intervenable species and binds L (reaction_0). Raising it speeds binding, so it should separate reaction_0_k1 from reaction_0_k2, which the baseline cannot do well given L's huge pool. Use early spacing.\n3. **Run 3, knock down G to 0.1x (25):** G feeds the G-protein activation chain (reaction_2/3). This is a different branch from Run 2, so it targets the weakly identified reaction_2_k1 and reaction_3_k1. Use even spacing to see the slower Ga build-up.\n4. **Run 4, knock down Gbg to 0.1x or raise Gd 10x (25):** Choose whichever the refit shows is still least certain among reaction_4_k1 and reaction_5_k1. Gbg/Gd sit on the recycling branch, so this probes a new parameter group.\n5. **Run 5, refit-driven choice (25):** Pick the intervention on the parameter with the largest remaining uncertainty. Candidates: knock down RL to 0.1x (tests reaction_6_k1 and dissociation), or knock down Ga to 0.1x (tests reaction_5_k1). Do not repeat a species/factor pair already used.\n6. **Run 6, final check (25):** Use the remaining budget on the most useful untested knockdown or raise (for example, a knockdown of R or G if not yet done). Stop only if the least-certain parameters have stopped moving across the last two refits. Do not spend it on a plain baseline.\n\n**Rules:** Measure RL and Ga in every run. Track mean error and per-parameter uncertainty after each refit. If a run changes mean error by less than about 0.01 while others gave larger gains, switch species rather than repeating the same type.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Plain baseline with early-dense spacing captures the fast ligand-binding transient and gives a reference fit for all parameters.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.669,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9290.0,
+      643.0
+     ],
+     [
+      11200.0,
+      1820.0
+     ],
+     [
+      8670.0,
+      3620.0
+     ],
+     [
+      10500.0,
+      3740.0
+     ],
+     [
+      10100.0,
+      4260.0
+     ],
+     [
+      7300.0,
+      4600.0
+     ],
+     [
+      5890.0,
+      3200.0
+     ],
+     [
+      3710.0,
+      2560.0
+     ],
+     [
+      1800.0,
+      1320.0
+     ],
+     [
+      1070.0,
+      900.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "G"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows G knockdown gives the largest predicted reduction in the a-optimal score (11800 vs 13300 for R raise), and it targets the poorly identified reaction_2/3 branch.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 120.0,
+    "chi2_per_point": 0.7873,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6060.0,
+      431.0
+     ],
+     [
+      4080.0,
+      289.0
+     ],
+     [
+      3210.0,
+      194.0
+     ],
+     [
+      1920.0,
+      177.0
+     ],
+     [
+      1410.0,
+      113.0
+     ],
+     [
+      1210.0,
+      100.0
+     ],
+     [
+      1270.0,
+      82.1
+     ],
+     [
+      1030.0,
+      79.1
+     ],
+     [
+      959.0,
+      66.7
+     ],
+     [
+      1120.0,
+      65.6
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Ga"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Ga knockdown gives the largest a-optimal score reduction (7000 vs 8920 now), and Ga is an unperturbed species that informs reaction_4/5/6.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 9.494,
+    "chi2_per_point": 1.08,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      7330.0,
+      388.0
+     ],
+     [
+      8810.0,
+      466.0
+     ],
+     [
+      8810.0,
+      423.0
+     ],
+     [
+      9240.0,
+      454.0
+     ],
+     [
+      10600.0,
+      367.0
+     ],
+     [
+      7930.0,
+      470.0
+     ],
+     [
+      7840.0,
+      357.0
+     ],
+     [
+      4850.0,
+      453.0
+     ],
+     [
+      1990.0,
+      430.0
+     ],
+     [
+      1040.0,
+      391.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows R 10x raise gives the largest a-optimal reduction (9800 to 6410) and targets the poorly identified reaction_0_k2 (binding reverse rate).",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 4.962,
+    "chi2_per_point": 1.07,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      93700.0,
+      6600.0
+     ],
+     [
+      88700.0,
+      8850.0
+     ],
+     [
+      92200.0,
+      9330.0
+     ],
+     [
+      105000.0,
+      8960.0
+     ],
+     [
+      85600.0,
+      10300.0
+     ],
+     [
+      82000.0,
+      8430.0
+     ],
+     [
+      54900.0,
+      9020.0
+     ],
+     [
+      27000.0,
+      8550.0
+     ],
+     [
+      8180.0,
+      4100.0
+     ],
+     [
+      1510.0,
+      1190.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "G",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a G 10x raise gives the largest drop in the a-optimal score (14600 to 3740) and mostly constrains the poorly identified reaction_2_k1 and reaction_3_k1 branch.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 186.0,
+    "chi2_per_point": 1.002,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6160.0,
+      31100.0
+     ],
+     [
+      3970.0,
+      22600.0
+     ],
+     [
+      2910.0,
+      12700.0
+     ],
+     [
+      2590.0,
+      11100.0
+     ],
+     [
+      1680.0,
+      9020.0
+     ],
+     [
+      1270.0,
+      7700.0
+     ],
+     [
+      1160.0,
+      8380.0
+     ],
+     [
+      1050.0,
+      7400.0
+     ],
+     [
+      1210.0,
+      7560.0
+     ],
+     [
+      1110.0,
+      6840.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gd",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a Gd 10x raise gives the largest a-optimal drop (5630 to 1530) and targets reaction_3_k1, the weakest identified parameter that drives Gd consumption; it is also an untested species. This uses the final 25 budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 6630.0,
+    "chi2_per_point": 0.94,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9040.0,
+      665.0
+     ],
+     [
+      9150.0,
+      1720.0
+     ],
+     [
+      10400.0,
+      4470.0
+     ],
+     [
+      9430.0,
+      5810.0
+     ],
+     [
+      8520.0,
+      8270.0
+     ],
+     [
+      8550.0,
+      7280.0
+     ],
+     [
+      6920.0,
+      5380.0
+     ],
+     [
+      3790.0,
+      3500.0
+     ],
+     [
+      1990.0,
+      1660.0
+     ],
+     [
+      1150.0,
+      993.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010923,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1428,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2257,
+    "usd": 0.000997
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4344,
+    "cache_read_input_tokens": 30699,
+    "cache_creation_input_tokens": 59550,
+    "usd": 0.009926
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1428,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2257,
+    "usd": 0.0009965,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

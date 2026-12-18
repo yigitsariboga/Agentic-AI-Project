@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.12429362951858888,
+    2.1083832546478662,
+    0.26826517278119844,
+    0.15502906897361535,
+    5.628541232468072e-05,
+    0.871546526729379
+  ],
+  "estimate": [
+    0.8892400720318342,
+    1.09675506398132,
+    0.8001741644567649,
+    0.8009183239478413,
+    0.00012591443064874027,
+    1.7091642293493134
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.478219257663348,
+  "param_error_final": 0.018251613613349437,
+  "param_error_all_initial": 0.478219257663348,
+  "param_error_all_final": 0.018251613613349437,
+  "heldout_error_initial": 1.2397014599923406,
+  "heldout_error_final": 0.012355038354703902,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.0096753,
+  "llm_usage": {
+    "total_usd": 0.009675,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1358,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1823,
+        "usd": 0.000907
+      },
+      "executor": {
+        "calls": 14,
+        "input_tokens": 42,
+        "output_tokens": 5689,
+        "cache_read_input_tokens": 50995,
+        "cache_creation_input_tokens": 43275,
+        "usd": 0.008768
+      }
+    }
+  },
+  "strategy_used": "- (score 5) After the first two or three informative experiments, returns diminish quickly. Refit after each run and spend the remaining budget on the one intervention that most reduces the widest-uncertainty parameter, rather than following a fixed pre-written schedule. Use early, dense sampling for fast transients and even spacing for slow dynamics.\n- (score 4) Early on, knock down the species that drives the whole cascade (the true upstream input) to about 0.1x and compare against baseline. In past runs this was often the largest single gain, but a knockdown of a secondary source may help little, so check the sensitivity ranking first.\n- (score 4) Do not overspend on early intervention runs that look informative by sensitivity but leave the error unchanged; a run that raised error after refit (x1 knockdown) cost budget without gain. After each run, if error does not fall, reconsider which parameter is actually uncertain before buying the next run.\n- (score 3) Hidden-species interventions are not guaranteed to help. Rank candidates by sensitivity, but confirm the gain on refit before assuming it. Expect noisy refits; judge an intervention after several runs, not one.\n- (score 3) Sensitivity or design-score rankings are predictions only. Before repeating an intervention type, confirm on refit that error actually fell; in this run two top-ranked picks raised error.\n- (score 2) Budget accounting: each run costs a fixed overhead plus a per-measured-value charge. Compute the number of runs that fit, then size the final run's point count to use the exact remaining budget.\n- (score 2) Judge every intervention by the error after its refit, not by the sensitivity score. Expect the refit to move a lot after large raises (fit jumps of 100x or more), so confirm with a second look before discarding or repeating.\n- (score 1) Do not repeat a plain (no-intervention) run once the refit has stopped moving. A late plain run with even spacing changed nothing and used the last budget; spend it on an untested intervention of a hidden species instead.\n- (score 1) Test raising a hidden intermediate's starting amount (not only knockdowns or downstream raises) early, since it can be the single largest source of parameter information.\n- (score 1) Combine the three intervention types across the budget: a knockdown of the main upstream driver, a starting-amount raise of a hidden intermediate, and a final smaller raise on whichever species still shows the widest uncertainty. Avoid spending two runs on the same intervention type unless the refit error keeps falling.\n- (score 1) Spend an early run on knocking down the upstream receptor or input that feeds the main complex; it gave most of the total error reduction in one run.\n- (score 1) Once error is already low (around 0.05 or below) and two refits in a row show no gain, stop buying runs; a small final run added nothing here.\n- (score 1) Do not assume a hidden-species raise helps. Test it once early, and if error does not fall on refit, move to a knockdown or a different measured-species run rather than repeating the raise.",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Run 1, plain baseline (default amounts: x=0, y=0.8, y0=0.1).** Measure x and y, 10 points each, early spacing to catch the rise in x and the early y dynamics. Cost 25. Refit.\n2. **Run 2, raise hidden-upstream input x to 0.977 (reference).** Measure x and y, 10 points, even spacing. This tests how strongly y responds to x, which constrains beta_y and the x-driven terms. Cost 25. Refit and check that error falls.\n3. **Run 3, raise y0 to 1.0 (10x), measure y (and x), 10 points, early spacing.** This probes the alpha_0 and k pathway from the hidden species. Cost about 25. Refit.\n4. **Run 4, knock y down to 0.1x (0.08), measure y, 10 points, even spacing.** This isolates the degradation rate alpha_y, which the earlier runs may only weakly constrain. Cost about 25. Refit.\n5. **Decision point (about 50 left).** Look at the refit covariance or sensitivity and identify the widest-uncertainty parameter. Buy one targeted run for it: a knockdown of the main upstream driver (x to 0.1x) if beta_x or alpha_k is widest, or a second y0 raise at a different level if k is widest. Size the point count so the total spend is exactly 150 (for example 5 + 2\u00d79 = 23, then a final run of about 25).\n6. **Stopping rule.** Judge each intervention by the error after its refit, not by its sensitivity score. If error does not fall after a run, change the intervention type rather than repeating it. Stop buying runs once error is about 0.05 or below and two refits in a row show no gain.\n7. **Avoid:** repeated plain runs after the fit stops moving, and knockdowns of y0 or x when they start at zero, since they carry no information.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8892400720318342,
+      "ci95_low": 0.5610725544545819,
+      "ci95_high": 1.4093505366268841,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.09675506398132,
+      "ci95_low": 0.6920056627148581,
+      "ci95_high": 1.738239634701247,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.8001741644567649,
+      "ci95_low": 0.5048757659272979,
+      "ci95_high": 1.2681905860307863,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8009183239478413,
+      "ci95_low": 0.5053452988236571,
+      "ci95_high": 1.2693699993422987,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00012591443064874027,
+      "ci95_low": 3.1628274987782487e-05,
+      "ci95_high": 0.00031628274987782464,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.7091642293493134,
+      "ci95_low": 1.0784097234307788,
+      "ci95_high": 2.708842751893772,
+      "identifiable": true
+    }
+  }
+}

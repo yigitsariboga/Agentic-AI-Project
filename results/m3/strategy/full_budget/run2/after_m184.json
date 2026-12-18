@@ -1,0 +1,235 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Early on, knock down the species that drives the whole cascade (the true upstream input) to about 0.1x and compare against baseline. In past runs this was often the largest single gain, but a knockdown of a secondary source may help little, so check the sensitivity ranking first.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The planner did not follow the specific sequence, but knocking down the input species that drives the cascade (R) gave the largest late gain (error 0.319 to 0.023). Rin knockdown alone gained little, so the advice should target the true upstream driver, not any source."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The run never tested a knockdown of the true upstream driver. Its only knockdown (Rho) raised error, so this lesson neither helped nor misled here."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The X knockdown to 0.1x was the biggest single gain, dropping error from 0.708 to 0.198, so the upstream-driver advice held."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Interventions on hidden or unmeasured species are worth buying even when they cannot be measured directly. Rank candidate interventions by a sensitivity or identifiability estimate before buying, and prefer the one that most reduces the widest-uncertainty parameter. Expect noisy intermediate refits; judge an intervention by the refit after several runs, not one.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Sensitivity-ranked interventions on hidden species were used and the top-ranked one (R knockdown) gave the big gain. Some hidden-species interventions (x1 knockdown) did not reduce error and even looked worse after refit, so the estimate is useful but not infallible."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Raising the hidden species Rho 10x gave the largest real gain (error 0.31 to 0.12), and it was judged by refit rather than by one run's sensitivity score."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Hidden-species interventions paid off: the Z starting-amount raise cut parameter error from 0.198 to 0.089, the largest gain after the X knockdown."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "After the first two or three informative experiments, returns diminish quickly. Refit after each run and spend the remaining budget on the one intervention that most reduces the widest-uncertainty parameter, rather than following a fixed pre-written schedule. Use early, dense sampling for fast transients and even spacing for slow dynamics.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Error plateaued near 0.02 after the key intervention, and refitting after each run with adaptive choice worked. The fixed pre-written schedule was not used as written and the adaptive choices did better."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after each run and buying the next run by refit uncertainty worked. Gains came late (the run-5 intervention), so the plan of stopping after a few runs would have missed the best one."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Refitting after each run worked. Gains shrank after the third run (0.089 to 0.07 on the last raise), and the adaptive choice beat a fixed schedule."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Use a sensitivity-based ranking of candidate interventions at each step, and buy the one predicted to cut total parameter uncertainty most. Its top pick was the reliable choice in this run, while intuitive picks (raising intermediates) helped less.",
+   "score": 0,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The sensitivity top pick (Y raised 10x) made the refit error worse (0.19 to 0.40). Sensitivity scores predicted gains that did not materialize, so they should be verified by refit before repeating a pick."
+    }
+   ],
+   "removed": "m043",
+   "why": "The sensitivity top pick (Y raised 10x) made the refit error worse (0.19 to 0.40). Sensitivity scores predicted gains that did not materialize, so they should be verified by refit before repeating a pick."
+  },
+  {
+   "id": 5,
+   "text": "Raising a downstream or intermediate species 10x mainly constrains terms already well identified. Knockdowns of the input and driving species tended to reveal the widest-uncertainty rate constants and Michaelis constants, so prefer knockdowns when Km-type terms dominate.",
+   "score": 0,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Raising the downstream species Y hurt, but raising the hidden species Rho 10x was the best intervention. Knockdown of Rho also hurt. The raise-vs-knockdown rule did not hold here."
+    }
+   ],
+   "removed": "m043",
+   "why": "Raising the downstream species Y hurt, but raising the hidden species Rho 10x was the best intervention. Knockdown of Rho also hurt. The raise-vs-knockdown rule did not hold here."
+  },
+  {
+   "id": 6,
+   "text": "Do not overspend on early intervention runs that look informative by sensitivity but leave the error unchanged; a run that raised error after refit (x1 knockdown) cost budget without gain. After each run, if error does not fall, reconsider which parameter is actually uncertain before buying the next run.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Runs that did not reduce error (Rho knockdown, repeated plain runs) cost budget. The final plain run left error unchanged at 0.12 and spent the last 25 for no gain."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The Y raise, which looked informative by sensitivity, raised error from 0.327 to 0.708. Reconsidering before the next buy was the right response."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Sensitivity or design-score rankings are predictions only. Before repeating an intervention type, confirm on refit that error actually fell; in this run two top-ranked picks raised error.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The top-ranked Y raise by sensitivity raised error after refit, confirming that design-score rankings are only predictions to verify."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Do not repeat a plain (no-intervention) run once the refit has stopped moving. A late plain run with even spacing changed nothing and used the last budget; spend it on an untested intervention of a hidden species instead.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "No plain run was repeated in this run, so the advice did not apply."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Test raising a hidden intermediate's starting amount (not only knockdowns or downstream raises) early, since it can be the single largest source of parameter information.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Raising the hidden Z starting amount was among the most useful experiments in this run, consistent with testing it early."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Budget accounting: each run costs a fixed overhead plus a per-measured-value charge. Compute the number of runs that fit, then size the final run's point count to use the exact remaining budget.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 11,
+   "text": "Judge every intervention by the error after its refit, not by the sensitivity score. Expect the refit to move a lot after large raises (fit jumps of 100x or more), so confirm with a second look before discarding or repeating.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 12,
+   "text": "Combine the three intervention types across the budget: a knockdown of the main upstream driver, a starting-amount raise of a hidden intermediate, and a final smaller raise on whichever species still shows the widest uncertainty. Avoid spending two runs on the same intervention type unless the refit error keeps falling.",
+   "score": 1,
+   "added": "m184"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Hidden-species interventions paid off: the Z starting-amount raise cut parameter error from 0.198 to 0.089, the largest gain after the X knockdown."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Refitting after each run worked. Gains shrank after the third run (0.089 to 0.07 on the last raise), and the adaptive choice beat a fixed schedule."
+   },
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The X knockdown to 0.1x was the biggest single gain, dropping error from 0.708 to 0.198, so the upstream-driver advice held."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "The Y raise, which looked informative by sensitivity, raised error from 0.327 to 0.708. Reconsidering before the next buy was the right response."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "The top-ranked Y raise by sensitivity raised error after refit, confirming that design-score rankings are only predictions to verify."
+   },
+   {
+    "id": 8,
+    "vote": 0,
+    "why": "No plain run was repeated in this run, so the advice did not apply."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "Raising the hidden Z starting amount was among the most useful experiments in this run, consistent with testing it early."
+   }
+  ],
+  "new_lessons": [
+   "Budget accounting: each run costs a fixed overhead plus a per-measured-value charge. Compute the number of runs that fit, then size the final run's point count to use the exact remaining budget.",
+   "Judge every intervention by the error after its refit, not by the sensitivity score. Expect the refit to move a lot after large raises (fit jumps of 100x or more), so confirm with a second look before discarding or repeating.",
+   "Combine the three intervention types across the budget: a knockdown of the main upstream driver, a starting-amount raise of a hidden intermediate, and a final smaller raise on whichever species still shows the widest uncertainty. Avoid spending two runs on the same intervention type unless the refit error keeps falling."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001333,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1729,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3743,
+    "usd": 0.001333
+   }
+  }
+ }
+}

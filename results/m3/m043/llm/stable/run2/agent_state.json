@@ -1,0 +1,383 @@
+{
+ "plan": "**Plan: 150 budget, 7 runs of 8 points \u00d7 2 measured species (Z, Y) at 5 + 16 = 21 each (147 total, 3 left over)**\n\n1. **Run 1 (baseline):** default starts (EC=0, Z=0, Rho=0, Y=0.36), even spacing over t=0\u20135, measure Z and Y. This anchors the fit and shows which species respond at all.\n2. **Run 2 (raise Z 10x, Z=0.438 or ~4.38):** tests the vin and v2 (Vm2, K2) steps, which depend on Z. Use early spacing if Z moves fast.\n3. **Run 3 (raise Rho 10x, Rho\u22488.9):** Rho is the likely driver of the inactivation terms (v6_Kd, v7_Kr, and the large a). Plain runs leave these flat, so this is the most likely high-gain intervention.\n4. **Run 4 (raise Y 10x, Y\u22483.6):** targets the v3 (Vm3, Ky) saturation, which a default Y=0.36 start can't resolve.\n5. **Runs 5\u20137 (chosen by refit):** after each refit, pick the parameter with the largest relative error or largest predicted sensitivity drop. Choose a 10x raise or a knockdown to 0.1x of the species driving it. Knockdowns are best reserved for separating steps that a raise cannot isolate, such as v4_Kf vs v5_K.\n6. **Spacing:** use early spacing for raised-start runs (fast transients), even spacing for slow trends.\n7. **Measurement:** keep measuring both Z and Y every run, since each extra species point costs only 1 unit and constrains more downstream steps.\n8. **Stopping:** refit after every run. Stop early only if estimates stop moving and the sensitivity score is low. Otherwise spend the full budget, keeping the last run for whichever parameter is still most uncertain.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline run with default starts to see which measured species respond and anchor the fit.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 98.74,
+    "chi2_per_point": 3.408,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.304,
+      0.586
+     ],
+     [
+      0.267,
+      0.504
+     ],
+     [
+      0.184,
+      0.387
+     ],
+     [
+      0.104,
+      0.785
+     ],
+     [
+      0.282,
+      0.51
+     ],
+     [
+      0.209,
+      0.365
+     ],
+     [
+      0.0738,
+      0.671
+     ],
+     [
+      0.253,
+      0.556
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising Rho 10x gives the largest predicted drop in the a-optimal score (83000 -> 0.66), so it best pins down the remaining parameters.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 116.2,
+    "chi2_per_point": 8.149,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.0109,
+      0.371
+     ],
+     [
+      0.0269,
+      0.377
+     ],
+     [
+      0.0658,
+      0.371
+     ],
+     [
+      0.243,
+      0.145
+     ],
+     [
+      0.0558,
+      0.457
+     ],
+     [
+      0.104,
+      1.01
+     ],
+     [
+      0.234,
+      0.37
+     ],
+     [
+      0.238,
+      0.71
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Z raise gives the largest predicted drop in the a-optimal score (8120 -> 12), mainly constraining vin, v2, v5 and v6.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 73.28,
+    "chi2_per_point": 3.702,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      3.31,
+      0.334
+     ],
+     [
+      3.39,
+      0.453
+     ],
+     [
+      2.65,
+      0.537
+     ],
+     [
+      1.39,
+      0.923
+     ],
+     [
+      0.284,
+      1.19
+     ],
+     [
+      0.265,
+      1.18
+     ],
+     [
+      0.3,
+      0.385
+     ],
+     [
+      0.28,
+      0.827
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Y raise gives the largest predicted drop in the a-optimal score (7.65 to 6.55) among candidates, and helps constrain v3 and v4/v5 steps.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 0.0002765,
+    "chi2_per_point": 4.424,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0134,
+     0.036,
+     0.0965,
+     0.259,
+     0.695,
+     1.86,
+     5.0
+    ],
+    "values": [
+     [
+      0.0271,
+      4.39
+     ],
+     [
+      0.0546,
+      3.81
+     ],
+     [
+      0.101,
+      3.69
+     ],
+     [
+      0.3,
+      3.4
+     ],
+     [
+      0.298,
+      3.67
+     ],
+     [
+      0.314,
+      2.6
+     ],
+     [
+      0.257,
+      1.79
+     ],
+     [
+      0.165,
+      0.325
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows the 10x Z raise with even spacing is the best predicted gain for the unidentified vin_v1 (score 6.96 -> 1.34), with the same cost per run.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.00278,
+    "chi2_per_point": 6.587,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.262,
+      1.37
+     ],
+     [
+      0.246,
+      0.88
+     ],
+     [
+      0.243,
+      0.401
+     ],
+     [
+      0.263,
+      0.302
+     ],
+     [
+      0.204,
+      0.264
+     ],
+     [
+      0.182,
+      0.257
+     ],
+     [
+      0.2,
+      0.29
+     ],
+     [
+      0.398,
+      0.633
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.007243,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1244,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1521,
+    "usd": 0.000813
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 30,
+    "output_tokens": 3384,
+    "cache_read_input_tokens": 33572,
+    "cache_creation_input_tokens": 35188,
+    "usd": 0.00643
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1244,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1521,
+    "usd": 0.0008125,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

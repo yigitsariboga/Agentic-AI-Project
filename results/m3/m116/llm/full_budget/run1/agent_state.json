@@ -1,0 +1,511 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 per run + 1 per measured value)**\n\n1. **Reference run (cost 15):** Baseline with default amounts, measuring species_2 and species_5 at 5 evenly spaced times. This only anchors the refit and is not where most of the budget goes.\n2. **Knockdown 1 (cost 25):** species_0 at 0.1x, measuring species_2 and species_5 at 10 points with early-dense spacing. species_0 is likely an upstream driver, and early sampling catches fast transients.\n3. **Knockdown 2 (cost 25):** species_1 at 0.1x, 10 points, early-dense spacing. This tests a second upstream candidate.\n4. **Knockdown 3 (cost 25):** species_3 at 0.1x, 10 points, even spacing. Using a different spacing gives a comparison on the same kind of intervention.\n5. **Refit after each purchase.** Record parameter error against the truth-proxy and keep the best fit seen so far. Watch max_relative_change; values of several units or more mean that parameter needs pinning.\n6. **Purchase 5 (cost 25):** Whichever of steps 2\u20134 gave the largest error drop, repeated with the other spacing or with a raise (e.g. species_4 at 10x, early-dense). Do not repeat an intervention that already failed to lower error.\n7. **Purchase 6 (cost 25):** A direction or species not yet tried, such as a knockdown of species_4 or species_5, or a 10x raise of a species that showed sensitivity.\n8. **Stop rule:** If two consecutive interventions on the same species give no gain, switch species. Once error plateaus, stop buying.\n9. **Remaining budget (\u226410):** Use only for a small final run, such as one species at 5 points, if the predicted gain is clear. The final refit can worsen the estimate, so report the best fit, not the last.\n10. **Expected spend:** about 15 + 4\u00d725 + 25 = 140, leaving ~10 in reserve.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_0"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Upstream driver knockdown at 0.1x with early-dense sampling; strategy notes say knockdowns of upstream species reduce parameter error most early.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.5771,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.88,
+      9.19
+     ],
+     [
+      5.6,
+      10.5
+     ],
+     [
+      5.3,
+      8.98
+     ],
+     [
+      5.93,
+      8.72
+     ],
+     [
+      4.72,
+      10.0
+     ],
+     [
+      2.1,
+      12.0
+     ],
+     [
+      0.114,
+      9.94
+     ],
+     [
+      0.127,
+      11.1
+     ],
+     [
+      0.129,
+      9.73
+     ],
+     [
+      0.121,
+      8.99
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_1"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Following the plan, test a 0.1x knockdown of species_1 (second upstream candidate) with early-dense sampling; the sensitivity check shows it is the most informative of the candidates tried.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 1359.0,
+    "chi2_per_point": 0.5934,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.15,
+      10.1
+     ],
+     [
+      5.5,
+      7.91
+     ],
+     [
+      5.77,
+      10.1
+     ],
+     [
+      4.92,
+      9.23
+     ],
+     [
+      3.47,
+      9.5
+     ],
+     [
+      1.24,
+      8.25
+     ],
+     [
+      0.248,
+      9.55
+     ],
+     [
+      0.253,
+      10.7
+     ],
+     [
+      0.291,
+      10.9
+     ],
+     [
+      0.282,
+      9.49
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_4"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking: a 0.1x knockdown of species_4 gives the lowest A-optimal score after purchase (~1.9e6), better than species_3 knockdown or species_5 raise, and it has not been tried.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 799.6,
+    "chi2_per_point": 0.6317,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.65,
+      8.72
+     ],
+     [
+      6.15,
+      8.71
+     ],
+     [
+      7.1,
+      7.63
+     ],
+     [
+      5.57,
+      7.24
+     ],
+     [
+      6.65,
+      7.61
+     ],
+     [
+      7.53,
+      6.09
+     ],
+     [
+      8.62,
+      3.63
+     ],
+     [
+      9.61,
+      2.33
+     ],
+     [
+      8.68,
+      1.94
+     ],
+     [
+      9.08,
+      2.25
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_0",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "A-optimal score after a 10x raise of species_0 (5.6e7) is the lowest of the candidates checked (species_5 knockdown 6.4e7, species_3 knockdown 9.2e7); species_0 was only tested as a knockdown so far, so the raise is a new direction.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 54.68,
+    "chi2_per_point": 0.6567,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.68,
+      10.7
+     ],
+     [
+      5.39,
+      9.42
+     ],
+     [
+      6.58,
+      8.61
+     ],
+     [
+      7.2,
+      8.97
+     ],
+     [
+      8.88,
+      10.7
+     ],
+     [
+      7.42,
+      10.1
+     ],
+     [
+      7.91,
+      8.57
+     ],
+     [
+      8.13,
+      8.61
+     ],
+     [
+      6.46,
+      8.29
+     ],
+     [
+      7.94,
+      6.91
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_4",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x raise of species_4 gives the lowest A-optimal score after purchase (3.3e6), a direction not yet tried for this species.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 22.14,
+    "chi2_per_point": 0.6795,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.19,
+      9.46
+     ],
+     [
+      6.24,
+      9.87
+     ],
+     [
+      6.18,
+      8.18
+     ],
+     [
+      5.47,
+      9.58
+     ],
+     [
+      6.85,
+      9.51
+     ],
+     [
+      5.54,
+      8.32
+     ],
+     [
+      6.42,
+      9.15
+     ],
+     [
+      5.74,
+      7.98
+     ],
+     [
+      6.51,
+      9.93
+     ],
+     [
+      6.22,
+      7.68
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_0",
+     "factor": 0.1
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 0.1x starting amount of species_0 gives the largest A-optimal improvement (355M to 237M), a direction not yet tried for this species; it uses the remaining budget of 25 exactly.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.7333,
+    "chi2_per_point": 0.6969,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.48,
+      8.68
+     ],
+     [
+      6.45,
+      10.5
+     ],
+     [
+      6.7,
+      8.76
+     ],
+     [
+      7.31,
+      9.23
+     ],
+     [
+      5.41,
+      10.6
+     ],
+     [
+      5.69,
+      10.0
+     ],
+     [
+      5.24,
+      9.59
+     ],
+     [
+      5.41,
+      8.66
+     ],
+     [
+      4.89,
+      8.44
+     ],
+     [
+      5.67,
+      9.05
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011452,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1393,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2354,
+    "usd": 0.000991
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4534,
+    "cache_read_input_tokens": 31290,
+    "cache_creation_input_tokens": 63022,
+    "usd": 0.010461
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1393,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2354,
+    "usd": 0.0009911,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

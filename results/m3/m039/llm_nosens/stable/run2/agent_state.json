@@ -1,0 +1,536 @@
+{
+ "plan": "1. **Baseline run (cost 65):** No intervention, all 3 measurable species (Ca_cyt, CaER, CaM), 20 evenly spaced points over 0 to 30. This gives a reference fit. Judge it by parameter error, not chi2 alone.\n2. **Intervention 1 (cost about 50):** Raise CaM 10x (\u00d72.9), with all 3 species measured and 15 early-spaced points. CaM feeds the complex that the poorly constrained v9/v11/v12 terms act on, so this should give the largest error drop per run.\n3. **Refit and check:** Refit from several starting points. Confirm chi2 per point is near 1 and that parameter error fell. If error rose, do not keep the run.\n4. **Intervention 2 (cost about 50):** Raise Ca_cyt 10x (\u00d73.5) with early spacing and full measurement. This targets the v1, v3, v5 and v7 pump/leak/release group, which the baseline is most likely to leave loose. Use a 5x raise instead if the 10x run shows a fit that is unstable.\n5. **Refit and check again:** Same multi-start refit and error comparison.\n6. **Intervention 3 (cost about 41, last):** Spend the remainder on one run aimed at the weakest group still shown by the error drops, most likely CaER (\u00d70.1 knockdown or 5x raise, with early spacing, 12 points, 3 species). Skip any untested run of the same type as a run that gave a small gain.\n7. **Hidden-species runs:** Raising CaPr or Pr is risky and is not in this budget. Use it only if all three runs leave a clear gap that a measured-species raise cannot close.\n8. **Budget check:** 65 + 50 + 50 + 41 = 206, within 210. No unperturbed tail run is planned.\n9. **Stopping rule:** Stop early if a run reduces parameter error by about 0.01 or less, or if the remaining budget cannot buy a useful run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Baseline unperturbed run over full time range to get a reference fit for all measurable species.",
+   "cost": 65.0,
+   "remaining_budget": 145.0,
+   "fit": {
+    "max_relative_change": 44.51,
+    "chi2_per_point": 11.38,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     1.5,
+     3.0,
+     4.5,
+     6.0,
+     7.5,
+     9.0,
+     10.5,
+     12.0,
+     13.5,
+     15.0,
+     16.5,
+     18.0,
+     19.5,
+     21.0,
+     22.5,
+     24.0,
+     25.5,
+     27.0,
+     28.5,
+     30.0
+    ],
+    "values": [
+     [
+      0.108,
+      0.672,
+      0.344
+     ],
+     [
+      0.0722,
+      0.923,
+      0.334
+     ],
+     [
+      0.332,
+      0.61,
+      0.599
+     ],
+     [
+      0.291,
+      0.65,
+      0.524
+     ],
+     [
+      0.236,
+      0.634,
+      0.419
+     ],
+     [
+      0.227,
+      0.727,
+      0.378
+     ],
+     [
+      0.281,
+      0.732,
+      0.383
+     ],
+     [
+      0.0571,
+      0.687,
+      0.372
+     ],
+     [
+      0.126,
+      0.928,
+      0.354
+     ],
+     [
+      0.224,
+      0.723,
+      0.686
+     ],
+     [
+      0.315,
+      0.685,
+      0.455
+     ],
+     [
+      0.293,
+      0.685,
+      0.514
+     ],
+     [
+      0.262,
+      0.667,
+      0.404
+     ],
+     [
+      0.291,
+      0.81,
+      0.383
+     ],
+     [
+      0.259,
+      0.69,
+      0.371
+     ],
+     [
+      0.241,
+      0.725,
+      0.33
+     ],
+     [
+      0.0594,
+      0.893,
+      0.312
+     ],
+     [
+      0.541,
+      0.935,
+      0.281
+     ],
+     [
+      0.265,
+      0.657,
+      0.516
+     ],
+     [
+      0.284,
+      0.671,
+      0.457
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaM",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Baseline fit is poor (chi2 11.4) and the v9/v11/v12 terms act on the CaM-containing complex; raising CaM 10x with early sampling should constrain them. Full measurement keeps cost low.",
+   "cost": 50.0,
+   "remaining_budget": 95.0,
+   "fit": {
+    "max_relative_change": 9.853,
+    "chi2_per_point": 8.878,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0491,
+     0.0805,
+     0.132,
+     0.216,
+     0.354,
+     0.579,
+     0.949,
+     1.55,
+     2.55,
+     4.17,
+     6.83,
+     11.2,
+     18.3,
+     30.0
+    ],
+    "values": [
+     [
+      0.393,
+      0.778,
+      2.82
+     ],
+     [
+      0.457,
+      0.826,
+      2.97
+     ],
+     [
+      0.402,
+      0.945,
+      2.43
+     ],
+     [
+      0.463,
+      0.636,
+      3.2
+     ],
+     [
+      0.45,
+      0.751,
+      2.6
+     ],
+     [
+      0.47,
+      0.637,
+      2.76
+     ],
+     [
+      0.458,
+      0.702,
+      2.65
+     ],
+     [
+      0.403,
+      0.705,
+      2.62
+     ],
+     [
+      0.453,
+      0.844,
+      2.41
+     ],
+     [
+      0.461,
+      0.737,
+      2.26
+     ],
+     [
+      0.46,
+      0.692,
+      3.11
+     ],
+     [
+      0.432,
+      0.835,
+      2.51
+     ],
+     [
+      0.443,
+      0.636,
+      2.26
+     ],
+     [
+      0.477,
+      0.732,
+      1.36
+     ],
+     [
+      0.418,
+      0.647,
+      1.23
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ca_cyt",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Raising Ca_cyt 10x with early sampling targets the v1/v3/v5/v7 pump-leak-release group, which the baseline and CaM runs leave loosely constrained. Full measurement keeps the cost low.",
+   "cost": 50.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 528.0,
+    "chi2_per_point": 8.562,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0491,
+     0.0805,
+     0.132,
+     0.216,
+     0.354,
+     0.579,
+     0.949,
+     1.55,
+     2.55,
+     4.17,
+     6.83,
+     11.2,
+     18.3,
+     30.0
+    ],
+    "values": [
+     [
+      0.439,
+      0.893,
+      0.655
+     ],
+     [
+      0.547,
+      0.893,
+      0.732
+     ],
+     [
+      0.496,
+      0.921,
+      1.0
+     ],
+     [
+      0.389,
+      0.837,
+      0.95
+     ],
+     [
+      0.551,
+      0.617,
+      1.2
+     ],
+     [
+      0.406,
+      0.813,
+      0.957
+     ],
+     [
+      0.369,
+      0.612,
+      1.15
+     ],
+     [
+      0.373,
+      0.78,
+      1.09
+     ],
+     [
+      0.372,
+      0.578,
+      1.01
+     ],
+     [
+      0.304,
+      0.782,
+      0.951
+     ],
+     [
+      0.319,
+      0.554,
+      0.771
+     ],
+     [
+      0.351,
+      0.736,
+      0.691
+     ],
+     [
+      0.294,
+      0.748,
+      0.656
+     ],
+     [
+      0.376,
+      0.625,
+      0.383
+     ],
+     [
+      0.32,
+      0.643,
+      0.24
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 5
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "CaER is the remaining weakly constrained store; a 5x CaER raise with early sampling probes the release/leak terms. Cost 44 fits the remaining 45 budget.",
+   "cost": 44.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 206.3,
+    "chi2_per_point": 7.544,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0533,
+     0.0949,
+     0.169,
+     0.3,
+     0.533,
+     0.949,
+     1.69,
+     3.0,
+     5.33,
+     9.49,
+     16.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.803,
+      2.31,
+      1.86
+     ],
+     [
+      0.707,
+      1.44,
+      2.55
+     ],
+     [
+      0.664,
+      1.18,
+      2.68
+     ],
+     [
+      0.623,
+      0.976,
+      2.91
+     ],
+     [
+      0.445,
+      0.849,
+      2.56
+     ],
+     [
+      0.512,
+      0.606,
+      2.73
+     ],
+     [
+      0.427,
+      0.685,
+      3.19
+     ],
+     [
+      0.418,
+      0.726,
+      2.95
+     ],
+     [
+      0.446,
+      0.621,
+      3.12
+     ],
+     [
+      0.455,
+      0.74,
+      2.12
+     ],
+     [
+      0.509,
+      0.774,
+      2.05
+     ],
+     [
+      0.39,
+      0.652,
+      1.55
+     ],
+     [
+      0.387,
+      0.545,
+      1.3
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.004135,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1180,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2097,
+    "usd": 0.000853
+   },
+   "executor": {
+    "calls": 4,
+    "input_tokens": 16,
+    "output_tokens": 1501,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 20246,
+    "usd": 0.003283
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1180,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2097,
+    "usd": 0.0008525,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

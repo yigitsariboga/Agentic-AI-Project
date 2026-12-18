@@ -1,0 +1,509 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 per run + 1 per measured value)**\n\n1. **Baseline run (~29):** Default initial amounts, measure X and Y at 12 evenly spaced times to t_end=460. This fixes the overall timescale and gives the fit a reference trajectory.\n2. **Y-raised run (~25):** Set Y initial to about 10x (15) to probe the Y-dependent pathways (vM2, k2, kf). Measure X and Y at 10 \"early\" spaced times to catch fast transients.\n3. **Z-knockdown run (~25):** Drop Z to 0.1x (knockdown_level) and measure X and Y at 10 even times. Z is hidden, so this isolates the parameters that act through Z (vp, kp, kdeg, kf) by their effect on the visible species.\n4. **X-perturbed run (~25):** Raise X to about 10x (1.0), or knock it down to 0.1x, and measure X and Y at 10 early-spaced times. This targets the input/output terms (vin, kout) and the calcium-coupled terms (k_CaA, k_CaI, kip3).\n5. **Refit, then targeted follow-up (~21\u201325):** After fitting, check which parameters still have large uncertainty or are at bounds (likely vM3 or vM2 if saturating). Spend the remaining ~25 on one run that intervenes on the species most tied to those parameters, using 8\u201310 points on whichever of X or Y is most sensitive.\n6. **Spacing rule:** Use \"early\" spacing for any run that starts from a perturbed state, since fast initial changes carry the most information about rate constants. Use \"even\" spacing for the baseline and for slow late-time behavior.\n7. **Points per run:** Keep each run to about 8\u201312 time points per species (\u226420 total) so that each run costs about 25 and the budget covers five runs.\n8. **Budget check:** Stop early if a refit shows the parameters are already well constrained (small change in estimates between the last two fits), and save the remainder.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline trajectory at default initial amounts to fix the timescale and provide a reference for all parameters.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 13.07,
+    "chi2_per_point": 0.4587,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     38.3,
+     76.7,
+     115.0,
+     153.0,
+     192.0,
+     230.0,
+     268.0,
+     307.0,
+     345.0,
+     383.0,
+     422.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0344,
+      0.692
+     ],
+     [
+      0.0338,
+      2.62
+     ],
+     [
+      0.0381,
+      3.02
+     ],
+     [
+      0.0526,
+      4.52
+     ],
+     [
+      0.152,
+      0.549
+     ],
+     [
+      0.0272,
+      0.896
+     ],
+     [
+      0.0333,
+      2.11
+     ],
+     [
+      0.0379,
+      3.36
+     ],
+     [
+      0.0619,
+      4.66
+     ],
+     [
+      0.105,
+      0.375
+     ],
+     [
+      0.0275,
+      1.31
+     ],
+     [
+      0.0338,
+      2.33
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising Y to 5x with early sampling sharply reduces uncertainty in the Y-dependent and calcium parameters (score 96500 -> 1340), the best of the candidates tested.",
+   "cost": 25.0,
+   "remaining_budget": 96.0,
+   "fit": {
+    "max_relative_change": 6.493,
+    "chi2_per_point": 0.6207,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.85,
+      7.18
+     ],
+     [
+      0.897,
+      6.21
+     ],
+     [
+      1.03,
+      6.69
+     ],
+     [
+      0.857,
+      4.54
+     ],
+     [
+      0.66,
+      3.2
+     ],
+     [
+      0.292,
+      1.07
+     ],
+     [
+      0.101,
+      0.373
+     ],
+     [
+      0.0265,
+      2.06
+     ],
+     [
+      0.209,
+      0.606
+     ],
+     [
+      0.0217,
+      1.85
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising X 10x is predicted to give the largest drop in the overall uncertainty score (193 -> 37), mainly constraining the calcium, vM2, k2, and kip3 parameters.",
+   "cost": 25.0,
+   "remaining_budget": 71.0,
+   "fit": {
+    "max_relative_change": 2.534,
+    "chi2_per_point": 0.7717,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.431,
+      2.07
+     ],
+     [
+      0.477,
+      2.3
+     ],
+     [
+      0.407,
+      1.9
+     ],
+     [
+      0.418,
+      1.32
+     ],
+     [
+      0.266,
+      0.742
+     ],
+     [
+      0.104,
+      0.502
+     ],
+     [
+      0.0371,
+      0.727
+     ],
+     [
+      0.0311,
+      2.48
+     ],
+     [
+      0.0823,
+      0.358
+     ],
+     [
+      0.025,
+      2.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks Y knockdown (score 181 -> 108) among the best remaining experiments, constraining k_CaA, vM2, k2, kf and vp which are still unidentified.",
+   "cost": 25.0,
+   "remaining_budget": 46.0,
+   "fit": {
+    "max_relative_change": 1.121,
+    "chi2_per_point": 0.6772,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0103,
+      0.158
+     ],
+     [
+      0.0112,
+      0.158
+     ],
+     [
+      0.0102,
+      0.15
+     ],
+     [
+      0.0092,
+      0.153
+     ],
+     [
+      0.00953,
+      0.132
+     ],
+     [
+      0.00906,
+      0.131
+     ],
+     [
+      0.00952,
+      0.137
+     ],
+     [
+      0.00809,
+      0.149
+     ],
+     [
+      0.00893,
+      0.136
+     ],
+     [
+      0.00937,
+      0.153
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z knockdown is predicted to give the largest drop in the overall uncertainty score (155 -> 52), constraining k_CaA, vM2, k2 and vp which remain unidentified.",
+   "cost": 25.0,
+   "remaining_budget": 21.0,
+   "fit": {
+    "max_relative_change": 0.1184,
+    "chi2_per_point": 0.7086,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0234,
+      1.41
+     ],
+     [
+      0.0232,
+      1.74
+     ],
+     [
+      0.0246,
+      1.59
+     ],
+     [
+      0.0219,
+      1.81
+     ],
+     [
+      0.0224,
+      1.95
+     ],
+     [
+      0.0314,
+      2.29
+     ],
+     [
+      0.034,
+      3.39
+     ],
+     [
+      0.0498,
+      4.86
+     ],
+     [
+      0.0588,
+      8.11
+     ],
+     [
+      0.0894,
+      9.92
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "With the remaining 21 budget, one 8-point run on X and Y is affordable; X knockdown gives the largest predicted drop in uncertainty for k_CaA, k_CaI, vM2 and k2 (score 266 -> 155).",
+   "cost": 21.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 10.76,
+    "chi2_per_point": 0.6893,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00926,
+      1.05
+     ],
+     [
+      0.00937,
+      0.82
+     ],
+     [
+      0.00904,
+      0.318
+     ],
+     [
+      0.0105,
+      0.296
+     ],
+     [
+      0.0101,
+      0.305
+     ],
+     [
+      0.0111,
+      0.38
+     ],
+     [
+      0.00982,
+      0.301
+     ],
+     [
+      0.00968,
+      0.283
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007958,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1311,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 939,
+    "usd": 0.000773
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3902,
+    "cache_read_input_tokens": 23607,
+    "cache_creation_input_tokens": 39952,
+    "usd": 0.007184
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1311,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 939,
+    "usd": 0.0007733,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

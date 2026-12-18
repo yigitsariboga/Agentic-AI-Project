@@ -1,0 +1,511 @@
+{
+ "plan": "**Experiment plan (budget 150; each run with 2 species x 10 points costs 25, so the budget covers 6 runs at most)**\n\n1. **Baseline (cost 25):** Run at default amounts (M=1, P=1, both nonzero), measure M and P at 10 points with early spacing, to capture fast initial decay. Fit all 10 parameters and check the scale of each species.\n2. **Rank before each purchase:** Compute the A-optimal or expected-information score from the current fit, and target the least-identified parameter. Do not follow a fixed sequence.\n3. **Run 2 (cost 25), moderate knockdown:** Set P to 0.3x (starting P=0.3) with 10 points. P appears in several rate terms (ProteinD, DBT), so this separates feed and consumption terms. Refit.\n4. **Run 3 (cost 25), moderate raise:** Set M to 3x (M=3, nonzero) with 10 points, even spacing, to expose the TC transport and TL terms. Refit.\n5. **Run 4 (cost 25):** Choose between a 0.3x knockdown of M and a 3x raise of P, based on which parameter is still most uncertain after the refit. Refit.\n6. **Run 5 (cost 25):** Repeat the ranking and buy the top-ranked intervention. Prefer 0.3x or 3x over the extreme 0.1x or 10x levels. If a refit shows a max relative change above about 100, treat it as unstable and confirm with a follow-up run before trusting it.\n7. **Reserve (cost 25 for run 6, or 25 kept unspent):** Buy only if the last run's gain in identifiability is still uncertain. Otherwise leave the budget unspent.\n8. **Check after each run:** Track each parameter's relative uncertainty, not just chi2 (chi2 near 0.6-0.8 can hide poor identifiability). Confirm the most uncertain parameter's uncertainty has dropped.\n9. **Stopping rule:** Stop when all parameters have small relative uncertainty and the top A-optimal score is no longer clearly ahead of the rest. Do not spend budget just to use it.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts (both nonzero) to check scales and get a first fit before perturbations.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 10.8,
+    "chi2_per_point": 0.7116,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.965,
+      0.947
+     ],
+     [
+      1.17,
+      1.2
+     ],
+     [
+      1.0,
+      0.858
+     ],
+     [
+      0.988,
+      0.941
+     ],
+     [
+      0.86,
+      0.988
+     ],
+     [
+      1.02,
+      0.511
+     ],
+     [
+      2.63,
+      0.0727
+     ],
+     [
+      1.46,
+      2.84
+     ],
+     [
+      0.562,
+      0.308
+     ],
+     [
+      1.66,
+      2.74
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 3
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking: a 3x raise of M gives the lowest A-optimal score after the run (413 vs 8400 for P raise, 195000 for P knockdown), so it best constrains the poorly identified DBT and TC parameters.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 3.024,
+    "chi2_per_point": 4.627,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      1.54,
+      4.56
+     ],
+     [
+      0.875,
+      3.81
+     ],
+     [
+      0.566,
+      2.63
+     ],
+     [
+      0.941,
+      0.00543
+     ],
+     [
+      1.82,
+      2.5
+     ],
+     [
+      0.93,
+      3.33
+     ],
+     [
+      0.683,
+      2.03
+     ],
+     [
+      0.776,
+      0.0761
+     ],
+     [
+      2.08,
+      2.5
+     ],
+     [
+      0.915,
+      3.2
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 0.3
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Ranking shows P at 0.3x gives the lowest A-optimal score after the run (282 vs 378 for M 0.3x and 549 for P knockdown), targeting the poorly identified DBT and TC parameters.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 17.99,
+    "chi2_per_point": 5.228,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.03,
+      0.292
+     ],
+     [
+      1.14,
+      0.315
+     ],
+     [
+      1.03,
+      0.235
+     ],
+     [
+      1.35,
+      0.0953
+     ],
+     [
+      1.72,
+      0.0201
+     ],
+     [
+      2.04,
+      0.437
+     ],
+     [
+      2.23,
+      2.22
+     ],
+     [
+      1.01,
+      2.92
+     ],
+     [
+      2.26,
+      0.813
+     ],
+     [
+      0.962,
+      3.14
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Re-ranked: P knockdown gives the lowest A-optimal score after the run (222 vs 515 now), targeting the poorly identified DBT_k1, DBT_k2, DBT_Keq and TC_Keq.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 119.5,
+    "chi2_per_point": 0.8121,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      4.27,
+      0.105
+     ],
+     [
+      6.67,
+      0.106
+     ],
+     [
+      7.22,
+      0.0997
+     ],
+     [
+      7.29,
+      0.102
+     ],
+     [
+      8.31,
+      0.088
+     ],
+     [
+      8.4,
+      0.0876
+     ],
+     [
+      8.99,
+      0.0911
+     ],
+     [
+      7.69,
+      0.0994
+     ],
+     [
+      8.52,
+      0.0908
+     ],
+     [
+      8.95,
+      0.102
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 0.3
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking: M at 0.3x gives the lowest A-optimal score after the run (52.5 vs 317 now), targeting the poorly identified DBT_k2, TC_Keq and DBT_Keq.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.01292,
+    "chi2_per_point": 0.7728,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      2.3,
+      1.08
+     ],
+     [
+      1.27,
+      3.47
+     ],
+     [
+      0.751,
+      2.54
+     ],
+     [
+      0.418,
+      1.05
+     ],
+     [
+      2.01,
+      1.1
+     ],
+     [
+      1.43,
+      3.13
+     ],
+     [
+      0.734,
+      2.89
+     ],
+     [
+      0.526,
+      1.12
+     ],
+     [
+      2.25,
+      1.09
+     ],
+     [
+      1.42,
+      3.26
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 3
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking: a 3x raise of P gives the largest A-optimal improvement (72.7 to 15.7) and targets the poorly identified DBT_k2, TC_Keq and DBT_Keq. This is the last affordable run (25 of 25 left).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1857,
+    "chi2_per_point": 0.7669,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.541,
+      1.73
+     ],
+     [
+      1.76,
+      0.0297
+     ],
+     [
+      1.61,
+      2.91
+     ],
+     [
+      1.05,
+      3.79
+     ],
+     [
+      0.584,
+      1.91
+     ],
+     [
+      1.91,
+      0.0226
+     ],
+     [
+      1.79,
+      2.62
+     ],
+     [
+      0.986,
+      2.88
+     ],
+     [
+      0.565,
+      2.18
+     ],
+     [
+      1.69,
+      0.0139
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008797,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1049,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2154,
+    "usd": 0.000794
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3913,
+    "cache_read_input_tokens": 29980,
+    "cache_creation_input_tokens": 45946,
+    "usd": 0.008003
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1049,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2154,
+    "usd": 0.0007941,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

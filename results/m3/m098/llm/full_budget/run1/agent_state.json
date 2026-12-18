@@ -1,0 +1,430 @@
+{
+ "plan": "1. Budget: 90 = sum of (5 + points) over experiments. Only Z is measurable, so each experiment costs 5 + its Z points. Plan four experiments with 18, 18, 17, and 17 points (23 + 23 + 22 + 22 = 90), spanning t = 0 to 5.\n2. Buy no separate baseline run. The default-amount reference is covered by the intervention runs, and baselines add little information.\n3. Experiment 1: Y knocked down to 0.1x (Y0 = 0.16), 18 Z points, early-dense spacing. Y is the intervenable upstream driver, and early-dense sampling catches the fast initial changes.\n4. Experiment 2: Z knocked down to 0.1x (Z0 = 0.015), 18 Z points, early-dense spacing. This covers the second species in the knockdown direction early, as the notes advise.\n5. Refit all parameters after each purchase. Record max_relative_change and the truth-proxy parameter error, and keep the best fit seen so far.\n6. If max_relative_change is several units or more for v0, Kr, Ka, or kf, prioritise the intervention that pins those parameters, since they are likely unidentified.\n7. Experiment 3: choose by A-optimal sensitivity on the refit, but favour an untried species and direction. Default to Y raised 10x (Y0 = 16) with even spacing, 17 Z points, if Y knockdown already helped. Otherwise use Z raised 10x.\n8. Do not repeat any intervention that failed to lower parameter error. Switch species or direction instead.\n9. Experiment 4 (final): use the largest remaining sensitivity gain on an untested species or direction, with spacing changed from experiment 3 (for example, early-dense if 3 was even).\n10. Stop buying if the predicted gain is marginal or the last refit worsens the error. Report the best fit seen, not the last one.\n11. Expected pattern: the knockdowns should cut error most in the first two purchases. Later purchases should give diminishing returns, so do not spend the last experiment's budget unless it is clearly useful.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 18,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks Y raised 10x far above the other candidates (A-optimal score falls from 9e12 to 2e8, versus 1e12 for Y knockdown and no information from Z knockdown).",
+   "cost": 23.0,
+   "remaining_budget": 67.0,
+   "fit": {
+    "max_relative_change": 53.51,
+    "chi2_per_point": 11.11,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.278,
+     0.556,
+     0.833,
+     1.11,
+     1.39,
+     1.67,
+     1.94,
+     2.22,
+     2.5,
+     2.78,
+     3.06,
+     3.33,
+     3.61,
+     3.89,
+     4.17,
+     4.44,
+     4.72,
+     5.0
+    ],
+    "values": [
+     [
+      1.93
+     ],
+     [
+      0.211
+     ],
+     [
+      0.2
+     ],
+     [
+      0.271
+     ],
+     [
+      0.221
+     ],
+     [
+      0.268
+     ],
+     [
+      0.305
+     ],
+     [
+      0.324
+     ],
+     [
+      0.48
+     ],
+     [
+      0.23
+     ],
+     [
+      0.234
+     ],
+     [
+      0.308
+     ],
+     [
+      0.263
+     ],
+     [
+      0.288
+     ],
+     [
+      0.36
+     ],
+     [
+      1.0
+     ],
+     [
+      0.244
+     ],
+     [
+      0.218
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 18,
+    "spacing": "early"
+   },
+   "reason": "Z knockdown to 0.1x with early-dense sampling has not been tried yet, and the notes say to cover both directions of each driver species early. Only one intervention so far, so this adds the missing direction and spacing.",
+   "cost": 23.0,
+   "remaining_budget": 44.0,
+   "fit": {
+    "max_relative_change": 196.8,
+    "chi2_per_point": 5.824,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00751,
+     0.0113,
+     0.0169,
+     0.0254,
+     0.0381,
+     0.0573,
+     0.086,
+     0.129,
+     0.194,
+     0.291,
+     0.437,
+     0.656,
+     0.984,
+     1.48,
+     2.22,
+     3.33,
+     5.0
+    ],
+    "values": [
+     [
+      0.0151
+     ],
+     [
+      0.0163
+     ],
+     [
+      0.0138
+     ],
+     [
+      0.0127
+     ],
+     [
+      0.0154
+     ],
+     [
+      0.0162
+     ],
+     [
+      0.0151
+     ],
+     [
+      0.0147
+     ],
+     [
+      0.0152
+     ],
+     [
+      0.0149
+     ],
+     [
+      0.0176
+     ],
+     [
+      0.0126
+     ],
+     [
+      0.0139
+     ],
+     [
+      0.0144
+     ],
+     [
+      0.0143
+     ],
+     [
+      0.0161
+     ],
+     [
+      0.0164
+     ],
+     [
+      0.0165
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 18,
+    "spacing": "early"
+   },
+   "reason": "Y knockdown to 0.1x with early sampling is untried and has the lowest A-optimal score after the candidate (1440 vs 5960 for Y 0.1x-initial-even and 7110 for Z raised), so it should pin v0, kf, and Vm2 best.",
+   "cost": 23.0,
+   "remaining_budget": 21.0,
+   "fit": {
+    "max_relative_change": 30.87,
+    "chi2_per_point": 0.6723,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00751,
+     0.0113,
+     0.0169,
+     0.0254,
+     0.0381,
+     0.0573,
+     0.086,
+     0.129,
+     0.194,
+     0.291,
+     0.437,
+     0.656,
+     0.984,
+     1.48,
+     2.22,
+     3.33,
+     5.0
+    ],
+    "values": [
+     [
+      0.137
+     ],
+     [
+      0.145
+     ],
+     [
+      0.151
+     ],
+     [
+      0.149
+     ],
+     [
+      0.178
+     ],
+     [
+      0.138
+     ],
+     [
+      0.142
+     ],
+     [
+      0.141
+     ],
+     [
+      0.166
+     ],
+     [
+      0.168
+     ],
+     [
+      0.17
+     ],
+     [
+      0.171
+     ],
+     [
+      0.156
+     ],
+     [
+      0.173
+     ],
+     [
+      0.161
+     ],
+     [
+      0.186
+     ],
+     [
+      0.146
+     ],
+     [
+      0.158
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 16,
+    "spacing": "early"
+   },
+   "reason": "Z raised 10x is the untried direction for Z and has the largest A-optimal gain (202000 to 34900 with early spacing); 16 points exhausts the remaining 21 budget.",
+   "cost": 21.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 56.26,
+    "chi2_per_point": 0.9043,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00792,
+     0.0126,
+     0.0199,
+     0.0315,
+     0.05,
+     0.0792,
+     0.126,
+     0.199,
+     0.315,
+     0.5,
+     0.792,
+     1.26,
+     1.99,
+     3.15,
+     5.0
+    ],
+    "values": [
+     [
+      2.01
+     ],
+     [
+      2.3
+     ],
+     [
+      1.73
+     ],
+     [
+      2.05
+     ],
+     [
+      1.81
+     ],
+     [
+      1.52
+     ],
+     [
+      1.24
+     ],
+     [
+      0.9
+     ],
+     [
+      0.429
+     ],
+     [
+      0.253
+     ],
+     [
+      0.186
+     ],
+     [
+      0.263
+     ],
+     [
+      0.244
+     ],
+     [
+      0.337
+     ],
+     [
+      0.242
+     ],
+     [
+      0.237
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006188,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1629,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1958,
+    "usd": 0.00106
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 22,
+    "output_tokens": 3057,
+    "cache_read_input_tokens": 16219,
+    "cache_creation_input_tokens": 27482,
+    "usd": 0.005128
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1629,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1958,
+    "usd": 0.0010597,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

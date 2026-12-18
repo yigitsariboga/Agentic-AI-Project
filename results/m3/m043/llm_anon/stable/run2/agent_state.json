@@ -1,0 +1,509 @@
+{
+ "plan": "1. **Baseline (Exp 1):** Start all species at reference amounts (sp1=1, sp2=0.438, sp3=0.891, sp4=0.36, sp5=1), t_end=5, even spacing, 10 points on sp2 and sp4. Cost = 5 + 20 = 25. Refit and record parameter changes.\n2. **Early-dense control (Exp 2):** Repeat the reference start with early spacing, 10 points on sp2 and sp4. Cost 25. This tests whether fast early dynamics sharpen the rate constants more than another even run. Refit and compare parameter error with Exp 1.\n3. **Upstream elevation (Exp 3):** Raise sp3 (intervenable, upstream of the measured species) to about 5x its reference amount, with early-dense sampling and 10 points on sp2 and sp4. Cost 25. Expect this to be the most informative run for the early-dynamics parameters. Refit.\n4. **Verify before buying more:** After each refit, check that parameter error actually dropped. If Exp 3 did not reduce error, do not assume the next intervention will help.\n5. **Conditional Exp 4:** If parameters are still shifting by a large fraction, run a second intervention on a different hidden node, either sp4 knocked down to 0.1x or sp2 elevated to about 3x, with 10 points on sp2 and sp4. Cost 25. Refit and verify again.\n6. **Conditional Exp 5:** Only if estimates are still moving after Exp 4, run one more informative intervention of the same type. Otherwise stop.\n7. **Points and spacing:** Use 10 points per measured species (20 values, cost 25) for every run. Use early spacing for interventions that target fast processes, and even spacing for the baseline.\n8. **Budget split:** Planned spend is about 100 (Exps 1\u20134), leaving about 50 in reserve for one or two further runs (Exp 5 at 25, plus margin). Do not spend it all if the fit has stabilized.\n9. **Stopping rule:** Stop when parameter estimates and prediction error no longer change meaningfully between refits, or when the budget runs out.\n10. **Parameter scale:** par1, par6 and par10 have large initial values (5520, 25.6, 50000). Expect them to be the poorly determined ones, so check their refit changes first.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run with no intervention to see how well the plain dynamics constrain the parameters.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 14.66,
+    "chi2_per_point": 0.4741,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.096,
+      0.776
+     ],
+     [
+      0.3,
+      0.587
+     ],
+     [
+      0.212,
+      0.451
+     ],
+     [
+      0.236,
+      0.266
+     ],
+     [
+      0.105,
+      0.854
+     ],
+     [
+      0.242,
+      0.625
+     ],
+     [
+      0.221,
+      0.349
+     ],
+     [
+      0.205,
+      0.291
+     ],
+     [
+      0.0933,
+      0.835
+     ],
+     [
+      0.274,
+      0.599
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline fit is still shifting strongly (max relative change 14.66), so I need more data. An early-dense run from the same start tests whether fast early dynamics constrain the rate constants better than another even-spaced run.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 5.254,
+    "chi2_per_point": 0.8454,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0109,
+      0.371
+     ],
+     [
+      0.0223,
+      0.377
+     ],
+     [
+      0.0447,
+      0.371
+     ],
+     [
+      0.0508,
+      0.492
+     ],
+     [
+      0.0536,
+      0.478
+     ],
+     [
+      0.0611,
+      0.685
+     ],
+     [
+      0.0976,
+      0.944
+     ],
+     [
+      0.211,
+      0.629
+     ],
+     [
+      0.067,
+      0.691
+     ],
+     [
+      0.287,
+      0.569
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 3
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows elevating hidden-upstream sp2 3x with early sampling gives the largest drop in the A-optimal score (about 241 vs 652 for sp3 x5), and the baseline runs left par2, par3, par6, par7 poorly determined.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.0004743,
+    "chi2_per_point": 1.349,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.982,
+      0.333
+     ],
+     [
+      1.02,
+      0.436
+     ],
+     [
+      0.867,
+      0.465
+     ],
+     [
+      0.629,
+      0.651
+     ],
+     [
+      0.328,
+      0.718
+     ],
+     [
+      0.286,
+      0.869
+     ],
+     [
+      0.309,
+      0.562
+     ],
+     [
+      0.295,
+      0.447
+     ],
+     [
+      0.0831,
+      0.538
+     ],
+     [
+      0.215,
+      0.589
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 5
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity predicts raising sp3 5x (early sampling) cuts the A-optimal score from ~20400 to ~6 and makes par7 identifiable, far better than the sp4 knockdown option.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 60.02,
+    "chi2_per_point": 6.436,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0116,
+      0.439
+     ],
+     [
+      0.0207,
+      0.383
+     ],
+     [
+      0.0391,
+      0.375
+     ],
+     [
+      0.0726,
+      0.375
+     ],
+     [
+      0.334,
+      0.108
+     ],
+     [
+      0.0757,
+      0.39
+     ],
+     [
+      0.072,
+      0.796
+     ],
+     [
+      0.183,
+      0.75
+     ],
+     [
+      0.0619,
+      0.459
+     ],
+     [
+      0.238,
+      0.635
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp4"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows sp4 knockdown to 0.1x gives the largest predicted drop in the A-optimal score (9.15 to 5.71) among remaining options, and par7 remains the main unidentified parameter.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.02449,
+    "chi2_per_point": 5.353,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.00954,
+      0.0414
+     ],
+     [
+      0.0188,
+      0.0399
+     ],
+     [
+      0.0357,
+      0.0297
+     ],
+     [
+      0.0604,
+      0.0333
+     ],
+     [
+      0.0545,
+      0.0333
+     ],
+     [
+      0.0495,
+      0.0333
+     ],
+     [
+      0.051,
+      0.0406
+     ],
+     [
+      0.0504,
+      0.0386
+     ],
+     [
+      0.0611,
+      0.0414
+     ],
+     [
+      0.0576,
+      0.0386
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp4",
+     "factor": 5
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising sp4 5x with early sampling gives the largest predicted drop in the A-optimal score (8.3 to 2.7) and the biggest gain for the poorly determined par7; this uses the last affordable run (25 of 25).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1796,
+    "chi2_per_point": 5.62,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0179,
+      1.51
+     ],
+     [
+      0.0333,
+      1.53
+     ],
+     [
+      0.0649,
+      1.95
+     ],
+     [
+      0.0827,
+      1.58
+     ],
+     [
+      0.0971,
+      1.89
+     ],
+     [
+      0.347,
+      1.53
+     ],
+     [
+      0.301,
+      1.3
+     ],
+     [
+      0.256,
+      0.988
+     ],
+     [
+      0.256,
+      0.408
+     ],
+     [
+      0.0815,
+      0.702
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008506,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1171,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1448,
+    "usd": 0.000767
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 4275,
+    "cache_read_input_tokens": 21794,
+    "cache_creation_input_tokens": 43044,
+    "usd": 0.007739
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1171,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1448,
+    "usd": 0.0007669,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+  "model": "m036",
+  "agent": "llm_anon",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    0.19167120496798784,
+    67.06629319529961,
+    0.09689316810850959,
+    0.05628541232468072,
+    0.05126744274878701,
+    1.6407264234682504,
+    0.01298970747251636,
+    0.009848558203156858,
+    1998.581668312114
+  ],
+  "estimate": [
+    1.0707874899879872,
+    0.0762243803159893,
+    1803.6617247993352,
+    0.5129614769236409,
+    0.09652709823726258,
+    0.11414315742337952,
+    9.325267048281036,
+    0.00026571626021008464,
+    0.04243034500441597,
+    166.8994302101745
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.5831738686024273,
+  "param_error_final": 0.27382613253354254,
+  "param_error_all_initial": 0.5723090509866015,
+  "param_error_all_final": 0.34195602864254915,
+  "heldout_error_initial": 0.7072960446811727,
+  "heldout_error_final": 0.06803211782780522,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 10,
+  "llm_cost_usd": 0.00819927,
+  "llm_usage": {
+    "total_usd": 0.008199,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1305,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1686,
+        "usd": 0.000864
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 4011,
+        "cache_read_input_tokens": 27022,
+        "cache_creation_input_tokens": 40452,
+        "usd": 0.007336
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Interventions that change the system work better than repeated plain runs. Knock down each species (to about 0.1x) and raise each species' starting amount (about 2-3x), measuring the observable species. Each intervention exposes parameters that a single trajectory cannot separate, and this cut parameter error from about 0.5 to under 0.02 in one run.\n- (score 4) Refit after every experiment and aim the next run at the least-constrained parameter, chosen from a sensitivity or uncertainty ranking rather than a fixed list. Use early spacing for fast transients (it helped after a large starting-amount change) and even spacing for slow approach to steady state. Keep a real reserve (at least one run's cost) for a final confirmation run; do not spend it on extra exploration, and stop once the fit stabilizes within noise.\n- (score 3) Before spending budget, consider whether a plain run from default starts is informative. If the default state is near zero or idle, start from reference-like amounts instead, since a quiet system reveals little about rate constants.\n- (score 2) Interventions on measured species (a 3x raised start or a 0.1x knockdown) gave the largest and most reliable error drops. Prefer them over interventions on hidden species unless a sensitivity ranking clearly favors the hidden one.\n- (score 2) Make the last run a held-out check on a new condition, not extra fitting data. Predict it before the run and compare afterwards; if the prediction is within noise, stop.\n- (score 1) Track chi-squared per point after each refit. If it rises well above 1 as data accumulates, the model may be mismatched or the fit may be stuck in a local minimum. Check with multiple starts or a sensitivity check before buying more runs of the same type.\n- (score 1) Once a run leaves the parameter estimates almost unchanged, further runs of the same kind add little. Switch to a different perturbation type, or stop early and keep the budget.\n- (score 1) Use a sensitivity or A-optimal score over candidate interventions to choose each next run. In this run it picked informative knockdowns and raised starts that a single plain trajectory could not separate.\n- (score 1) Raising a measured species' start by about 3x with early spacing gives a sharp transient that constrains its production and decay rates. It was among the best single runs in this case.\n- (score 1) Plan the budget so a true reserve run remains (at least one run's cost). Spending every run on fitting leaves no independent check of the fit, and the final error can't be confirmed.",
+  "plan": "**Experiment plan (budget 150; each run = 10 time points \u00d7 2 species = 25, so six runs total)**\n\n1. **Run 1, plain baseline:** start at reference amounts (1, 1), 10 evenly spaced points over 0\u201360, measure sp1 and sp2 (cost 25). Both starts are nonzero, so the system is not idle. Fit all 10 parameters and record chi-squared per point.\n2. **Run 2, raise sp1 about 3x (start 3, 1), early spacing:** this gives a sharp transient that constrains sp1 production and decay (cost 25). Refit.\n3. **Run 3, raise sp2 about 3x (start 1, 3), early spacing** (cost 25). Refit. Skip this if the refit already shows sp2-related parameters are tight, and use the next run's ranking instead.\n4. **Run 4, knockdown targeted by ranking:** compute a sensitivity or A-optimal score over the candidate knockdowns (sp1 or sp2 to 0.1x) and starts. Pick the top-scoring intervention, using even spacing for slow approach to steady state (cost 25). Refit.\n5. **Run 5, next least-constrained parameter:** repeat the ranking after Run 4 and pick the best remaining perturbation (cost 25). If the estimates barely moved since Run 4, switch perturbation type rather than repeating it. Refit and check that chi-squared per point is near 1.\n6. **Run 6, reserve as held-out check (cost 25, not fitting data):** use a new condition not yet tested (for example, a combined change of both starts). Predict the trajectory before running it, then compare. If the prediction is within about 10% noise, stop and keep the fit. If not, check for a local minimum with multiple starts before buying more data.\n\nBudget check: 6 \u00d7 25 = 150, with the last run kept as a true reserve.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 1.0707874899879872,
+      "ci95_low": 0.6756212311854319,
+      "ci95_high": 1.6970838034544837,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.0762243803159893,
+      "ci95_low": 0.030345472374792185,
+      "ci95_high": 0.12080750146237833,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 1803.6617247993352,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.5129614769236409,
+      "ci95_low": 0.3236568113003784,
+      "ci95_high": 0.8129891527710771,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.09652709823726258,
+      "ci95_low": 0.060904481574161944,
+      "ci95_high": 0.1529851408842626,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.11414315742337952,
+      "ci95_low": 0.07201946349844021,
+      "ci95_high": 0.18090471316633142,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 9.325267048281036,
+      "ci95_low": 3.7124556792469257,
+      "ci95_high": 14.779552262702554,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.00026571626021008464,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.04243034500441597,
+      "ci95_low": 0.004243034500441594,
+      "ci95_high": 0.06724756495127528,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 166.8994302101745,
+      "ci95_low": 105.30642128066906,
+      "ci95_high": 419.23241417161734,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,312 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not rely on a single unperturbed baseline run. A baseline fit alone can be unstable (parameters shifted by several-fold between fits), so the next experiment should be an intervention that changes the system.",
+   "score": 5,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The run skipped baseline-only fitting and went straight to interventions, and the parameter error fell from 0.44 to 0.06 with no sign of the unstable-baseline problem."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The agent ran a baseline, then switched to interventions. Parameter error after the baseline fit was 0.232, and later intervention runs drove it down to 0.091. The advice to move past a single baseline held up."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The baseline fit was followed by interventions, and the unperturbed-only fit was clearly not enough on its own, so the lesson applied and helped."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The baseline fit was poor (error 0.87 after run 1) and the first high-start intervention on hidden R dropped error to 0.12, so moving past the baseline quickly helped."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Do not assume a source-species knockdown is the best test. Choose interventions by the realized drop in parameter error after refitting, not by a predicted design score. A knockdown can temporarily make the fit worse.",
+   "score": 0,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "The G knockdown was the first experiment and raised parameter error from 0.44 to 0.54. The largest realized drop came from raising R 10x (0.54 to 0.20), and Gd knockdown also helped more. Knockdown of a source species was not reliably the best first test."
+    }
+   ],
+   "removed": "m072",
+   "why": "The G knockdown was the first experiment and raised parameter error from 0.44 to 0.54. The largest realized drop came from raising R 10x (0.54 to 0.20), and Gd knockdown also helped more. Knockdown of a source species was not reliably the best first test."
+  },
+  {
+   "id": 3,
+   "text": "Vary starting amounts and knock species down, using both high (about 5-10x) and low (about 0.1-0.2x) levels, with time spacing matched to the fast transient. Judge each new run by the refit change in parameter error. Diminishing returns may only appear after many runs, so check the refit before stopping.",
+   "score": 5,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Raising Ga 10x and later a low-start run each gave refinements, and the run reached about 0.06 error. The diminishing-returns warning matched: the last run (Gbg knockdown) changed error only slightly, and the low-G run actually raised it."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Varying starting amounts (high Z, low Y) and knocking down X each lowered parameter error in this run. Gains flattened in the last two runs (0.130 to 0.093 to 0.091), which fits the diminishing-returns warning."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Error plateaued at about 0.127 after roughly three to four interventions, matching the diminishing-returns warning. Refit change per run was the right judge."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Mixing high starts (about 10x) and low starts (0.1x) on hidden species kept lowering error across seven runs, with the last runs still giving gains. Diminishing returns were not clearly reached by run 4."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Do not assume a 10x raise of the abundant species will help. In one run it increased parameter error until later refits corrected it. Choose the intervention by its measured refit effect, and treat the direction of the change as something to test.",
+   "score": 0,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "Raising the abundant Y 10x made parameter error worse (0.232 to 0.343) on this model, so the claim that raising the abundant species gives the largest gain did not hold. Knockdowns and low-amount starts helped more."
+    }
+   ],
+   "removed": "m184",
+   "why": "Raising the abundant Y 10x made parameter error worse (0.232 to 0.343) on this model, so the claim that raising the abundant species gives the largest gain did not hold. Knockdowns and low-amount starts helped more."
+  },
+  {
+   "id": 5,
+   "text": "Optimal-design scores are only rough guides to realized gains. Run the cheapest informative intervention, refit, and check whether parameter error actually fell before committing more budget. Some runs will make error worse, so refit before deciding.",
+   "score": 4,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The agent chose interventions from sensitivity scores, refit after each, and checked whether parameter error fell. Some runs (the Y raise) were not improvements, so checking the refit mattered. Predicted scores were only partly reliable."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The Z knockdown raised error from 0.225 to 0.384 even though its design score looked good. Refitting before committing more budget caught this."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Ranking candidate interventions by optimal-design scores picked runs that did reduce error here, and refitting after each run confirmed it. Keep checking the refit."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Spend the budget early and keep a reserve only if the fit is still unstable. Late runs on hidden species, once the error is already low, rarely justify their cost.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The final hidden-species knockdown added only about 0.002 to the error reduction (0.093 to 0.091), while the earlier runs gave much larger gains. Late small-gain runs gave little value here."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The budget was spent in full, but the last runs (Y knockdown, Rho knockdown, low-Z start) gave no gain or made error worse. This supports spending early and not on late runs."
+    },
+    {
+     "after": "m084",
+     "vote": -1,
+     "why": "The final run, a 10x start of a hidden species late in the budget, cut error from 0.081 to 0.049. Late runs on hidden species were worth the cost in this run, so the claim that they rarely justify cost is contradicted here."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Knocking down an upstream or input species (to about 0.1x) produced one of the largest parameter-error drops in this run (0.218 to 0.130). Knockdowns of input-side species are a strong candidate when raises stall.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The input-side Z knockdown made error worse (0.225 to 0.384) in this run. The big drop came from a hidden-species raise instead, so the claim did not hold here."
+    }
+   ],
+   "removed": "m043",
+   "why": "The input-side Z knockdown made error worse (0.225 to 0.384) in this run. The big drop came from a hidden-species raise instead, so the claim did not hold here."
+  },
+  {
+   "id": 8,
+   "text": "Shorter runs (about 8 points on the measured species, cost about 21) gave gains comparable to 12-point runs. When budget is tight, prefer more runs with fewer points over fewer full-length runs, provided the points still cover the fast transient.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "All runs were full-length 8-point runs, so the short-run claim was not tested."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Runs used 8 points at cost 29, not the shorter cost-21 runs, so this shorter-run advice was not tested."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Measured species alone may not reveal hidden-species couplings. Interventions that change a hidden species' starting amount (or knock it down) were needed to constrain its parameters, so include at least one such intervention early.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The hidden-species raise (Rho up 10x) gave the largest single error drop (0.384 to 0.139), confirming that early hidden-species interventions are needed."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Hidden-species interventions (R, x2, x3, x1) drove nearly all the error reduction, and measured-only baselines could not constrain them."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Raising a hidden species' starting amount (about 10x) was the single most useful intervention in this run, cutting error by more than half. When a hidden species has an unidentified production or consumption term, raise it early rather than knocking down measured species.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Raising hidden R about 10x was the largest single drop in error (0.87 to 0.12). Raising hidden species early was the right call."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Knockdowns are not automatically helpful. A knockdown of an input-side measured species made the fit worse before a later refit recovered it. Judge each intervention by the refit parameter error, and do not assume a knockdown will help.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No measured-species knockdown was run in this trial, so the advice was neither tested nor contradicted. Low-level starts of hidden species were helpful."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Once error has been flat for two or three consecutive runs, stop buying runs. Knockdowns and low-level starts that only probe already-constrained parameters added cost without reducing error, so bank the remaining budget.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Error never stayed flat for two or three runs, so the stopping rule was never triggered. The budget was spent in full and the error kept falling."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Hidden species with unexplained production or consumption terms are the best first targets: a high start (about 10x) of the one with the largest unexplained dynamics gave the biggest single error drop.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 14,
+   "text": "Low-level starts (about 0.1x) of hidden species were useful after high-level starts, because they probe Michaelis-type constants that high starts saturate. Use them once the high-start runs have been refit.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 15,
+   "text": "If error is still falling when the budget is nearly spent, use the remaining budget on one more hidden-species intervention rather than banking it. Reserve budget only when the fit is unstable.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The baseline fit was poor (error 0.87 after run 1) and the first high-start intervention on hidden R dropped error to 0.12, so moving past the baseline quickly helped."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Mixing high starts (about 10x) and low starts (0.1x) on hidden species kept lowering error across seven runs, with the last runs still giving gains. Diminishing returns were not clearly reached by run 4.",
+    "new_text": "Vary starting amounts and knock species down, using both high (about 5-10x) and low (about 0.1-0.2x) levels, with time spacing matched to the fast transient. Judge each new run by the refit change in parameter error. Diminishing returns may only appear after many runs, so check the refit before stopping."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Ranking candidate interventions by optimal-design scores picked runs that did reduce error here, and refitting after each run confirmed it. Keep checking the refit."
+   },
+   {
+    "id": 6,
+    "vote": -1,
+    "why": "The final run, a 10x start of a hidden species late in the budget, cut error from 0.081 to 0.049. Late runs on hidden species were worth the cost in this run, so the claim that they rarely justify cost is contradicted here."
+   },
+   {
+    "id": 8,
+    "vote": 0,
+    "why": "Runs used 8 points at cost 29, not the shorter cost-21 runs, so this shorter-run advice was not tested."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "Hidden-species interventions (R, x2, x3, x1) drove nearly all the error reduction, and measured-only baselines could not constrain them."
+   },
+   {
+    "id": 10,
+    "vote": 1,
+    "why": "Raising hidden R about 10x was the largest single drop in error (0.87 to 0.12). Raising hidden species early was the right call."
+   },
+   {
+    "id": 11,
+    "vote": 0,
+    "why": "No measured-species knockdown was run in this trial, so the advice was neither tested nor contradicted. Low-level starts of hidden species were helpful."
+   },
+   {
+    "id": 12,
+    "vote": 0,
+    "why": "Error never stayed flat for two or three runs, so the stopping rule was never triggered. The budget was spent in full and the error kept falling."
+   }
+  ],
+  "new_lessons": [
+   "Hidden species with unexplained production or consumption terms are the best first targets: a high start (about 10x) of the one with the largest unexplained dynamics gave the biggest single error drop.",
+   "Low-level starts (about 0.1x) of hidden species were useful after high-level starts, because they probe Michaelis-type constants that high starts saturate. Use them once the high-start runs have been refit.",
+   "If error is still falling when the budget is nearly spent, use the remaining budget on one more hidden-species intervention rather than banking it. Reserve budget only when the fit is unstable."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001607,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2088,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4498,
+    "usd": 0.001607
+   }
+  }
+ }
+}

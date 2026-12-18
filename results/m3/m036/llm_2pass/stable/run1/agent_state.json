@@ -1,0 +1,510 @@
+{
+ "plan": "1. Run 1 (baseline): start at M=1, P=1, even spacing over 0\u201360, 10 points per species, both M and P measured. Cost 25.\n2. Refit in log-space and check chi-squared per point and residuals before buying more.\n3. Run 2 (knockdown M to 0.1, early-dense spacing, 10 points per species): isolates M outflow (mRNAD_D) and the M-driven production of P (TL_V). Cost 25.\n4. Run 3 (knockdown P to 0.1, even spacing): isolates P degradation (ProteinD_D) and the feedback branch (DBT_k1, DBT_k2, DBT_J, DBT_Keq). Cost 25.\n5. Run 4 (raise P 10x, early-dense): probes saturation and repression near Pcrit, which constrains TC_Pcrit and TC_Keq. Cost 25.\n6. Refit, then rank candidates by A-optimal score and predicted error on held-out candidates. Do not trust the max parameter change alone.\n7. Run 5 (raise M 10x or a combined M-low/P-high setup, chosen to target the parameter with the largest predicted error after refit). Cost 25.\n8. Run 6 (last run, reserved for the worst-identified parameter group, likely the DBT block or TC_Keq): use the remaining budget of 25 here.\n9. Vary spacing across runs (early-dense and even alternating) so both fast transients and slow behavior are captured.\n10. Expect possible temporary fit deterioration after a perturbation; judge each purchase by held-out prediction error after the next refit.\n11. Stop early only if the parameter change between refits is small and held-out candidate prediction error is near zero. Otherwise, use all 150 (six runs at 25 each).\n12. Report the final mean |log10 error| per parameter, flagging any parameter still more than 0.3 log units off.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from reference amounts to see default dynamics and fit residuals before perturbing.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 17.56,
+    "chi2_per_point": 0.7544,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      2.64,
+      0.0827
+     ],
+     [
+      1.49,
+      3.3
+     ],
+     [
+      0.803,
+      2.9
+     ],
+     [
+      0.556,
+      1.56
+     ],
+     [
+      2.19,
+      0.0587
+     ],
+     [
+      1.72,
+      3.56
+     ],
+     [
+      0.937,
+      3.02
+     ],
+     [
+      0.629,
+      1.91
+     ],
+     [
+      2.42,
+      0.037
+     ],
+     [
+      1.85,
+      2.54
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking M down to 10% isolates M outflow (mRNAD_D) and M-driven production of P (TL_V), which the baseline cannot separate.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 4.422,
+    "chi2_per_point": 0.6214,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.1,
+      1.05
+     ],
+     [
+      0.0923,
+      0.789
+     ],
+     [
+      0.103,
+      0.916
+     ],
+     [
+      0.101,
+      0.649
+     ],
+     [
+      0.102,
+      0.182
+     ],
+     [
+      0.118,
+      0.000231
+     ],
+     [
+      0.0925,
+      0.000264
+     ],
+     [
+      0.0951,
+      0.000296
+     ],
+     [
+      0.109,
+      0.000302
+     ],
+     [
+      0.106,
+      0.000262
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Knocking P down to 10% isolates P degradation (ProteinD_D) and the DBT feedback branch, which the M knockdown and baseline did not constrain.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 236.9,
+    "chi2_per_point": 0.626,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      3.93,
+      0.0947
+     ],
+     [
+      6.09,
+      0.0957
+     ],
+     [
+      8.15,
+      0.0862
+     ],
+     [
+      6.83,
+      0.0865
+     ],
+     [
+      8.19,
+      0.102
+     ],
+     [
+      8.51,
+      0.104
+     ],
+     [
+      7.93,
+      0.105
+     ],
+     [
+      8.23,
+      0.113
+     ],
+     [
+      7.46,
+      0.096
+     ],
+     [
+      7.81,
+      0.111
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising P 10x has the largest predicted A-optimal gain (9.98e6 to 2.6e3) and probes the DBT feedback and TC_Pcrit block that remain unidentified.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.1447,
+    "chi2_per_point": 0.7454,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.05,
+      11.4
+     ],
+     [
+      0.826,
+      10.0
+     ],
+     [
+      0.935,
+      9.09
+     ],
+     [
+      0.89,
+      9.32
+     ],
+     [
+      0.929,
+      10.8
+     ],
+     [
+      0.649,
+      9.12
+     ],
+     [
+      0.508,
+      6.0
+     ],
+     [
+      0.278,
+      2.7
+     ],
+     [
+      1.12,
+      3.17
+     ],
+     [
+      0.597,
+      2.73
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising M 10x gives the largest A-optimal gain (944 to 326) and mainly constrains TC_Keq, TC_Pcrit and the DBT block.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.4319,
+    "chi2_per_point": 0.7646,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      5.42,
+      15.6
+     ],
+     [
+      3.01,
+      17.2
+     ],
+     [
+      1.64,
+      11.5
+     ],
+     [
+      0.801,
+      9.49
+     ],
+     [
+      0.556,
+      5.77
+     ],
+     [
+      0.26,
+      2.42
+     ],
+     [
+      0.975,
+      0.00483
+     ],
+     [
+      1.88,
+      1.99
+     ],
+     [
+      1.19,
+      3.4
+     ],
+     [
+      0.644,
+      1.77
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Lowering P to 0.1x gives the largest predicted A-optimal gain (561 to 117), constraining TC_Pcrit, TC_Keq and the DBT block, which are the worst-identified parameters.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 38.76,
+    "chi2_per_point": 0.7896,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      2.04,
+      2.21
+     ],
+     [
+      1.14,
+      3.61
+     ],
+     [
+      0.684,
+      2.01
+     ],
+     [
+      0.976,
+      0.0841
+     ],
+     [
+      1.86,
+      2.59
+     ],
+     [
+      1.11,
+      3.43
+     ],
+     [
+      0.58,
+      2.24
+     ],
+     [
+      0.624,
+      0.188
+     ],
+     [
+      1.68,
+      1.98
+     ],
+     [
+      1.07,
+      3.12
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00794,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1303,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2176,
+    "usd": 0.000924
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 3111,
+    "cache_read_input_tokens": 25030,
+    "cache_creation_input_tokens": 41659,
+    "usd": 0.007016
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1303,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2176,
+    "usd": 0.0009239,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

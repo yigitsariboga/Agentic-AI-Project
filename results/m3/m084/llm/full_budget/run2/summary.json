@@ -1,0 +1,231 @@
+{
+  "model": "m084",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 9,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    0.01,
+    0.1,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    0.19167120496798784,
+    0.0033533146597649805,
+    0.01937863362170192,
+    0.5628541232468072,
+    0.05126744274878701,
+    0.04922179270404751,
+    0.43299024908387873,
+    0.19697116406313714,
+    0.999290834156057,
+    0.14600551146209975,
+    1.3759630952237738,
+    0.17897913695986273,
+    0.8245161690138497,
+    0.2434672201425901,
+    0.9620080870726506
+  ],
+  "estimate": [
+    1.0001474790522773,
+    0.09064205432935957,
+    0.010957997257388689,
+    0.09529083729787315,
+    0.9850302814126305,
+    0.10116760226286413,
+    0.3200799616888621,
+    1.1074220487626807,
+    1.037525243321972,
+    0.09624013462176062,
+    0.25203231845014584,
+    0.7776624524817549,
+    1.0329902053942048,
+    0.11360245708853893,
+    0.301771476865458,
+    0.9967909849503507
+  ],
+  "scored_params": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "param_error_initial": 0.49658425639139925,
+  "param_error_final": 0.02990060765687138,
+  "param_error_all_initial": 0.49658425639139925,
+  "param_error_all_final": 0.02990060765687138,
+  "heldout_error_initial": 1.161191178671876,
+  "heldout_error_final": 0.01222518397933513,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 16,
+  "n_params": 16,
+  "llm_cost_usd": 0.01933698,
+  "llm_usage": {
+    "total_usd": 0.019337,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1756,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1659,
+        "usd": 0.001086
+      },
+      "executor": {
+        "calls": 17,
+        "input_tokens": 52,
+        "output_tokens": 7059,
+        "cache_read_input_tokens": 47988,
+        "cache_creation_input_tokens": 113893,
+        "usd": 0.018251
+      }
+    }
+  },
+  "strategy_used": "- (score 1) Start with a baseline run at reference amounts, then immediately try a knockdown (to about 0.1x) of the upstream source species that feeds the measured species. In this run, the baseline alone left parameter error at 0.29, and the single source knockdown dropped it to 0.018, the largest gain of the whole budget.\n- (score 1) Interventions on hidden or unmeasured species are worth buying even when they cannot be measured directly. Knockdowns and 10x raises of hidden sources reveal production and coupling terms that a plain trajectory confounds. Check a sensitivity or identifiability estimate for each candidate intervention before buying.\n- (score 1) After the first two or three informative experiments, returns diminish quickly (error went from 0.018 to 0.016 over the last five runs). Refit after each run and spend the remaining budget on the one intervention that most reduces the widest-uncertainty parameter, rather than following a fixed pre-written schedule of experiments. Use early, dense sampling for fast transients and even spacing for slow dynamics.",
+  "plan": "**Experiment plan (budget 210; each run \u224823 cost with 6 time points \u00d7 3 measured species + 5)**\n\n1. **Baseline (cost ~23):** reference amounts, t = 0\u201340, early-dense spacing (e.g., t = 0.5, 1, 2, 4, 10, 40) to capture the fast phosphorylation transients, then the slow tail. Measure x1p, x2p, x3p.\n2. **Knock down Rin to 0.1x (~23):** Rin feeds the cascade and is the upstream source. Per the notes, a single source knockdown gave the largest error reduction previously. Use even spacing to see the slow response.\n3. **Knock down x1 to 0.1x (~23):** separates the x1 production and dephosphorylation terms (v2, v3) that the baseline confounds.\n4. **Knock down x2 to 0.1x (~23):** isolates v4 and v5 for the middle stage of the cascade.\n5. **Knock down x3 to 0.1x (~23):** isolates the terminal stage (v6, v7, v8).\n6. **Raise R 10x (~23):** tests the R\u2192Rin step (v1) across a wide range, which the baseline cannot reveal.\n7. **Raise Rin 10x (~23):** checks Rin saturation/Km terms (v1, v2) at high input.\n8. **Refit after each run.** Identify the parameter with the widest remaining uncertainty (likely a Km, since Km values are poorly constrained at reference levels).\n9. **Adaptive run A (~23):** the intervention (knockdown or 10x raise of the relevant upstream or hidden species, including hidden x-species that are intervenable but unmeasured) that most reduces that parameter's uncertainty. Check the sensitivity estimate before buying.\n10. **Adaptive run B (~23):** repeat step 8\u20139 for the next-widest parameter. Stop when error gains flatten (returns diminish after 2\u20133 informative runs).\n11. **Spacing rule:** early-dense for any fast transient (t < 2), even spacing for slow dynamics. Keep 6 points per run to stay within budget.\n12. **Budget split:** ~40% baseline and knockdowns, ~30% raises, ~30% adaptive. Leftover budget (<23) can buy one smaller run with fewer time points.",
+  "profile_likelihood": {
+    "v1_Vm1": {
+      "estimate": 1.0001474790522773,
+      "ci95_low": 0.6310503974713846,
+      "ci95_high": 1.5851269310070983,
+      "identifiable": true
+    },
+    "v1_Km1": {
+      "estimate": 0.09064205432935957,
+      "ci95_low": null,
+      "ci95_high": 0.36085251782217714,
+      "identifiable": false
+    },
+    "v2_Vm2": {
+      "estimate": 0.010957997257388689,
+      "ci95_low": 0.004362457283071995,
+      "ci95_high": 0.10957997257388691,
+      "identifiable": true
+    },
+    "v2_Km2": {
+      "estimate": 0.09529083729787315,
+      "ci95_low": 0.0601244536547602,
+      "ci95_high": 0.15102579933731872,
+      "identifiable": true
+    },
+    "v3_k3": {
+      "estimate": 0.9850302814126305,
+      "ci95_low": 0.6215120905926907,
+      "ci95_high": 1.561167787378933,
+      "identifiable": true
+    },
+    "v3_Km3": {
+      "estimate": 0.10116760226286413,
+      "ci95_low": 0.06383244167120515,
+      "ci95_high": 0.1603398441240269,
+      "identifiable": true
+    },
+    "v4_Vm4": {
+      "estimate": 0.3200799616888621,
+      "ci95_low": 0.12742612789882468,
+      "ci95_high": 2.0195680264852642,
+      "identifiable": true
+    },
+    "v4_Km4": {
+      "estimate": 1.1074220487626807,
+      "ci95_low": 0.44087265844146784,
+      "ci95_high": 6.987360751061162,
+      "identifiable": true
+    },
+    "v5_k5": {
+      "estimate": 1.037525243321972,
+      "ci95_low": 0.6546341723575978,
+      "ci95_high": 1.6443666951475537,
+      "identifiable": true
+    },
+    "v5_Km5": {
+      "estimate": 0.09624013462176062,
+      "ci95_low": 0.024174428832305587,
+      "ci95_high": 0.24174428832305592,
+      "identifiable": true
+    },
+    "v6_Vm6": {
+      "estimate": 0.25203231845014584,
+      "ci95_low": 0.15902164237249042,
+      "ci95_high": 0.39944430579182766,
+      "identifiable": true
+    },
+    "v6_Km6": {
+      "estimate": 0.7776624524817549,
+      "ci95_low": 0.49067183591984254,
+      "ci95_high": 1.2325119269709477,
+      "identifiable": true
+    },
+    "v7_k7": {
+      "estimate": 1.0329902053942048,
+      "ci95_low": 0.6517727568695768,
+      "ci95_high": 1.6371791444082826,
+      "identifiable": true
+    },
+    "v7_Km7": {
+      "estimate": 0.11360245708853893,
+      "ci95_low": 0.07167830465100963,
+      "ci95_high": 0.18004776088648114,
+      "identifiable": true
+    },
+    "v8_Vm8": {
+      "estimate": 0.301771476865458,
+      "ci95_low": 0.19040492968289546,
+      "ci95_high": 0.47827555936300087,
+      "identifiable": true
+    },
+    "v8_Km8": {
+      "estimate": 0.9967909849503507,
+      "ci95_low": 0.6289325928660695,
+      "ci95_high": 1.579807246354419,
+      "identifiable": true
+    }
+  }
+}

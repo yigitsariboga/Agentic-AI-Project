@@ -1,0 +1,329 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with a baseline run at default amounts (measure all observable species, about 10 points, early spacing) to get a first fit and check the scale of each species.",
+   "score": 5,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The default-amount baseline gave the first fit and the chi2 check, and the later perturbation runs were designed from it. Error fell from 0.439 to 0.525 at step 1 before improving, so the baseline was needed as a reference, not as the final answer."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The default-amount baseline with early spacing gave a usable first fit and showed species scales, and the run went on to reach a low final error."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The baseline at default amounts gave the first fit and showed the scale of the measured species. Nothing in the run contradicts it."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The 35-cost baseline with all observable species gave a first fit and the scale check; the run went from 0.693 error after the baseline to 0.109 at the end."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Follow the baseline with intervention runs that knock down or raise each species in turn (including hidden ones, via their starting amounts). Each perturbation exposes different rate terms that a plain run cannot separate, and this reduced parameter error from about 0.3 to about 0.01 in four runs.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Perturbation runs drove most of the improvement. The Gd knockdown run dropped parameter error from 0.435 to 0.063, the largest single gain. Raising or lowering starting amounts of hidden species exposed rate terms the plain run could not separate."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Perturbation runs (knockdowns and raises of hidden and observed species) drove the error from 0.479 down to 0.036. The gains came from different perturbations at different steps, so the principle holds."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Perturbations were run, but the mean parameter error rose from 0.336 to 0.633 instead of falling. Knocking down or raising species is still the right kind of experiment, but this run does not show it reducing error. Needs rewording to require that each perturbation actually excites the parameters in question."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Perturbation runs on each species drove parameter error down steadily (0.693 to 0.563 to 0.135 to 0.109) and prediction error fell from 0.95 to 0.013. Perturbations were clearly the main source of gain."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Refit after every run. Stop when the well-identified estimates stop moving, judging by parameters whose uncertainty is already small; a few poorly identified parameters with large relative changes should not block stopping. Do not buy runs just to spend the budget.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The agent never stopped early. Max relative change stayed large (8 to 189) through the run because weakly identified parameters kept moving, so the stop rule never triggered and the full budget was spent. The advice itself is sound, but the relative-change criterion is unreliable when some parameters are poorly identified."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The agent refit after every run and tracked max relative change. The stopping part was not tested because the full budget was spent, and the final run still gave a large improvement, so it is not a reason to stop early."
+    },
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The agent stopped at 100 of 150 budget while parameter error was rising (0.299 to 0.633) and 4 parameters were still uncertain. The stop rule was applied to the wrong signal, since the error was not converging."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The agent refit after every run, but the run never reached the stopping rule. It spent the full budget, so the stop-when-stable advice was not tested."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Rank candidate interventions by an expected-information or A-optimal score computed from the current fit, and target the least-identified parameter. Knocking down the species that feeds that parameter's rate gave the biggest gain in this run (error 0.435 to 0.063).",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Ranking candidates by the A-optimal score from the current fit guided each choice (Z, Y, X knockdowns and a final Y raise), and the score-driven choices ended with the best error."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The A-optimal ranking selected interventions that lowered the predicted score, but the realized parameter error went up. The ranking may be valid for the current fit but does not guarantee real gains when the fit is poor."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Ranking candidates by the A-optimal score from the current fit guided each choice (x2 knockdown, x1 raise, x3 knockdown), and the score dropped at each step."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Rank interventions by expected information, not by whether the species is hidden. Hidden upstream knockdowns and raises of observed species can both give large gains, so compare their scores directly.",
+   "score": 0,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "The hidden-species preference was only partly supported. The Z knockdown helped, but the final raise of observed Y to 10x gave the largest late gain (0.185 to 0.032). Species type should not override the score ranking."
+    }
+   ],
+   "removed": "m184",
+   "why": "The hidden-species preference was only partly supported. The Z knockdown helped, but the final raise of observed Y to 10x gave the largest late gain (0.185 to 0.032). Species type should not override the score ranking."
+  },
+  {
+   "id": 6,
+   "text": "Plan the budget as a baseline plus about four to six targeted perturbations at 10 points each. Keep a reserve only if the last run's gain is uncertain, and check after each run whether the most uncertain parameter's uncertainty dropped.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The budget plan of baseline plus several 10-point perturbations worked. Spending the full budget was justified here because error kept dropping, though a reserve was not needed."
+    },
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The agent planned four perturbations and then stopped with 50 budget unused and still-uncertain parameters. The plan was not carried through and the reserve was never used."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "A baseline plus five targeted 10-point runs fit the 210 budget exactly and produced a steady error decline, so the budget plan worked."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "A low chi2 per point does not mean parameters are identified. In this run chi2 stayed near 0.6-0.8 while parameter error still moved a lot, so judge progress by parameter uncertainty and the A-optimal score, not by fit quality alone.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Chi2 per point rose to 3.7 and then 6.6 while parameter error also rose, so the fit quality was a poor guide. Judging by parameter uncertainty and the ranking score is still the better signal."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Chi2 stayed around 0.46 to 0.70 while parameter error moved from 0.69 to 0.11. Chi2 alone was not a useful progress signal, so the uncertainty-based score was needed."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Do not stop just because the max relative change of the last refit looks small. The final raise of an observed species to 10x gave the biggest late improvement, so keep buying targeted runs while the top-ranked score is still large relative to the others.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The late 10x raise of an observed species was not the final step here, so this lesson did not clearly apply."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No 10x raise was used and the run ended on budget, so the late-improvement claim was not tested. Keep it as a neutral note."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Early in the budget, knocking down a species to 0.1x and raising a hidden species to 10x were both useful for exposing rate terms that a plain run could not separate. Use them as the first perturbations after the baseline.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The 10x raise of Rho was a no-op because its default amount is zero, so 25 budget was wasted. Raising a species only helps if its starting amount is nonzero."
+    }
+   ],
+   "removed": "m043",
+   "why": "The 10x raise of Rho was a no-op because its default amount is zero, so 25 budget was wasted. Raising a species only helps if its starting amount is nonzero."
+  },
+  {
+   "id": 10,
+   "text": "Before a raise intervention, check that the species' starting amount is nonzero. A factor multiplies the starting value, so a species at zero stays at zero. Set an explicit nonzero value instead, such as a reference level from the model.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The agent correctly noted that zero-start species (Rin, x1p) cannot be raised by a factor and used only nonzero starts (R, x2, x3, x1) for interventions."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Prefer moderate perturbations (about 3x or 0.3x) before extreme ones (10x or 0.1x), and refit after each. In this run a 10x raise of an observed species gave a max relative change near 1000 and pushed the fit far from the truth, which made later refits less reliable.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The run used 3x and 0.3x-style moderate perturbations. Even so, a 3x raise of x3 gave max relative change near 9960, so moderate factors are safer but not automatically stable."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Do not stop while mean parameter error or prediction error on new experiments is still rising or unstable. Use the remaining budget on the top-ranked uncertain parameter, or run a check that separates the fit from the uncertainty before stopping.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Prediction error fell steadily to 0.013 and never rose, so this stopping caution did not come into play."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "When a fit after a perturbation shows a huge max relative change (above about 100), treat the fit as unstable: check whether chi2 is still near 1 and whether parameter error fell, and avoid trusting that refit's large moves until a follow-up run confirms them.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 14,
+   "text": "Knocking down an observed or hidden species (e.g. to 0.3x) is a cheap way to separate the rate terms that consume or feed it; pick the knockdown whose species appears in the least-identified parameter's rate, as this run's x2 and x3 knockdowns did.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 15,
+   "text": "Spend a budget that exactly matches the run cost without leaving the final run unscored: plan the last run so it is the most informative targeted perturbation, and confirm its gain with a refit before declaring the budget used.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The 35-cost baseline with all observable species gave a first fit and the scale check; the run went from 0.693 error after the baseline to 0.109 at the end."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Perturbation runs on each species drove parameter error down steadily (0.693 to 0.563 to 0.135 to 0.109) and prediction error fell from 0.95 to 0.013. Perturbations were clearly the main source of gain."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "The agent refit after every run, but the run never reached the stopping rule. It spent the full budget, so the stop-when-stable advice was not tested."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "Ranking candidates by the A-optimal score from the current fit guided each choice (x2 knockdown, x1 raise, x3 knockdown), and the score dropped at each step."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "A baseline plus five targeted 10-point runs fit the 210 budget exactly and produced a steady error decline, so the budget plan worked."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "Chi2 stayed around 0.46 to 0.70 while parameter error moved from 0.69 to 0.11. Chi2 alone was not a useful progress signal, so the uncertainty-based score was needed."
+   },
+   {
+    "id": 8,
+    "vote": 0,
+    "why": "No 10x raise was used and the run ended on budget, so the late-improvement claim was not tested. Keep it as a neutral note."
+   },
+   {
+    "id": 10,
+    "vote": 1,
+    "why": "The agent correctly noted that zero-start species (Rin, x1p) cannot be raised by a factor and used only nonzero starts (R, x2, x3, x1) for interventions."
+   },
+   {
+    "id": 11,
+    "vote": 1,
+    "why": "The run used 3x and 0.3x-style moderate perturbations. Even so, a 3x raise of x3 gave max relative change near 9960, so moderate factors are safer but not automatically stable."
+   },
+   {
+    "id": 12,
+    "vote": 0,
+    "why": "Prediction error fell steadily to 0.013 and never rose, so this stopping caution did not come into play."
+   }
+  ],
+  "new_lessons": [
+   "When a fit after a perturbation shows a huge max relative change (above about 100), treat the fit as unstable: check whether chi2 is still near 1 and whether parameter error fell, and avoid trusting that refit's large moves until a follow-up run confirms them.",
+   "Knocking down an observed or hidden species (e.g. to 0.3x) is a cheap way to separate the rate terms that consume or feed it; pick the knockdown whose species appears in the least-identified parameter's rate, as this run's x2 and x3 knockdowns did.",
+   "Spend a budget that exactly matches the run cost without leaving the final run unscored: plan the last run so it is the most informative targeted perturbation, and confirm its gain with a refit before declaring the budget used."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001545,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1965,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4496,
+    "usd": 0.001545
+   }
+  }
+ }
+}

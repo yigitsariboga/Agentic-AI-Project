@@ -1,0 +1,175 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run at reference amounts, then add interventions that each excite a different pathway. Raise measured species and knock down measured species (about 10x or 0.1x) first, since they produce large, measurable responses. Raising an unmeasured species is worth one try but may add little. Each intervention should target the parameters the previous fit left most uncertain.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Baseline followed by one intervention per under-excited branch (input, substrate, knockdown, raised downstream species) reduced parameter error at every step, from 0.73 to 0.075 over six runs."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Baseline then several distinct interventions cut parameter error from 0.587 to 0.175. But the unmeasured-species raise (Rho 10x) gave almost no gain, so the rule is useful mainly as a structure, not as a guarantee for each intervention."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every measurable species.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Ten points per run with early spacing for transients and even spacing for slow behavior worked. Measuring all measurable species each run gave informative data at a modest cost."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Early spacing for fast transients and even spacing for slow behavior were used throughout with 10 points per run and gave a usable fit each time."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Track the per-step parameter error and the fit's max relative change after each run. When successive runs stop reducing them substantially (about 3-4 diverse interventions here), use a remaining run at a different intervention level as a nonlinearity check.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Tracking per-step error and max relative change was useful for monitoring. The stop rule was never tested because the budget ran out while the fit was still changing (max relative change 1.08 at the last run), so the nonlinearity check was not reached."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Tracking error and max relative change per run was useful. Error stalled after run 4 (0.179, 0.176, 0.175), which is the signal that later runs add little."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Do not assume raising an input or upstream species is high-value. Judge candidates by how much the predicted measured response changes, and prefer interventions on measured species that drive saturable terms.",
+   "score": 0,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Raising the input species Rho 10x reduced error only from 0.396 to 0.386, far less than raising measured species (Y 10x dropped error to 0.179). The advice to prioritize unperturbed inputs misled the choice."
+    }
+   ],
+   "removed": "m043",
+   "why": "Raising the input species Rho 10x reduced error only from 0.396 to 0.386, far less than raising measured species (Y 10x dropped error to 0.179). The advice to prioritize unperturbed inputs misled the choice."
+  },
+  {
+   "id": 5,
+   "text": "Keep a per-run record of parameter error and max relative change. Stop buying only when the error and max relative change have plateaued across several runs. Reserve the final run for the least-explored species or pathway.",
+   "score": 1,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Budget was spent fully and the final runs gave tiny gains. The 'do not stop early' part was neither clearly helpful nor harmful here."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Plan about six runs of equal cost and spend the full budget unless the error has fully plateaued. Late runs may give little gain.",
+   "score": 1,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Equal-cost runs were used, but the last run here gave only 0.176 to 0.175, so the claim that marginal runs still help was not supported this time."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "A knockdown of a measured species can temporarily worsen the fit (error rose from 0.386 to 0.483) because it exposes structural misfit. Do not judge an intervention by one step; check whether later runs recover the error.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 8,
+   "text": "Interventions that raise a measured species into a saturable regime gave the largest single error drop here (0.386 to 0.179). Prioritize these when the fit has large uncertainty in saturation constants.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 9,
+   "text": "Max relative change near 0.001 after a run means the fit has converged, not that parameters are accurate. Use the remaining budget on a new intervention type to test identifiability, not on repeats of the same type.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Baseline then several distinct interventions cut parameter error from 0.587 to 0.175. But the unmeasured-species raise (Rho 10x) gave almost no gain, so the rule is useful mainly as a structure, not as a guarantee for each intervention.",
+    "new_text": "Start with one baseline run at reference amounts, then add interventions that each excite a different pathway. Raise measured species and knock down measured species (about 10x or 0.1x) first, since they produce large, measurable responses. Raising an unmeasured species is worth one try but may add little. Each intervention should target the parameters the previous fit left most uncertain."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Early spacing for fast transients and even spacing for slow behavior were used throughout with 10 points per run and gave a usable fit each time.",
+    "new_text": "Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every measurable species."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Tracking error and max relative change per run was useful. Error stalled after run 4 (0.179, 0.176, 0.175), which is the signal that later runs add little.",
+    "new_text": "Track the per-step parameter error and the fit's max relative change after each run. When successive runs stop reducing them substantially (about 3-4 diverse interventions here), use a remaining run at a different intervention level as a nonlinearity check."
+   },
+   {
+    "id": 4,
+    "vote": -1,
+    "why": "Raising the input species Rho 10x reduced error only from 0.396 to 0.386, far less than raising measured species (Y 10x dropped error to 0.179). The advice to prioritize unperturbed inputs misled the choice.",
+    "new_text": "Do not assume raising an input or upstream species is high-value. Judge candidates by how much the predicted measured response changes, and prefer interventions on measured species that drive saturable terms."
+   },
+   {
+    "id": 5,
+    "vote": 0,
+    "why": "Budget was spent fully and the final runs gave tiny gains. The 'do not stop early' part was neither clearly helpful nor harmful here.",
+    "new_text": "Keep a per-run record of parameter error and max relative change. Stop buying only when the error and max relative change have plateaued across several runs. Reserve the final run for the least-explored species or pathway."
+   },
+   {
+    "id": 6,
+    "vote": 0,
+    "why": "Equal-cost runs were used, but the last run here gave only 0.176 to 0.175, so the claim that marginal runs still help was not supported this time.",
+    "new_text": "Plan about six runs of equal cost and spend the full budget unless the error has fully plateaued. Late runs may give little gain."
+   }
+  ],
+  "new_lessons": [
+   "A knockdown of a measured species can temporarily worsen the fit (error rose from 0.386 to 0.483) because it exposes structural misfit. Do not judge an intervention by one step; check whether later runs recover the error.",
+   "Interventions that raise a measured species into a saturable regime gave the largest single error drop here (0.386 to 0.179). Prioritize these when the fit has large uncertainty in saturation constants.",
+   "Max relative change near 0.001 after a run means the fit has converged, not that parameters are accurate. Use the remaining budget on a new intervention type to test identifiability, not on repeats of the same type."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001621,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2224,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4067,
+    "usd": 0.001621
+   }
+  }
+ }
+}

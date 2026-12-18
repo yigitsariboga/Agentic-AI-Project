@@ -1,0 +1,510 @@
+{
+ "plan": "1. **Budget:** Use 6 runs at 25 each (5 overhead + 20 values: 10 time points for Z and 10 for Y, within the 20-point cap). This spends the full 150.\n2. **Run 1, baseline:** Start from reference amounts (EC=1, Z=0.438, Rho=0.891, Y=0.36, Fraction_Inactive=1), not the all-zero default, with even spacing over t\u2208[0,5]. Refit all 11 parameters in log-space and record chi\u00b2/point and held-out prediction error.\n3. **Run 2, early-dense baseline:** Repeat the same reference start with early spacing to capture fast transients that drive `a`, `vin_v0`, and `vin_v1`. Refit and compare.\n4. **Run 3, knockdown of a hidden species:** Set Rho to 0.1 \u00d7 reference (the main hidden-species lever for the Rho-dependent reactions). Choose between this and a Y knockdown by A-optimal score after refitting.\n5. **Run 4, raise of a substrate-like measured species:** Raise Z to about 10 \u00d7 reference (\u22484.4) to probe the v2/v3 Michaelis-Menten terms (`v2_Vm2`, `v2_K2`, `v3_Vm3`, `v3_Ky`). Use this if its predicted error reduction ranks highest.\n6. **Run 5, second knockdown:** Knock down Y to 0.1 \u00d7 reference (or Rho, whichever was not used in Run 3) to isolate `v5_K`, `v6_Kd`, and `v7_Kr`. Refit after each run and set the next choice by the largest remaining predicted error.\n7. **Run 6, targeted final run:** Spend the last run on the worst-identified parameter group from the latest fit (likely `v6_Kd`, which starts at 3970 and is poorly constrained, or `a`). Use the candidate that most reduces its predicted error.\n8. **Refit rule:** Refit after every purchase. Judge each run by held-out prediction error after the refit, not by the immediate change in fit, since fit error can rise temporarily after a perturbation.\n9. **Model check:** If chi\u00b2/point stays well above 1 (around 2\u20135) across runs, inspect residuals for structural mismatch before spending more on the same experiment type.\n10. **Early stop:** Stop before budget runs out only if the parameter change between refits is small and candidate prediction errors are near zero. Otherwise, use the full budget.\n11. **Coverage:** Make sure each remaining uncertain parameter group (`a`/vin, v2/v3, v4\u2013v7) has at least one perturbation run targeting it before the budget ends.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from the reference start to anchor the fit and reveal which parameters are poorly identified before choosing perturbations.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 11.36,
+    "chi2_per_point": 1.568,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.104,
+      0.901
+     ],
+     [
+      0.236,
+      0.657
+     ],
+     [
+      0.205,
+      0.388
+     ],
+     [
+      0.216,
+      0.288
+     ],
+     [
+      0.0913,
+      0.969
+     ],
+     [
+      0.269,
+      0.718
+     ],
+     [
+      0.233,
+      0.402
+     ],
+     [
+      0.245,
+      0.338
+     ],
+     [
+      0.107,
+      0.882
+     ],
+     [
+      0.287,
+      0.523
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Z 10x has the largest predicted A-optimal score drop (5940 to 123), and it probes vin_v0, v2, v3 and v5 parameters that are poorly identified.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 8.148,
+    "chi2_per_point": 1.959,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      4.17,
+      0.424
+     ],
+     [
+      3.59,
+      0.362
+     ],
+     [
+      3.48,
+      0.542
+     ],
+     [
+      2.52,
+      0.648
+     ],
+     [
+      1.26,
+      0.979
+     ],
+     [
+      0.307,
+      1.23
+     ],
+     [
+      0.253,
+      1.22
+     ],
+     [
+      0.249,
+      0.961
+     ],
+     [
+      0.245,
+      0.39
+     ],
+     [
+      0.241,
+      0.79
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a Y knockdown cuts the A-optimal score from 76.5 to 0.66, the largest gain, and it targets vin_v1 and v3_Ky, the non-identifiable parameters.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.1051,
+    "chi2_per_point": 1.43,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0492,
+      0.0341
+     ],
+     [
+      0.0536,
+      0.0345
+     ],
+     [
+      0.0617,
+      0.031
+     ],
+     [
+      0.048,
+      0.0311
+     ],
+     [
+      0.0554,
+      0.0367
+     ],
+     [
+      0.0563,
+      0.0375
+     ],
+     [
+      0.052,
+      0.0379
+     ],
+     [
+      0.0536,
+      0.0407
+     ],
+     [
+      0.0484,
+      0.0346
+     ],
+     [
+      0.0506,
+      0.04
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a Z knockdown gives the largest A-optimal drop (13.1 to 0.39) and targets the poorly identified vin_v1 and v3_Ky.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.07925,
+    "chi2_per_point": 2.141,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0463,
+      0.416
+     ],
+     [
+      0.0367,
+      0.372
+     ],
+     [
+      0.0421,
+      0.348
+     ],
+     [
+      0.0414,
+      0.382
+     ],
+     [
+      0.0463,
+      0.506
+     ],
+     [
+      0.0375,
+      0.556
+     ],
+     [
+      0.0403,
+      0.593
+     ],
+     [
+      0.042,
+      0.771
+     ],
+     [
+      0.033,
+      0.929
+     ],
+     [
+      0.0374,
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x Y raise with early spacing highest (A-optimal 682 -> 140), targeting the unidentified vin_v1 and v3_Ky.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 18.91,
+    "chi2_per_point": 2.822,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0262,
+      3.46
+     ],
+     [
+      0.0512,
+      3.57
+     ],
+     [
+      0.085,
+      2.97
+     ],
+     [
+      0.11,
+      3.54
+     ],
+     [
+      0.377,
+      3.34
+     ],
+     [
+      0.277,
+      2.82
+     ],
+     [
+      0.319,
+      2.82
+     ],
+     [
+      0.278,
+      1.99
+     ],
+     [
+      0.293,
+      1.42
+     ],
+     [
+      0.206,
+      0.236
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Final affordable run (25 budget). Sensitivity shows a 10x Z raise with even spacing gives the lowest predicted A-optimal score (0.0104), better than the Rho knockdown (0.0132), and it constrains vin_v0, v5_K and the v2/v3 terms.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 25.56,
+    "chi2_per_point": 3.757,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.283,
+      1.19
+     ],
+     [
+      0.272,
+      1.06
+     ],
+     [
+      0.274,
+      0.618
+     ],
+     [
+      0.287,
+      0.436
+     ],
+     [
+      0.2,
+      0.369
+     ],
+     [
+      0.201,
+      0.309
+     ],
+     [
+      0.181,
+      0.286
+     ],
+     [
+      0.184,
+      0.257
+     ],
+     [
+      0.0927,
+      0.353
+     ],
+     [
+      0.402,
+      0.571
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010468,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1671,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2354,
+    "usd": 0.00113
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3821,
+    "cache_read_input_tokens": 31785,
+    "cache_creation_input_tokens": 56850,
+    "usd": 0.009338
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1671,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2354,
+    "usd": 0.0011302,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

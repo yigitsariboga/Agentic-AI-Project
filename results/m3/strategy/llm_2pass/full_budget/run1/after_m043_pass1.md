@@ -1,0 +1,8 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 2, score 2] Include at least one intervention on a hidden (unmeasured) species. Its effect shows up only through measured species, and it was the main handle on the parameters that were otherwise unidentifiable.
+- [id 1, score 1] Do not rely on a plain baseline run alone. Perturbation experiments (raising a species 10x or knocking it down to about 0.1x) expose parameters the reference trajectory cannot. Check parameter error after each run: a perturbation can also destabilise the fit, so keep it only if the refit stays consistent.
+- [id 3, score 1] Before each run, refit all parameters and use a sensitivity or uncertainty estimate to rank candidate interventions. Treat the predicted gain as a guess: verify it against the refit afterward, and if a run worsens the fit, do not repeat that kind of intervention. Keep about 10 points per measured species per run and mix early and even spacing.
+- [id 4, score 1] Watch the fit quality after each run. A chi2 per point well above 1 (here 4 to 9) signals model misfit or a stuck optimizer, so refit from several starting points before choosing the next experiment.
+- [id 5, score 1] Prefer knockdowns of hidden species that feed measured ones over large raises of measured species. In this run, the hidden-species knockdown gave the biggest improvement while the 10x raises of measured species mostly increased error.
+- [id 6, score 1] Reserve budget for verification: if the final planned run is predicted to help but the fit after it degrades, the last spend is wasted. Consider a smaller final run or a repeat of the best earlier intervention instead of a new one.

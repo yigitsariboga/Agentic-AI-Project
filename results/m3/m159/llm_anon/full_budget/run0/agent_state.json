@@ -1,0 +1,524 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 1 per measured value)**\n\n1. **Baseline run** from reference amounts (sp1=0.919, sp2=0.807, sp3=1.3), even spacing, 8 points over 0\u201355, measuring sp1 and sp2. Cost about 21. This sets the overall timescale and gives the first fit.\n2. **Early-dense run** with the same start, \"early\" spacing, 8 points, measuring sp1 and sp2. Cost about 21. This captures fast initial kinetics that the even run will smear out.\n3. **Knockdown of sp3** (sp3 to 0.1\u00d7ref, others at reference), 8 even points, measuring sp1 and sp2. Cost about 21. Because sp3 is hidden, this is the main way to isolate parameters that govern sp3's production and loss.\n4. **Knockdown of sp1** (sp1 to 0.1\u00d7ref), 8 even points, measuring sp1 and sp2. Cost about 21. This separates sp1-dependent terms from the rest of the network.\n5. **Knockdown of sp2** (sp2 to 0.1\u00d7ref), 8 even points, measuring sp1 and sp2. Cost about 21. This completes the single-species perturbation set.\n6. **High-start run** (sp1 or sp3 raised about 3\u20135\u00d7), to probe saturation and nonlinear terms. Cost about 21.\n7. **Reserve (~24)** for one targeted follow-up after refitting. Spend it on whichever parameter has the widest fit uncertainty, using a run with the most informative knockdown or raised start for that pathway.\n\nSpacing: use even spacing for long-term behavior and early spacing for the fast-transient run. Keep each run to about 8 points, which keeps cost near 21 and leaves room for about six experiments.\n\nRefit after each experiment. Stop buying once all five parameters are stable across fits, and use the reserve only if one remains poorly constrained.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from reference state to set timescale and first fit.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 11.51,
+    "chi2_per_point": 1.039,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     6.88,
+     13.8,
+     20.6,
+     27.5,
+     34.4,
+     41.2,
+     48.1,
+     55.0
+    ],
+    "values": [
+     [
+      0.418,
+      0.334
+     ],
+     [
+      0.149,
+      0.919
+     ],
+     [
+      0.119,
+      0.706
+     ],
+     [
+      0.13,
+      0.735
+     ],
+     [
+      0.129,
+      0.77
+     ],
+     [
+      0.166,
+      0.539
+     ],
+     [
+      0.169,
+      0.525
+     ],
+     [
+      0.148,
+      0.554
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 5
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Parameters par3, par4, par5 are unidentifiable so far; raising sp3 5x gives the largest predicted reduction in uncertainty (A-score 0.017 vs 0.049 for sp3 knockdown).",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 0.3208,
+    "chi2_per_point": 0.7595,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.148,
+     0.396,
+     1.06,
+     2.85,
+     7.64,
+     20.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0151,
+      0.0392
+     ],
+     [
+      0.041,
+      0.0939
+     ],
+     [
+      0.113,
+      0.288
+     ],
+     [
+      0.154,
+      0.594
+     ],
+     [
+      0.0666,
+      1.48
+     ],
+     [
+      0.0335,
+      2.47
+     ],
+     [
+      0.0546,
+      1.75
+     ],
+     [
+      0.152,
+      0.58
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows sp3 knockdown gives the largest reduction in the A-optimal score (0.0167 to 0.0111) and tests the hidden sp3 pathway that par5 depends on.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.01332,
+    "chi2_per_point": 0.8856,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     6.88,
+     13.8,
+     20.6,
+     27.5,
+     34.4,
+     41.2,
+     48.1,
+     55.0
+    ],
+    "values": [
+     [
+      1.29,
+      0.0668
+     ],
+     [
+      1.22,
+      0.117
+     ],
+     [
+      0.835,
+      0.126
+     ],
+     [
+      0.843,
+      0.118
+     ],
+     [
+      0.707,
+      0.112
+     ],
+     [
+      0.569,
+      0.15
+     ],
+     [
+      0.8,
+      0.127
+     ],
+     [
+      0.705,
+      0.12
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 5
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising sp1 5x gives the largest reduction in the A-optimal score (0.0113 to 0.0068), the best remaining candidate.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 0.04141,
+    "chi2_per_point": 0.7371,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.148,
+     0.396,
+     1.06,
+     2.85,
+     7.64,
+     20.5,
+     55.0
+    ],
+    "values": [
+     [
+      4.51,
+      0.000292
+     ],
+     [
+      4.98,
+      0.0021
+     ],
+     [
+      4.68,
+      0.0141
+     ],
+     [
+      4.12,
+      0.0994
+     ],
+     [
+      0.988,
+      0.482
+     ],
+     [
+      0.0693,
+      1.23
+     ],
+     [
+      0.0774,
+      1.18
+     ],
+     [
+      0.145,
+      0.588
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 5
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "All parameters already have under ~5% relative uncertainty; raising sp2 gives the largest remaining A-score reduction among affordable runs (0.00733 to 0.00654 for the sp1 knockdown alternative 0.00667).",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.01543,
+    "chi2_per_point": 0.6952,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.148,
+     0.396,
+     1.06,
+     2.85,
+     7.64,
+     20.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0112,
+      3.55
+     ],
+     [
+      0.0186,
+      4.29
+     ],
+     [
+      0.0233,
+      3.73
+     ],
+     [
+      0.0216,
+      3.77
+     ],
+     [
+      0.0249,
+      3.05
+     ],
+     [
+      0.0499,
+      1.86
+     ],
+     [
+      0.128,
+      0.721
+     ],
+     [
+      0.161,
+      0.638
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp1"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Best remaining A-score reduction among affordable runs (0.00665 to 0.00604); all parameters are already under ~5% uncertainty, so this is a final refinement.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 0.04713,
+    "chi2_per_point": 0.7727,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     6.88,
+     13.8,
+     20.6,
+     27.5,
+     34.4,
+     41.2,
+     48.1,
+     55.0
+    ],
+    "values": [
+     [
+      0.0851,
+      0.0538
+     ],
+     [
+      0.0861,
+      0.18
+     ],
+     [
+      0.083,
+      0.238
+     ],
+     [
+      0.0969,
+      0.341
+     ],
+     [
+      0.0923,
+      0.322
+     ],
+     [
+      0.102,
+      0.417
+     ],
+     [
+      0.0902,
+      0.343
+     ],
+     [
+      0.0889,
+      0.329
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 0.2
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "Lowering sp3 start to 0.2x gives the largest predicted A-score reduction (0.006 to 0.00424) of the affordable options; sp3 drives par5, the least constrained parameter.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.01077,
+    "chi2_per_point": 0.8419,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.13,
+     0.309,
+     0.733,
+     1.74,
+     4.12,
+     9.78,
+     23.2,
+     55.0
+    ],
+    "values": [
+     [
+      0.0167,
+      0.00139
+     ],
+     [
+      0.0428,
+      0.0031
+     ],
+     [
+      0.101,
+      0.00725
+     ],
+     [
+      0.196,
+      0.0201
+     ],
+     [
+      0.406,
+      0.0515
+     ],
+     [
+      0.819,
+      0.124
+     ],
+     [
+      0.174,
+      0.629
+     ],
+     [
+      0.127,
+      0.72
+     ],
+     [
+      0.136,
+      0.616
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008146,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1311,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 814,
+    "usd": 0.000758
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 40,
+    "output_tokens": 4524,
+    "cache_read_input_tokens": 27362,
+    "cache_creation_input_tokens": 38792,
+    "usd": 0.007389
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1311,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 814,
+    "usd": 0.0007577,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

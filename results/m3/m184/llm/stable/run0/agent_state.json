@@ -1,0 +1,488 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Run 1, reference:** default amounts (X=0.1, Y=1.5, Z=0.1), no intervention. Measure X and Y at 15 early-spaced points over 0\u2013460 (cost 35). Early spacing captures the fast initial transients that set vin, kout, and the Y-driven rates. Refit all 12 parameters.\n2. **Run 2, boost hidden source Z 10x** (Z = 1.0), measure X and Y at 15 early-spaced points (cost 35). Z is unmeasured, so its effect must show up in X and Y. A boost is preferred over a knockdown because the measured signal is small. Refit and record the change in parameter error.\n3. **Run 3, boost X 10x** (X = 1.0), measure X and Y at 15 points, mixed spacing (cost 35). This separates the X-dependent rates (k2, kf, vM2-type terms) that the reference run cannot disentangle. Refit.\n4. **Run 4, targeted run on the weakest parameter:** choose the parameter with the largest relative uncertainty after the refit. If it is Y-related (vp, kp), boost Y or use a knockdown of Z depending on which one is more sensitive. Use 10 points, even spacing (cost 25). Refit.\n5. **Run 5 (optional, remaining ~15):** a small confirmation run with 5 points on the most uncertain species (cost 15). Use it only if budget allows and the previous refit still shows large changes.\n6. **Split summary:** about 35% of the budget on the reference, 50% on the two boosts, 15% on refinement. Total spend is about 145 of 150.\n7. **Refit after every run** and judge each experiment by the change in parameter error, not the predicted design score. A knockdown or boost may temporarily worsen the fit.\n8. **Stop rule (conditional):** stop early only if the largest relative parameter change across the last refit is a few percent or less. If changes are still tens of percent, spend the next run on the weakest parameter.\n9. Do not spend the budget on extra reference runs; the marginal information is low once X, Y, and Z have each been perturbed.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Reference run with dense early points to recover the baseline rates; cheapest broad information source.",
+   "cost": 35.0,
+   "remaining_budget": 115.0,
+   "fit": {
+    "max_relative_change": 48.47,
+    "chi2_per_point": 0.5894,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.753,
+     1.23,
+     2.02,
+     3.31,
+     5.42,
+     8.88,
+     14.5,
+     23.8,
+     39.0,
+     63.9,
+     105.0,
+     171.0,
+     281.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.29,
+      1.2
+     ],
+     [
+      0.356,
+      1.49
+     ],
+     [
+      0.306,
+      1.04
+     ],
+     [
+      0.305,
+      1.1
+     ],
+     [
+      0.264,
+      1.15
+     ],
+     [
+      0.288,
+      0.719
+     ],
+     [
+      0.232,
+      0.556
+     ],
+     [
+      0.144,
+      0.438
+     ],
+     [
+      0.0909,
+      0.437
+     ],
+     [
+      0.032,
+      0.727
+     ],
+     [
+      0.0293,
+      1.64
+     ],
+     [
+      0.0365,
+      2.66
+     ],
+     [
+      0.63,
+      2.83
+     ],
+     [
+      0.0338,
+      2.7
+     ],
+     [
+      0.036,
+      3.14
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Reference run alone leaves many parameters uncertain (max relative change 48%). Boosting hidden source Z 10x reveals its production/conversion rates, which a plain trajectory cannot separate.",
+   "cost": 35.0,
+   "remaining_budget": 80.0,
+   "fit": {
+    "max_relative_change": 194.1,
+    "chi2_per_point": 0.6375,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.753,
+     1.23,
+     2.02,
+     3.31,
+     5.42,
+     8.88,
+     14.5,
+     23.8,
+     39.0,
+     63.9,
+     105.0,
+     171.0,
+     281.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.353,
+      1.27
+     ],
+     [
+      0.353,
+      1.11
+     ],
+     [
+      0.385,
+      1.24
+     ],
+     [
+      0.322,
+      0.943
+     ],
+     [
+      0.288,
+      0.916
+     ],
+     [
+      0.224,
+      0.747
+     ],
+     [
+      0.222,
+      0.518
+     ],
+     [
+      0.136,
+      0.402
+     ],
+     [
+      0.108,
+      0.382
+     ],
+     [
+      0.0636,
+      0.437
+     ],
+     [
+      0.0235,
+      1.08
+     ],
+     [
+      0.0331,
+      2.83
+     ],
+     [
+      0.0606,
+      4.64
+     ],
+     [
+      0.0317,
+      2.25
+     ],
+     [
+      0.0303,
+      2.49
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Boosting X 10x isolates the X-dependent rates (k2, kf, vM2 terms) that the reference and Z-boost runs cannot separate; the Z-boost fit still shows large parameter changes.",
+   "cost": 35.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 106.1,
+    "chi2_per_point": 0.7483,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.753,
+     1.23,
+     2.02,
+     3.31,
+     5.42,
+     8.88,
+     14.5,
+     23.8,
+     39.0,
+     63.9,
+     105.0,
+     171.0,
+     281.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.431,
+      2.07
+     ],
+     [
+      0.475,
+      2.35
+     ],
+     [
+      0.409,
+      2.06
+     ],
+     [
+      0.459,
+      1.68
+     ],
+     [
+      0.39,
+      1.36
+     ],
+     [
+      0.29,
+      1.48
+     ],
+     [
+      0.333,
+      0.904
+     ],
+     [
+      0.2,
+      0.54
+     ],
+     [
+      0.107,
+      0.362
+     ],
+     [
+      0.0538,
+      0.509
+     ],
+     [
+      0.0244,
+      1.44
+     ],
+     [
+      0.0291,
+      3.16
+     ],
+     [
+      0.134,
+      4.32
+     ],
+     [
+      0.0272,
+      2.68
+     ],
+     [
+      0.0346,
+      2.53
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Y boost cuts the design score most (861 to 298), targeting the still-unidentified k_CaA, k_CaI, vM3, and vM2.",
+   "cost": 35.0,
+   "remaining_budget": 10.0,
+   "fit": {
+    "max_relative_change": 8.162,
+    "chi2_per_point": 0.9116,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.753,
+     1.23,
+     2.02,
+     3.31,
+     5.42,
+     8.88,
+     14.5,
+     23.8,
+     39.0,
+     63.9,
+     105.0,
+     171.0,
+     281.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.5,
+      14.0
+     ],
+     [
+      1.68,
+      13.7
+     ],
+     [
+      1.6,
+      12.6
+     ],
+     [
+      1.51,
+      12.2
+     ],
+     [
+      1.62,
+      9.76
+     ],
+     [
+      1.5,
+      8.48
+     ],
+     [
+      1.38,
+      6.98
+     ],
+     [
+      0.905,
+      5.0
+     ],
+     [
+      0.604,
+      2.04
+     ],
+     [
+      0.219,
+      0.569
+     ],
+     [
+      0.106,
+      0.421
+     ],
+     [
+      0.0276,
+      1.66
+     ],
+     [
+      0.0426,
+      4.31
+     ],
+     [
+      0.0269,
+      1.42
+     ],
+     [
+      0.0182,
+      1.33
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Y"
+    ],
+    "n_points": 5,
+    "spacing": "early"
+   },
+   "reason": "With only 10 budget left, a single Y-only run with Z held low gives the largest predicted design-score reduction (217 to 206) among affordable options.",
+   "cost": 10.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.6129,
+    "chi2_per_point": 0.8547,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     2.59,
+     14.5,
+     81.8,
+     460.0
+    ],
+    "values": [
+     [
+      1.51
+     ],
+     [
+      1.48
+     ],
+     [
+      1.97
+     ],
+     [
+      4.56
+     ],
+     [
+      9.46
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005679,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1226,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1334,
+    "usd": 0.00078
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 24,
+    "output_tokens": 2379,
+    "cache_read_input_tokens": 10815,
+    "cache_creation_input_tokens": 28788,
+    "usd": 0.004899
+   }
+  }
+ }
+}

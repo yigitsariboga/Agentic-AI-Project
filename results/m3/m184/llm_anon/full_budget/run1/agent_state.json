@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 2 \u00d7 time points per experiment)**\n\n1. **E1, baseline at reference amounts (sp1 0.1, sp2 1.5, sp3 0.1), 12 points, \"early\" spacing, t_end 460.** Cost 29. Dense early points capture fast transients, and the late points constrain slow rates. This anchors all 12 parameters.\n2. **Refit after E1.** Check which parameters remain poorly determined (wide confidence or unchanged across fits). Those set the priorities for the next experiments.\n3. **E2, raise sp1 \u00d710 (to 1.0), 10 points, even spacing.** Cost 25. Tests sp1-driven production and consumption terms, which a plain run cannot separate.\n4. **E3, knock sp2 down to 0.15 (knockdown_level 0.1 of reference), 10 points, even.** Cost 25. Isolates sp2-dependent rates, since sp2 is large in the baseline and dominates its dynamics.\n5. **E4, raise sp3 \u00d710 (to 1.0), 10 points, even.** Cost 25. sp3 is hidden, so its effect must show up in sp1/sp2. This tests the couplings that involve par6\u2013par9-type terms.\n6. **E5, knock sp3 down to 0.01, 10 points, even.** Cost 25. Gives the complementary sp3 perturbation and helps separate its production from its decay.\n7. **Refit after E5.** Identify parameters still ambiguous (likely the small ones such as par1, par8, par10, par11).\n8. **E6, final targeted experiment with the remaining 21 budget: 8 points, on the species most sensitive to the ambiguous parameters.** Use early spacing if the target is a fast rate, even spacing if it is a slow one. Choose the intervention (sp1, sp2, or sp3 \u00d710 or knockdown) that the sensitivity analysis favours.\n9. **Split summary:** baseline 29, four perturbation runs 100, final targeted run 21; total 150. Do not exceed max_points 20 per experiment.\n10. **Spacing rule:** use early spacing for any run whose target is a fast initial rate; use even spacing for runs targeting slow late-time behaviour.\n11. **Stopping rule:** if after any refit the parameters stop moving by more than about 10%, stop buying and keep the remaining budget unspent rather than adding noisy data.\n12. **Reliance on hidden species:** because sp3 is unmeasured, rely on the sp3 interventions (E4, E5) to infer its effects through sp1 and sp2 rather than trying to measure it directly.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline at reference amounts anchors all 12 parameters; early spacing captures fast transients and even late points constrain slow rates.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 7.654,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.329,
+      1.24
+     ],
+     [
+      0.27,
+      1.37
+     ],
+     [
+      0.259,
+      1.1
+     ],
+     [
+      0.294,
+      0.944
+     ],
+     [
+      0.249,
+      0.867
+     ],
+     [
+      0.192,
+      0.71
+     ],
+     [
+      0.113,
+      0.43
+     ],
+     [
+      0.044,
+      0.765
+     ],
+     [
+      0.0309,
+      1.86
+     ],
+     [
+      0.0445,
+      3.51
+     ],
+     [
+      0.0245,
+      1.52
+     ],
+     [
+      0.0338,
+      3.05
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising sp1 tenfold tests sp1-driven production and consumption terms that the baseline run cannot separate.",
+   "cost": 25.0,
+   "remaining_budget": 96.0,
+   "fit": {
+    "max_relative_change": 2509.0,
+    "chi2_per_point": 0.5622,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.034,
+      0.799
+     ],
+     [
+      0.0281,
+      2.06
+     ],
+     [
+      0.0427,
+      4.21
+     ],
+     [
+      0.476,
+      1.61
+     ],
+     [
+      0.0326,
+      0.752
+     ],
+     [
+      0.0359,
+      2.05
+     ],
+     [
+      0.0386,
+      3.74
+     ],
+     [
+      0.433,
+      1.66
+     ],
+     [
+      0.0337,
+      0.853
+     ],
+     [
+      0.0325,
+      2.35
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp2",
+     "factor": 1
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Knocking sp2 down isolates sp2-dependent rates, which the two runs so far do not separate; the fit is still poorly constrained (chi2/pt 0.56 with many parameters moving).",
+   "cost": 25.0,
+   "remaining_budget": 71.0,
+   "fit": {
+    "max_relative_change": 104.6,
+    "chi2_per_point": 0.5929,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00796,
+      0.142
+     ],
+     [
+      0.00866,
+      0.144
+     ],
+     [
+      0.00997,
+      0.129
+     ],
+     [
+      0.00775,
+      0.13
+     ],
+     [
+      0.00895,
+      0.153
+     ],
+     [
+      0.0091,
+      0.156
+     ],
+     [
+      0.0084,
+      0.158
+     ],
+     [
+      0.00866,
+      0.169
+     ],
+     [
+      0.00782,
+      0.144
+     ],
+     [
+      0.00817,
+      0.166
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity analysis shows sp3 knockdown with early sampling gives the largest reduction in the poorly identified parameters (score 49 -> 3.5), better than sp3 overexpression.",
+   "cost": 25.0,
+   "remaining_budget": 46.0,
+   "fit": {
+    "max_relative_change": 8.57,
+    "chi2_per_point": 0.6375,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0261,
+      1.82
+     ],
+     [
+      0.0208,
+      1.63
+     ],
+     [
+      0.0242,
+      1.53
+     ],
+     [
+      0.0245,
+      1.7
+     ],
+     [
+      0.029,
+      2.29
+     ],
+     [
+      0.0261,
+      2.62
+     ],
+     [
+      0.0334,
+      3.05
+     ],
+     [
+      0.0451,
+      4.67
+     ],
+     [
+      0.0493,
+      7.23
+     ],
+     [
+      0.0762,
+      10.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 3
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows sp2 x3 gives the largest reduction in the remaining uncertainty (score 96.5 -> 42.3), better than sp3 overexpression; costs 21 of 46 remaining.",
+   "cost": 21.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 6.023,
+    "chi2_per_point": 0.6937,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.647,
+      3.69
+     ],
+     [
+      0.677,
+      3.58
+     ],
+     [
+      0.658,
+      2.51
+     ],
+     [
+      0.443,
+      1.8
+     ],
+     [
+      0.198,
+      0.501
+     ],
+     [
+      0.022,
+      0.926
+     ],
+     [
+      0.0552,
+      4.39
+     ],
+     [
+      0.027,
+      1.81
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp1"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity analysis ranks sp1 knockdown with early sampling as the best remaining experiment (score 470 -> 326), and it uses the last 25 budget units for 10 points.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 2.892,
+    "chi2_per_point": 0.704,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0103,
+      1.01
+     ],
+     [
+      0.0103,
+      0.871
+     ],
+     [
+      0.0108,
+      0.406
+     ],
+     [
+      0.0121,
+      0.246
+     ],
+     [
+      0.00922,
+      0.28
+     ],
+     [
+      0.00983,
+      0.314
+     ],
+     [
+      0.00899,
+      0.314
+     ],
+     [
+      0.00919,
+      0.283
+     ],
+     [
+      0.00817,
+      0.277
+     ],
+     [
+      0.00928,
+      0.297
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007581,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1579,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 940,
+    "usd": 0.000907
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 3836,
+    "cache_read_input_tokens": 22510,
+    "cache_creation_input_tokens": 36217,
+    "usd": 0.006673
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1579,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 940,
+    "usd": 0.0009074,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

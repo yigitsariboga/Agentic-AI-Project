@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.12429362951858888,
+    2.1083832546478662,
+    0.26826517278119844,
+    0.15502906897361535,
+    5.628541232468072e-05,
+    0.871546526729379
+  ],
+  "estimate": [
+    0.8993019320368859,
+    1.0844802421757136,
+    0.7999701910464827,
+    0.8060334726333065,
+    0.00013031490595946177,
+    1.714940288039912
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.478219257663348,
+  "param_error_final": 0.021430245617049454,
+  "param_error_all_initial": 0.478219257663348,
+  "param_error_all_final": 0.021430245617049454,
+  "heldout_error_initial": 1.2397014599923406,
+  "heldout_error_final": 0.013772335465620155,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.011665285,
+  "llm_usage": {
+    "total_usd": 0.011665,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1620,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1670,
+        "usd": 0.001019
+      },
+      "executor": {
+        "calls": 19,
+        "input_tokens": 54,
+        "output_tokens": 6467,
+        "cache_read_input_tokens": 72361,
+        "cache_creation_input_tokens": 53469,
+        "usd": 0.010646
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Raise or knock down starting amounts (about 10x up, or near zero for knockdown) of the species that drive the unidentified parameters. Plain default-start runs often leave rate constants flat and unidentifiable, while these interventions moved parameter error the most.\n- (score 5) Refit after every experiment and pick the next intervention from the parameter with the largest remaining relative uncertainty or the largest predicted drop in a sensitivity-based score. Stop early only when refits no longer move the estimates and the score is low; otherwise spend the budget.\n- (score 5) Use about 8 points per run and cost-efficient settings: early-weighted spacing for fast transients, even spacing for slow trends. Measure only the species that the target parameter affects when possible, because each measured value adds cost.\n- (score 4) Before running, compute cost per run (points x measured species) and divide the budget to get the number of runs; plan a sequence only loosely and let the refit ranking choose each intervention.\n- (score 2) Prefer raising the species that feeds the most reactions first: in this run the species with the broadest downstream role gave the largest error drop, while raising a species with only one or two reactions added little.\n- (score 2) A single refit can get worse after a run (error rose from 0.203 to 0.273 after one raise). Do not stop or drop an intervention type on one bad refit; check whether the next run of a different type recovers it.\n- (score 2) Alternate intervention types across runs (raise one species, knock another down, raise a third) rather than repeating the same type. Mixing types excited different parameters and gave the largest combined error drop.\n- (score 1) When error stops changing across two or three consecutive refits, spend one more run on a new intervention type (a different species raised) as a prediction check before stopping; a flat fit can hide a parameter that no run has yet excited.\n- (score 1) Treat the planned run count as a ceiling. Stop early only if estimates stop moving; if error is still falling near the end, spend the remaining budget.\n- (score 1) Each measured species doubles cost at fixed points per run. When budget is tight, measure only the species the next intervention is meant to constrain.\n- (score 1) Large starting-amount changes (about 10x) can blow up the fit: relative changes reached several thousand after one raise. Refit after each run and check that the estimates stay sane before trusting them.\n- (score 1) A final run as a prediction check on a new intervention type cut prediction error for new experiments from about 0.52 to 0.01. Reserve budget for one such check before stopping.",
+  "plan": "**Experiment plan (budget 150; cost = 5 + points \u00d7 measured species)**\n\n1. **Baseline (default start: x=0, y=0.8, y0=0.1).** Measure x and y, 8 points, even spacing to t=17.5. Cost 21. This anchors beta_x, beta_y, alpha_y and the slow decay terms.\n2. **Refit, then raise x to 0.977 (reference).** Measure x and y, 8 points, early-weighted spacing to catch fast transients. Cost 21 (running total 42). This excites beta_x and the x\u2192y coupling in beta_y.\n3. **Refit, then knock y0 down to 0.1\u00d7 (\u22480.01).** Measure y only, 8 points, even spacing. Cost 13 (total 55). This isolates alpha_0, the y0 source term, from alpha_y.\n4. **Refit, then raise y0 10\u00d7 (\u22481.0).** Measure y only, 8 points. Cost 13 (total 68). This checks alpha_0 from the opposite side and tests whether the y0 effect is linear.\n5. **Refit, then raise y to ~10\u00d7 (\u22488).** Measure y only, 8 points. Cost 13 (total 81). This targets k and alpha_k, which have tiny or unclear initial values, since their effect only shows at high y.\n6. **Refit, then knock x or y down near zero, whichever has the largest remaining relative error.** Measure the species the target parameter affects, 8 points. Cost 13\u201321 (total \u2248100).\n7. **Check each refit for sanity.** Large (10\u00d7) raises can push estimates to implausible values, so reject any fit that jumps by orders of magnitude without support from the data. A single worse refit is not grounds to drop an intervention type.\n8. **Remaining budget (~50): alternate intervention types for 2\u20133 more runs,** picking each by the largest relative uncertainty in the refit. Stop early only if estimates stop moving between refits.\n9. **Reserve the final ~13\u201321 for a prediction check** on a new intervention type (e.g., a combined raise of x and y0). Compare its predictions to the data before finalizing the parameters.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8993019320368859,
+      "ci95_low": 0.5674211589239008,
+      "ci95_high": 1.4252975100523875,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.0844802421757136,
+      "ci95_low": 0.6842607737444251,
+      "ci95_high": 1.7187853531828683,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.7999701910464827,
+      "ci95_low": 0.5047470674060016,
+      "ci95_high": 1.2678673099613869,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8060334726333065,
+      "ci95_low": 0.5085727394548596,
+      "ci95_high": 1.2774769636723187,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00013031490595946177,
+      "ci95_low": 3.2733624410301906e-05,
+      "ci95_high": 0.00032733624410301884,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.714940288039912,
+      "ci95_low": 1.0820541700837605,
+      "ci95_high": 2.7179971879917577,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25)**\n\n1. **Run 1, reference:** Default amounts (X=0.1, Y=1.5, Z=0.1), measure X and Y at 10 even points over 0\u2013460. This shows the overall dynamics and costs 25.\n2. **Refit after Run 1** and note which parameters have the largest relative uncertainty. Expect vM2, vM3, and the k_Ca/kip3 group to be weakly constrained.\n3. **Run 2, excite the fast transients:** Raise the species most directly driving the unidentified reaction (likely X, the binding partner) to about 5x (0.5). Use early-dense spacing (about 6 points in the first ~20% of the horizon, the rest sparse), measuring X and Y. Cost 25.\n4. **Run 3:** Raise Y to about 5x, early-dense spacing, to probe the Y production and decay terms (vp, kp, kdeg). Cost 25.\n5. **Run 4:** Knock Z down to 0.1x, even or early spacing, to isolate the terms that involve the hidden species. Include Z as an intervention target even though it is unmeasured. If this run does not reduce error, reorder the remaining runs. Cost 25.\n6. **Check after each run:** Track the parameter error and the max relative change across refits. Do not stop on a small change alone; it must stay below a few percent across two consecutive refits. If any parameter stays at hundreds of percent change, plan the next run around that parameter.\n7. **Run 5 (reserve decision, cost 25):** Spend only on the least-constrained parameter after the refit (for example, a Y or X perturbation that targets vM2 or kf). Do not run a knockdown of a well-constrained species as the final run, since that can make the fit worse.\n8. **Budget split:** About 125 for Runs 1\u20135 and a reserve of about 25 for one further targeted run, if the fit has not stabilized. Stop once the fit has stabilized, which previously happened after about 5 experiments.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Reference run over full horizon to see baseline dynamics of measurable X and Y.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 39.43,
+    "chi2_per_point": 1.2,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0242,
+      0.962
+     ],
+     [
+      0.038,
+      3.26
+     ],
+     [
+      0.0446,
+      3.62
+     ],
+     [
+      0.291,
+      0.813
+     ],
+     [
+      0.0225,
+      1.2
+     ],
+     [
+      0.0356,
+      2.34
+     ],
+     [
+      0.0482,
+      3.57
+     ],
+     [
+      0.262,
+      0.703
+     ],
+     [
+      0.0227,
+      1.05
+     ],
+     [
+      0.0309,
+      2.63
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "The reference fit is still moving a lot (max relative change 39%), and several parameters are weakly constrained. Raising X 5x excites the fast transients and should constrain the X-driven reactions.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 105.5,
+    "chi2_per_point": 0.7151,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.33,
+      1.75
+     ],
+     [
+      0.341,
+      1.5
+     ],
+     [
+      0.383,
+      1.59
+     ],
+     [
+      0.309,
+      1.04
+     ],
+     [
+      0.22,
+      0.729
+     ],
+     [
+      0.101,
+      0.437
+     ],
+     [
+      0.0298,
+      0.824
+     ],
+     [
+      0.0311,
+      2.78
+     ],
+     [
+      0.0858,
+      0.476
+     ],
+     [
+      0.0256,
+      2.58
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "The fit is still moving strongly (max relative change 105%), so the Y production and decay terms (vp, kp, kdeg) need excitation. Raising Y 5x with early-dense sampling should constrain them.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 4.273,
+    "chi2_per_point": 0.8488,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.937,
+      6.73
+     ],
+     [
+      1.05,
+      7.57
+     ],
+     [
+      0.915,
+      6.36
+     ],
+     [
+      0.97,
+      4.61
+     ],
+     [
+      0.668,
+      2.71
+     ],
+     [
+      0.267,
+      1.2
+     ],
+     [
+      0.103,
+      0.388
+     ],
+     [
+      0.0272,
+      1.92
+     ],
+     [
+      0.181,
+      0.492
+     ],
+     [
+      0.0217,
+      1.8
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "The fit is still moving (max relative change 4.3 after the Y run), and the hidden species Z has not been probed yet. Knocking Z down to 0.1x isolates the terms that involve Z, which the earlier X and Y runs could not reach.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 6.052,
+    "chi2_per_point": 0.7403,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0241,
+      1.68
+     ],
+     [
+      0.0267,
+      1.7
+     ],
+     [
+      0.0251,
+      1.65
+     ],
+     [
+      0.0243,
+      1.78
+     ],
+     [
+      0.0282,
+      1.71
+     ],
+     [
+      0.031,
+      2.05
+     ],
+     [
+      0.0392,
+      2.87
+     ],
+     [
+      0.0431,
+      4.66
+     ],
+     [
+      0.0662,
+      6.49
+     ],
+     [
+      0.0948,
+      9.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Max relative change is still 6 after the Z knockdown, and the X-driven terms (vM2, k2, kf, k_CaA) remain poorly constrained. A knockdown of X isolates its production and decay, and early spacing captures the fast response.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.8094,
+    "chi2_per_point": 0.7119,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00949,
+      0.959
+     ],
+     [
+      0.00934,
+      0.834
+     ],
+     [
+      0.00976,
+      0.415
+     ],
+     [
+      0.00844,
+      0.258
+     ],
+     [
+      0.00815,
+      0.249
+     ],
+     [
+      0.0103,
+      0.287
+     ],
+     [
+      0.00936,
+      0.33
+     ],
+     [
+      0.0106,
+      0.318
+     ],
+     [
+      0.00897,
+      0.348
+     ],
+     [
+      0.01,
+      0.314
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Max relative change is still 0.81 after the X knockdown, so parameters are not yet stable. The hidden species Z has only been knocked down, so raising Z 10x probes its production and conversion terms. This uses the final 25 of budget on a 10-point, 2-species run.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.6424,
+    "chi2_per_point": 0.7206,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.356,
+      1.11
+     ],
+     [
+      0.346,
+      1.33
+     ],
+     [
+      0.307,
+      1.03
+     ],
+     [
+      0.298,
+      0.944
+     ],
+     [
+      0.193,
+      0.519
+     ],
+     [
+      0.123,
+      0.437
+     ],
+     [
+      0.0509,
+      0.57
+     ],
+     [
+      0.03,
+      2.31
+     ],
+     [
+      0.1,
+      0.439
+     ],
+     [
+      0.0323,
+      2.31
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005544,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1094,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1607,
+    "usd": 0.000748
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2653,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 27731,
+    "usd": 0.004795
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1094,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1607,
+    "usd": 0.0007483,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

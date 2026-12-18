@@ -1,0 +1,350 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run at reference amounts, then add interventions that each excite a different pathway. Raise and knock down measured species (about 10x or 0.1x) early, since they give large, measurable responses. Hidden-species interventions gave smaller gains in the runs so far, so try them after the measured-species interventions.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Baseline followed by one intervention per under-excited branch (input, substrate, knockdown, raised downstream species) reduced parameter error at every step, from 0.73 to 0.075 over six runs."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Baseline then several distinct interventions cut parameter error from 0.587 to 0.175. But the unmeasured-species raise (Rho 10x) gave almost no gain, so the rule is useful mainly as a structure, not as a guarantee for each intervention."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline then single-species interventions drove error from 0.443 down to 0.053. The Y knockdown gave a large drop, but the hidden-species raise (Z) also helped, so the claim that it adds little was contradicted."
+    },
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "The claim that a hidden-species raise was the final run with the largest late drop is contradicted here. The hidden Gd raise cut error only from 0.068 to 0.063, and the final Ga knockdown raised it. Measured-species raises and knockdowns gave the big drops."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every measurable species.",
+   "score": 5,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Ten points per run with early spacing for transients and even spacing for slow behavior worked. Measuring all measurable species each run gave informative data at a modest cost."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Early spacing for fast transients and even spacing for slow behavior were used throughout with 10 points per run and gave a usable fit each time."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Early spacing for the first runs with fast transients and even spacing for the rest, with 10 points per two-species run, was used throughout and the fit converged well."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Early spacing for the first runs and even spacing for later runs matched the fast-then-slow dynamics, with 10 points per run and both measured species recorded each time."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Track the per-step parameter error and the fit's max relative change after each run. When successive runs stop reducing them substantially (about 3-4 diverse interventions here), use a remaining run at a different intervention level as a nonlinearity check.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Tracking per-step error and max relative change was useful for monitoring. The stop rule was never tested because the budget ran out while the fit was still changing (max relative change 1.08 at the last run), so the nonlinearity check was not reached."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Tracking error and max relative change per run was useful. Error stalled after run 4 (0.179, 0.176, 0.175), which is the signal that later runs add little."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Error was tracked after each run. Error kept falling across all six runs, so the plateau stop never triggered and the last run was used as a different-level check."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Tracking per-step parameter error after each run showed the sharp drops early (0.509 to 0.123 over two runs) and the plateau near 0.06 to 0.07 at the end, which guided when to stop and what to try next."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Do not assume raising an input or upstream species is high-value. Judge candidates by how much the predicted measured response changes, and prefer interventions on measured species that drive saturable terms.",
+   "score": 0,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Raising the input species Rho 10x reduced error only from 0.396 to 0.386, far less than raising measured species (Y 10x dropped error to 0.179). The advice to prioritize unperturbed inputs misled the choice."
+    }
+   ],
+   "removed": "m043",
+   "why": "Raising the input species Rho 10x reduced error only from 0.396 to 0.386, far less than raising measured species (Y 10x dropped error to 0.179). The advice to prioritize unperturbed inputs misled the choice."
+  },
+  {
+   "id": 5,
+   "text": "Keep a per-run record of parameter error and max relative change. Stop buying only when the error and max relative change have plateaued across several runs. Choose the final run from the least-explored species or pathway, but check that it is likely to help before buying.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Budget was spent fully and the final runs gave tiny gains. The 'do not stop early' part was neither clearly helpful nor harmful here."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Per-run error was logged. The final run on the least-explored species (Z) gave the biggest drop (0.105 to 0.053), supporting reserving the last run for the least-explored species."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The per-run record showed error plateauing around 0.06 to 0.07 by run 4, and the last run made it slightly worse. Reserving the final run for a less-explored species was done, but it did not help."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Plan about six runs of equal cost and spend the full budget unless the error has fully plateaued. Late runs may give little gain.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Equal-cost runs were used, but the last run here gave only 0.176 to 0.175, so the claim that marginal runs still help was not supported this time."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Six equal-cost runs spent the full budget. Error was still falling sharply at the end, so spending the whole budget paid off."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Six equal-cost runs spent the full budget. Gains shrank in later runs (0.068 to 0.063 to 0.072), consistent with late runs giving little gain."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "A knockdown or raise can temporarily worsen the fit because it exposes structural misfit. Do not judge an intervention by one step; check whether later runs recover the error.",
+   "score": 3,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The raise of Y worsened error (0.119 to 0.135) and the next run recovered it (0.105), so judging by one step would have been misleading."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Error rose on the final Ga knockdown (0.063 to 0.072), showing that single steps can worsen the fit. Judging each run by one step needs a check on later runs."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Interventions that move a measured species into a new regime (a 10x raise into saturation or a 0.1x knockdown) gave large single-step error drops. Prioritize these when saturation constants are uncertain.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Here the Y knockdown gave the largest drop (0.293 to 0.119), while the X raise gave a smaller one. The saturable-regime claim was only partly supported, so the wording is broadened to include knockdowns."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The 10x raise of R gave a large drop (0.324 to 0.123), the biggest single-step gain in this run."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Max relative change near 0.001 after a run means the fit has converged, not that parameters are accurate. Use the remaining budget on a new intervention type to test identifiability, not on repeats of the same type.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Max relative change never approached convergence (values stayed between 0.75 and 19.6), so this did not apply in this run."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The run never reached a max relative change near 0.001, so this lesson did not apply."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Make sure every species class (measured and unmeasured) has been perturbed at least once before the budget ends. Expect hidden-species perturbations to give smaller gains than measured-species ones.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "Perturbing the hidden species Gd gave only a small gain, and the 'big late drop' claim did not hold. Perturbing every class is still reasonable, but it should not be expected to give large gains."
+    }
+   ],
+   "removed": "m072",
+   "why": "Perturbing the hidden species Gd gave only a small gain, and the 'big late drop' claim did not hold. Perturbing every class is still reasonable, but it should not be expected to give large gains."
+  },
+  {
+   "id": 11,
+   "text": "Keep spending the full budget while per-run error is still falling sharply. Stopping early risks leaving parameters unresolved, as the last runs here still cut error by about half.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The full budget was spent while error was still falling, and the last run cut error from 0.068 to 0.063 before it rose again."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "For each measured species, try both a raise (about 10x) and a knockdown (about 0.1x) so that both sides of saturation and the low-level regime are constrained.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Raises and knockdowns of measured species gave strong responses, but the knockdown of R itself was never tried, so the pairing was only partly done. The advice remains useful."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Prediction error on new experiments can drop to near zero while parameter error stays around 0.07. Judge progress by parameter error where the true values are known, not by the prediction fit alone.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 14,
+   "text": "When a late run worsens the parameter error, consider a different intervention type next time instead of repeating a similar one, since the last-run choice did not improve the fit here.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 15,
+   "text": "Use measured-species interventions first, since they gave the largest early drops. Save hidden-species interventions for later runs, and expect them to add smaller gains.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": -1,
+    "why": "The claim that a hidden-species raise was the final run with the largest late drop is contradicted here. The hidden Gd raise cut error only from 0.068 to 0.063, and the final Ga knockdown raised it. Measured-species raises and knockdowns gave the big drops.",
+    "new_text": "Start with one baseline run at reference amounts, then add interventions that each excite a different pathway. Raise and knock down measured species (about 10x or 0.1x) early, since they give large, measurable responses. Hidden-species interventions gave smaller gains in the runs so far, so try them after the measured-species interventions."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Early spacing for the first runs and even spacing for later runs matched the fast-then-slow dynamics, with 10 points per run and both measured species recorded each time.",
+    "new_text": "Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every measurable species."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Tracking per-step parameter error after each run showed the sharp drops early (0.509 to 0.123 over two runs) and the plateau near 0.06 to 0.07 at the end, which guided when to stop and what to try next.",
+    "new_text": "Track the per-step parameter error and the fit's max relative change after each run. When successive runs stop reducing them substantially (about 3-4 diverse interventions here), use a remaining run at a different intervention level as a nonlinearity check."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "The per-run record showed error plateauing around 0.06 to 0.07 by run 4, and the last run made it slightly worse. Reserving the final run for a less-explored species was done, but it did not help.",
+    "new_text": "Keep a per-run record of parameter error and max relative change. Stop buying only when the error and max relative change have plateaued across several runs. Choose the final run from the least-explored species or pathway, but check that it is likely to help before buying."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Six equal-cost runs spent the full budget. Gains shrank in later runs (0.068 to 0.063 to 0.072), consistent with late runs giving little gain.",
+    "new_text": "Plan about six runs of equal cost and spend the full budget unless the error has fully plateaued. Late runs may give little gain."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "Error rose on the final Ga knockdown (0.063 to 0.072), showing that single steps can worsen the fit. Judging each run by one step needs a check on later runs.",
+    "new_text": "A knockdown or raise can temporarily worsen the fit because it exposes structural misfit. Do not judge an intervention by one step; check whether later runs recover the error."
+   },
+   {
+    "id": 8,
+    "vote": 1,
+    "why": "The 10x raise of R gave a large drop (0.324 to 0.123), the biggest single-step gain in this run.",
+    "new_text": "Interventions that move a measured species into a new regime (a 10x raise into saturation or a 0.1x knockdown) gave large single-step error drops. Prioritize these when saturation constants are uncertain."
+   },
+   {
+    "id": 9,
+    "vote": 0,
+    "why": "The run never reached a max relative change near 0.001, so this lesson did not apply.",
+    "new_text": "Max relative change near 0.001 after a run means the fit has converged, not that parameters are accurate. Use the remaining budget on a new intervention type to test identifiability, not on repeats of the same type."
+   },
+   {
+    "id": 10,
+    "vote": -1,
+    "why": "Perturbing the hidden species Gd gave only a small gain, and the 'big late drop' claim did not hold. Perturbing every class is still reasonable, but it should not be expected to give large gains.",
+    "new_text": "Make sure every species class (measured and unmeasured) has been perturbed at least once before the budget ends. Expect hidden-species perturbations to give smaller gains than measured-species ones."
+   },
+   {
+    "id": 11,
+    "vote": 1,
+    "why": "The full budget was spent while error was still falling, and the last run cut error from 0.068 to 0.063 before it rose again.",
+    "new_text": "Keep spending the full budget while per-run error is still falling sharply. Stopping early risks leaving parameters unresolved, as the last runs here still cut error by about half."
+   },
+   {
+    "id": 12,
+    "vote": 1,
+    "why": "Raises and knockdowns of measured species gave strong responses, but the knockdown of R itself was never tried, so the pairing was only partly done. The advice remains useful.",
+    "new_text": "For each measured species, try both a raise (about 10x) and a knockdown (about 0.1x) so that both sides of saturation and the low-level regime are constrained."
+   }
+  ],
+  "new_lessons": [
+   "Prediction error on new experiments can drop to near zero while parameter error stays around 0.07. Judge progress by parameter error where the true values are known, not by the prediction fit alone.",
+   "When a late run worsens the parameter error, consider a different intervention type next time instead of repeating a similar one, since the last-run choice did not improve the fit here.",
+   "Use measured-species interventions first, since they gave the largest early drops. Save hidden-species interventions for later runs, and expect them to add smaller gains."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001928,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2764,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4364,
+    "usd": 0.001928
+   }
+  }
+ }
+}

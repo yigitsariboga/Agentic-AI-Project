@@ -1,0 +1,43 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not rely on plain baseline trajectories alone. Interventions that change the starting amount of a species (raise it about 10x or knock it down to about 0.1x) expose parameters that a reference run cannot separate, and they reduced parameter error far more per unit cost in this run.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 2,
+   "text": "Before each purchase, compare candidate interventions by how much they shrink the predicted uncertainty of the least-identified parameters, and re-fit after every run. Let the next experiment target whichever parameter is still least certain, rather than following a fixed plan.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 3,
+   "text": "Use early-weighted or dense time spacing for runs that probe fast transients, and cover each measured species in every run. Two-species measurements at about 10 points cost 25 here and gave steady gains; a run can be shortened to save budget once the fit stops changing.",
+   "score": 1,
+   "added": "m159"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [],
+  "new_lessons": [
+   "Do not rely on plain baseline trajectories alone. Interventions that change the starting amount of a species (raise it about 10x or knock it down to about 0.1x) expose parameters that a reference run cannot separate, and they reduced parameter error far more per unit cost in this run.",
+   "Before each purchase, compare candidate interventions by how much they shrink the predicted uncertainty of the least-identified parameters, and re-fit after every run. Let the next experiment target whichever parameter is still least certain, rather than following a fixed plan.",
+   "Use early-weighted or dense time spacing for runs that probe fast transients, and cover each measured species in every run. Two-species measurements at about 10 points cost 25 here and gave steady gains; a run can be shortened to save budget once the fit stops changing."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.000697,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 579,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3254,
+    "usd": 0.000697
+   }
+  }
+ }
+}

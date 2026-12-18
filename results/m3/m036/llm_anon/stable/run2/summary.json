@@ -1,0 +1,168 @@
+{
+  "model": "m036",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    0.19167120496798784,
+    67.06629319529961,
+    0.09689316810850959,
+    0.05628541232468072,
+    0.05126744274878701,
+    1.6407264234682504,
+    0.01298970747251636,
+    0.009848558203156858,
+    1998.581668312114
+  ],
+  "estimate": [
+    1.0706978615896454,
+    0.06599073528094969,
+    49.829475952391135,
+    0.5153481461916589,
+    0.09569720952794372,
+    0.11165941340672919,
+    9.147899839147552,
+    0.011248626345100505,
+    0.04249920887062391,
+    167.06653862522256
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.5831738686024273,
+  "param_error_final": 0.10041564358549476,
+  "param_error_all_initial": 0.5723090509866015,
+  "param_error_all_final": 0.15072844681350756,
+  "heldout_error_initial": 0.7072960446811727,
+  "heldout_error_final": 0.04006116075853221,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 10,
+  "llm_cost_usd": 0.008429850000000001,
+  "llm_usage": {
+    "total_usd": 0.00843,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1019,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2014,
+        "usd": 0.000762
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 4199,
+        "cache_read_input_tokens": 31380,
+        "cache_creation_input_tokens": 42012,
+        "usd": 0.007668
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Start the first experiment from the reference (non-zero) initial amounts rather than zeros, so the dynamics excite most rate parameters in a single run.\n- (score 4) Use single-species interventions on hidden species (elevate to about 3-5x or knock down to about 0.1x) when a plain run cannot separate parameters. After each one, refit and check that parameter error actually dropped; a predicted sensitivity gain can fail to materialize. Stop when parameter error and prediction error stop changing.\n- (score 4) Rank candidate interventions by a sensitivity score, but verify each one after refitting: a knockdown that was predicted to help can leave parameter error flat or slightly worse, so do not assume every planned run is worth its cost.\n- (score 3) Compare sampling schedules cheaply: a dense-early time grid often sharpens fast initial rates more than another even-spaced run, so try one early-dense run after a baseline before buying interventions.\n- (score 3) Upstream hidden-species elevations can be the most informative runs, but which species helps is not predictable from ranking alone; test the top-ranked one, verify after refit, and move to the next candidate if it does not help.\n- (score 3) Judge stabilization by change in overall parameter error and prediction error, not by max relative change, which was erratic (0.0005 then 60) because of poorly identified parameters. Keep budget only if the overall error is still falling.\n- (score 3) Expect some runs to worsen the fit: after each run, check whether overall parameter error and chi2 per point moved in the right direction. A run that increases error or chi2 signals a model-data mismatch or a poorly chosen intervention, so do not keep buying the same type.\n- (score 3) Spend the first run as a baseline, then compare interventions by their measured drop in parameter error rather than by predicted scores. Reserve a final run for the parameter group that remains worst after the refit.\n- (score 2) Use the early-dense sampling comparison as a cheap test right after the baseline. Keep it if it lowers overall parameter error; in this run it was the biggest single improvement.\n- (score 2) Finish with a run only if the last refit still shows falling error. Do not spend the final budget on an intervention type that has already worsened the fit once; a late run that worsens error is wasted budget.\n- (score 1) Large elevations of a hidden species (around 5x) can cause big fit swings and high chi2 (chi2 per point rose to 6.4 in one refit). Prefer moderate factors (about 3x) first, and refit with a check that the new data are consistent with prior data before trusting the estimates.\n- (score 1) Knockdowns of a species to 0.1x were unreliable in this run (two of two gave flat or worse error), so prefer elevations of hidden or upstream species over knockdowns unless the sensitivity gain is large and clearly verified.\n- (score 1) Do not judge an intervention type by one run: the same kind of elevation (hidden species at 3x) helped a lot for one species and hurt for another, so test different hidden species before concluding a whole class is useless.\n- (score 1) Spend the first two runs on a reference-start baseline and an early-dense schedule at equal cost; the denser early grid gave a large error drop for little extra cost, so keep it if it wins.\n- (score 1) When a run worsens overall parameter error after refit, drop that specific species and move to the next-ranked hidden species rather than stopping; in this run the next candidate gave the largest gain.",
+  "plan": "1. **Baseline (cost 25):** Start from the reference amounts (sp1=1, sp2=1), measure both species at 10 evenly spaced points over 0\u201360. This excites most rate parameters in one run and gives a reference fit.\n2. **Early-dense comparison (cost 25):** Repeat the same start with 10 points concentrated in 0\u201310 and sparser points to 60. Keep this schedule if overall parameter error drops, since fast initial rates (par1, par2, par4) are the most likely to be poorly pinned by the even grid.\n3. **Intervention 1 (cost 25):** Elevate sp1 to about 3x at the initial time, using the better schedule from step 2. Refit and check that overall parameter error and chi2 per point both fall. Use 3x, not 5x or 10x, to avoid large fit swings.\n4. **Intervention 2 (cost 25):** Elevate sp2 to about 3x, same schedule. Refit and compare the parameter error against step 3. Keep the one that gives the bigger drop.\n5. **Verification step:** Do not buy a knockdown to 0.1x unless a sensitivity check predicts a large gain. Earlier knockdowns gave flat or worse error, so treat them as a low-priority option.\n6. **Reserve (about 50):** After each refit, find the parameter group with the largest remaining error (likely the saturating terms par3, par7, par10, which are scaled very differently from the others). Spend the reserve on one run that targets that group, with the same 3x elevation of whichever species moved the error most.\n7. **Stopping rule:** Stop when overall parameter error and prediction error no longer fall. Do not spend the last budget on an intervention type that already worsened the fit once. Drop that species and try the other.\n8. **Budget split:** About 25 per run; total about 100\u2013125, leaving a remainder of at most 50 for the reserve run. Use 10 points per species per run, since the 20-point option costs 45 and limits the run count to three.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 1.0706978615896454,
+      "ci95_low": 0.6755646794892242,
+      "ci95_high": 1.6969417520161005,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.06599073528094969,
+      "ci95_low": 0.04163733909316342,
+      "ci95_high": 0.10458826711228057,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 49.829475952391135,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.5153481461916589,
+      "ci95_low": 0.3251626978038795,
+      "ci95_high": 0.8167717686466149,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.09569720952794372,
+      "ci95_low": 0.060380857197916034,
+      "ci95_high": 0.15166985591836282,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.11165941340672919,
+      "ci95_low": 0.07045232696932595,
+      "ci95_high": 0.1769682441825263,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 9.147899839147552,
+      "ci95_low": 5.771934590079326,
+      "ci95_high": 14.498444180381068,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.011248626345100505,
+      "ci95_low": null,
+      "ci95_high": 0.07097403407754559,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.04249920887062391,
+      "ci95_low": 0.00673567068240348,
+      "ci95_high": 0.06735670682403479,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 167.06653862522256,
+      "ci95_low": 41.96521715319677,
+      "ci95_high": 264.7826197551569,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "stable",
+  "n_experiments": 4,
+  "budget_used": 100.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.20066091719813428,
+    0.32238169489544394,
+    0.31223827932965875,
+    0.13322801331752332,
+    0.13442839985860125
+  ],
+  "estimate": [
+    0.2982050579934836,
+    3.3251041647549076,
+    0.38431308743100984,
+    0.0994790093997792,
+    0.10117285959872228
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.3064196986084825,
+  "param_error_final": 0.008793783253082048,
+  "param_error_all_initial": 0.3064196986084825,
+  "param_error_all_final": 0.008793783253082048,
+  "heldout_error_initial": 0.4218449242746847,
+  "heldout_error_final": 0.01256578770300112,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.00471201,
+  "llm_usage": {
+    "total_usd": 0.004712,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1253,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 814,
+        "usd": 0.000729
+      },
+      "executor": {
+        "calls": 8,
+        "input_tokens": 24,
+        "output_tokens": 2541,
+        "cache_read_input_tokens": 15796,
+        "cache_creation_input_tokens": 20420,
+        "usd": 0.003983
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 150; each run with 10 time points on 2 measured species costs 25, so six runs fit exactly)**\n\n1. **Baseline from reference amounts** (sp1=0.919, sp2=0.807, sp3=1.3), 10 points, \"early\" spacing, measure sp1 and sp2. This captures the fast initial dynamics and shows which species move. Cost 25.\n2. **Knock down sp3** (set to 0.1\u00d7 its reference value), same spacing and measurements. Isolates sp3's contribution to sp1/sp2 dynamics and its coupling parameters. Cost 25.\n3. **Knock down sp1** (0.1\u00d7), 10 points, \"even\" spacing. Reveals sp1's production and degradation terms, which a plain run mixes together. Cost 25.\n4. **Knock down sp2** (0.1\u00d7), 10 points, \"even\" spacing. Same purpose for sp2. Cost 25.\n5. **Raise sp3 to about 3\u201310\u00d7 reference**, to test whether sp3-dependent terms are linear or saturating, and to strengthen the estimates of whichever parameters are still poorly constrained. Cost 25.\n6. **Final run, reserved for the weakest parameter.** After refitting, check which parameter has the widest uncertainty and design the last run (likely a different starting mix or a knockdown) to target it. Cost 25.\n\nSpacing: use \"early\" for runs starting from reference or raised amounts, where fast transients matter; use \"even\" for knockdown runs, where changes are slower. Refit after each run and reconsider the remaining experiments based on the updated parameter uncertainties.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.2982050579934836,
+      "ci95_low": 0.18815467150213044,
+      "ci95_high": 0.4726231663713438,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.3251041647549076,
+      "ci95_low": 2.0979988939137875,
+      "ci95_high": 5.2699349549441505,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.38431308743100984,
+      "ci95_low": 0.2424851650944543,
+      "ci95_high": 0.6090951960431202,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.0994790093997792,
+      "ci95_low": 0.06276701160240487,
+      "ci95_high": 0.1576636047904852,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.10117285959872228,
+      "ci95_low": 0.06383575882587726,
+      "ci95_high": 0.160348176439839,
+      "identifiable": true
+    }
+  }
+}

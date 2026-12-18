@@ -1,0 +1,169 @@
+{
+  "model": "m036",
+  "agent": "llm_2pass",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.4901593299138516,
+    0.3919936989496171,
+    28.058616187441714,
+    0.1563211421564872,
+    0.058458817567993454,
+    0.07337655630122057,
+    12.138972889291512,
+    0.009540384878915958,
+    0.02373515108817609,
+    158.65251898026673
+  ],
+  "estimate": [
+    0.9942600337683596,
+    0.10851486809198398,
+    2726.4804335952895,
+    0.5032220312595166,
+    0.10122176227706052,
+    0.10105416215525377,
+    38.89085072915065,
+    0.008134644215145792,
+    0.0628655581456904,
+    2797.1802022936054
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.3090427859029696,
+  "param_error_final": 0.2724855958781955,
+  "param_error_all_initial": 0.36343488203798213,
+  "param_error_all_final": 0.3586942752588462,
+  "heldout_error_initial": 1.3312364006882027,
+  "heldout_error_final": 0.1268594275523701,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.007940275,
+  "llm_usage": {
+    "total_usd": 0.00794,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1303,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2176,
+        "usd": 0.000924
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 32,
+        "output_tokens": 3111,
+        "cache_read_input_tokens": 25030,
+        "cache_creation_input_tokens": 41659,
+        "usd": 0.007016
+      }
+    }
+  },
+  "strategy_used": "- (score 10) Prefer perturbation experiments over repeated plain baselines. After one or two baseline runs, spend the remaining budget on starting-amount changes (raise or knock down a species, including hidden ones that can be intervened on but not measured). These expose parameters a default trajectory cannot. Knockdowns of intervenable hidden species were the largest single improvements in the last run.\n- (score 10) Rank candidate experiments by a predicted-uncertainty score (for example, A-optimal) before buying, and refit after every purchase. Track parameter error or prediction error on held-out candidate experiments rather than relying only on the max parameter change, which can stay large (over 10%) even when predictions are good. Stop early only if predicted errors on candidates are small and the most recent purchases no longer reduce them.\n- (score 8) Measure the same two or more observable species in every run so each purchase contributes to all rate constants. Choose the intervention after refitting, and let the fit's least-identified parameter decide which hidden species to perturb next.\n- (score 7) Vary time spacing across runs (early-dense and even) to catch fast transients and slow behavior. Keep about 10 points per measured species per run. Using the same spacing every run leaves slow dynamics untested.\n- (score 7) Spread interventions across different hidden species, not just the measured ones: knocking down or raising each intervenable hidden species probes different reaction rates, and each new perturbation kind should target the parameter with the largest current predicted error.\n- (score 6) Expect a temporary fit deterioration after some perturbations (error can rise before falling), so judge a purchase by the held-out prediction error after the next refit, not by the immediate change in the fit.\n- (score 5) Fit in log-space, since parameters can span several orders of magnitude and initial guesses may be off by up to 10x. Log-space fitting keeps relative errors comparable across parameters and makes the mean |log10 error| a fair summary of how well each parameter is identified.\n- (score 4) A raise of a species that is already well identified can add little or even worsen the fit (here a 10x Rho raise increased parameter error slightly). Before buying, prefer interventions that move the parameter with the largest remaining predicted error, and reject candidates whose predicted gain is small.\n- (score 4) Knocking a hidden species down to a low value (about 10% of its reference) isolates the rate of its outflow or source, which cannot be measured directly. Such knockdowns were the main source of identifying information, but not every one helps equally; check each after refitting.\n- (score 2) Stop once the parameter change between refits is small and held-out prediction error on candidate experiments is near zero. Stopping early with budget left (100 of 150 here) lost no accuracy.\n- (score 2) Knockdowns of hidden species are not always the top pick. Rank them by predicted error reduction after each refit, and do not assume a knockdown will help just because it has a high score on paper.\n- (score 2) When the budget runs out with several parameters still uncertain, spend the last run on the candidate that targets the worst-identified parameter instead of the one that scores best overall. Plan at least one run per remaining uncertain parameter group before the budget ends.\n- (score 1) Watch chi-squared per point after each purchase. Values well above 1 suggest model mismatch or underestimated noise, so check residuals before spending more. Values well below 1 suggest the noise level is overestimated and are not a problem by themselves.\n- (score 1) If the default start is all zeros, the system may sit near zero and reveal little. Begin with nonzero reference amounts for the baseline run.\n- (score 1) Do not rank a raise of a measured species above hidden-species knockdowns on the A-optimal score alone. Check whether the predicted gain holds after refitting.",
+  "plan": "1. Run 1 (baseline): start at M=1, P=1, even spacing over 0\u201360, 10 points per species, both M and P measured. Cost 25.\n2. Refit in log-space and check chi-squared per point and residuals before buying more.\n3. Run 2 (knockdown M to 0.1, early-dense spacing, 10 points per species): isolates M outflow (mRNAD_D) and the M-driven production of P (TL_V). Cost 25.\n4. Run 3 (knockdown P to 0.1, even spacing): isolates P degradation (ProteinD_D) and the feedback branch (DBT_k1, DBT_k2, DBT_J, DBT_Keq). Cost 25.\n5. Run 4 (raise P 10x, early-dense): probes saturation and repression near Pcrit, which constrains TC_Pcrit and TC_Keq. Cost 25.\n6. Refit, then rank candidates by A-optimal score and predicted error on held-out candidates. Do not trust the max parameter change alone.\n7. Run 5 (raise M 10x or a combined M-low/P-high setup, chosen to target the parameter with the largest predicted error after refit). Cost 25.\n8. Run 6 (last run, reserved for the worst-identified parameter group, likely the DBT block or TC_Keq): use the remaining budget of 25 here.\n9. Vary spacing across runs (early-dense and even alternating) so both fast transients and slow behavior are captured.\n10. Expect possible temporary fit deterioration after a perturbation; judge each purchase by held-out prediction error after the next refit.\n11. Stop early only if the parameter change between refits is small and held-out candidate prediction error is near zero. Otherwise, use all 150 (six runs at 25 each).\n12. Report the final mean |log10 error| per parameter, flagging any parameter still more than 0.3 log units off.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.9942600337683596,
+      "ci95_low": 0.6273356706292714,
+      "ci95_high": 1.5757959590556299,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.10851486809198398,
+      "ci95_low": 0.06846825300793667,
+      "ci95_high": 0.1719844757198011,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 2726.4804335952895,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.5032220312595166,
+      "ci95_low": 0.31751163652743336,
+      "ci95_high": 0.7975531716396614,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.10122176227706052,
+      "ci95_low": 0.06386661432993951,
+      "ci95_high": 0.16042568196183035,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.10105416215525377,
+      "ci95_low": 0.06376086580214978,
+      "ci95_high": 0.16016005366972322,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 38.89085072915065,
+      "ci95_low": null,
+      "ci95_high": 61.63784456965219,
+      "identifiable": false
+    },
+    "DBT_k2": {
+      "estimate": 0.008134644215145792,
+      "ci95_low": null,
+      "ci95_high": 0.08134644215145793,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.0628655581456904,
+      "ci95_low": 0.025027229478647165,
+      "ci95_high": 0.09963519514537302,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 2797.1802022936054,
+      "ci95_low": 702.6198996628526,
+      "ci95_high": 4433.231860702139,
+      "identifiable": true
+    }
+  }
+}

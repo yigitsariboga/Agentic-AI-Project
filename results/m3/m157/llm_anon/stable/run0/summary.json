@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.6019827515944028,
+    0.11081870762030886,
+    0.6244765586593175,
+    1.0658241065401866,
+    0.00013442839985860125,
+    0.2853985038556453
+  ],
+  "estimate": [
+    0.8916370556789249,
+    1.062571798800261,
+    0.8006050636007304,
+    0.8219158905987956,
+    0.00011883386306115781,
+    1.6965658860857218
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.38451595372295255,
+  "param_error_final": 0.017828823743001324,
+  "param_error_all_initial": 0.38451595372295255,
+  "param_error_all_final": 0.017828823743001324,
+  "heldout_error_initial": 0.9483191218721234,
+  "heldout_error_final": 0.0373308491355729,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.009368295,
+  "llm_usage": {
+    "total_usd": 0.009368,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1457,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1996,
+        "usd": 0.000978
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 38,
+        "output_tokens": 5241,
+        "cache_read_input_tokens": 36047,
+        "cache_creation_input_tokens": 43241,
+        "usd": 0.00839
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Start with one baseline run from reference starting amounts, measuring the observable species with dense early time points to capture fast transients. Then spend the next runs on interventions (knocking a species down to about 0.1x, or raising one several-fold) because plain runs confound production and degradation terms that interventions separate.\n- (score 5) Rank candidate experiments by predicted reduction in parameter uncertainty (an A-optimal-style score) before buying, and prefer interventions on species that feed into the poorly constrained parameters. Refit after every run and check how much the estimates moved.\n- (score 4) Prioritize knockdowns (to about 0.1x) of species that feed the weakest parameters. A knockdown exposes production and degradation terms that raising a starting amount can leave confounded, and it produced the biggest error reduction in this run.\n- (score 3) Knockdowns of unmeasured species can be the most informative experiments. Knocking down a hidden species changed the measured outputs enough to pin down its linked parameters, so do not skip hidden species when ranking interventions.\n- (score 3) A large max relative parameter change after an intervention (hundreds of percent) usually means the earlier fit was poorly constrained, not that the new data is wrong. Judge progress by the mean error across parameters and by how much the error fell on the last refit.\n- (score 2) Diversify interventions across different species rather than repeating the same species at several magnitudes. In this run, sp5 at 5x, 10x and sp4 at 10x gave small gains each, while a knockdown of an upstream species gave the largest gain.\n- (score 2) Keep the time grid and point count identical across all runs. Changing from 8 to 9 points in the final run made the data set inconsistent and may have contributed to the last error increase.\n- (score 1) Stop buying experiments when predictions for new candidate experiments agree with the data and the parameter error stops improving across two consecutive refits. Do not rely on max relative change alone: weakly identified parameters can keep moving by tens of percent even after the rest have converged. Unspent budget costs nothing, so stopping early is fine.\n- (score 1) Spacing choice (early vs even) mattered little for the measured species in this run, so spend effort on which intervention to run rather than on time-grid tuning. Keep the same 10-point grid across runs to keep fits comparable.\n- (score 1) Once an intervention gives essentially zero error reduction on refit, switch to a different species or stop. Spending the last budget unit on a repeat of the same knockdown bought nothing.\n- (score 1) A several-fold raise of a starting amount can badly distort the fit (here a 5x raise pushed mean error from 0.146 to 0.498). Check each raise's refit error before building on it, and prefer knockdowns or moderate raises (about 2-3x) when the fit is still rough.\n- (score 1) Use sensitivity/A-optimal scores to order candidate experiments, not to estimate the size of the improvement: predicted magnitudes were off by orders of magnitude, while the ranking was useful.\n- (score 1) Keep track of the best-so-far parameter set. If a refit after a run makes mean error worse, do not build further runs on that fit; prefer stopping or switching to a different species, since the last run in this case undid part of the gain.\n- (score 1) Stop once the candidate's predicted improvement is small (under roughly 20 percent of the current error on the candidate's parameters). Unspent budget costs nothing, and a marginal final buy can worsen the fit.",
+  "plan": "**Experiment plan (budget 150; cost = 5 + 2 species \u00d7 10 points = 25 per run, so 6 runs fit exactly)**\n\n1. **Baseline:** run from reference amounts (sp1=0.977, sp2=0.8, sp3=0.1), 10 points on an early-dense grid to t=17.5, measuring sp1 and sp2. Keep this grid for every later run.\n2. **Knockdown sp1 to 0.1x** (sp1\u22480.098). This separates sp1 production from degradation, which a plain run confounds. Refit and record mean error.\n3. **Knockdown sp2 to 0.1x** (sp2\u22480.08). sp2 is measured and feeds several rate terms, so this should constrain the weakest parameters. Refit.\n4. **Knockdown hidden sp3 to 0.1x** (sp3\u22480.01). Its effect shows up only through sp1 and sp2, but it can pin down the sp3-linked parameters. Refit.\n5. **Moderate raise of sp2 to 2\u20133x** (about 2.0\u20132.4). Use this only if the fit is still rough after runs 2\u20134. Avoid large raises, since a 5x raise has previously distorted the fit. Refit and confirm mean error fell.\n6. **Final slot (25 units):** spend only on the species whose linked parameters still have the largest A-optimal uncertainty, and only if its predicted improvement exceeds about 20% of that parameter's current error. Otherwise leave it unspent.\n\n**Stopping and bookkeeping:** after each run, refit all six parameters and compare mean error with the best-so-far set. Keep the best set, and do not build on any fit that made error worse. Stop when two consecutive refits give no meaningful error reduction. Judge progress by mean error, not by max relative change, since weakly identified parameters can keep drifting.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8916370556789249,
+      "ci95_low": 0.5625849488913127,
+      "ci95_high": 1.413149499691599,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.062571798800261,
+      "ci95_low": 0.6704374804905548,
+      "ci95_high": 1.6840628104196935,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.8006050636007304,
+      "ci95_low": 0.505147644906913,
+      "ci95_high": 1.2688735151506945,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8219158905987956,
+      "ci95_low": 0.5185938677182891,
+      "ci95_high": 1.3026488997856445,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00011883386306115781,
+      "ci95_low": 2.9849716822718992e-05,
+      "ci95_high": 0.0002984971682271897,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.6965658860857218,
+      "ci95_low": 1.070460706220333,
+      "ci95_high": 2.6888757234190175,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,429 @@
+{
+ "plan": "1. **Budget:** Only Z is measurable, so each run costs 5 + (points). With 20 points, a run costs 25. The plan is four runs: 25 + 25 + 25 + 15 = 90 (last run uses 10 points).\n2. **Run 1 (baseline):** Reference state (Z=0.15, Y=1.6), even spacing over t=0\u20135, 20 points on Z. Use it only to set time scales and check that Z responds measurably.\n3. **Run 2 (upstream raise):** Raise Y 10x (to 16), even spacing, 20 points on Z. Y starts nonzero and is upstream of Z, so this should isolate v0/v1 and the Vm2/K2 branch with the largest expected error drop.\n4. **Refit, then check error:** Compare parameter error (not just chi2) against the baseline refit. Note which parameter moves most.\n5. **Run 3 (targeted):** If Run 2 helped, run a Z intervention next: knock Z down to 0.1x (0.015) to expose its production and decay terms (Vm3, Kr, Ka, kf, k), using 20 points. If error rose after Run 2, switch to a Z raise (5\u201310x) rather than repeating a Y lever.\n6. **Refit, then choose Run 4:** Pick the species tied to the parameter still moving most. Use the last 10-point run (cost 15) on that lever, with early spacing if fast initial changes are the concern, or even spacing otherwise.\n7. **Stopping rule:** Stop early if two consecutive refits fail to reduce parameter error, or if refit changes fall well below the 10% noise level. Keep leftover budget rather than running flat-return experiments.\n8. **Watch for redundancy:** Do not repeat the same intervention type at a different strength. Judge every run by parameter error, not prediction error.\n9. **Coverage:** Ensure the final time grid covers late-time plateaus (t up to 5) so the Vm3/k and late Z balance are constrained.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Baseline from the reference state to set time scales and check that Z responds measurably.",
+   "cost": 25.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 3.04,
+    "chi2_per_point": 6.167,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0
+    ],
+    "values": [
+     [
+      0.234
+     ],
+     [
+      0.246
+     ],
+     [
+      0.327
+     ],
+     [
+      0.362
+     ],
+     [
+      0.334
+     ],
+     [
+      1.13
+     ],
+     [
+      0.217
+     ],
+     [
+      0.223
+     ],
+     [
+      0.217
+     ],
+     [
+      0.295
+     ],
+     [
+      0.299
+     ],
+     [
+      0.252
+     ],
+     [
+      0.346
+     ],
+     [
+      0.354
+     ],
+     [
+      0.238
+     ],
+     [
+      0.199
+     ],
+     [
+      0.216
+     ],
+     [
+      0.248
+     ],
+     [
+      0.252
+     ],
+     [
+      0.275
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Y is nonzero-start and upstream of Z; a 10x raise isolates the v0/v1 and Vm2/K2 branch and gave the largest error drop in earlier models.",
+   "cost": 25.0,
+   "remaining_budget": 40.0,
+   "fit": {
+    "max_relative_change": 61.76,
+    "chi2_per_point": 12.23,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0
+    ],
+    "values": [
+     [
+      2.02
+     ],
+     [
+      0.262
+     ],
+     [
+      0.205
+     ],
+     [
+      0.232
+     ],
+     [
+      0.264
+     ],
+     [
+      0.31
+     ],
+     [
+      0.267
+     ],
+     [
+      0.295
+     ],
+     [
+      0.329
+     ],
+     [
+      0.521
+     ],
+     [
+      0.18
+     ],
+     [
+      0.238
+     ],
+     [
+      0.263
+     ],
+     [
+      0.248
+     ],
+     [
+      0.263
+     ],
+     [
+      0.299
+     ],
+     [
+      0.346
+     ],
+     [
+      1.18
+     ],
+     [
+      0.172
+     ],
+     [
+      0.223
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "The Y raise produced a large parameter jump with no clear convergence, and Z is the only measurable species with nonzero start. Knocking Z down to 0.1x isolates its production and decay terms (Vm3, Kr, Ka, kf, k), which are still poorly constrained.",
+   "cost": 25.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 0.05102,
+    "chi2_per_point": 8.436,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0
+    ],
+    "values": [
+     [
+      0.0152
+     ],
+     [
+      0.0155
+     ],
+     [
+      0.0166
+     ],
+     [
+      0.0182
+     ],
+     [
+      0.0141
+     ],
+     [
+      0.0166
+     ],
+     [
+      0.0159
+     ],
+     [
+      0.0146
+     ],
+     [
+      0.014
+     ],
+     [
+      0.0133
+     ],
+     [
+      0.0115
+     ],
+     [
+      0.0176
+     ],
+     [
+      0.0164
+     ],
+     [
+      0.0148
+     ],
+     [
+      0.0146
+     ],
+     [
+      0.0139
+     ],
+     [
+      0.0134
+     ],
+     [
+      0.0133
+     ],
+     [
+      0.0122
+     ],
+     [
+      0.0146
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "The Z knockdown barely moved the fit, and Vm3 has drifted to an implausibly large value. A 10x Z raise (Z starts nonzero) tests the Z-dependent production and decay terms in a different regime. It is the only affordable run left (5 + 10 points = 15), and Z is the only measurable species.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1554,
+    "chi2_per_point": 8.216,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.213
+     ],
+     [
+      0.261
+     ],
+     [
+      0.305
+     ],
+     [
+      0.371
+     ],
+     [
+      0.213
+     ],
+     [
+      0.242
+     ],
+     [
+      0.26
+     ],
+     [
+      0.337
+     ],
+     [
+      0.218
+     ],
+     [
+      0.209
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.003958,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1090,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1900,
+    "usd": 0.000783
+   },
+   "executor": {
+    "calls": 4,
+    "input_tokens": 16,
+    "output_tokens": 1675,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 18687,
+    "usd": 0.003175
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1090,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1900,
+    "usd": 0.0007829,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

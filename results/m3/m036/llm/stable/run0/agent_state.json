@@ -1,0 +1,492 @@
+{
+ "plan": "**Experiment plan (budget 150; full 2-species, 15-point run \u2248 35 units)**\n\n1. **Run 1, reference (35 units):** M=1, P=1, both species measured, 15 points, \"early\" spacing to capture fast initial changes. This is the baseline for the refit.\n2. **Run 2, boost M \u00d710 (35 units):** Raise the starting M, which is the likely production source for P. Measure both M and P with 15 points, even spacing. Expect the strongest signal on the TC/TL and translation-related parameters.\n3. **Refit after each run** and judge progress by the change in relative parameter error, not chi2. Check the design-score ranking before picking the next intervention.\n4. **Run 3, perturb the P side (35 units):** Boost P \u00d710 if the P signal is strong. If P is small, use a knockdown only if the signal stays well above noise. This targets the degradation and feedback terms (DBT_k1, DBT_k2, DBT_J, DBT_Keq), which the M runs cannot separate.\n5. **Run 4, alternate source (about 20\u201335 units):** Knock M down to 0.1 to test the TC_Pcrit/TC_Keq regime, or boost M again at different time spacing. Choose whichever the refit shows has the largest remaining error. If only P is needed, use 15 points on P alone (20 units).\n6. **Reserve (about 25 units):** Hold this back for late, cheap targeted runs (about 5\u201310 points on one measured species, 10\u201315 units each) aimed at the parameter with the largest remaining relative uncertainty.\n7. **Stop rule:** Stop early only if the largest relative parameter change across the last refit is a few percent. If any parameter still moves by tens of percent, spend the next run on it.\n8. **Avoid wasting budget:** Do not repeat the same intervention type twice in a row. Each new source (M boost, P perturbation, M knockdown) should give a fresh drop in error.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Reference baseline run with both species measured to anchor the fit before interventions.",
+   "cost": 35.0,
+   "remaining_budget": 115.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 4.825,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.0983,
+     0.161,
+     0.264,
+     0.432,
+     0.707,
+     1.16,
+     1.9,
+     3.11,
+     5.09,
+     8.34,
+     13.7,
+     22.4,
+     36.6,
+     60.0
+    ],
+    "values": [
+     [
+      0.965,
+      0.947
+     ],
+     [
+      1.18,
+      1.21
+     ],
+     [
+      1.01,
+      0.868
+     ],
+     [
+      1.01,
+      0.978
+     ],
+     [
+      0.894,
+      1.11
+     ],
+     [
+      1.06,
+      0.803
+     ],
+     [
+      1.03,
+      0.751
+     ],
+     [
+      0.883,
+      0.69
+     ],
+     [
+      0.867,
+      0.519
+     ],
+     [
+      1.63,
+      0.0179
+     ],
+     [
+      2.7,
+      1.35
+     ],
+     [
+      1.48,
+      2.73
+     ],
+     [
+      0.64,
+      2.26
+     ],
+     [
+      1.62,
+      2.84
+     ],
+     [
+      1.93,
+      3.27
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x P boost best (predicted optimal score drops from 3.3e6 to ~6.3e3), and it targets the DBT and degradation parameters that the reference run cannot separate.",
+   "cost": 35.0,
+   "remaining_budget": 80.0,
+   "fit": {
+    "max_relative_change": 1149.0,
+    "chi2_per_point": 7.992,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.0983,
+     0.161,
+     0.264,
+     0.432,
+     0.707,
+     1.16,
+     1.9,
+     3.11,
+     5.09,
+     8.34,
+     13.7,
+     22.4,
+     36.6,
+     60.0
+    ],
+    "values": [
+     [
+      0.913,
+      11.0
+     ],
+     [
+      0.93,
+      9.89
+     ],
+     [
+      1.04,
+      11.5
+     ],
+     [
+      0.914,
+      9.39
+     ],
+     [
+      0.886,
+      10.2
+     ],
+     [
+      0.785,
+      9.92
+     ],
+     [
+      0.961,
+      8.77
+     ],
+     [
+      0.783,
+      8.69
+     ],
+     [
+      0.761,
+      8.67
+     ],
+     [
+      0.491,
+      6.71
+     ],
+     [
+      0.433,
+      4.29
+     ],
+     [
+      0.282,
+      2.5
+     ],
+     [
+      2.54,
+      0.977
+     ],
+     [
+      0.673,
+      2.03
+     ],
+     [
+      0.717,
+      2.61
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks an M knockdown as the largest predicted gain (optimal score 1220 -> 6.2), reducing DBT_k1, DBT_J, DBT_Keq uncertainty that the earlier runs did not pin down.",
+   "cost": 35.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 171.1,
+    "chi2_per_point": 6.131,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.0983,
+     0.161,
+     0.264,
+     0.432,
+     0.707,
+     1.16,
+     1.9,
+     3.11,
+     5.09,
+     8.34,
+     13.7,
+     22.4,
+     36.6,
+     60.0
+    ],
+    "values": [
+     [
+      0.101,
+      1.0
+     ],
+     [
+      0.11,
+      1.15
+     ],
+     [
+      0.0943,
+      1.01
+     ],
+     [
+      0.106,
+      0.83
+     ],
+     [
+      0.0936,
+      0.675
+     ],
+     [
+      0.077,
+      0.7
+     ],
+     [
+      0.11,
+      0.288
+     ],
+     [
+      0.0971,
+      0.000256
+     ],
+     [
+      0.0896,
+      0.000244
+     ],
+     [
+      0.0813,
+      0.000268
+     ],
+     [
+      0.101,
+      0.000282
+     ],
+     [
+      0.0873,
+      0.000305
+     ],
+     [
+      0.122,
+      0.000256
+     ],
+     [
+      0.0858,
+      0.000282
+     ],
+     [
+      0.113,
+      0.000282
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows the M x10 boost gives the largest predicted drop in optimal score (6950 to 2200) among affordable options, and it touches the TC and DBT parameters still poorly determined.",
+   "cost": 25.0,
+   "remaining_budget": 20.0,
+   "fit": {
+    "max_relative_change": 56.55,
+    "chi2_per_point": 0.7252,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      9.72,
+      1.33
+     ],
+     [
+      10.6,
+      1.65
+     ],
+     [
+      9.72,
+      2.21
+     ],
+     [
+      8.83,
+      3.62
+     ],
+     [
+      9.03,
+      5.46
+     ],
+     [
+      7.71,
+      9.38
+     ],
+     [
+      5.92,
+      14.7
+     ],
+     [
+      2.52,
+      16.7
+     ],
+     [
+      0.628,
+      6.34
+     ],
+     [
+      0.676,
+      2.2
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 7,
+    "spacing": "early"
+   },
+   "reason": "With 20 budget left, a 7-point two-species P x10 boost is the affordable run with the largest predicted drop in the optimal design score (3780 to 2700), mainly on DBT and TC parameters.",
+   "cost": 19.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.6734,
+    "chi2_per_point": 0.7332,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.19,
+     0.6,
+     1.9,
+     6.0,
+     19.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.943,
+      8.8
+     ],
+     [
+      0.917,
+      10.7
+     ],
+     [
+      0.919,
+      9.22
+     ],
+     [
+      0.699,
+      9.05
+     ],
+     [
+      0.45,
+      6.24
+     ],
+     [
+      1.06,
+      0.0058
+     ],
+     [
+      0.655,
+      2.6
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007378,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1150,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1885,
+    "usd": 0.000811
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 30,
+    "output_tokens": 3081,
+    "cache_read_input_tokens": 27090,
+    "cache_creation_input_tokens": 38017,
+    "usd": 0.006567
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1150,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1885,
+    "usd": 0.000811,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 5] Perturbation experiments beat extra baseline points: after one reference-condition run, each intervention (raising a starting amount ~3-10x, or knocking a species down) cut parameter error far more than another plain run. Plan for a baseline plus several varied interventions rather than repeated baselines.
+- [id 2, score 5] Pick each next intervention from a sensitivity or identifiability ranking of the still-uncertain parameters, not by intuition. Knockdowns of the most abundant or dominant measured species and of hidden species (sampled through measured ones) were the most informative; re-rank after every refit.
+- [id 3, score 5] Do not trust one refit as final: after a new experiment the parameter error can rise before it falls. Keep buying informative perturbations while refits still move parameters substantially (more than about 0.1 in log10). Stop early once the last two refits barely change the estimates and the ranking points only at a single hard-to-identify parameter.
+- [id 6, score 4] Use early-spaced sampling after a perturbation to resolve fast transients, and even spacing for the baseline. Early spacing gave the largest information gains in this run.
+- [id 7, score 3] Vary both intervention type and target across experiments (knockdowns of different species, raises of different species) rather than repeating one kind; this avoids chasing a single parameter with diminishing returns.
+- [id 4, score 2] If a species has default starting amount 0, a multiplicative factor does nothing; set an absolute nonzero starting amount (e.g. ~1) for that intervention instead.
+- [id 8, score 2] When the error is already small (below about 0.02) and the last few experiments give only marginal gains, redirect the remaining budget to the top-ranked still-uncertain parameter instead of following a fixed plan; a fixed-order plan can waste runs on already-identified parameters.
+- [id 11, score 2] A lone baseline leaves parameters badly identified (huge refit jumps, max relative change above 5), so plan the second experiment immediately rather than spending on more plain runs.
+- [id 12, score 2] Late in the budget, returns shrink to a few thousandths per run; if the error is already near 0.01, prefer the one parameter the ranking still flags rather than a fixed sequence of similar raises.
+- [id 5, score 1] Do not repeat the same intervention type to chase one stubborn parameter. Repeating the sp3 raise gave only a small gain (error 0.317 vs 0.323), so pick a different species or a knockdown of a different measured species instead.
+- [id 9, score 1] Use a baseline at the start only as one cheap anchor; the largest early gains came from knocking down the most abundant species, so schedule that intervention early rather than after several plain runs.
+- [id 13, score 1] Do not assume the most abundant species is the most informative knockdown; a raise of an upstream species that feeds the measured outputs (e.g. the 10x raise of sp1) produced the largest error drop, so rank candidates by predicted information, not abundance.
+- [id 14, score 1] Predicted gains from a ranking can be wrong in direction: a run predicted to be best (5x raise of sp2) increased refit error. Expect some early runs to worsen the fit, and judge each intervention by the refit error after it, not by the predicted score alone.
+
+# Removed lessons (not shown to the agent)
+
+- [id 10, removed after m084] After the single baseline, the first purchase should be a knockdown of the most abundant hidden species sampled via measured ones; in this run it produced the largest single error drop (about 0.038 to 0.006). (why: The first purchase after baseline was a raise of sp2, not a knockdown, and it increased error. The claimed knockdown-first gain did not reproduce here; it is model-specific.)

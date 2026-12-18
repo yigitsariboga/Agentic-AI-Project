@@ -1,0 +1,455 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not rely on plain baseline trajectories alone. Interventions that change the starting amount of a species (raise it about 10x or knock it down to about 0.1x) expose parameters that a reference run cannot separate, and they reduced parameter error far more per unit cost in this run.",
+   "score": 6,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Intervention runs (x1 knockdown, R raise, x2 and x3 knockdowns) cut parameter error from 0.73 to 0.10 and prediction error from 1.16 to 0.01, while the baseline alone could not separate parameters."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Interventions that changed starting amounts (Z raise, Y raise, Rho knockdown) produced the big drops in parameter error, while the plain baseline run only moved error from 0.587 to 0.444."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Initial-amount interventions drove the error from 0.526 to 0.04. Plain baseline gave only the first drop (0.526 to 0.443)."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Initial-amount interventions (G 10x, Gd 10x, RL 0.1x, Ga 10x) drove parameter error from 0.324 to about 0.05, while the plain baseline runs gave little change."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Raising y0 10x (after a baseline) cut mean error from 0.09 to 0.022, and the intervention runs drove the final fit. Baseline-only data could not have done this."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Before each purchase, compare candidate interventions by how much they shrink the predicted uncertainty of the least-identified parameters, and re-fit after every run. Let the next experiment target whichever parameter is still least certain, rather than following a fixed plan.",
+   "score": 6,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Choosing each run by sensitivity-based uncertainty reduction and refitting after every purchase worked; the R raise was picked this way and was the largest single gain."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Choosing each run by predicted uncertainty reduction and refitting after each run worked; the planner's scores tracked real error drops well (e.g., Z raise chosen and gave the largest drop)."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Refitting after each run and choosing the next intervention from the fit's weak spots worked. The agent switched from the planned sequence to the X knockdown once the Z runs stalled, and that gave the biggest late gain."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The agent compared candidate interventions by predicted reduction in the least-identified parameters and re-fit after every purchase, which fit the advice."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The agent refit after every run and chose each next experiment from sensitivity or a-optimal scores. The fit converged to 0.022 mean error with prediction error 0.009."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use early-weighted or dense time spacing for runs that probe fast transients, and measure every observable species in every run. Keep runs at a moderate point count (about 10) and shorten them only once the fit stops changing.",
+   "score": 6,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Early-weighted 10-point runs measuring every species were used throughout and the fit kept improving; the specific cost numbers depend on the model, so the wording is generalized."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Early spacing with 10 points and measuring both Z and Y in every run gave a stable fit; the fit converged in six runs and no run was wasted on missing observables."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Early spacing for perturbation runs and measuring both observables in every run were used throughout with no obvious harm. Ten points per run kept costs manageable."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Early spacing with about 10 points and measuring both observables in every run worked. The final even-spaced run was a cheap check, but the fit had already stopped moving."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Ten points per run with both observables measured worked well. Early spacing was used for the baseline and even spacing for the raises, and the fit converged."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Among raise interventions, try raising the most upstream or most-consuming species by about 10x first; in past runs this gave the largest single error drop, ahead of knockdowns and other raises.",
+   "score": 4,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Raising the upstream, high-consumption species (Z) gave the largest single drop (0.217 from 0.444). Raising Rho first helped less, so the advice to prioritize the upstream species held, though it was not first in this run."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The first upstream raise (X 10x) cut the error by 0.15, similar to the later X knockdown (0.16). Not clearly the single largest drop, so the 'raise first' ordering is only weakly supported."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The first raise on a species feeding the big binding pool (G 10x) gave the largest single error drop, from 0.324 to 0.143."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The first intervention was a 10x raise of the upstream species y0, and it gave the largest single error drop (0.09 to 0.022)."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Track mean parameter error and per-parameter uncertainty after each run. A small change in mean error over two runs does not by itself mean the fit is done: check whether the least-identified parameters are still moving, and try a knockdown of each observed species before stopping.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "After the error plateaued (changes of 0.000 and 0.000 at the last two steps), further same-type runs added nothing, which matches the stopping rule. The agent still spent the full budget, so the rule should be acted on sooner."
+    },
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "The 0.01 stopping threshold was not reached. The Z raise changed the error by 0.014 and the Z knockdown increased it, which would have triggered a stop. The X knockdown then cut the error from 0.198 to 0.04. Rule would have stopped too early."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The agent tracked mean error after each run and kept buying until the budget ran out. Later runs changed the error by under 0.01, so the stop was reasonable."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Mean error and per-parameter uncertainty were tracked after each refit, and the stopping decision came from the fit reporting stable. The 'knockdown each species before stopping' part was not tested, so the vote reflects tracking only."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Spread interventions across different species rather than repeating knockdowns of one species: each intervention should target a different group of weakly identified parameters, and downstream knockdowns gave small gains after the first few runs.",
+   "score": 5,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Spreading across species helped: Rho knockdown gave a further 0.071 drop after Y raise. Repeating Y interventions (Y 0.1x) gave no gain, so diversity of target species is useful."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Spreading interventions across species (X raise, Y raise, Z raise, Z knockdown, X knockdown) reduced error throughout, and the last run on a different species gave the biggest gain."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Interventions spread over G, Gd, RL and Ga, each targeting different weak parameters, produced steady gains. No repeated species or factor was used."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Each intervention targeted a different species (y0, x, y) with no repeats, and the least-identified parameters were covered across the set."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Do not repeat the same intervention type on the same species at the same factor once it has stopped moving the error: a second Rho 10x raise after a Y 0.1x run gave zero change. Switch to a different species or a knockdown instead.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "No repeated same-species, same-factor intervention was run, so the rule was not tested."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "No repeat of the same intervention happened in this run, so the lesson did not apply."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No repeated intervention occurred in this run, so the lesson did not apply."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Do not stop on two flat runs alone. Only stop when the remaining budget's best candidate intervention is predicted to change the least-identified parameters by very little, and consider a short final check run before the budget is spent.",
+   "score": 0,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "The fit change was below 0.01 only in a noisy sense. Stopping after two flat runs would have missed the X knockdown, which gave the largest final improvement."
+    }
+   ],
+   "removed": "m184",
+   "why": "The fit change was below 0.01 only in a noisy sense. Stopping after two flat runs would have missed the X knockdown, which gave the largest final improvement."
+  },
+  {
+   "id": 9,
+   "text": "Plan interventions as a sequence of distinct groups: first raise the most upstream species, then knock down a mid-network species that drives a different reaction branch, then use the refit's least-certain parameter to choose the next target.",
+   "score": 3,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Sequencing distinct groups (upstream raise, then a different species, then a refit-driven choice) produced steady error reduction, though the last step was a knockdown rather than the planned mid-network target."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The run used distinct groups in sequence (raise G, raise Gd, knock RL, raise Ga), with refit choosing among them. This matched the advice."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "All interventions were raises; no mid-network knockdown was done, so the planned group sequence was not tested."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Include knockdowns (0.1x) of the most-observed upstream species, not just raises. In this run an upstream knockdown produced the largest late error drop (about 0.16) after raises and downstream knockdowns had stalled.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The upstream RL knockdown gave only a small change (0.059 to 0.054), so the claim of a large upstream knockdown gain was not supported here."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No knockdowns were run, so the advice about upstream knockdowns did not apply here."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Mean error can plateau across runs and then drop sharply, because different interventions constrain different parameter subspaces. Keep trying distinct intervention types on each observed species until the weakest parameters stop responding, rather than stopping at the first plateau.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Mean error did not plateau and then drop sharply in this run. It fell early and then flattened near 0.05, so the lesson did not apply."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The run did not plateau for long; the fit was declared stable after four runs. The lesson neither helped nor hurt."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Keep the budget for the end of the run: the late, high-value intervention was the one that the refit suggested after the earlier runs had stalled. Reserve roughly one run's cost for a refit-driven choice.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The reserved final run was a plain even-spaced baseline that slightly raised the mean error (0.051 to 0.055), so it added little value."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The run stopped with 50 of 150 budget unspent, so the reserved-final-run advice was not exercised."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Once mean error has flattened over two or more runs, do not spend the last run on a plain baseline with different spacing. Choose an intervention on a species not yet perturbed, since baseline runs add little new information.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No plain baseline repeat was run late, so this did not apply."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "Use a reference baseline run first, then make the first intervention a large raise (about 10x) of the species that feeds the biggest binding or consumption pool. This gave the largest single early error drop.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "A baseline followed by a large raise of the upstream species gave the biggest early error drop, as this lesson predicted."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "Watch the fit after each run: if one intervention lowers mean error by less than about 0.01 while others gave bigger gains, move to a different species or factor rather than repeating the same type.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The x raise increased mean error (0.022 to 0.037), and the next refit recovered. The per-step threshold was not really tested."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "Judge an intervention by the refit after all data, not by the mean error of a single step. A run can raise mean error temporarily as parameters trade off (one x raise went from 0.022 to 0.037 here) and recover on the next run.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 17,
+   "text": "Stop once the refit reports stable and per-parameter uncertainty is small for all parameters, even if budget remains. Unspent budget does not improve the score, so extra runs are worth buying only when weak parameters are still moving.",
+   "score": 1,
+   "added": "m159",
+   "removed": "m159",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 18,
+   "text": "When a 10x raise of the most-consumed or upstream species is available, make it early: in this run a single raise took mean error from about 0.09 to about 0.02, which later runs could not match with the same cost.",
+   "score": 1,
+   "added": "m159",
+   "removed": "m159",
+   "why": "over the lesson limit (lowest score)"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Raising y0 10x (after a baseline) cut mean error from 0.09 to 0.022, and the intervention runs drove the final fit. Baseline-only data could not have done this."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "The agent refit after every run and chose each next experiment from sensitivity or a-optimal scores. The fit converged to 0.022 mean error with prediction error 0.009."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Ten points per run with both observables measured worked well. Early spacing was used for the baseline and even spacing for the raises, and the fit converged."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "The first intervention was a 10x raise of the upstream species y0, and it gave the largest single error drop (0.09 to 0.022)."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Mean error and per-parameter uncertainty were tracked after each refit, and the stopping decision came from the fit reporting stable. The 'knockdown each species before stopping' part was not tested, so the vote reflects tracking only."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Each intervention targeted a different species (y0, x, y) with no repeats, and the least-identified parameters were covered across the set."
+   },
+   {
+    "id": 7,
+    "vote": 0,
+    "why": "No repeated intervention occurred in this run, so the lesson did not apply."
+   },
+   {
+    "id": 9,
+    "vote": 0,
+    "why": "All interventions were raises; no mid-network knockdown was done, so the planned group sequence was not tested."
+   },
+   {
+    "id": 10,
+    "vote": 0,
+    "why": "No knockdowns were run, so the advice about upstream knockdowns did not apply here."
+   },
+   {
+    "id": 11,
+    "vote": 0,
+    "why": "The run did not plateau for long; the fit was declared stable after four runs. The lesson neither helped nor hurt."
+   },
+   {
+    "id": 12,
+    "vote": 0,
+    "why": "The run stopped with 50 of 150 budget unspent, so the reserved-final-run advice was not exercised."
+   },
+   {
+    "id": 13,
+    "vote": 0,
+    "why": "No plain baseline repeat was run late, so this did not apply."
+   },
+   {
+    "id": 14,
+    "vote": 1,
+    "why": "A baseline followed by a large raise of the upstream species gave the biggest early error drop, as this lesson predicted."
+   },
+   {
+    "id": 15,
+    "vote": 0,
+    "why": "The x raise increased mean error (0.022 to 0.037), and the next refit recovered. The per-step threshold was not really tested."
+   }
+  ],
+  "new_lessons": [
+   "Judge an intervention by the refit after all data, not by the mean error of a single step. A run can raise mean error temporarily as parameters trade off (one x raise went from 0.022 to 0.037 here) and recover on the next run.",
+   "Stop once the refit reports stable and per-parameter uncertainty is small for all parameters, even if budget remains. Unspent budget does not improve the score, so extra runs are worth buying only when weak parameters are still moving.",
+   "When a 10x raise of the most-consumed or upstream species is available, make it early: in this run a single raise took mean error from about 0.09 to about 0.02, which later runs could not match with the same cost."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001878,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2677,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4309,
+    "usd": 0.001878
+   }
+  }
+ }
+}

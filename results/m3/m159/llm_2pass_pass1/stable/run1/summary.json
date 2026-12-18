@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm_2pass_pass1",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "stable",
+  "n_experiments": 4,
+  "budget_used": 100.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.14704779897415546,
+    12.543798366387747,
+    0.05611723237488343,
+    0.03126422843129744,
+    0.058458817567993454
+  ],
+  "estimate": [
+    0.29762435034632245,
+    3.1605335898283125,
+    0.4003631296041681,
+    0.09691371906935659,
+    0.09924282737295323
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.4988015635511574,
+  "param_error_final": 0.005230411566595122,
+  "param_error_all_initial": 0.4988015635511574,
+  "param_error_all_final": 0.005230411566595122,
+  "heldout_error_initial": 0.6484187510356415,
+  "heldout_error_final": 0.006884266422073763,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.004296375,
+  "llm_usage": {
+    "total_usd": 0.004296,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 2000,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1694,
+        "usd": 0.001212
+      },
+      "executor": {
+        "calls": 4,
+        "input_tokens": 16,
+        "output_tokens": 1116,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 20197,
+        "usd": 0.003084
+      }
+    }
+  },
+  "strategy_used": "- (score 3) Prefer perturbation experiments over repeated plain baselines. After one or two baseline runs, spend the remaining budget on starting-amount changes (raise or knock down a species, including hidden ones that can be intervened on but not measured). These expose parameters a default trajectory cannot. Knockdowns of intervenable hidden species were the largest single improvements in the last run.\n- (score 3) Rank candidate experiments by a predicted-uncertainty score (for example, A-optimal) before buying, and refit after every purchase. Track parameter error or prediction error on held-out candidate experiments rather than relying only on the max parameter change, which can stay large (over 10%) even when predictions are good. Stop early only if predicted errors on candidates are small and the most recent purchases no longer reduce them.\n- (score 3) Use early-dense time spacing to catch fast transients, but alternate it with even spacing rather than relying on it alone. Early spacing gave only a modest gain on its own, while its combination with knockdowns and raised starting amounts gave most of the improvement. Keep about 10 points per measured species and split the budget evenly across roughly six runs.\n- (score 2) A raise of a species that is already well identified can add little or even worsen the fit (here a 10x Rho raise increased parameter error slightly). Before buying, prefer interventions that move the parameter with the largest remaining predicted error, and reject candidates whose predicted gain is small.\n- (score 2) Fit in log-space, since parameters can span several orders of magnitude and initial guesses may be off by up to 10x. Log-space fitting keeps relative errors comparable across parameters and makes the mean |log10 error| a fair summary of how well each parameter is identified.\n- (score 1) Watch the fit's chi-squared per point after each purchase. Values well above 1 (here 2 to 5) suggest model mismatch or underestimated noise, so check residuals for a structural problem before spending more budget on the same kind of experiment.\n- (score 1) Spread interventions across different hidden species, not just the measured ones: knocking down or raising each intervenable hidden species probes different reaction rates, and each new perturbation kind should target the parameter with the largest current predicted error.\n- (score 1) Measure the same two or more observable species in every run so each purchase contributes to all rate constants. Choose the intervention after refitting, and let the fit's least-identified parameter decide which hidden species to perturb next.\n- (score 1) Expect a temporary fit deterioration after some perturbations (error can rise before falling), so judge a purchase by the held-out prediction error after the next refit, not by the immediate change in the fit.",
+  "plan": "1. Skip the all-zero default start. With x = y = y0 = 0, the system likely stays near zero and reveals little, so use the reference amounts (x 0.919, y 0.807, y0 1.3) as the baseline.\n2. Purchase 1: reference start, even spacing, 10 time points over 0\u201355, measure x and y (cost 25). Refit all five parameters in log space.\n3. Purchase 2: reference start, early-dense spacing (most points in 0\u201310, the rest sparse to 55), measure x and y (cost 25). Refit, then check chi-squared per point. Values well above 1 suggest structural mismatch, so check residuals before buying more of the same.\n4. Purchase 3: knock down the hidden y0 to 0.1, other amounts at reference, even spacing (cost 25). This isolates alpha_0, the y0-to-y source, which cannot be measured directly.\n5. Purchase 4: knock down x to 0.1, y0 at reference, early or even spacing (cost 25). With x removed, y is driven mainly by beta_y, alpha_y and alpha_0, which separates them from alpha_xy and beta_x.\n6. Purchase 5: after refitting, pick the intervention that most reduces the largest predicted error. Typically raise x 10x (to about 9.19) to probe alpha_xy and beta_x, or knock down y (to 0.1) to probe beta_y and alpha_y. Do not raise a species that is already well identified (for example, Rho in an earlier model), since that can worsen the fit.\n7. Purchase 6: spend the last budget (cost 25) on the candidate with the highest A-optimal score, using whichever of the two measured species has the most information on the least-identified parameter.\n8. Split the budget evenly: six runs of 10 points \u00d7 2 species = 25 each, totaling 150. Keep 10 points per measured species.\n9. After each purchase, refit and track held-out prediction error on candidate experiments, not only the max parameter change, since that can stay above 10% even when predictions are good.\n10. Expect the error to rise briefly after some perturbations before falling. Judge each purchase by the next refit's held-out error.\n11. Stop early only if predicted errors on candidates are small and the last purchases no longer reduce them.\n12. Report the final mean |log10 error| per",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.29762435034632245,
+      "ci95_low": 0.1877882697471583,
+      "ci95_high": 0.47170280677454796,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.1605335898283125,
+      "ci95_low": 1.9941618809785242,
+      "ci95_high": 5.009108171063578,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.4003631296041681,
+      "ci95_low": 0.25261205708282536,
+      "ci95_high": 0.6345327986220725,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09691371906935659,
+      "ci95_low": 0.0611484228277007,
+      "ci95_high": 0.15359789360911205,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.09924282737295323,
+      "ci95_low": 0.06261799081794481,
+      "ci95_high": 0.15728928150398702,
+      "identifiable": true
+    }
+  }
+}

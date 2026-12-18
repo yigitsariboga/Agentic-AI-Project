@@ -1,0 +1,511 @@
+{
+ "plan": "**Experiment plan (budget 150, t_end 17.5)**\n\n1. **Cost check:** each run measuring x and y at 10 points costs 5 + 2\u00d710 = 25. Six runs cost 150, which uses the full budget exactly. Each run measures both x and y.\n2. **Exp 1, baseline (25):** default amounts (x=0, y=0.8, y0=0.1), even spacing, 10 points over 0\u201317.5. This gives the overall dynamics. Refit and record chi2, parameter uncertainties, and the max relative change.\n3. **Exp 2, sensitivity-ranked intervention (25):** rank candidates on the current fit by predicted uncertainty reduction. Candidates are raise y0 to about 1.0 (10x), raise x to the reference 0.977 (x starts at 0, so a knockdown would be a no-op), and knock y down to 0.08. Use early spacing to catch fast transients. Refit.\n4. **Exp 3 (25):** the next top-ranked candidate, from a different species than Exp 2 where possible, early spacing. Refit.\n5. **Exp 4 (25):** another top-ranked intervention, chosen from the refreshed ranking. Refit and check whether the alpha_0 / k / alpha_k group is still poorly determined.\n6. **Exp 5 (25):** the top-ranked intervention again (the hidden-linked species often gives the biggest drop). Refit.\n7. **Exp 6, last slot (25):** the current top-ranked candidate after refitting, early spacing. Refit and report the final values.\n8. **Judging progress:** track mean log-error and prediction error across experiments, not the max relative change of a single early fit. Early fits can swing by orders of magnitude.\n9. **Plan-to-run match:** write the chosen perturbation (species, direction, level) into the log before each run, and run exactly that choice.\n10. **Stopping rule:** spend all six runs. Do not stop early even if the fit looks stable, since the budget is only usable in full experiments.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default amounts to get overall dynamics before choosing interventions; cost 25.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 8.502,
+    "chi2_per_point": 0.8005,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.317,
+      0.247
+     ],
+     [
+      1.15,
+      0.588
+     ],
+     [
+      0.408,
+      0.783
+     ],
+     [
+      0.000736,
+      0.604
+     ],
+     [
+      0.338,
+      0.336
+     ],
+     [
+      0.979,
+      0.447
+     ],
+     [
+      0.38,
+      0.725
+     ],
+     [
+      0.00177,
+      0.504
+     ],
+     [
+      0.41,
+      0.287
+     ],
+     [
+      0.837,
+      0.541
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising hidden y0 10x as the best candidate (a-optimal score 0.105 -> 0.0385), beating x raise and y knockdown.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.296,
+    "chi2_per_point": 0.6544,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000178,
+      0.888
+     ],
+     [
+      0.00018,
+      0.802
+     ],
+     [
+      0.0002,
+      0.947
+     ],
+     [
+      0.000173,
+      0.782
+     ],
+     [
+      0.000172,
+      0.857
+     ],
+     [
+      0.000196,
+      0.789
+     ],
+     [
+      0.0025,
+      0.517
+     ],
+     [
+      0.534,
+      0.294
+     ],
+     [
+      0.000452,
+      0.709
+     ],
+     [
+      0.489,
+      0.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 0.1
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity-ranked best candidate: lowering hidden y0 to 0.1x gives the largest predicted a-optimal drop (0.0475 -> 0.0258), with k the most uncertain parameter.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.02569,
+    "chi2_per_point": 0.7459,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000206,
+      0.818
+     ],
+     [
+      0.000236,
+      0.941
+     ],
+     [
+      0.000225,
+      0.833
+     ],
+     [
+      0.000335,
+      0.677
+     ],
+     [
+      0.00073,
+      0.528
+     ],
+     [
+      0.0256,
+      0.496
+     ],
+     [
+      0.423,
+      0.233
+     ],
+     [
+      0.968,
+      0.561
+     ],
+     [
+      0.15,
+      0.301
+     ],
+     [
+      0.709,
+      0.564
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "x starts at 0, so an x raise is a no-op; y knockdown to 0.1x gives a predicted a-optimal score 0.0258 -> 0.0205, comparable to the other options and a different species from prior y0 runs.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.2132,
+    "chi2_per_point": 0.6176,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.0131,
+      0.0843
+     ],
+     [
+      0.0311,
+      0.0844
+     ],
+     [
+      0.0621,
+      0.0798
+     ],
+     [
+      0.125,
+      0.0814
+     ],
+     [
+      0.296,
+      0.0704
+     ],
+     [
+      0.632,
+      0.0701
+     ],
+     [
+      1.44,
+      0.0729
+     ],
+     [
+      2.64,
+      0.0795
+     ],
+     [
+      6.27,
+      0.0726
+     ],
+     [
+      14.2,
+      0.0818
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity scores for the y0 10x raise with even spacing give the largest predicted reduction (0.35 -> 0.214) and cut k uncertainty most; the budget allows only two more 25-cost runs.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.237,
+    "chi2_per_point": 0.5948,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.0022,
+      0.48
+     ],
+     [
+      0.424,
+      0.31
+     ],
+     [
+      0.854,
+      0.545
+     ],
+     [
+      0.204,
+      0.862
+     ],
+     [
+      0.00693,
+      0.503
+     ],
+     [
+      0.543,
+      0.284
+     ],
+     [
+      0.802,
+      0.658
+     ],
+     [
+      0.159,
+      0.851
+     ],
+     [
+      0.0221,
+      0.522
+     ],
+     [
+      0.601,
+      0.308
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Last affordable run (25 of 25 left). Sensitivity gives the lowest predicted a-optimal score after this intervention (0.246), with x raise the best of the candidates for pinning down the poorly determined k and the alpha group.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2196,
+    "chi2_per_point": 0.6632,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      9.04,
+      0.765
+     ],
+     [
+      9.14,
+      0.961
+     ],
+     [
+      8.8,
+      0.831
+     ],
+     [
+      10.2,
+      1.01
+     ],
+     [
+      9.6,
+      1.14
+     ],
+     [
+      9.72,
+      2.81
+     ],
+     [
+      3.56,
+      4.88
+     ],
+     [
+      1.63e-05,
+      3.39
+     ],
+     [
+      0.193,
+      0.346
+     ],
+     [
+      0.947,
+      0.604
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009544,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1537,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2053,
+    "usd": 0.001026
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 38,
+    "output_tokens": 5202,
+    "cache_read_input_tokens": 40289,
+    "cache_creation_input_tokens": 44083,
+    "usd": 0.008518
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1537,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2053,
+    "usd": 0.0010255,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

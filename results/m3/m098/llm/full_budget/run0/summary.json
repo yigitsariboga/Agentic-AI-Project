@@ -1,0 +1,154 @@
+{
+  "model": "m098",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 90.0,
+  "budget": 90.0,
+  "param_ids": [
+    "v0",
+    "v1",
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "true_params": [
+    1.0,
+    7.3,
+    65.0,
+    1.0,
+    500.0,
+    2.0,
+    0.9,
+    1.0,
+    10.0
+  ],
+  "initial_guess": [
+    0.668869723993781,
+    0.7354332414802315,
+    50.73872039106954,
+    1.3322801331752332,
+    672.1419992930062,
+    0.3357629457125239,
+    2.368952634318552,
+    0.6895536924327456,
+    19.76150372175785
+  ],
+  "estimate": [
+    3.1422391912102583,
+    0.03279808825162492,
+    110.8788254655651,
+    1.3187946158600314,
+    667.2826307368317,
+    1.9057687519731958,
+    0.9718455855232998,
+    0.9989445446630242,
+    9.824215223879522
+  ],
+  "scored_params": [
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "param_error_initial": 0.2876033463705414,
+  "param_error_final": 0.0771325063867406,
+  "param_error_all_initial": 0.3538512767090935,
+  "param_error_all_final": 0.376071235079831,
+  "heldout_error_initial": 0.5543944840481683,
+  "heldout_error_final": 0.0029777727452015785,
+  "not_identifiable_fim": [
+    "v1"
+  ],
+  "n_identifiable_learned": 8,
+  "n_params": 9,
+  "llm_cost_usd": 0.00832048,
+  "llm_usage": {
+    "total_usd": 0.00832,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1053,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1749,
+        "usd": 0.000746
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 4370,
+        "cache_read_input_tokens": 32298,
+        "cache_creation_input_tokens": 40507,
+        "usd": 0.007575
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Do not rely on a single unperturbed baseline run. A baseline fit alone can be unstable (parameters shifted by several-fold between fits), so the next experiment should be an intervention that changes the system.\n- (score 5) Vary starting amounts and knock species down, using both high (about 5-10x) and low (about 0.1-0.2x) levels, with time spacing matched to the fast transient. Judge each new run by the refit change in parameter error. Diminishing returns may only appear after many runs, so check the refit before stopping.\n- (score 4) Optimal-design scores are only rough guides to realized gains. Run the cheapest informative intervention, refit, and check whether parameter error actually fell before committing more budget. Some runs will make error worse, so refit before deciding.\n- (score 3) Measured species alone may not reveal hidden-species couplings. Interventions that change a hidden species' starting amount (or knock it down) were needed to constrain its parameters, so include at least one such intervention early.\n- (score 2) Spend the budget early and keep a reserve only if the fit is still unstable. Late runs on hidden species, once the error is already low, rarely justify their cost.\n- (score 2) Raising a hidden species' starting amount (about 10x) was the single most useful intervention in this run, cutting error by more than half. When a hidden species has an unidentified production or consumption term, raise it early rather than knocking down measured species.\n- (score 1) Shorter runs (about 8 points on the measured species, cost about 21) gave gains comparable to 12-point runs. When budget is tight, prefer more runs with fewer points over fewer full-length runs, provided the points still cover the fast transient.\n- (score 1) Knockdowns are not automatically helpful. A knockdown of an input-side measured species made the fit worse before a later refit recovered it. Judge each intervention by the refit parameter error, and do not assume a knockdown will help.\n- (score 1) Once error has been flat for two or three consecutive runs, stop buying runs. Knockdowns and low-level starts that only probe already-constrained parameters added cost without reducing error, so bank the remaining budget.\n- (score 1) Hidden species with unexplained production or consumption terms are the best first targets: a high start (about 10x) of the one with the largest unexplained dynamics gave the biggest single error drop.\n- (score 1) Low-level starts (about 0.1x) of hidden species were useful after high-level starts, because they probe Michaelis-type constants that high starts saturate. Use them once the high-start runs have been refit.\n- (score 1) If error is still falling when the budget is nearly spent, use the remaining budget on one more hidden-species intervention rather than banking it. Reserve budget only when the fit is unstable.",
+  "plan": "**Experiment plan (budget 90; cost = 5 + measured values per run; only Z is measured)**\n\n1. **Run 1: short baseline, reference amounts (Z=0.15, Y=1.6).** Measure Z at 8 early-spaced points, covering the fast transient (cost 13). This anchors the fit but is not relied on alone.\n2. **Run 2: high hidden-species start, Y \u00d710 (Y=16).** Measure Z at 10 early-spaced points (cost 15). Y has the unexplained production and consumption terms (Vm3, k, Ka, Kr), so this is the most informative intervention. Refit and check the change in parameter error.\n3. **Run 3: low hidden-species start, Y \u00d70.1 (Y=0.16).** Measure Z at 10 points (cost 15). This probes the Michaelis-type constants (K2, Kr) that the high start saturates. Run it only after Run 2 is refit.\n4. **Run 4: high measured-species start, Z \u00d710 (Z=1.5).** Measure Z at 10 points, early-spaced (cost 15). This tests the v0/v1 and kf couplings. Use it only if Run 3 still leaves error high.\n5. **Run 5: knock Z down to 0.1x, or start Z at 0.1x.** Measure Z at 10 points (cost 15). Judge it by refit error. Knockdowns can worsen the fit before a refit recovers it, so do not assume they help.\n6. **Spacing:** use \"early\" spacing throughout, dense in the first ~0.5 time units and sparse toward t=5, so the fast transient is captured.\n7. **Stopping rule:** refit after every run. If error is flat for two consecutive runs, stop and bank the rest. If error is still falling near the end, spend the remaining ~17 on one more Y-start intervention (10 points, cost 15).",
+  "profile_likelihood": {
+    "v0": {
+      "estimate": 3.1422391912102583,
+      "ci95_low": 1.9826188958076145,
+      "ci95_high": 4.980113503233654,
+      "identifiable": true
+    },
+    "v1": {
+      "estimate": 0.03279808825162492,
+      "ci95_low": null,
+      "ci95_high": 0.20694194667272287,
+      "identifiable": false
+    },
+    "Vm2": {
+      "estimate": 110.8788254655651,
+      "ci95_low": 69.95980927483579,
+      "ci95_high": 175.73109566845807,
+      "identifiable": true
+    },
+    "K2": {
+      "estimate": 1.3187946158600314,
+      "ci95_low": 0.832103148737822,
+      "ci95_high": 2.090148608930933,
+      "identifiable": true
+    },
+    "Vm3": {
+      "estimate": 667.2826307368317,
+      "ci95_low": 421.0268767074688,
+      "ci95_high": 1057.5716989023474,
+      "identifiable": true
+    },
+    "Kr": {
+      "estimate": 1.9057687519731958,
+      "ci95_low": 1.2024587909383397,
+      "ci95_high": 3.0204399214074305,
+      "identifiable": true
+    },
+    "Ka": {
+      "estimate": 0.9718455855232998,
+      "ci95_low": 0.6131931098865797,
+      "ci95_high": 1.5402714526192627,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.9989445446630242,
+      "ci95_low": 0.6302913971835575,
+      "ci95_high": 1.5832204084825938,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 9.824215223879522,
+      "ci95_low": 6.19866074926091,
+      "ci95_high": 15.570331829599485,
+      "identifiable": true
+    }
+  }
+}

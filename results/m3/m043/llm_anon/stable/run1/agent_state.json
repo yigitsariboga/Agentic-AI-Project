@@ -1,0 +1,511 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 2 species \u00d7 10 points = 25 per run, so 6 runs fit exactly)**\n\n1. **Run 1, baseline:** default initial amounts, t = 0 to 5, 10 evenly spaced points, measure sp2 and sp4. This gives the reference trajectory and a first fit.\n2. **Refit after run 1.** Check the parameter covariance or sensitivities and rank parameters by how poorly they are identified. Use that ranking to choose runs 2 to 5.\n3. **Run 2, raise sp4 about 10x** (0.36 \u2192 ~3.6), same time grid. This probes sp4-driven production and consumption terms that the baseline barely excites.\n4. **Run 3, knock sp4 down to 0.1x** (~0.036). This isolates the sp4-dependent terms from the sp4-independent ones.\n5. **Run 4, set hidden sp3 to its reference level (0.891)** and measure sp2 and sp4. Hidden-species interventions are only seen through their effects on sp2 and sp4, but they often expose parameters the baseline cannot.\n6. **Run 5, raise sp2 to about 10x its reference (~4.4)** or knock it down if the refit points to sp2 terms. Choose whichever direction targets the parameters still poorly identified.\n7. **Run 6, reserved for the least-identified group** after the refit. Use \"early\" spacing here if the fast initial transients are still poorly constrained (par1 is large, so fast dynamics are likely).\n8. **Feasibility check:** sp2 and sp3 default to 0, so a 0.1x\u201310x factor on them has no effect. Set them to absolute levels (reference values or multiples of them) instead, and confirm the tool accepts absolute levels before buying.\n9. **Stopping rule:** after each refit, stop early if the maximum relative parameter change is under about 1% and only a few parameters remain uncertain. Otherwise spend the final run as in step 7.\n10. Keep every run at 10 points and 2 measured species so the total cost stays at or below 150.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference trajectory to start the fit and rank parameter identifiability.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 11.36,
+    "chi2_per_point": 1.568,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.104,
+      0.901
+     ],
+     [
+      0.236,
+      0.657
+     ],
+     [
+      0.205,
+      0.388
+     ],
+     [
+      0.216,
+      0.288
+     ],
+     [
+      0.0913,
+      0.969
+     ],
+     [
+      0.269,
+      0.718
+     ],
+     [
+      0.233,
+      0.402
+     ],
+     [
+      0.245,
+      0.338
+     ],
+     [
+      0.107,
+      0.882
+     ],
+     [
+      0.287,
+      0.523
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 10
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising sp2 10x cuts the a-optimal score most (5940 to 62) and constrains par2, par3, par5 which are poorly identified; simulation confirms the intervention changes the trajectory.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 33.97,
+    "chi2_per_point": 8.81,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.275,
+      1.38
+     ],
+     [
+      0.244,
+      0.8
+     ],
+     [
+      0.261,
+      0.711
+     ],
+     [
+      0.239,
+      0.433
+     ],
+     [
+      0.22,
+      0.325
+     ],
+     [
+      0.241,
+      0.242
+     ],
+     [
+      0.186,
+      0.268
+     ],
+     [
+      0.19,
+      0.298
+     ],
+     [
+      0.124,
+      0.43
+     ],
+     [
+      0.459,
+      0.56
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp4",
+     "factor": 10
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising sp4 10x gives the largest a-optimal improvement (947 to 576) and constrains par1, par2, par4, par5 and par3 most among options.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 55.08,
+    "chi2_per_point": 3.889,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.275,
+      2.75
+     ],
+     [
+      0.289,
+      2.32
+     ],
+     [
+      0.323,
+      1.7
+     ],
+     [
+      0.244,
+      1.36
+     ],
+     [
+      0.274,
+      1.24
+     ],
+     [
+      0.27,
+      0.923
+     ],
+     [
+      0.239,
+      0.643
+     ],
+     [
+      0.229,
+      0.466
+     ],
+     [
+      0.189,
+      0.303
+     ],
+     [
+      0.189,
+      0.318
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp2"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows knocking sp2 down to 0.1x gives the largest a-optimal improvement (0.435 to 0.289), targeting par3, par2 and par8 which remain least identified.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 15.45,
+    "chi2_per_point": 4.063,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0463,
+      0.702
+     ],
+     [
+      0.0367,
+      0.767
+     ],
+     [
+      0.0421,
+      0.783
+     ],
+     [
+      0.0414,
+      0.871
+     ],
+     [
+      0.0463,
+      1.1
+     ],
+     [
+      0.0375,
+      1.06
+     ],
+     [
+      0.0403,
+      0.927
+     ],
+     [
+      0.042,
+      0.962
+     ],
+     [
+      0.033,
+      0.981
+     ],
+     [
+      0.0374,
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 5
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising hidden sp3 gives the largest reduction in the poorly identified par3 (0.41 relative uncertainty, the worst), and simulation shows a clear response.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.004291,
+    "chi2_per_point": 7.961,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0774,
+      0.72
+     ],
+     [
+      0.244,
+      0.658
+     ],
+     [
+      0.245,
+      0.369
+     ],
+     [
+      0.175,
+      0.353
+     ],
+     [
+      0.0863,
+      0.765
+     ],
+     [
+      0.215,
+      0.593
+     ],
+     [
+      0.256,
+      0.433
+     ],
+     [
+      0.194,
+      0.296
+     ],
+     [
+      0.0835,
+      0.8
+     ],
+     [
+      0.248,
+      0.549
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 0.1
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Last affordable run (25 left). Sensitivity shows lowering sp3 to 0.1x gives the largest a-optimal improvement (0.254 to 0.160) and tightens par3, par6, par8 and par11, the poorest-identified parameters.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.008489,
+    "chi2_per_point": 8.624,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0992,
+      0.849
+     ],
+     [
+      0.271,
+      0.652
+     ],
+     [
+      0.257,
+      0.376
+     ],
+     [
+      0.26,
+      0.302
+     ],
+     [
+      0.0884,
+      1.04
+     ],
+     [
+      0.256,
+      0.623
+     ],
+     [
+      0.214,
+      0.409
+     ],
+     [
+      0.195,
+      0.285
+     ],
+     [
+      0.0777,
+      0.822
+     ],
+     [
+      0.244,
+      0.563
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.010108,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1653,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1324,
+    "usd": 0.000992
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 40,
+    "output_tokens": 5152,
+    "cache_read_input_tokens": 49100,
+    "cache_creation_input_tokens": 48353,
+    "usd": 0.009115
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1653,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1324,
+    "usd": 0.0009924,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

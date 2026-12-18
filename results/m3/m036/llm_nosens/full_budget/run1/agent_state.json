@@ -1,0 +1,512 @@
+{
+ "plan": "**Experiment plan (budget 150; each run with 10 points on M and P costs 25, so about 6 runs total)**\n\n1. **Run 1: raise P 10x (P0 = 10), early spacing, 10 points, measure M and P.** P is the feedback species, so this tests DBT and ProteinD_D, which a plain run barely excites.\n2. **Run 2: raise M 10x (M0 = 10), early spacing, 10 points, measure M and P.** This drives translation (TL_V) and tests the M-to-P coupling and the TC parameters.\n3. **Refit after Runs 1 and 2.** Check per-parameter uncertainty and the max relative parameter change. Do not trust the first fit alone, since early fits can get worse.\n4. **Run 3: knock P down to 0.1x, early spacing.** This targets the DBT and TC_Keq/TC_Pcrit feedback from the other side. Use it only if DBT parameters are still wide.\n5. **Run 4: knock M down to 0.1x, or raise M again with even spacing to t = 60.** Choose by which parameter is widest after Run 3. Use the long even run if the TL_V or mRNAD_D estimates are still poor, since it covers slow late dynamics.\n6. **Refit after each run and track the error.** Keep buying while error drops by more than about 0.05 per run. Stop early if several refits change by less than about 0.01.\n7. **Reserve the last run (about 25 cost) for the single most uncertain parameter after the final refit.** Pick a run that changes that parameter's species (raise or knockdown), not a repeat of an earlier perturbation.\n8. **Sampling:** measure both M and P at every run, with dense early times (roughly the first 10\u201315 time units) and sparser points out to t = 60. Avoid spending points on the flat late tail once the curves have settled.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Strong 10x raise of P, the feedback species, excites the DBT and ProteinD_D parameters that a plain run barely moves. Both species are measured, with dense early points.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.07,
+    "chi2_per_point": 0.5449,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.09,
+      9.83
+     ],
+     [
+      0.885,
+      11.2
+     ],
+     [
+      0.835,
+      9.46
+     ],
+     [
+      0.95,
+      8.97
+     ],
+     [
+      0.852,
+      9.74
+     ],
+     [
+      0.766,
+      10.1
+     ],
+     [
+      0.542,
+      6.17
+     ],
+     [
+      0.327,
+      3.01
+     ],
+     [
+      1.71,
+      3.05
+     ],
+     [
+      0.747,
+      2.18
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising M 10x drives translation (TL_V) and the M-to-P coupling, which the P raise did not excite. It is the next distinct intervention on the other measured species.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 1.389,
+    "chi2_per_point": 0.6159,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      9.98,
+      1.37
+     ],
+     [
+      9.12,
+      1.33
+     ],
+     [
+      10.0,
+      2.4
+     ],
+     [
+      9.49,
+      3.5
+     ],
+     [
+      8.93,
+      6.16
+     ],
+     [
+      8.91,
+      8.98
+     ],
+     [
+      5.08,
+      15.5
+     ],
+     [
+      2.61,
+      18.1
+     ],
+     [
+      0.679,
+      7.66
+     ],
+     [
+      0.675,
+      2.05
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Both measured species have been raised so far; knocking P down to 0.1x tests the P-dependent feedback (DBT, ProteinD_D, TC_Pcrit) from the other side, and is a distinct perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 1.994,
+    "chi2_per_point": 0.6013,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.941,
+      0.0947
+     ],
+     [
+      1.07,
+      0.0957
+     ],
+     [
+      1.36,
+      0.0862
+     ],
+     [
+      1.26,
+      0.0865
+     ],
+     [
+      1.93,
+      0.102
+     ],
+     [
+      2.9,
+      0.104
+     ],
+     [
+      4.15,
+      0.105
+     ],
+     [
+      6.28,
+      0.113
+     ],
+     [
+      7.08,
+      0.096
+     ],
+     [
+      7.81,
+      0.111
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Measured species M has not been knocked down yet; a 0.1x M knockdown tests the TC and TL_V parameters from the low side, while TC_Keq and the DBT parameters are still poorly constrained.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 67.44,
+    "chi2_per_point": 0.6664,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.106,
+      1.11
+     ],
+     [
+      0.0836,
+      0.94
+     ],
+     [
+      0.0962,
+      0.784
+     ],
+     [
+      0.0945,
+      0.641
+     ],
+     [
+      0.106,
+      0.216
+     ],
+     [
+      0.0856,
+      0.000308
+     ],
+     [
+      0.092,
+      0.000266
+     ],
+     [
+      0.0958,
+      0.000274
+     ],
+     [
+      0.0753,
+      0.000279
+     ],
+     [
+      0.0852,
+      0.000311
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 3
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Both species are already perturbed in strong directions; a moderate 3x P raise with even spacing samples the slow mid-to-late dynamics (up to t=60) that the early-spaced runs missed, without repeating a prior perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 583.7,
+    "chi2_per_point": 0.6417,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.577,
+      1.73
+     ],
+     [
+      1.88,
+      0.0243
+     ],
+     [
+      1.77,
+      2.3
+     ],
+     [
+      0.879,
+      3.11
+     ],
+     [
+      0.642,
+      1.87
+     ],
+     [
+      1.54,
+      0.0161
+     ],
+     [
+      1.91,
+      2.6
+     ],
+     [
+      0.964,
+      2.65
+     ],
+     [
+      0.633,
+      2.04
+     ],
+     [
+      1.56,
+      0.0114
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 3
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "The last affordable run (25 cost) should cover the slow late dynamics that the early-spaced runs missed. A 3x M raise with even spacing to t=60 is distinct from the earlier M raise and M knockdown, and it probes the TC and TL_V coupling over the full time range.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1605,
+    "chi2_per_point": 0.7038,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      1.73,
+      3.85
+     ],
+     [
+      0.961,
+      4.31
+     ],
+     [
+      0.576,
+      2.12
+     ],
+     [
+      1.21,
+      0.00562
+     ],
+     [
+      1.82,
+      2.69
+     ],
+     [
+      1.08,
+      3.42
+     ],
+     [
+      0.569,
+      2.19
+     ],
+     [
+      0.754,
+      0.0706
+     ],
+     [
+      1.64,
+      2.07
+     ],
+     [
+      1.04,
+      3.11
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006066,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1454,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1985,
+    "usd": 0.000976
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2727,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 29800,
+    "usd": 0.005091
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1454,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1985,
+    "usd": 0.0009755,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

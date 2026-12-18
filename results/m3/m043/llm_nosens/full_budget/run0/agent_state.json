@@ -1,0 +1,478 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + measured values)**\n\n1. **Baseline (default state, even spacing, 10 points, measure Z and Y): cost 25.** Use it only to set time scales and check that Z and Y actually move. Expect a poorly identified refit.\n2. **Refit after the baseline.** Record which parameters move most. Do not treat this fit as final.\n3. **Raise Y from 0.36 to about 3.6 (10x, or 5x if the fit is unstable), 20 even points, measure Z and Y: cost 45.** Y is the only intervenable species with a nonzero start, so this is the main lever. It drives the Z path and should constrain the Y-related terms (v2, v3, v5) and the coupling into Z.\n4. **Refit and compare error reduction.** If Z-side parameters (vin, v4, v7, a) still move most, go to step 5.\n5. **Knock Y down to 0.1x (0.036), early spacing, 20 points, measure Z and Y: cost 45.** Dense early sampling catches fast production and decay terms that the baseline misses.\n6. **Z and Rho cannot be raised.** Both start at 0, so raising them does nothing. Knocking Z down is also a no-op from 0. Constrain their terms only indirectly, through Y interventions and the Z trajectories they produce.\n7. **Split check:** 25 + 45 + 45 = 115, leaving 35 for one adaptive run. Use 15 points (cost 35) on the intervention that most reduced error in steps 3 and 5, or on the parameter that still moves most after refit.\n8. **Stopping rule:** stop when refit changes fall well below the 10% noise level or error stops improving. If budget remains, spend it on a cheap late-time check (even spacing) of the least-constrained coupling, such as a and v6/v7.\n9. **After each refit, re-check** which intervention cut error most and which parameter still moves most, then retarget the next run.\n10. **Do not spend early budget** on any run that leaves error unchanged after refit. Switch to a Y raise or knockdown with a different spacing instead.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline from default state to set time scales and confirm Z and Y move; cheap at 25.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 29.87,
+    "chi2_per_point": 0.5446,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.092,
+      0.87
+     ],
+     [
+      0.311,
+      0.709
+     ],
+     [
+      0.242,
+      0.354
+     ],
+     [
+      0.218,
+      0.309
+     ],
+     [
+      0.0863,
+      1.06
+     ],
+     [
+      0.295,
+      0.504
+     ],
+     [
+      0.259,
+      0.35
+     ],
+     [
+      0.208,
+      0.279
+     ],
+     [
+      0.087,
+      0.906
+     ],
+     [
+      0.256,
+      0.563
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Y is the only intervenable species with a nonzero start, so raising it 10x should expose the Y-related terms (v2, v3, v5) and the coupling into Z. The baseline alone is poorly identified.",
+   "cost": 45.0,
+   "remaining_budget": 80.0,
+   "fit": {
+    "max_relative_change": 7.451,
+    "chi2_per_point": 3.927,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0
+    ],
+    "values": [
+     [
+      0.285,
+      3.51
+     ],
+     [
+      0.286,
+      2.89
+     ],
+     [
+      0.318,
+      3.1
+     ],
+     [
+      0.277,
+      2.31
+     ],
+     [
+      0.268,
+      2.31
+     ],
+     [
+      0.241,
+      2.06
+     ],
+     [
+      0.304,
+      1.69
+     ],
+     [
+      0.263,
+      1.57
+     ],
+     [
+      0.284,
+      1.51
+     ],
+     [
+      0.22,
+      1.21
+     ],
+     [
+      0.263,
+      0.909
+     ],
+     [
+      0.269,
+      0.927
+     ],
+     [
+      0.261,
+      0.744
+     ],
+     [
+      0.261,
+      0.559
+     ],
+     [
+      0.25,
+      0.54
+     ],
+     [
+      0.223,
+      0.381
+     ],
+     [
+      0.204,
+      0.374
+     ],
+     [
+      0.196,
+      0.338
+     ],
+     [
+      0.188,
+      0.325
+     ],
+     [
+      0.246,
+      0.282
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Y is the only intervenable species with a nonzero start, and the Y raise already constrained the Y-related terms. Knocking Y down to 0.1x with early sampling tests the production and decay terms that the raise and baseline leave weak.",
+   "cost": 45.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 19.89,
+    "chi2_per_point": 1.561,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00719,
+     0.0103,
+     0.0149,
+     0.0214,
+     0.0308,
+     0.0443,
+     0.0637,
+     0.0916,
+     0.132,
+     0.19,
+     0.273,
+     0.392,
+     0.564,
+     0.812,
+     1.17,
+     1.68,
+     2.42,
+     3.48,
+     5.0
+    ],
+    "values": [
+     [
+      0.00995,
+      0.0373
+     ],
+     [
+      0.0153,
+      0.0436
+     ],
+     [
+      0.0181,
+      0.0399
+     ],
+     [
+      0.0276,
+      0.035
+     ],
+     [
+      0.0316,
+      0.032
+     ],
+     [
+      0.032,
+      0.0423
+     ],
+     [
+      0.0527,
+      0.0356
+     ],
+     [
+      0.0507,
+      0.0334
+     ],
+     [
+      0.0484,
+      0.0319
+     ],
+     [
+      0.0444,
+      0.035
+     ],
+     [
+      0.0549,
+      0.0368
+     ],
+     [
+      0.0477,
+      0.0398
+     ],
+     [
+      0.0665,
+      0.0335
+     ],
+     [
+      0.0469,
+      0.0369
+     ],
+     [
+      0.0615,
+      0.0369
+     ],
+     [
+      0.0552,
+      0.0329
+     ],
+     [
+      0.0521,
+      0.0361
+     ],
+     [
+      0.0671,
+      0.0352
+     ],
+     [
+      0.0529,
+      0.0409
+     ],
+     [
+      0.0484,
+      0.0339
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "Remaining budget of 35 buys one 15-point run (5 + 30). The Y raise is the only lever on a nonzero start, and the current fit is still poor (chi2 per point 1.56 after the knockdown), so a 5x raise with even spacing adds a different Y-level constraint than the 10x raise.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.03357,
+    "chi2_per_point": 2.26,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.333,
+     0.667,
+     1.0,
+     1.33,
+     1.67,
+     2.0,
+     2.33,
+     2.67,
+     3.0,
+     3.33,
+     3.67,
+     4.0,
+     4.33,
+     4.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.271,
+      1.65
+     ],
+     [
+      0.293,
+      1.39
+     ],
+     [
+      0.267,
+      1.09
+     ],
+     [
+      0.245,
+      0.894
+     ],
+     [
+      0.262,
+      0.607
+     ],
+     [
+      0.25,
+      0.463
+     ],
+     [
+      0.251,
+      0.372
+     ],
+     [
+      0.201,
+      0.333
+     ],
+     [
+      0.211,
+      0.273
+     ],
+     [
+      0.216,
+      0.292
+     ],
+     [
+      0.275,
+      0.262
+     ],
+     [
+      0.208,
+      0.25
+     ],
+     [
+      0.198,
+      0.298
+     ],
+     [
+      0.229,
+      0.239
+     ],
+     [
+      0.0538,
+      0.586
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.004164,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1662,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1720,
+    "usd": 0.001046
+   },
+   "executor": {
+    "calls": 4,
+    "input_tokens": 16,
+    "output_tokens": 1600,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 18531,
+    "usd": 0.003118
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1662,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1720,
+    "usd": 0.0010464,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

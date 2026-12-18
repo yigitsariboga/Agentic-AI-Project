@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 5,
+  "budget_used": 145.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.44114339692246646,
+    4.311930688445789,
+    0.11223446474976687,
+    0.2501138274503795,
+    5.845881756799345e-05,
+    1.2474014571207497
+  ],
+  "estimate": [
+    0.8653786645233278,
+    1.1453296988431625,
+    0.7940181667124849,
+    0.8059184507093313,
+    9.906041836852586e-05,
+    1.6238922413842154
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.4380750820180728,
+  "param_error_final": 0.010837729874409159,
+  "param_error_all_initial": 0.4380750820180728,
+  "param_error_all_final": 0.010837729874409159,
+  "heldout_error_initial": 1.1853826564599441,
+  "heldout_error_final": 0.012938377031447564,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.007731205,
+  "llm_usage": {
+    "total_usd": 0.007731,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1277,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1960,
+        "usd": 0.000884
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 32,
+        "output_tokens": 4214,
+        "cache_read_input_tokens": 36448,
+        "cache_creation_input_tokens": 34981,
+        "usd": 0.006847
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Prefer intervention experiments (raising a starting amount by roughly 5-10x, or knocking a species down to about 0.1x) over repeated reference-condition runs. In past runs, the baseline alone did little to pin parameters, while raising a measured or upstream species gave the largest error reduction. Start with one baseline, then spend the rest on interventions.\n- (score 4) Before each purchase, compare how much each candidate intervention changes the simulated measured trajectories relative to the noise (about 10%). Interventions that barely move the measured species will not constrain anything, whatever a ranking says.\n- (score 3) Interventions on a species with a default of zero do nothing when scaled by a factor. Before planning around an absolute-level setting, confirm the tool actually supports it; if it only scales amounts, choose a non-zero species to perturb instead.\n- (score 3) Dense early sampling after a large intervention on a non-zero species captured fast transients and gave the biggest single gain. Use early spacing for interventions expected to produce fast dynamics, and even spacing for slower knockdowns.\n- (score 2) Not every purchase helps. The last experiment (a knockdown) raised parameter error from 0.068 to 0.115 after refit. When the error is already low, prefer experiments that probe a different species or a different regime, and compare the refit error after each purchase so a bad refit can be spotted and the next choice adjusted.\n- (score 2) Pick interventions on different branches of the pathway (one upstream raise, one measured-species raise). Complementary branches constrained more parameters together than two runs on the same branch would likely have.\n- (score 2) Use the sensitivity or design score only as a ranking. Confirm the top pick with a simulated change in the measured species before buying, and skip any candidate whose predicted change is below the noise level.\n- (score 1) Watch chi2 per point after each refit. If it climbs well above 1 while the fit stalls, suspect a local minimum or structural mismatch. Refit from several starting points, or buy an experiment that probes the mismatched species, rather than repeating similar runs.\n- (score 1) Design-score rankings can overrate an intervention. A top-ranked raise of an upstream pool (sp2) cut error only from 0.89 to 0.82, while a modest-looking raise of a mid-pathway species with early sampling cut it to 0.12. Prefer candidates that show large simulated changes in the measured species, and test a second intervention on a different pathway branch before concluding one is best.\n- (score 1) Stop buying once parameter error and prediction error on candidate experiments are both low and the refit has stabilized across two or more consecutive purchases. Unused budget is fine; extra runs risk making the fit worse.\n- (score 1) A knockdown of a mid-pathway species, sampled densely early, was the most informative single purchase. Rank knockdowns of intermediate species high when the sensitivity score suggests they constrain parameters that are otherwise unidentifiable.\n- (score 1) Cost is roughly fixed overhead plus a per-point charge for each measured species. Plan the number of runs from that formula, and prefer fewer, well-chosen 10-point runs over many small ones.\n- (score 1) If an intervention makes parameter error worse after refit, do not repeat it. Switch to an intervention on a different species or branch, and check whether the fit needs restarts from several initial guesses.",
+  "plan": "**Experiment plan (budget 150; each 10-point run with 2 measured species costs 5 + 20 = 25, so about 6 runs fit)**\n\n1. **Baseline (reference amounts, even spacing, 10 points, t to 17.5): cost 25.** Use it as the anchor for every later comparison. Use sp1 = 0.977 from the reference amounts, not the default of 0.\n2. **Before buying anything else, check that sp1 interventions are supported.** Its default is 0, so a 0.1x\u201310x factor does nothing. Confirm that the tool accepts an absolute or reference-level sp1 setting. If it doesn't, skip sp1 scaling.\n3. **Experiment 2: raise sp2 about 5\u201310x, early spacing, 10 points: cost 25.** sp2 is non-zero, measurable, and upstream, so the simulated change should be large. Early sampling captures the fast transient.\n4. **Experiment 3: knock down sp3 to 0.1x, even spacing, 10 points: cost 25.** sp3 is intervenable but not measurable, so this run probes it only through its effects on sp1 and sp2. Confirm the simulated change in sp1/sp2 exceeds the ~10% noise before buying.\n5. **Experiment 4: a second branch, chosen by the refit.** If par5 or par6 remains poorly identified, use a sp1 intervention (only if step 2 confirmed it works), otherwise a second sp2 level (e.g., 0.1x knockdown, early sampling). Cost 25.\n6. **After each purchase, refit from several starting points and compare parameter error and chi\u00b2 per point.** Do not repeat an intervention that raised error after refit.\n7. **Reserve about 25 for one verification run,** only if the refit has not yet stabilized. Stop early if the last two refits agree and predicted changes on candidate experiments are below noise.\n\nPlanned split: baseline 25, sp2 raise 25, sp3 knockdown 25, branch test 25, reserve 25 (about 125 used, 25 unused).",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8653786645233278,
+      "ci95_low": 0.5460170241374549,
+      "ci95_high": 1.371532754304112,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1453296988431625,
+      "ci95_low": 0.7226541853363813,
+      "ci95_high": 1.8152252428200655,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.7940181667124849,
+      "ci95_low": 0.5009915939379408,
+      "ci95_high": 1.258433987113071,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8059184507093313,
+      "ci95_low": 0.5085001655271512,
+      "ci95_high": 1.2772946662080267,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 9.906041836852586e-05,
+      "ci95_low": 2.488285207995626e-05,
+      "ci95_high": 0.0002488285207995624,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.6238922413842154,
+      "ci95_low": 1.0246067363457736,
+      "ci95_high": 2.5736957586602625,
+      "identifiable": true
+    }
+  }
+}

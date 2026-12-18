@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point run costs 25, so 6 runs fit exactly)**\n\n1. **Run 1, reference:** default amounts (x=0, y=0.8, y0=0.1), measure x and y at 10 evenly spaced points over t=0\u201317.5. This gives the overall dynamics and the first refit.\n2. **Run 2, hidden upstream raise:** raise y0 about 10x (to ~1.0), measure x and y with early-dense spacing. y0 is hidden and likely drives the alpha_0 and alpha_y production terms, so the raise should excite those fast transients.\n3. **Run 3, measured-state raise:** set x to about 0.977 (x starts at 0 by default, so this is the reference-scale starting amount), measure with even spacing. This isolates beta_x decay and any x-dependent feedback into k and alpha_k.\n4. **Run 4, knock down y:** set y to 0.1x (0.08), early-dense spacing. This isolates beta_y and the y production terms with less cross-talk from y decay.\n5. **Run 5, raise y:** raise y to about 5x (4.0) if the refits still leave k or alpha_k poorly constrained. This tests the nonlinear term directly. If Run 3 or 4 already reduced those errors, use a milder 2\u20133x raise instead.\n6. **Run 6, final slot:** after refitting, pick the parameter with the largest remaining uncertainty (likely k/alpha_k or alpha_0). Choose between a y0 knockdown (0.1x) and a repeat y0 raise at 2\u20133x, and use it to fix that parameter.\n\n**Rules across runs:**\n- Vary one species per run, and rank candidates by the error actually reduced after each refit.\n- Judge convergence by the parameter error trend across at least two consecutive refits, not by a single max-relative-change value.\n- Spend the full budget; do not hold back a reserve.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Reference run over the full horizon to see overall dynamics and get the first refit.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 8.502,
+    "chi2_per_point": 0.8005,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.317,
+      0.247
+     ],
+     [
+      1.15,
+      0.588
+     ],
+     [
+      0.408,
+      0.783
+     ],
+     [
+      0.000736,
+      0.604
+     ],
+     [
+      0.338,
+      0.336
+     ],
+     [
+      0.979,
+      0.447
+     ],
+     [
+      0.38,
+      0.725
+     ],
+     [
+      0.00177,
+      0.504
+     ],
+     [
+      0.41,
+      0.287
+     ],
+     [
+      0.837,
+      0.541
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Hidden upstream species y0 raised 10x to excite the alpha_0 and alpha_y production terms, as the plan recommends for hidden targets.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.296,
+    "chi2_per_point": 0.6544,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000178,
+      0.888
+     ],
+     [
+      0.00018,
+      0.802
+     ],
+     [
+      0.0002,
+      0.947
+     ],
+     [
+      0.000173,
+      0.782
+     ],
+     [
+      0.000172,
+      0.857
+     ],
+     [
+      0.000196,
+      0.789
+     ],
+     [
+      0.0025,
+      0.517
+     ],
+     [
+      0.534,
+      0.294
+     ],
+     [
+      0.000452,
+      0.709
+     ],
+     [
+      0.489,
+      0.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 5
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "x starts at 0 by default, so multiplying it does nothing. A 5x y raise excites the alpha_k and beta_y terms, which the reference and y0 runs leave weakly constrained.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.06299,
+    "chi2_per_point": 0.6425,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      1.57e-05,
+      4.09
+     ],
+     [
+      1.74e-05,
+      4.71
+     ],
+     [
+      1.55e-05,
+      4.17
+     ],
+     [
+      1.9e-05,
+      3.39
+     ],
+     [
+      2.02e-05,
+      2.65
+     ],
+     [
+      2.56e-05,
+      2.5
+     ],
+     [
+      0.000118,
+      1.01
+     ],
+     [
+      0.349,
+      0.224
+     ],
+     [
+      0.000161,
+      0.729
+     ],
+     [
+      0.281,
+      0.285
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "x starts at 0, so an x raise does nothing. Knocking down hidden y0 to 0.1x isolates the alpha_0 and alpha_y production terms, which were weakly constrained by the reference and raise runs.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.22,
+    "chi2_per_point": 0.5241,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000199,
+      0.832
+     ],
+     [
+      0.00023,
+      0.82
+     ],
+     [
+      0.000239,
+      0.748
+     ],
+     [
+      0.000295,
+      0.709
+     ],
+     [
+      0.000798,
+      0.523
+     ],
+     [
+      0.0334,
+      0.37
+     ],
+     [
+      0.429,
+      0.187
+     ],
+     [
+      1.7,
+      0.0484
+     ],
+     [
+      5.68,
+      0.0102
+     ],
+     [
+      14.7,
+      0.0102
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking y down to 0.1x isolates x production and beta_x decay (x grows nearly linearly with y held low), which constrains alpha_k and k, the least-constrained parameters.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.1781,
+    "chi2_per_point": 0.5332,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.0128,
+      0.0707
+     ],
+     [
+      0.027,
+      0.0864
+     ],
+     [
+      0.0607,
+      0.0769
+     ],
+     [
+      0.113,
+      0.083
+     ],
+     [
+      0.235,
+      0.0804
+     ],
+     [
+      0.638,
+      0.0782
+     ],
+     [
+      1.25,
+      0.0859
+     ],
+     [
+      3.05,
+      0.0829
+     ],
+     [
+      5.57,
+      0.0908
+     ],
+     [
+      13.4,
+      0.0819
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (25) buys exactly one 10-point run. k and alpha_k are the least constrained; a stronger 10x y raise pushes the nonlinear y-driven term harder than the earlier 5x run, which was the best-constraining run so far.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.06134,
+    "chi2_per_point": 0.6037,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      6.66e-06,
+      7.62
+     ],
+     [
+      6.85e-06,
+      9.5
+     ],
+     [
+      6.86e-06,
+      7.96
+     ],
+     [
+      8.67e-06,
+      8.51
+     ],
+     [
+      9.84e-06,
+      6.08
+     ],
+     [
+      1.6e-05,
+      5.21
+     ],
+     [
+      3.52e-05,
+      1.97
+     ],
+     [
+      0.0405,
+      0.375
+     ],
+     [
+      0.336,
+      1.04
+     ],
+     [
+      0.0783,
+      0.403
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006232,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1463,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1939,
+    "usd": 0.000974
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 26,
+    "output_tokens": 2967,
+    "cache_read_input_tokens": 5247,
+    "cache_creation_input_tokens": 29755,
+    "usd": 0.005258
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1463,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1939,
+    "usd": 0.0009743,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

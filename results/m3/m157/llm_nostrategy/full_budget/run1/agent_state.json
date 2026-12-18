@@ -1,0 +1,493 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 per run + 1 per measured value)**\n\n1. **Baseline (Exp 1):** Default amounts (x=0, y=0.8, y0=0.1), measure x and y at 12 evenly spaced times to t=17.5. Cost 29. This gives the reference trajectory and shows the overall timescales.\n2. **Early-dense baseline (Exp 2):** Same start, 12 points with \"early\" spacing. Cost 29. Captures fast initial changes in x and y, which are needed to separate beta_x and beta_y.\n3. **Raise x (Exp 3):** Start at x=0.977 (reference), measure x and y at 12 even points. Cost 29. Strongly drives the y equation, so it isolates beta_y and alpha_y.\n4. **Change y0 (Exp 4):** Set y0 to about 1.0 (10x) with x=0 and y=0.8, measure x and y at 12 even points. Cost 29. The y0 input is hidden, so this exposes alpha_0 and the alpha_k / k coupling through its effect on y.\n5. **Knock down y (Exp 5, optional):** Set y to 0.08 (knockdown_level 0.1) at the start, measure at about 8\u201310 early-then-even points. Cost roughly 23\u201325. This separates the y self-decay term (alpha_y) from production.\n6. **Remaining budget (~30):** After refitting, spend the rest on one run (about 14 points, cost 33 max, trimmed to fit) aimed at the parameter with the largest remaining uncertainty, likely k or alpha_k, using whichever start (high y0 or low x) is most sensitive to it.\n7. **Refit after every experiment** and check which parameters are still poorly constrained (large spread across fits) before choosing the next run.\n8. **Split:** about 116 on the four core experiments, about 34 reserved for the final targeted run. Never exceed 20 points per run (max_points).\n9. **Measurement focus:** Measure both x and y in every run, since both are observable and cheap to add. Use the full time span to 17.5 except in early-spaced runs.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity analysis shows raising x (10x) gives the largest reduction in uncertainty across all six parameters, so it is the most informative first experiment.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 68.2,
+    "chi2_per_point": 0.3971,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     1.46,
+     2.92,
+     4.38,
+     5.83,
+     7.29,
+     8.75,
+     10.2,
+     11.7,
+     13.1,
+     14.6,
+     16.0,
+     17.5
+    ],
+    "values": [
+     [
+      6.22,
+      4.24
+     ],
+     [
+      1.06e-05,
+      5.66
+     ],
+     [
+      2.03e-05,
+      2.67
+     ],
+     [
+      7.51e-05,
+      1.16
+     ],
+     [
+      0.00614,
+      0.538
+     ],
+     [
+      0.481,
+      0.316
+     ],
+     [
+      0.93,
+      0.491
+     ],
+     [
+      0.615,
+      0.941
+     ],
+     [
+      0.000299,
+      0.713
+     ],
+     [
+      0.0954,
+      0.349
+     ],
+     [
+      0.612,
+      0.287
+     ],
+     [
+      0.905,
+      0.678
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising y0 is the only candidate that makes alpha_y identifiable (score 86.9 vs infinite), while also tightening alpha_0 and k.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 102.8,
+    "chi2_per_point": 0.5705,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     1.46,
+     2.92,
+     4.38,
+     5.83,
+     7.29,
+     8.75,
+     10.2,
+     11.7,
+     13.1,
+     14.6,
+     16.0,
+     17.5
+    ],
+    "values": [
+     [
+      0.00063,
+      0.666
+     ],
+     [
+      0.208,
+      0.273
+     ],
+     [
+      0.796,
+      0.398
+     ],
+     [
+      0.772,
+      0.696
+     ],
+     [
+      0.0984,
+      0.805
+     ],
+     [
+      0.00999,
+      0.419
+     ],
+     [
+      0.378,
+      0.275
+     ],
+     [
+      0.824,
+      0.501
+     ],
+     [
+      0.641,
+      0.87
+     ],
+     [
+      0.000277,
+      0.696
+     ],
+     [
+      0.0757,
+      0.349
+     ],
+     [
+      0.602,
+      0.273
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity says a y0 x10 run with 20 early points gives the lowest A-optimal score (0.203 vs 0.558 now), and k is the least-constrained parameter, so this is the best use of budget. Cost is 45, leaving 47.",
+   "cost": 45.0,
+   "remaining_budget": 47.0,
+   "fit": {
+    "max_relative_change": 0.06715,
+    "chi2_per_point": 0.6471,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0252,
+     0.0362,
+     0.0521,
+     0.0749,
+     0.108,
+     0.155,
+     0.223,
+     0.321,
+     0.461,
+     0.664,
+     0.955,
+     1.37,
+     1.98,
+     2.84,
+     4.09,
+     5.88,
+     8.46,
+     12.2,
+     17.5
+    ],
+    "values": [
+     [
+      0.000175,
+      0.76
+     ],
+     [
+      0.000189,
+      0.77
+     ],
+     [
+      0.000217,
+      0.694
+     ],
+     [
+      0.000167,
+      0.698
+     ],
+     [
+      0.000191,
+      0.827
+     ],
+     [
+      0.000192,
+      0.846
+     ],
+     [
+      0.000175,
+      0.858
+     ],
+     [
+      0.00018,
+      0.925
+     ],
+     [
+      0.000163,
+      0.785
+     ],
+     [
+      0.000176,
+      0.897
+     ],
+     [
+      0.000225,
+      0.87
+     ],
+     [
+      0.000225,
+      0.899
+     ],
+     [
+      0.000477,
+      0.6
+     ],
+     [
+      0.0116,
+      0.467
+     ],
+     [
+      0.211,
+      0.284
+     ],
+     [
+      0.67,
+      0.29
+     ],
+     [
+      0.739,
+      0.769
+     ],
+     [
+      0.00117,
+      0.577
+     ],
+     [
+      0.722,
+      0.62
+     ],
+     [
+      0.808,
+      0.318
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Among the candidates, an unperturbed run measuring x and y at 10 even points gives the lowest A-optimal score (0.128 vs 0.222 now) and cuts the score most, while k is still the least constrained. Cost is 25, leaving 22.",
+   "cost": 25.0,
+   "remaining_budget": 22.0,
+   "fit": {
+    "max_relative_change": 0.1332,
+    "chi2_per_point": 0.7277,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.346,
+      0.296
+     ],
+     [
+      0.812,
+      0.489
+     ],
+     [
+      0.386,
+      0.822
+     ],
+     [
+      0.000682,
+      0.584
+     ],
+     [
+      0.39,
+      0.34
+     ],
+     [
+      0.758,
+      0.575
+     ],
+     [
+      0.32,
+      0.809
+     ],
+     [
+      0.00177,
+      0.548
+     ],
+     [
+      0.332,
+      0.29
+     ],
+     [
+      0.748,
+      0.63
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity showed this gives the lowest A-optimal score (0.117 vs 0.147 now), mainly tightening k, the least constrained parameter. Cost is 21 of the remaining 22.",
+   "cost": 21.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.03769,
+    "chi2_per_point": 0.73,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     2.19,
+     4.38,
+     6.56,
+     8.75,
+     10.9,
+     13.1,
+     15.3,
+     17.5
+    ],
+    "values": [
+     [
+      0.0344,
+      0.429
+     ],
+     [
+      0.773,
+      0.368
+     ],
+     [
+      0.461,
+      0.688
+     ],
+     [
+      0.00747,
+      0.502
+     ],
+     [
+      0.768,
+      0.33
+     ],
+     [
+      0.526,
+      0.7
+     ],
+     [
+      0.00152,
+      0.544
+     ],
+     [
+      0.568,
+      0.256
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008823,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1260,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 834,
+    "usd": 0.000735
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 42,
+    "output_tokens": 6241,
+    "cache_read_input_tokens": 41603,
+    "cache_creation_input_tokens": 36382,
+    "usd": 0.008088
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1260,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 834,
+    "usd": 0.0007346,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

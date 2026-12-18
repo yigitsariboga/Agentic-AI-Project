@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm_2pass",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "stable",
+  "n_experiments": 4,
+  "budget_used": 100.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.04143120983952962,
+    6.133478558975611,
+    0.13413258639059922,
+    0.01937863362170192,
+    0.05628541232468072
+  ],
+  "estimate": [
+    0.3164355359501695,
+    3.4450995745233377,
+    0.3689607043000408,
+    0.09616270454162457,
+    0.10063182623089
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.5158314402175912,
+  "param_error_final": 0.022004871348029746,
+  "param_error_all_initial": 0.5158314402175912,
+  "param_error_all_final": 0.022004871348029746,
+  "heldout_error_initial": 0.7999000998040514,
+  "heldout_error_final": 0.009299902374368582,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.00560686,
+  "llm_usage": {
+    "total_usd": 0.005607,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1598,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1899,
+        "usd": 0.001037
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 22,
+        "output_tokens": 2343,
+        "cache_read_input_tokens": 16226,
+        "cache_creation_input_tokens": 25873,
+        "usd": 0.00457
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Do not rely on plain baseline trajectories alone. Interventions that change the starting amount of a species (raise it about 10x or knock it down to about 0.1x) expose parameters that a reference run cannot separate, and they reduced parameter error far more per unit cost in this run.\n- (score 5) Before each purchase, compare candidate interventions by how much they shrink the predicted uncertainty of the least-identified parameters, and re-fit after every run. Let the next experiment target whichever parameter is still least certain, rather than following a fixed plan.\n- (score 5) Use early-weighted or dense time spacing for runs that probe fast transients, and measure every observable species in every run. Keep runs at a moderate point count (about 10) and shorten them only once the fit stops changing.\n- (score 4) Spread interventions across different species rather than repeating knockdowns of one species: each intervention should target a different group of weakly identified parameters, and downstream knockdowns gave small gains after the first few runs.\n- (score 3) Among raise interventions, try raising the most upstream or most-consuming species by about 10x first; in past runs this gave the largest single error drop, ahead of knockdowns and other raises.\n- (score 3) Plan interventions as a sequence of distinct groups: first raise the most upstream species, then knock down a mid-network species that drives a different reaction branch, then use the refit's least-certain parameter to choose the next target.\n- (score 2) Track mean parameter error and per-parameter uncertainty after each run. A small change in mean error over two runs does not by itself mean the fit is done: check whether the least-identified parameters are still moving, and try a knockdown of each observed species before stopping.\n- (score 1) Do not repeat the same intervention type on the same species at the same factor once it has stopped moving the error: a second Rho 10x raise after a Y 0.1x run gave zero change. Switch to a different species or a knockdown instead.\n- (score 1) Include knockdowns (0.1x) of the most-observed upstream species, not just raises. In this run an upstream knockdown produced the largest late error drop (about 0.16) after raises and downstream knockdowns had stalled.\n- (score 1) Mean error can plateau across runs and then drop sharply, because different interventions constrain different parameter subspaces. Keep trying distinct intervention types on each observed species until the weakest parameters stop responding, rather than stopping at the first plateau.\n- (score 1) Keep the budget for the end of the run: the late, high-value intervention was the one that the refit suggested after the earlier runs had stalled. Reserve roughly one run's cost for a refit-driven choice.\n- (score 1) Once mean error has flattened over two or more runs, do not spend the last run on a plain baseline with different spacing. Choose an intervention on a species not yet perturbed, since baseline runs add little new information.\n- (score 1) Use a reference baseline run first, then make the first intervention a large raise (about 10x) of the species that feeds the biggest binding or consumption pool. This gave the largest single early error drop.\n- (score 1) Watch the fit after each run: if one intervention lowers mean error by less than about 0.01 while others gave bigger gains, move to a different species or factor rather than repeating the same type.",
+  "plan": "**Budget:** 150 total. With 2 measured species, a 10-point run costs 5 + 20 = 25, so six runs use the full budget exactly. Keep every run at 10 points and measure both x and y.\n\n1. **Run 1 (baseline, 25):** Reference amounts (x 0.919, y 0.807, y0 1.3), 10 points, early spacing over 0\u201355. alpha_xy \u2248 6 suggests a fast transient near the start, and early spacing captures it. Refit all five parameters.\n2. **Run 2 (raise upstream, 25):** Raise y0 to 10x (about 13) to probe the alpha_0 source pathway, which the baseline cannot separate. Use even spacing to capture the slow response. Refit.\n3. **Run 3 (knockdown of a different branch, 25):** Knock y down to 0.1x and keep x at reference, targeting beta_y and alpha_y, which the raises do not constrain. Refit and record per-parameter uncertainty.\n4. **Run 4 (refit-chosen, 25):** Pick the intervention that most shrinks the uncertainty of the least-identified parameter. If beta_x or alpha_xy is weakest, raise x 10x; if the weakest is in the y0 pathway, use a y0 knockdown to 0.1x.\n5. **Run 5 (refit-chosen, 25):** Choose a species or factor not yet perturbed, or a different factor on an already-perturbed species. Do not repeat an intervention that moved mean error by less than about 0.01.\n6. **Run 6 (reserved, 25):** Spend the final run on the intervention the refit ranks highest for the remaining weak parameters. Do not spend it on a plain baseline with different spacing.\n7. **Stopping check:** After each refit, track mean parameter error and per-parameter uncertainty. Stop early only if the least-identified parameters have stopped moving across two runs.\n8. **Split:** About 25% of the budget goes to baseline and raise runs on upstream species, 25% to knockdowns on mid-network species, and the final ~50% to refit-driven choices.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.3164355359501695,
+      "ci95_low": 0.19965732546228565,
+      "ci95_high": 0.5015165267802076,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.4450995745233377,
+      "ci95_low": 2.1737108790110886,
+      "ci95_high": 5.460114863012717,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.3689607043000408,
+      "ci95_low": 0.23279846620269554,
+      "ci95_high": 0.5847633085307926,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09616270454162457,
+      "ci95_low": 0.06067456469561686,
+      "ci95_high": 0.15240761579667017,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.10063182623089,
+      "ci95_low": 0.06349438984883461,
+      "ci95_high": 0.1594906963382673,
+      "identifiable": true
+    }
+  }
+}

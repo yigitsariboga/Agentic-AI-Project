@@ -1,0 +1,144 @@
+{
+  "model": "m072",
+  "agent": "llm_2pass",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    1.6273289753139872e-18,
+    0.039199369894961714,
+    0.5611723237488343,
+    0.00012505691372518977,
+    0.5845881756799345,
+    7.337655630122058e-06,
+    0.004855589155716605,
+    0.03498141122269185
+  ],
+  "estimate": [
+    3.1965549111243566e-18,
+    0.055908406343061386,
+    3.9185334176165187,
+    0.00023040730495409105,
+    28.713140546917586,
+    9.218390471587637e-06,
+    0.00404832114576738,
+    0.09902867535307722
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4120142558118253,
+  "param_error_final": 0.14317684082730714,
+  "param_error_all_initial": 0.4012734741144404,
+  "param_error_all_final": 0.3195881861236413,
+  "heldout_error_initial": 0.47390176655273525,
+  "heldout_error_final": 0.007726251532067583,
+  "not_identifiable_fim": [
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 8,
+  "llm_cost_usd": 0.013063825000000001,
+  "llm_usage": {
+    "total_usd": 0.013064,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1834,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2391,
+        "usd": 0.001216
+      },
+      "executor": {
+        "calls": 14,
+        "input_tokens": 42,
+        "output_tokens": 5514,
+        "cache_read_input_tokens": 62810,
+        "cache_creation_input_tokens": 67666,
+        "usd": 0.011848
+      }
+    }
+  },
+  "strategy_used": "- (score 7) Prefer perturbation experiments over repeated plain baselines. After one or two baseline runs, spend the remaining budget on starting-amount changes (raise or knock down a species, including hidden ones that can be intervened on but not measured). These expose parameters a default trajectory cannot. Knockdowns of intervenable hidden species were the largest single improvements in the last run.\n- (score 7) Rank candidate experiments by a predicted-uncertainty score (for example, A-optimal) before buying, and refit after every purchase. Track parameter error or prediction error on held-out candidate experiments rather than relying only on the max parameter change, which can stay large (over 10%) even when predictions are good. Stop early only if predicted errors on candidates are small and the most recent purchases no longer reduce them.\n- (score 6) Use early-dense time spacing to catch fast transients, but alternate it with even spacing rather than relying on it alone. Early spacing gave only a modest gain on its own, while its combination with knockdowns and raised starting amounts gave most of the improvement. Keep about 10 points per measured species and split the budget evenly across roughly six runs.\n- (score 5) Measure the same two or more observable species in every run so each purchase contributes to all rate constants. Choose the intervention after refitting, and let the fit's least-identified parameter decide which hidden species to perturb next.\n- (score 4) A raise of a species that is already well identified can add little or even worsen the fit (here a 10x Rho raise increased parameter error slightly). Before buying, prefer interventions that move the parameter with the largest remaining predicted error, and reject candidates whose predicted gain is small.\n- (score 4) Fit in log-space, since parameters can span several orders of magnitude and initial guesses may be off by up to 10x. Log-space fitting keeps relative errors comparable across parameters and makes the mean |log10 error| a fair summary of how well each parameter is identified.\n- (score 4) Spread interventions across different hidden species, not just the measured ones: knocking down or raising each intervenable hidden species probes different reaction rates, and each new perturbation kind should target the parameter with the largest current predicted error.\n- (score 4) Expect a temporary fit deterioration after some perturbations (error can rise before falling), so judge a purchase by the held-out prediction error after the next refit, not by the immediate change in the fit.\n- (score 2) Knockdowns of hidden species are not always the top pick. Rank them by predicted error reduction after each refit, and do not assume a knockdown will help just because it has a high score on paper.\n- (score 1) Watch the fit's chi-squared per point after each purchase. Values well above 1 (here 2 to 5) suggest model mismatch or underestimated noise, so check residuals for a structural problem before spending more budget on the same kind of experiment.\n- (score 1) If the default start is all zeros, the system may sit near zero and reveal little. Begin with nonzero reference amounts for the baseline run.\n- (score 1) Knocking a hidden species down to a low value (about 10% of its reference) isolates the rate of its outflow or source, which cannot be measured directly. This was the most informative single step.\n- (score 1) Stop once the parameter change between refits is small and held-out prediction error on candidate experiments is near zero. Stopping early with budget left (100 of 150 here) lost no accuracy.\n- (score 1) Raising a measured species that drives flux through several reactions (a substrate-like species) at a high starting amount can give the largest single error drop. Rank it highly when the A-optimal score is large, even ahead of knockdowns.\n- (score 1) When the budget runs out with several parameters still uncertain, spend the last run on the candidate that targets the worst-identified parameter instead of the one that scores best overall. Plan at least one run per remaining uncertain parameter group before the budget ends.",
+  "plan": "1. Budget: 150 = six runs at 5 + (2 species \u00d7 10 points) = 25 each. Keep 10 time points per measured species (RL and Ga) in every run, on the same t grid to 1300, so each purchase informs all rate constants.\n2. Run 1 (baseline): start from reference amounts, not defaults. The default has RL = 0 and Ga = 0, so the system would sit near zero and reveal little. Use even spacing.\n3. Run 2 (fast transients): same reference start, early-dense spacing. Reaction_0 (L binding R) is fast with L at 6e17, so the early points matter for k2 and the binding dynamics.\n4. Refit in log-space after each purchase. Record mean |log10 error| per parameter, chi-squared per point (flag if well above 1), and parameter change between refits.\n5. Choose run 3 from the refit's least-identified parameter. Likely candidates are the Gbg/Gd recombination (reaction_3) and the G-to-Ga/hydrolysis steps (reactions 2, 4, 5), which have little direct signal in RL or Ga.\n6. Run 3: knock down an intervenable hidden species to 0.1\u00d7 of reference (Gbg or Gd is a good first choice). This isolates its outflow or source rate, which cannot be measured directly.\n7. Run 4: knock down or raise a different hidden species (G, or Ga as a measured species at 0.1\u00d7) to probe another reaction. Do not repeat the same perturbation kind if it did not reduce held-out error.\n8. Run 5: raise a substrate-like species (R or RL) at a high start (up to 10\u00d7) only if the A-optimal score for it is large. Skip it if R is already well identified, since a raise can worsen the fit.\n9. Rank every candidate by predicted held-out error reduction after each refit. Expect a temporary fit deterioration after a perturbation; judge it by the next refit's held-out error.\n10. Run 6 (final): spend the last run on the candidate that targets the worst-identified parameter, not the top overall score. Use early spacing if the fast k2/binding dynamics are still uncertain, otherwise even spacing.\n11. Stop early only if held-out prediction errors on candidates are near zero and the last two purchases no longer change the parameters materially. Otherwise use the full budget.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.1965549111243566e-18,
+      "ci95_low": 2.016889798208148e-18,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_0_k2": {
+      "estimate": 0.055908406343061386,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 3.9185334176165187,
+      "ci95_low": 2.4724274394362147,
+      "ci95_high": 6.210456938011802,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.00023040730495409105,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 28.713140546917586,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 9.218390471587637e-06,
+      "ci95_low": 5.816411172334453e-06,
+      "ci95_high": 1.4610164303867638e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.00404832114576738,
+      "ci95_low": null,
+      "ci95_high": 0.006416156624823094,
+      "identifiable": false
+    },
+    "reaction_6_k1": {
+      "estimate": 0.09902867535307722,
+      "ci95_low": 0.062482870028168776,
+      "ci95_high": 0.15694987342553376,
+      "identifiable": true
+    }
+  }
+}

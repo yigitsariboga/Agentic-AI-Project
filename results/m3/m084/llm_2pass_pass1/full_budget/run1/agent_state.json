@@ -1,0 +1,573 @@
+{
+ "plan": "1. **Baseline (35):** Run the default initial amounts with 10 even time points to t=40 on x1p, x2p, x3p. This anchors the fit. Cost: 5 + 3\u00d710 = 35. Remaining: 175.\n2. **Refit and check:** After each run, refit all 16 parameters from several starts. Track chi2 per point (expect about 0.7\u20130.8) and the refit spread as a proxy for parameter error. Report the best fit seen, not the last.\n3. **Run 2, knockdown of x1 to 0.1x (35):** x1 is the hidden species most directly upstream of the measured x1p. Use early-spaced points (dense at start, 10 points) to capture the fast transient. Remaining: 140.\n4. **Run 3, knockdown of Rin to 0.1x (35):** Rin is hidden and feeds the R-driven production terms. Use early spacing. It is the main handle on the otherwise weakly identified v1/v2 terms. Remaining: 105.\n5. **Run 4, moderate raise of the hidden species with the strongest sensitivity (35):** Choose the species (likely Rin or x2) from the refit sensitivity ranking, at about 3x rather than 10x. Pair it with the knockdown of the same species to constrain production and decay. Keep only if chi2 stays near 1. Remaining: 70.\n6. **Rule for the following runs:** Do not repeat any intervention type that worsened the fit. Avoid 10x raises of measured species (x1p, x2p, x3p), which mostly added error in comparable models.\n7. **Run 5, x2 or x3 knockdown to 0.1x (35), only if runs 2\u20134 left Km parameters poorly constrained:** Use even spacing for the later phase of the trajectory. Remaining: 35.\n8. **Run 6, final spend (35):** Either repeat the best-performing intervention from runs 2\u20135 with fresh noise (verification), or a 10-point baseline with even spacing if no perturbation clearly helped. Verification is preferred, since late runs yield only marginal gains once error is near 0.03.\n9. **Budget split:** 6 runs \u00d7 35 = 210, using all budget with 10 time points \u00d7 3 measured species per run. If a run's refit degrades the fit, stop and spend the remaining money on a smaller verification run (e.g. 6 points, cost 23) rather than a new intervention.\n10. **Final output:** Report the parameter set from the best chi2 refit across all runs, along with its spread, not the last refit.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run anchors the fit at default initial amounts before any perturbation.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.5439,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0646,
+      0.198,
+      0.304
+     ],
+     [
+      0.0229,
+      0.125,
+      0.538
+     ],
+     [
+      0.00806,
+      0.0706,
+      0.478
+     ],
+     [
+      0.00449,
+      0.0361,
+      0.402
+     ],
+     [
+      0.003,
+      0.0183,
+      0.201
+     ],
+     [
+      0.003,
+      0.0133,
+      0.0901
+     ],
+     [
+      0.00277,
+      0.00822,
+      0.0501
+     ],
+     [
+      0.00242,
+      0.00861,
+      0.0389
+     ],
+     [
+      0.00251,
+      0.00789,
+      0.0309
+     ],
+     [
+      0.0024,
+      0.00893,
+      0.0213
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rin"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the Rin knockdown as the best candidate (lowest predicted a-optimal score after, 8810 vs 174000 for x1 knockdown and 53600 for x2 0.1x), and it targets a hidden species feeding the R-driven terms.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 11.38,
+    "chi2_per_point": 0.5881,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0175,
+      0.000348,
+      3.6e-06
+     ],
+     [
+      0.0305,
+      0.00147,
+      4.1e-05
+     ],
+     [
+      0.0699,
+      0.00605,
+      0.00036
+     ],
+     [
+      0.115,
+      0.028,
+      0.00256
+     ],
+     [
+      0.124,
+      0.0693,
+      0.0207
+     ],
+     [
+      0.111,
+      0.162,
+      0.118
+     ],
+     [
+      0.0611,
+      0.189,
+      0.343
+     ],
+     [
+      0.0138,
+      0.13,
+      0.5
+     ],
+     [
+      0.00191,
+      0.0175,
+      0.174
+     ],
+     [
+      0.000898,
+      0.00281,
+      0.0103
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the R knockdown best (a-optimal score after 1690, vs 2860 for x1 and 7590 for x2), targeting the R-driven v1/v2 terms that are poorly identified.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 2746.0,
+    "chi2_per_point": 0.6011,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.00163,
+      3.11e-05,
+      3.89e-07
+     ],
+     [
+      0.0037,
+      0.00017,
+      3.39e-06
+     ],
+     [
+      0.0072,
+      0.000593,
+      3.89e-05
+     ],
+     [
+      0.0175,
+      0.00315,
+      0.000381
+     ],
+     [
+      0.0329,
+      0.0136,
+      0.00324
+     ],
+     [
+      0.0737,
+      0.0442,
+      0.0256
+     ],
+     [
+      0.101,
+      0.18,
+      0.189
+     ],
+     [
+      0.169,
+      0.34,
+      0.999
+     ],
+     [
+      0.162,
+      0.632,
+      0.982
+     ],
+     [
+      0.166,
+      0.777,
+      0.839
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x1"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the hidden x1 knockdown best (a-optimal score after 16400 vs 21600 for x3 and 100000 for x2 knockdown), targeting the poorly identified v3/v4 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 63.26,
+    "chi2_per_point": 0.6707,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0102,
+      0.000202,
+      1.8e-06
+     ],
+     [
+      0.02,
+      0.00076,
+      1.93e-05
+     ],
+     [
+      0.0362,
+      0.00329,
+      0.000206
+     ],
+     [
+      0.0757,
+      0.0113,
+      0.00188
+     ],
+     [
+      0.0679,
+      0.0387,
+      0.0115
+     ],
+     [
+      0.0564,
+      0.061,
+      0.0596
+     ],
+     [
+      0.0267,
+      0.119,
+      0.161
+     ],
+     [
+      0.00871,
+      0.0704,
+      0.248
+     ],
+     [
+      0.00187,
+      0.00986,
+      0.0944
+     ],
+     [
+      0.00154,
+      0.00497,
+      0.0127
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x2"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows the hidden x2 knockdown has by far the largest predicted gain (a-optimal score 351 after vs ~14500 for R or Rin knockdowns), targeting the poorly identified v5/v6/v7 Km terms.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 132.5,
+    "chi2_per_point": 0.6847,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0172,
+      0.00017,
+      2.14e-06
+     ],
+     [
+      0.0358,
+      0.000783,
+      1.75e-05
+     ],
+     [
+      0.0611,
+      0.00339,
+      0.000215
+     ],
+     [
+      0.117,
+      0.0118,
+      0.00148
+     ],
+     [
+      0.141,
+      0.0388,
+      0.0113
+     ],
+     [
+      0.0888,
+      0.0876,
+      0.0628
+     ],
+     [
+      0.0595,
+      0.0892,
+      0.199
+     ],
+     [
+      0.0211,
+      0.0557,
+      0.278
+     ],
+     [
+      0.00318,
+      0.0109,
+      0.1
+     ],
+     [
+      0.00223,
+      0.00394,
+      0.0142
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x3"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows the hidden x3 knockdown has the largest predicted gain (a-optimal score 324 -> 7 vs ~315 for Rin or x2 knockdowns), targeting v7_Km7 and v8 terms that remain poorly identified. This uses the exact remaining budget of 35.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 32.49,
+    "chi2_per_point": 0.7122,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.018,
+      0.000299,
+      2.22e-06
+     ],
+     [
+      0.0404,
+      0.00155,
+      1.96e-05
+     ],
+     [
+      0.0838,
+      0.00609,
+      0.00018
+     ],
+     [
+      0.131,
+      0.0234,
+      0.0018
+     ],
+     [
+      0.121,
+      0.0742,
+      0.011
+     ],
+     [
+      0.0965,
+      0.121,
+      0.0534
+     ],
+     [
+      0.0546,
+      0.195,
+      0.182
+     ],
+     [
+      0.0179,
+      0.141,
+      0.376
+     ],
+     [
+      0.00368,
+      0.0248,
+      0.109
+     ],
+     [
+      0.00261,
+      0.00931,
+      0.0124
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.013472,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1788,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2237,
+    "usd": 0.001174
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4710,
+    "cache_read_input_tokens": 31965,
+    "cache_creation_input_tokens": 76959,
+    "usd": 0.012298
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1788,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2237,
+    "usd": 0.001174,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,552 @@
+{
+ "plan": "**Experiment plan (budget 210; each experiment costs 5 + 3 species \u00d7 timepoints)**\n\n1. **Baseline (default amounts, measure MKKK_P, MKK_PP, MAPK_PP):** 12 points, \"early\" spacing to 4000. Cost 41. Gives the reference cascade shape and a first fit.\n2. **Raise MKKK \u00d75 (intervene on MKKK), same readouts, 12 points, early spacing.** Cost 41. Drives the top of the cascade harder, so J0 (V1, Ki, K1) and the MKKK_P-to-MKK_PP link become identifiable.\n3. **Raise MKK \u00d75 (intervene on MKK), same readouts, 12 points, even spacing.** Cost 41. Probes J1 (V2, KK2) and J2 (k3, KK3), which the baseline barely excites.\n4. **Raise MAPK \u00d75 or set MKK_PP to a higher start, 12 points, even spacing.** Cost 41. Probes the MAPK-side enzymes J8 (V9, KK9) and J9 (V10, KK10), which the readouts see only weakly.\n5. **Knock down MKKK_P or MAPK_PP to 0.1\u00d7 (knockdown_level), 12 points, early spacing.** Cost 41. Separates the saturation constants and the slow J6/J7 steps (k7, KK7, k8, KK8) that set the late-time decay.\n6. **Reserve: 5 left, too little for another 12-point run.** Use only if a cheap 1\u20132 point check is needed, or skip it.\n\n**Spacing:** use \"early\" for experiments that start from a perturbed state, to catch fast transients, and \"even\" for those that probe slow steps. Keep all runs at t_end = 4000 because the slowest rates (k8 \u2248 0.0026) need the full horizon.\n\n**Allocation:** about 20% baseline, 60% for the three intervention experiments on the upper cascade, and 20% on the MAPK-side probes. Refit after each run and drop later experiments if the fit already sits near the parameter scale of its initial guess.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline cascade response at default amounts gives a first fit and shows the reference dynamics.",
+   "cost": 41.0,
+   "remaining_budget": 169.0,
+   "fit": {
+    "max_relative_change": 19.84,
+    "chi2_per_point": 0.3642,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.5,
+     14.0,
+     26.3,
+     49.3,
+     92.4,
+     173.0,
+     324.0,
+     608.0,
+     1140.0,
+     2130.0,
+     4000.0
+    ],
+    "values": [
+     [
+      15.0,
+      9.18,
+      8.6
+     ],
+     [
+      19.1,
+      7.63,
+      8.92
+     ],
+     [
+      23.3,
+      7.98,
+      8.37
+     ],
+     [
+      37.2,
+      9.51,
+      9.49
+     ],
+     [
+      55.7,
+      16.5,
+      8.16
+     ],
+     [
+      93.0,
+      56.2,
+      16.6
+     ],
+     [
+      90.3,
+      122.0,
+      120.0
+     ],
+     [
+      56.5,
+      262.0,
+      336.0
+     ],
+     [
+      19.5,
+      229.0,
+      329.0
+     ],
+     [
+      3.28,
+      1.94,
+      199.0
+     ],
+     [
+      15.1,
+      94.3,
+      291.0
+     ],
+     [
+      7.33,
+      0.685,
+      101.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Raising MKKK drives the upper cascade harder, which should make the J0 parameters (V1, Ki, K1) identifiable beyond the baseline run.",
+   "cost": 41.0,
+   "remaining_budget": 128.0,
+   "fit": {
+    "max_relative_change": 44.94,
+    "chi2_per_point": 0.5866,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.5,
+     14.0,
+     26.3,
+     49.3,
+     92.4,
+     173.0,
+     324.0,
+     608.0,
+     1140.0,
+     2130.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.1,
+      10.1,
+      8.86
+     ],
+     [
+      15.0,
+      9.16,
+      10.0
+     ],
+     [
+      24.7,
+      8.49,
+      8.78
+     ],
+     [
+      37.6,
+      11.6,
+      6.46
+     ],
+     [
+      58.9,
+      17.8,
+      7.18
+     ],
+     [
+      107.0,
+      65.4,
+      22.8
+     ],
+     [
+      114.0,
+      172.0,
+      174.0
+     ],
+     [
+      73.7,
+      291.0,
+      271.0
+     ],
+     [
+      45.3,
+      267.0,
+      257.0
+     ],
+     [
+      3.12,
+      47.3,
+      283.0
+     ],
+     [
+      42.0,
+      123.0,
+      294.0
+     ],
+     [
+      3.8,
+      2.26,
+      280.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Raising MKK probes the J1 and J2 enzymes (V2, KK2, k3, KK3), which the baseline and MKKK runs barely excite.",
+   "cost": 41.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 4.123,
+    "chi2_per_point": 0.6567,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      52.3,
+      261.0,
+      293.0
+     ],
+     [
+      12.9,
+      330.0,
+      258.0
+     ],
+     [
+      2.64,
+      89.9,
+      300.0
+     ],
+     [
+      3.98,
+      1.85,
+      224.0
+     ],
+     [
+      13.0,
+      2.38,
+      74.1
+     ],
+     [
+      56.2,
+      75.0,
+      134.0
+     ],
+     [
+      9.81,
+      83.2,
+      318.0
+     ],
+     [
+      4.74,
+      1.21,
+      250.0
+     ],
+     [
+      16.1,
+      3.12,
+      63.4
+     ],
+     [
+      43.8,
+      104.0,
+      166.0
+     ],
+     [
+      8.04,
+      54.7,
+      288.0
+     ],
+     [
+      4.96,
+      1.16,
+      190.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising MAPK gives the largest reduction in the overall uncertainty score (259 to 54), especially for the MAPK-side enzymes J8 and J9 and the slow J6/J7 steps.",
+   "cost": 41.0,
+   "remaining_budget": 46.0,
+   "fit": {
+    "max_relative_change": 8.919,
+    "chi2_per_point": 0.6113,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      59.2,
+      287.0,
+      644.0
+     ],
+     [
+      3.3,
+      159.0,
+      1310.0
+     ],
+     [
+      0.473,
+      1.04,
+      1440.0
+     ],
+     [
+      0.673,
+      0.00431,
+      1340.0
+     ],
+     [
+      0.612,
+      0.0066,
+      994.0
+     ],
+     [
+      0.795,
+      0.00735,
+      883.0
+     ],
+     [
+      0.849,
+      0.017,
+      636.0
+     ],
+     [
+      1.27,
+      0.0278,
+      503.0
+     ],
+     [
+      2.02,
+      0.0479,
+      409.0
+     ],
+     [
+      3.92,
+      0.204,
+      213.0
+     ],
+     [
+      12.4,
+      1.96,
+      91.1
+     ],
+     [
+      52.4,
+      61.4,
+      134.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 13,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows the unperturbed run with 13 points gives the largest drop in the overall uncertainty score (9.76 to 4.15) of the affordable options, and it costs 44 of the remaining 46.",
+   "cost": 44.0,
+   "remaining_budget": 2.0,
+   "fit": {
+    "max_relative_change": 1.62,
+    "chi2_per_point": 0.6804,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     308.0,
+     615.0,
+     923.0,
+     1230.0,
+     1540.0,
+     1850.0,
+     2150.0,
+     2460.0,
+     2770.0,
+     3080.0,
+     3380.0,
+     3690.0,
+     4000.0
+    ],
+    "values": [
+     [
+      62.0,
+      235.0,
+      298.0
+     ],
+     [
+      19.0,
+      226.0,
+      250.0
+     ],
+     [
+      2.9,
+      69.0,
+      325.0
+     ],
+     [
+      4.32,
+      0.625,
+      174.0
+     ],
+     [
+      16.6,
+      2.65,
+      63.2
+     ],
+     [
+      43.6,
+      90.2,
+      144.0
+     ],
+     [
+      13.8,
+      71.9,
+      323.0
+     ],
+     [
+      4.69,
+      1.34,
+      226.0
+     ],
+     [
+      10.1,
+      1.22,
+      99.3
+     ],
+     [
+      47.0,
+      49.1,
+      68.6
+     ],
+     [
+      21.5,
+      93.3,
+      260.0
+     ],
+     [
+      3.74,
+      5.15,
+      271.0
+     ],
+     [
+      6.11,
+      0.81,
+      125.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008072,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1518,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1513,
+    "usd": 0.000949
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 24,
+    "output_tokens": 2939,
+    "cache_read_input_tokens": 11523,
+    "cache_creation_input_tokens": 44294,
+    "usd": 0.007124
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1518,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1513,
+    "usd": 0.0009485,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

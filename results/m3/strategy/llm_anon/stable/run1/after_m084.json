@@ -1,0 +1,314 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Prefer intervention experiments (raising a starting amount by roughly 5-10x, or knocking a species down to about 0.1x) over repeated reference-condition runs. In past runs, the baseline alone did little to pin parameters, while raising a measured or upstream species gave the largest error reduction. Start with one baseline, then spend the rest on interventions.",
+   "score": 5,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Intervention runs (sp2 raise, sp4 raise) cut parameter error from about 0.44 to 0.21, far more than the baseline. The 'about 0.45 to 0.03' figure does not carry over, so the specific numbers should go."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Baseline alone left parameter error at 0.89 and interventions drove nearly all the improvement (sp4 raise dropped error 0.82 to 0.12). Interventions were clearly the better use of budget."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Baseline plus two 10x raises of measured species drove parameter error from 0.038 to 0.006, so interventions clearly outperformed extra reference runs."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Baseline alone left error at about 0.49. Intervention runs (sp1 raise, sp5 knockdown, sp7 raise) drove it to 0.07, so interventions clearly did the work."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Pick each intervention by refitting after every run and checking which parameters are still poorly identified. Do not trust a sensitivity or covariance ranking alone to predict gains: check that parameter error or prediction error actually falls after each run, and switch targets if it does not.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The hidden-species raise (sp3) was predicted by sensitivity to help most, but parameter error stayed flat at 0.293 across both hidden-species runs. The claim that hidden-species interventions are worth buying is not supported here. Sensitivity rankings predicted gains that did not materialize."
+    }
+   ],
+   "removed": "m043",
+   "why": "The hidden-species raise (sp3) was predicted by sensitivity to help most, but parameter error stayed flat at 0.293 across both hidden-species runs. The claim that hidden-species interventions are worth buying is not supported here. Sensitivity rankings predicted gains that did not materialize."
+  },
+  {
+   "id": 3,
+   "text": "Budget in fixed-size runs (about 10 time points, 2 measured species) so that roughly 5-6 experiments fit the budget. Do not stop just because the fit barely moves between refits: also check that chi2 per point is near 1 and that the parameter error or prediction error on new experiments is still falling before stopping.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The stopping rule fired ('stable', max relative change under 1%) while chi2 per point rose to about 8 and parameter error stayed at 0.29. The fit had stalled, not converged, and 'still uncertain = 0' was overconfident. The budget-sizing part (fixed-size runs, about 6 experiments) was fine."
+    }
+   ],
+   "removed": "m043",
+   "why": "The stopping rule fired ('stable', max relative change under 1%) while chi2 per point rose to about 8 and parameter error stayed at 0.29. The fit had stalled, not converged, and 'still uncertain = 0' was overconfident. The budget-sizing part (fixed-size runs, about 6 experiments) was fine."
+  },
+  {
+   "id": 4,
+   "text": "Interventions on a species with a default of zero do nothing when scaled by a factor. Before planning around an absolute-level setting, confirm the tool actually supports it; if it only scales amounts, choose a non-zero species to perturb instead.",
+   "score": 3,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The planned absolute-level setting for a zero-default species was impossible because the tool only scales starting amounts. The agent caught this only at the last step and had to switch plans. The warning was correct, so the advice should also say to check the tool's options early."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The plan noted default-zero species cannot be scaled, but no run tested that case, so the lesson neither helped nor misled here."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The agent recognized that sp2, sp4, sp6 and sp8 start at zero and chose non-zero species (sp1, sp3, sp5, sp7) to perturb, avoiding wasted runs."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Watch chi2 per point after each refit. If it climbs well above 1 while the fit stalls, suspect a local minimum or structural mismatch. Refit from several starting points, or buy an experiment that probes the mismatched species, rather than repeating similar runs.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Chi2 per point stayed between 0.69 and 0.82 throughout, so there was no mismatch signal and the local-minimum advice was never triggered."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Chi2 per point fell from 0.81 to 0.63 with no stall, so the stall-diagnosis advice was not needed."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Chi2 per point stayed around 0.5 to 0.7 throughout, so the local-minimum or mismatch warning never triggered."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Before each purchase, compare how much each candidate intervention changes the simulated measured trajectories relative to the noise (about 10%). Interventions that barely move the measured species will not constrain anything, whatever a ranking says.",
+   "score": 4,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Candidates that moved the measured species by many multiples of noise (sp4, sp7, sp5 knockdowns) produced the largest real gains, consistent with checking simulated response size before buying."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Candidates were screened by simulated effect before buying, and both chosen raises produced clear error reductions."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The agent checked simulated changes against noise and skipped low-impact candidates. The sensitivity-guided choices each produced a measurable change in the measured species."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Design-score rankings can overrate an intervention. A top-ranked raise of an upstream pool (sp2) cut error only from 0.89 to 0.82, while a modest-looking raise of a mid-pathway species with early sampling cut it to 0.12. Prefer candidates that show large simulated changes in the measured species, and test a second intervention on a different pathway branch before concluding one is best.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The top-ranked sp2 raise did help here, so this run neither confirmed nor contradicted the warning about overrated design scores."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Sensitivity rankings were mostly useful here. The sp3 raise was top-ranked but made error worse, so the ranking was partly wrong, but the lesson is not clearly confirmed or refuted."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Not every purchase helps. The last experiment (a knockdown) raised parameter error from 0.068 to 0.115 after refit. When the error is already low, prefer experiments that probe a different species or a different regime, and compare the refit error after each purchase so a bad refit can be spotted and the next choice adjusted.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No knockdown was bought in this run, so the lesson did not apply."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The sp3 raise increased parameter error from 0.144 to 0.177 after refit. The agent tracked refit error after each purchase and moved on to a different probe, which recovered the error."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Dense early sampling after a large intervention on a non-zero species captured fast transients and gave the biggest single gain. Use early spacing for interventions expected to produce fast dynamics, and even spacing for slower knockdowns.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Both 10x raises on non-zero species used early spacing and each cut error substantially, consistent with the advice on fast transients."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Early sampling after the sp5 knockdown produced the biggest single gain (0.32 to 0.14). Even spacing on the later sp1 and sp7 runs then refined the fit further."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Stop buying once parameter error and prediction error on candidate experiments are both low and the refit has stabilized across two or more consecutive purchases. Unused budget is fine; extra runs risk making the fit worse.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The budget was fully spent and the run never reached a stopping point, so this rule was not tested."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Pick interventions on different branches of the pathway (one upstream raise, one measured-species raise). Complementary branches constrained more parameters together than two runs on the same branch would likely have.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The agent used interventions on several branches (sp1, sp5, sp3, sp7), and parameter error fell steadily as each new branch was added."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Use the sensitivity or design score only as a ranking. Confirm the top pick with a simulated change in the measured species before buying, and skip any candidate whose predicted change is below the noise level.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The agent checked simulated changes in the measured species before buying, and every purchase it made produced a change well above noise."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "A knockdown of a mid-pathway species, sampled densely early, was the most informative single purchase. Rank knockdowns of intermediate species high when the sensitivity score suggests they constrain parameters that are otherwise unidentifiable.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 14,
+   "text": "Cost is roughly fixed overhead plus a per-point charge for each measured species. Plan the number of runs from that formula, and prefer fewer, well-chosen 10-point runs over many small ones.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 15,
+   "text": "If an intervention makes parameter error worse after refit, do not repeat it. Switch to an intervention on a different species or branch, and check whether the fit needs restarts from several initial guesses.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Baseline alone left error at about 0.49. Intervention runs (sp1 raise, sp5 knockdown, sp7 raise) drove it to 0.07, so interventions clearly did the work."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "The agent checked simulated changes against noise and skipped low-impact candidates. The sensitivity-guided choices each produced a measurable change in the measured species."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "The agent recognized that sp2, sp4, sp6 and sp8 start at zero and chose non-zero species (sp1, sp3, sp5, sp7) to perturb, avoiding wasted runs."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "Early sampling after the sp5 knockdown produced the biggest single gain (0.32 to 0.14). Even spacing on the later sp1 and sp7 runs then refined the fit further."
+   },
+   {
+    "id": 5,
+    "vote": 0,
+    "why": "Chi2 per point stayed around 0.5 to 0.7 throughout, so the local-minimum or mismatch warning never triggered."
+   },
+   {
+    "id": 7,
+    "vote": 0,
+    "why": "Sensitivity rankings were mostly useful here. The sp3 raise was top-ranked but made error worse, so the ranking was partly wrong, but the lesson is not clearly confirmed or refuted."
+   },
+   {
+    "id": 8,
+    "vote": 1,
+    "why": "The sp3 raise increased parameter error from 0.144 to 0.177 after refit. The agent tracked refit error after each purchase and moved on to a different probe, which recovered the error."
+   },
+   {
+    "id": 10,
+    "vote": 0,
+    "why": "The budget was fully spent and the run never reached a stopping point, so this rule was not tested."
+   },
+   {
+    "id": 11,
+    "vote": 1,
+    "why": "The agent used interventions on several branches (sp1, sp5, sp3, sp7), and parameter error fell steadily as each new branch was added."
+   },
+   {
+    "id": 12,
+    "vote": 1,
+    "why": "The agent checked simulated changes in the measured species before buying, and every purchase it made produced a change well above noise."
+   }
+  ],
+  "new_lessons": [
+   "A knockdown of a mid-pathway species, sampled densely early, was the most informative single purchase. Rank knockdowns of intermediate species high when the sensitivity score suggests they constrain parameters that are otherwise unidentifiable.",
+   "Cost is roughly fixed overhead plus a per-point charge for each measured species. Plan the number of runs from that formula, and prefer fewer, well-chosen 10-point runs over many small ones.",
+   "If an intervention makes parameter error worse after refit, do not repeat it. Switch to an intervention on a different species or branch, and check whether the fit needs restarts from several initial guesses."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001604,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2028,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4718,
+    "usd": 0.001604
+   }
+  }
+ }
+}

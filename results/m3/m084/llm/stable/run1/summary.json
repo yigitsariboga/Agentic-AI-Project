@@ -1,0 +1,233 @@
+{
+  "model": "m084",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    0.01,
+    0.1,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "initial_guess": [
+    0.4901593299138516,
+    0.3919936989496171,
+    0.0014029308093720858,
+    0.03126422843129744,
+    0.5845881756799345,
+    0.07337655630122057,
+    0.36416918667874537,
+    0.3180128292971986,
+    0.4747030217635218,
+    0.07932625949013337,
+    0.03686328925588498,
+    4.6466852932199725,
+    0.1003336890442578,
+    0.29456313764750447,
+    1.47818886883257,
+    0.10423124201555972
+  ],
+  "estimate": [
+    0.8069823291332098,
+    0.031089897462505865,
+    0.02383186922662772,
+    0.06899853682607944,
+    0.986754799527906,
+    0.09053503496755237,
+    0.5136037254970922,
+    1.7338565079046633,
+    0.9825739083172971,
+    0.10573806189312399,
+    0.3645565825883185,
+    1.251313301044388,
+    1.0152701510922595,
+    0.10177836059928425,
+    0.2961604216294339,
+    0.9790636813534928
+  ],
+  "scored_params": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "param_error_initial": 0.5221476017308067,
+  "param_error_final": 0.11895158039802851,
+  "param_error_all_initial": 0.5221476017308067,
+  "param_error_all_final": 0.11895158039802851,
+  "heldout_error_initial": 1.329995080724753,
+  "heldout_error_final": 0.00992064210012754,
+  "not_identifiable_fim": [
+    "v1_Km1"
+  ],
+  "n_identifiable_learned": 15,
+  "n_params": 16,
+  "llm_cost_usd": 0.014188000000000001,
+  "llm_usage": {
+    "total_usd": 0.014188,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1397,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2328,
+        "usd": 0.00099
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 5755,
+        "cache_read_input_tokens": 41000,
+        "cache_creation_input_tokens": 79256,
+        "usd": 0.013198
+      }
+    }
+  },
+  "strategy_used": "- (score 4) A fit that reports small parameter change between refits does not guarantee accuracy. After each run, compare the new fit against earlier runs and re-check parameters that moved. Avoid spending the last budget on a run that only confirms a stable-looking fit. Keep a small reserve for a final run aimed at the worst-determined parameters, and cap points so total cost stays within budget (cost = 5 + 1 per measured value).\n- (score 3) Before spending budget, rank candidate interventions by predicted reduction in the parameter-covariance score (e.g. A-optimal) and pick the top one. Treat predicted gains as rough: check the realized error change after each run, since some high-ranked moves gave little.\n- (score 3) Interventions that raise a hidden species' starting amount (even one that defaults to zero) can be the most informative, since they expose couplings that baseline runs cannot. Prefer them over knocking down species when poorly determined parameters link to hidden pathways.\n- (score 2) Start with one baseline run that measures the observable species densely (about 12 points, early-weighted spacing so more than half the points fall in the fast-transient window), then use one perturbation per run. Judge each candidate perturbation by its realized error change, since a large predicted gain on a species that couples weakly can barely move the fit.\n- (score 2) Interventions on hidden species are valuable, but knockdowns were not reliably helpful. In this run raising a hidden species' starting amount beat knocking it down. Try raising first when a hidden species couples to poorly determined parameters.\n- (score 1) A large jump in chi2 per point after an intervention (e.g. above 3) can signal model mismatch or a poorly constrained parameter rather than better precision. Inspect residuals and compare the fit to earlier runs before trusting it.\n- (score 1) chi2 per point can stay flat (below about 1) while parameter error rises after an intervention, so chi2 alone is not a reliable stopping or acceptance signal. Track parameter-level change against earlier fits.\n- (score 1) Check how strongly a candidate intervention's species couples to the measured output before buying it. A species that enters only through a very small rate or binding constant can show a big predicted covariance gain but barely move the fit when raised.\n- (score 1) Spend the final reserve on the single worst-determined parameter group, with sampling windows matched to that group's sensitivity. Do not keep spending on the same pathway once it has been constrained.\n- (score 1) Once a hidden-species raise has collapsed the largest parameter error, check whether two or three more refits still move. If they do not, stop early and keep the unspent budget rather than buying runs to confirm the fit.\n- (score 1) When raising a hidden species' starting amount, a 10x increase over its default (or a reference level) gave a strong signal. Ten early-weighted points per run was enough to fit it.\n- (score 1) Rank candidates by predicted covariance gain, but run the top candidate first and judge the next one by realized error change. Predicted gains for species already well measured tend to overstate the realized improvement.",
+  "plan": "**Experiment plan (budget 210; cost per run = 5 + 3 \u00d7 points, since x1p, x2p, x3p are the only measured species)**\n\n1. **Baseline (about 41):** Run the default initial conditions with 12 points on x1p, x2p, x3p, early-spaced so at least 7 points fall in the fast-transient window (roughly t = 0 to 5 of 40). Fit all 16 parameters and record per-parameter standard errors.\n2. **Rank candidates:** Compute the A-optimal covariance gain for each intervention, but treat the ranking as provisional. Check how strongly each species couples to x1p, x2p, x3p through the model before buying.\n3. **Run 2, raise the hidden Rin (about 35):** Set Rin to about 5 (10x its reference of 0.499, since its default is 0). Use 10 early-weighted points. This is the top candidate because Rin feeds R and the hidden pathway, which the baseline cannot expose.\n4. **Refit and compare:** Check the realized error change against the baseline. Flag any parameter that moved more than its standard error, and inspect residuals if chi2 per point exceeds about 3.\n5. **Run 3, raise or knock down the next worst-determined hidden species (about 35):** Choose among R, x1, x2 and x3 by which parameter group still has the largest relative error. Prefer raising to knocking down (knockdown level 0.1 has been unreliable). Use 10 early-weighted points.\n6. **Run 4, one more perturbation if still needed (about 35):** Only if a parameter group remains poorly determined after step 5. Judge it by realized error change, not predicted gain.\n7. **Reserve (about 60 left):** Hold it for one final run aimed at the single worst-determined parameter group, with sampling windows matched to that group's sensitivity (about 8 to 10 points).\n8. **Stopping rule:** If two or three successive refits move no parameter by more than its standard error, stop and keep the unspent budget. Do not buy runs just to confirm a stable fit.\n9. **Acceptance check:** Compare final parameters against all earlier fits. Do not trust a small change between refits or a flat chi2 alone as evidence of accuracy.",
+  "profile_likelihood": {
+    "v1_Vm1": {
+      "estimate": 0.8069823291332098,
+      "ci95_low": 0.5091714274323313,
+      "ci95_high": 1.2789807998796379,
+      "identifiable": true
+    },
+    "v1_Km1": {
+      "estimate": 0.031089897462505865,
+      "ci95_low": 0.0031089897462505873,
+      "ci95_high": 0.19616399143104202,
+      "identifiable": true
+    },
+    "v2_Vm2": {
+      "estimate": 0.02383186922662772,
+      "ci95_low": 0.005986294894787687,
+      "ci95_high": 0.23831869226627725,
+      "identifiable": true
+    },
+    "v2_Km2": {
+      "estimate": 0.06899853682607944,
+      "ci95_low": null,
+      "ci95_high": 0.17331648844744305,
+      "identifiable": false
+    },
+    "v3_k3": {
+      "estimate": 0.986754799527906,
+      "ci95_low": 0.622600187963213,
+      "ci95_high": 1.5639009644001092,
+      "identifiable": true
+    },
+    "v3_Km3": {
+      "estimate": 0.09053503496755237,
+      "ci95_low": 0.036042646606894206,
+      "ci95_high": 0.14348836059930264,
+      "identifiable": true
+    },
+    "v4_Vm4": {
+      "estimate": 0.5136037254970922,
+      "ci95_low": 0.20446932594338244,
+      "ci95_high": 3.240620427547795,
+      "identifiable": true
+    },
+    "v4_Km4": {
+      "estimate": 1.7338565079046633,
+      "ci95_low": 0.6902607085076929,
+      "ci95_high": 10.939894979372275,
+      "identifiable": true
+    },
+    "v5_k5": {
+      "estimate": 0.9825739083172971,
+      "ci95_low": 0.6199622239474066,
+      "ci95_high": 1.5572746983819945,
+      "identifiable": true
+    },
+    "v5_Km5": {
+      "estimate": 0.10573806189312399,
+      "ci95_low": 0.042095080640082154,
+      "ci95_high": 0.2656020029634584,
+      "identifiable": true
+    },
+    "v6_Vm6": {
+      "estimate": 0.3645565825883185,
+      "ci95_low": 0.14513258960088785,
+      "ci95_high": 0.9157247333210989,
+      "identifiable": true
+    },
+    "v6_Km6": {
+      "estimate": 1.251313301044388,
+      "ci95_low": 0.4981567977547378,
+      "ci95_high": 3.143156902460861,
+      "identifiable": true
+    },
+    "v7_k7": {
+      "estimate": 1.0152701510922595,
+      "ci95_low": 0.6405921584631766,
+      "ci95_high": 1.6090947509750881,
+      "identifiable": true
+    },
+    "v7_Km7": {
+      "estimate": 0.10177836059928425,
+      "ci95_low": 0.04051869516175459,
+      "ci95_high": 0.2556556830106314,
+      "identifiable": true
+    },
+    "v8_Vm8": {
+      "estimate": 0.2961604216294339,
+      "ci95_low": 0.18686459317144197,
+      "ci95_high": 0.4693826361169029,
+      "identifiable": true
+    },
+    "v8_Km8": {
+      "estimate": 0.9790636813534928,
+      "ci95_low": 0.6177474204638018,
+      "ci95_high": 2.4592967767756577,
+      "identifiable": true
+    }
+  }
+}

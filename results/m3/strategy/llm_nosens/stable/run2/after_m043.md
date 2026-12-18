@@ -1,0 +1,11 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 3] Start with one baseline run (no intervention, both measurable species, evenly spaced over the full time range), then refit before choosing anything else. The baseline alone rarely pins every parameter, so use it only as the reference for later interventions.
+- [id 3, score 2] Use early spacing for intervention runs to catch fast transients. Keep buying runs while the max relative change in parameters is still above about 0.1 or chi2 per point is well away from 1.
+- [id 5, score 2] Track the drop in parameter error per run. Once a run gives only a small gain (about 0.01 or less in this run's terms), further runs of the same kind are low value. Spend the remaining budget on a species or group that is still poorly constrained rather than repeating a run type.
+- [id 6, score 2] Measuring all measurable species in every run costs little extra (1 per value) and each run then constrains several parameter groups at once. Prefer full measurement over narrow measurement when the budget is limited.
+- [id 2, score 1] Use initial-amount raises (about 10x or 5x) on species that drive decay terms; they gave the largest gains among interventions. Knockdowns of a species whose input is weak or already constrained can give no gain, so check the baseline fit before spending on one.
+- [id 4, score 1] If a production input is zero by default, you cannot raise it by a multiplier. Instead, raise or knock down the species that input feeds, or set the input to a fixed nonzero value, and use the response to constrain its term.
+- [id 7, score 1] When an even-spaced baseline leaves the fit poor, repeat an unperturbed run with early spacing; early sampling of fast transients can give a bigger gain than another intervention.
+- [id 8, score 1] Check chi2 per point after each run. Values rising well above 1 (e.g. 2 to 4) after an intervention signal model misfit or unstable fitting, so refit or re-examine the data before buying more runs of the same type.
+- [id 9, score 1] Do not trust a 'max relative change' that is very large (above 1) as a stopping signal; it can reflect poorly identified parameters rather than real progress. Use the drop in parameter error per run instead.

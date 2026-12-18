@@ -1,0 +1,98 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Open with one baseline run at reference starting amounts, measuring two species with even time spacing, so the fit has a common anchor before any intervention is chosen.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The even-spaced baseline run at reference amounts gave a usable common anchor (chi2 per point 0.38), and the fit improved steadily from there."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Spend the rest of the budget on interventions that change the system: knock each species down (to about 0.1) and raise each key starting amount 10x. Each intervention isolates that species' own decay and the production it drives, which a plain run mixes together. This works even for hidden species.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Knockdowns and raises were the main source of improvement. Parameter error fell from 0.60 to 0.18 after the x2 knockdown and to 0.069 by the end. Interventions on hidden or downstream species helped as well."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Refit after every run and let the largest remaining confidence interval pick the next experiment. Use early time spacing for fast responses (knockdowns, decay) and even spacing for slower or saturating behavior. With a tight budget, keep a fixed run format (for example 10 points x 2 species) so the final run can be bought exactly.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Refitting after each run and choosing the next experiment from the sensitivity analysis worked. The fixed 10x3 format let the budget be spent exactly (210 of 210)."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Rank candidate interventions by a sensitivity or uncertainty score before buying them. In this run the predicted ranking matched the realized gains reasonably well, and the best single knockdown cut parameter error far more than the others.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 5,
+   "text": "A run that temporarily raises the fit's max relative change or chi2 can still be valuable. Judge each experiment by how much it shrinks the widest remaining confidence intervals, not by whether the fit looks smoother.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 6,
+   "text": "Measure every observable species in every run when the per-point cost is the same. The extra species add constraints at no extra budget, and the cost stays predictable for the final purchase.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The even-spaced baseline run at reference amounts gave a usable common anchor (chi2 per point 0.38), and the fit improved steadily from there."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Knockdowns and raises were the main source of improvement. Parameter error fell from 0.60 to 0.18 after the x2 knockdown and to 0.069 by the end. Interventions on hidden or downstream species helped as well."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Refitting after each run and choosing the next experiment from the sensitivity analysis worked. The fixed 10x3 format let the budget be spent exactly (210 of 210)."
+   }
+  ],
+  "new_lessons": [
+   "Rank candidate interventions by a sensitivity or uncertainty score before buying them. In this run the predicted ranking matched the realized gains reasonably well, and the best single knockdown cut parameter error far more than the others.",
+   "A run that temporarily raises the fit's max relative change or chi2 can still be valuable. Judge each experiment by how much it shrinks the widest remaining confidence intervals, not by whether the fit looks smoother.",
+   "Measure every observable species in every run when the per-point cost is the same. The extra species add constraints at no extra budget, and the cost stays predictable for the final purchase."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001019,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1074,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3852,
+    "usd": 0.001019
+   }
+  }
+ }
+}

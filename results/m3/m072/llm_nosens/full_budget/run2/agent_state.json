@@ -1,0 +1,509 @@
+{
+ "plan": "**Experiment plan (budget 150; each run with 2 measured species \u00d7 10 points costs 5 + 20 = 25, so 6 runs exactly)**\n\n1. **Run 1, baseline:** default amounts, measure RL and Ga at 10 points, \"early\" spacing for the first ~10 time units, then sparse out to t = 1300. This fixes the fast binding transient (reaction_0) and the slow Ga decay.\n2. **Run 2, R raised 10x (R = 100000):** R is the limiting partner for L binding, so this mainly constrains reaction_0_k1 and k2 through the RL rise rate and saturation.\n3. **Run 3, RL knocked down 0.1x:** RL is measured, so this strongly exposes the RL dissociation and the Ga generation path (reaction_1, reaction_2) without relying on binding.\n4. **Run 4, G knocked down 0.1x:** tests how much Ga production depends on G availability (reaction_2_k1, reaction_3_k1). Use even spacing if the early transient is already well covered.\n5. **Run 5, Gd raised 10x (hidden species, intervened):** targets the Gd/Gbg reassociation step (reaction_4_k1, reaction_5_k1). Its effect shows up only through Ga, so check the Ga fit carefully. This is the least-explored pathway, so it is prioritized.\n6. **Run 6, nonlinearity check at a different level:** Ga knocked down 0.1x (or R at 0.1x if Ga already fits well). Use it to test whether parameters from the 10x runs hold at low amounts.\n\n**Spacing and measurement:** Use 10 points per run, early spacing for runs 1\u20133 (fast RL transients) and even spacing for runs 4\u20136. Measure both RL and Ga in every run.\n\n**Tracking:** After each run, record the per-step parameter error and the max relative change. Do not judge an intervention by one step; a knockdown can temporarily raise error, so check whether later runs recover it. Do not stop early while error is still falling, and avoid repeating the same intervention type.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to fix the fast RL binding transient and the slow Ga dynamics before any perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.669,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9290.0,
+      643.0
+     ],
+     [
+      11200.0,
+      1820.0
+     ],
+     [
+      8670.0,
+      3620.0
+     ],
+     [
+      10500.0,
+      3740.0
+     ],
+     [
+      10100.0,
+      4260.0
+     ],
+     [
+      7300.0,
+      4600.0
+     ],
+     [
+      5890.0,
+      3200.0
+     ],
+     [
+      3710.0,
+      2560.0
+     ],
+     [
+      1800.0,
+      1320.0
+     ],
+     [
+      1070.0,
+      900.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising R 10x pushes RL binding into a new regime, which constrains reaction_0 rate constants and the downstream Ga production.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 184.1,
+    "chi2_per_point": 0.7939,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      87800.0,
+      5580.0
+     ],
+     [
+      95700.0,
+      8730.0
+     ],
+     [
+      108000.0,
+      9230.0
+     ],
+     [
+      85600.0,
+      11400.0
+     ],
+     [
+      75300.0,
+      9300.0
+     ],
+     [
+      68200.0,
+      9750.0
+     ],
+     [
+      61400.0,
+      8740.0
+     ],
+     [
+      30100.0,
+      8170.0
+     ],
+     [
+      8780.0,
+      4610.0
+     ],
+     [
+      1660.0,
+      1230.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "RL"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking RL down 0.1x probes RL dissociation and the Ga generation path (reaction_1, reaction_2) without relying on the binding step, which the first two runs already constrain.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 11.25,
+    "chi2_per_point": 0.9683,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      785.0,
+      101.0
+     ],
+     [
+      882.0,
+      240.0
+     ],
+     [
+      888.0,
+      394.0
+     ],
+     [
+      956.0,
+      648.0
+     ],
+     [
+      1160.0,
+      640.0
+     ],
+     [
+      969.0,
+      847.0
+     ],
+     [
+      1220.0,
+      644.0
+     ],
+     [
+      1210.0,
+      817.0
+     ],
+     [
+      1080.0,
+      776.0
+     ],
+     [
+      974.0,
+      706.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "G"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "G knockdown 0.1x tests how Ga production depends on G availability (reaction_2 and reaction_3), a pathway no run has probed yet.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.2157,
+    "chi2_per_point": 1.047,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6470.0,
+      510.0
+     ],
+     [
+      3780.0,
+      293.0
+     ],
+     [
+      2740.0,
+      197.0
+     ],
+     [
+      2360.0,
+      138.0
+     ],
+     [
+      1600.0,
+      125.0
+     ],
+     [
+      1460.0,
+      86.5
+     ],
+     [
+      1140.0,
+      84.7
+     ],
+     [
+      926.0,
+      82.8
+     ],
+     [
+      893.0,
+      59.3
+     ],
+     [
+      1020.0,
+      63.7
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gd",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Gd is a hidden, intervenable species whose reassociation with Gbg (reaction_4, reaction_5) is still poorly constrained; raising it 10x probes that pathway through Ga.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 3.507,
+    "chi2_per_point": 1.034,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6160.0,
+      6850.0
+     ],
+     [
+      3970.0,
+      4340.0
+     ],
+     [
+      2910.0,
+      2230.0
+     ],
+     [
+      2590.0,
+      1830.0
+     ],
+     [
+      1680.0,
+      1430.0
+     ],
+     [
+      1270.0,
+      1190.0
+     ],
+     [
+      1160.0,
+      1280.0
+     ],
+     [
+      1050.0,
+      1120.0
+     ],
+     [
+      1210.0,
+      1140.0
+     ],
+     [
+      1110.0,
+      1030.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Ga"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Ga has not been perturbed directly; a 0.1x Ga knockdown tests Ga-dependent steps (reaction_5/6) at a low-level regime and is the last affordable run (25 of remaining budget).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 2.469,
+    "chi2_per_point": 0.9636,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6240.0,
+      384.0
+     ],
+     [
+      3900.0,
+      390.0
+     ],
+     [
+      3090.0,
+      499.0
+     ],
+     [
+      2110.0,
+      402.0
+     ],
+     [
+      1580.0,
+      469.0
+     ],
+     [
+      1490.0,
+      439.0
+     ],
+     [
+      1350.0,
+      411.0
+     ],
+     [
+      1100.0,
+      432.0
+     ],
+     [
+      1190.0,
+      451.0
+     ],
+     [
+      1150.0,
+      472.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005795,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1554,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1895,
+    "usd": 0.001014
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2179,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 29508,
+    "usd": 0.00478
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1554,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1895,
+    "usd": 0.0010143,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

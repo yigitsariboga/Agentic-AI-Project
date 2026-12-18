@@ -1,0 +1,351 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so about six runs)**\n\n1. **E1, baseline from reference amounts** (sp1=0.919, sp2=0.807, sp3=1.3). Measure sp1 and sp2 at 10 even times from 5.5 to 55. Starting from reference rather than the default zeros gives informative dynamics, and the zero start would leave most rates unexcited. Cost 25.\n2. **E2, same start, \"early\" spacing.** Use 10 points dense at the start to resolve fast initial rates that E1 would smear out. Cost 25.\n3. **E3, knock down sp3** to 0.1\u00d7reference (0.13), with sp1 and sp2 at reference. Measure sp1 and sp2 at 10 even times. This isolates the sp3-linked parameters, which a plain run cannot separate. Cost 25.\n4. **E4, knock down sp1** to 0.1\u00d7reference (0.092). Measure sp1 and sp2 at 10 even times. This tests whether sp1 drives sp2 production or consumption. Cost 25.\n5. **E5, elevate sp2** to about 3\u20135\u00d7 reference, with sp1 and sp3 at reference. Measure sp1 and sp2 at 10 even times. This probes sp2-dependent saturation or degradation, since par2 (6.13) is large and may be a half-saturation constant. Cost 25.\n6. **E6, reserved for the least-identified parameter.** After refitting E1\u2013E5, check which parameter has the widest confidence interval. Run the knockdown or elevation that targets it (likely sp2 knockdown or sp1 elevation). Use the remaining 25.\n\n**Process:** Refit after every run and compare parameter uncertainty. If one experiment already pins down a parameter, shift the next budget toward the poorly constrained ones. Keep all runs at 10 points (20 values) so each costs exactly 25 and the total stays at 150.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from reference amounts to excite the dynamics; sensitivity shows it informs all parameters at once.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 4.553,
+    "chi2_per_point": 0.644,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.739,
+      0.188
+     ],
+     [
+      0.172,
+      0.658
+     ],
+     [
+      0.105,
+      0.897
+     ],
+     [
+      0.13,
+      0.684
+     ],
+     [
+      0.142,
+      0.688
+     ],
+     [
+      0.126,
+      0.724
+     ],
+     [
+      0.137,
+      0.546
+     ],
+     [
+      0.144,
+      0.585
+     ],
+     [
+      0.154,
+      0.558
+     ],
+     [
+      0.158,
+      0.624
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows par3-5 are unidentifiable from the baseline; sp3 knockdown is the candidate with the largest predicted reduction in uncertainty.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.263,
+    "chi2_per_point": 0.6858,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      1.13,
+      0.0568
+     ],
+     [
+      1.2,
+      0.0913
+     ],
+     [
+      1.11,
+      0.108
+     ],
+     [
+      0.777,
+      0.147
+     ],
+     [
+      0.669,
+      0.127
+     ],
+     [
+      0.66,
+      0.139
+     ],
+     [
+      0.764,
+      0.131
+     ],
+     [
+      0.663,
+      0.139
+     ],
+     [
+      0.645,
+      0.124
+     ],
+     [
+      0.775,
+      0.127
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows early-dense baseline gives the largest drop in the A-optimal score (0.035 to 0.008), better than knockdowns or elevations.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.06089,
+    "chi2_per_point": 0.7887,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0132,
+      2.84e-07
+     ],
+     [
+      0.0319,
+      3.39e-06
+     ],
+     [
+      0.0692,
+      3.06e-05
+     ],
+     [
+      0.16,
+      0.000324
+     ],
+     [
+      0.418,
+      0.00254
+     ],
+     [
+      0.719,
+      0.0301
+     ],
+     [
+      0.903,
+      0.174
+     ],
+     [
+      0.173,
+      0.689
+     ],
+     [
+      0.136,
+      0.713
+     ],
+     [
+      0.153,
+      0.52
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 5
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows elevating sp3 gives the largest drop in the A-optimal score (0.0081 to 0.0054) and mainly sharpens par5 and par1-2, which are the least constrained.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.01817,
+    "chi2_per_point": 0.8143,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0168,
+      0.0434
+     ],
+     [
+      0.0318,
+      0.0813
+     ],
+     [
+      0.0694,
+      0.168
+     ],
+     [
+      0.15,
+      0.338
+     ],
+     [
+      0.153,
+      0.794
+     ],
+     [
+      0.0836,
+      1.24
+     ],
+     [
+      0.0416,
+      2.24
+     ],
+     [
+      0.0311,
+      2.77
+     ],
+     [
+      0.0532,
+      1.23
+     ],
+     [
+      0.156,
+      0.554
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.004826,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1623,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 817,
+    "usd": 0.000914
+   },
+   "executor": {
+    "calls": 8,
+    "input_tokens": 24,
+    "output_tokens": 2254,
+    "cache_read_input_tokens": 16212,
+    "cache_creation_input_tokens": 20964,
+    "usd": 0.003912
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1623,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 817,
+    "usd": 0.000914,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

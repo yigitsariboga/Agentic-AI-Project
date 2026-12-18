@@ -1,0 +1,144 @@
+{
+  "model": "m072",
+  "agent": "llm_nostrategy",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    1.6273289753139872e-18,
+    0.039199369894961714,
+    0.5611723237488343,
+    0.00012505691372518977,
+    0.5845881756799345,
+    7.337655630122058e-06,
+    0.004855589155716605,
+    0.03498141122269185
+  ],
+  "estimate": [
+    4.561450587101803e-18,
+    0.08833915322866205,
+    3.941898388288337,
+    3.310107927631367e-05,
+    0.005845892349847305,
+    1.013552128084271e-05,
+    0.00407581884828519,
+    0.11003014457678417
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4120142558118253,
+  "param_error_final": 0.18409877657802767,
+  "param_error_all_initial": 0.4012734741144404,
+  "param_error_all_final": 0.5524949603381977,
+  "heldout_error_initial": 0.47390176655273525,
+  "heldout_error_final": 0.010025549802143,
+  "not_identifiable_fim": [
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 8,
+  "llm_cost_usd": 0.009922925,
+  "llm_usage": {
+    "total_usd": 0.009923,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1387,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1107,
+        "usd": 0.000832
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 4873,
+        "cache_read_input_tokens": 32405,
+        "cache_creation_input_tokens": 50612,
+        "usd": 0.009091
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 150; each experiment costs 5 + 1 per measured value)**\n\n1. **Baseline, early spacing (cost ~25):** Run default amounts, 10 points, measure RL and Ga. Dense early sampling captures the fast ligand binding (reaction_0) and the initial Ga rise.\n2. **Ligand-free receptor test (cost ~25):** Set R to 10x (100000) with the same sampling. The RL formation rate then depends mainly on reaction_0_k1 and the amount of L, which separates k1 from k2.\n3. **Pre-formed complex (cost ~25):** Start with RL at 1x (9840) and measure to 1300 with early spacing. This isolates the dissociation rate (reaction_0_k2) and the RL decay (reaction_5/6).\n4. **G-protein knockdown (cost ~25):** Knock Gbg down to 0.1x and measure Ga. This tests reassociation (reaction_2_k1) and whether Ga turnover depends on Gbg.\n5. **Ga and Gd perturbation (cost ~25):** Start Ga at 10x (or knock Gd down) and measure Ga and RL. This isolates the Ga hydrolysis rate (reaction_3_k1) and the activation step (reaction_1_v).\n6. **Late-time check (cost ~25 if budget allows):** Repeat the baseline with even spacing over the full 1300 time units. This pins down the slow parameters (reaction_4_k1, reaction_6_k1) that have small initial guesses.\n\nSpacing: use \"early\" for experiments 1\u20133 and 5 so fast transients are sampled, and \"even\" for experiment 6 so the slow tail is covered. Use about 10 points per experiment on both RL and Ga; fit after each run and redirect the remaining budget toward whichever parameters still have the widest uncertainty. Keep roughly 25 in reserve for one final targeted run.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 4.561450587101803e-18,
+      "ci95_low": 1.8159461868506814e-18,
+      "ci95_high": 2.87808074941537e-17,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.08833915322866205,
+      "ci95_low": null,
+      "ci95_high": 0.8833915322866207,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 3.941898388288337,
+      "ci95_low": 2.4871697392851626,
+      "ci95_high": 6.247487920971621,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 3.310107927631367e-05,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.005845892349847305,
+      "ci95_low": 0.0009265114989133492,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 1.013552128084271e-05,
+      "ci95_low": 6.395081592283005e-06,
+      "ci95_high": 1.6063718680052358e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.00407581884828519,
+      "ci95_low": null,
+      "ci95_high": 0.006459737546351893,
+      "identifiable": false
+    },
+    "reaction_6_k1": {
+      "estimate": 0.11003014457678417,
+      "ci95_low": 0.06942432783493949,
+      "ci95_high": 0.17438602710525736,
+      "identifiable": true
+    }
+  }
+}

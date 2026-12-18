@@ -1,0 +1,180 @@
+{
+  "model": "m039",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 8,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "true_params": [
+    4100.0,
+    5.0,
+    0.05,
+    20.0,
+    125.0,
+    5.0,
+    0.00625,
+    300.0,
+    0.8,
+    0.01,
+    0.1
+  ],
+  "initial_guess": [
+    566.2265344735715,
+    9.583560248399392,
+    0.016766573298824902,
+    3.8757267243403835,
+    70.3567654058509,
+    2.5633721374393503,
+    0.0010254540146676565,
+    129.8970747251636,
+    0.15757693125050973,
+    0.0999290834156057,
+    0.04866850382069993
+  ],
+  "estimate": [
+    2893.6600790260563,
+    4.792560845365907,
+    0.00019705897681772782,
+    15.036728465220405,
+    54.564033203217896,
+    3.5217344057837563,
+    0.034198233052122905,
+    250.18681451521445,
+    0.7742081124028865,
+    0.009484120083184373,
+    0.10426487349375008
+  ],
+  "scored_params": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "param_error_initial": 0.5487129558733385,
+  "param_error_final": 0.37114180163723753,
+  "param_error_all_initial": 0.5487129558733385,
+  "param_error_all_final": 0.37114180163723753,
+  "heldout_error_initial": 0.658652076378473,
+  "heldout_error_final": 0.16462521683779885,
+  "not_identifiable_fim": [
+    "v3_Kleak",
+    "v7_Kout",
+    "v7_K3"
+  ],
+  "n_identifiable_learned": 8,
+  "n_params": 11,
+  "llm_cost_usd": 0.014691030000000002,
+  "llm_usage": {
+    "total_usd": 0.014691,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1529,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1951,
+        "usd": 0.001009
+      },
+      "executor": {
+        "calls": 16,
+        "input_tokens": 50,
+        "output_tokens": 6855,
+        "cache_read_input_tokens": 53488,
+        "cache_creation_input_tokens": 77719,
+        "usd": 0.013682
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Raise or knock down starting amounts (about 10x up, or near zero for knockdown) of the species that drive the unidentified parameters. Plain default-start runs often leave rate constants flat and unidentifiable, while these interventions moved parameter error the most.\n- (score 5) Refit after every experiment and pick the next intervention from the parameter with the largest remaining relative uncertainty or the largest predicted drop in a sensitivity-based score. Stop early only when refits no longer move the estimates and the score is low; otherwise spend the budget.\n- (score 5) Use about 8 points per run and cost-efficient settings: early-weighted spacing for fast transients, even spacing for slow trends. Measure only the species that the target parameter affects when possible, because each measured value adds cost.\n- (score 4) Before running, compute cost per run (points x measured species) and divide the budget to get the number of runs; plan a sequence only loosely and let the refit ranking choose each intervention.\n- (score 2) Prefer raising the species that feeds the most reactions first: in this run the species with the broadest downstream role gave the largest error drop, while raising a species with only one or two reactions added little.\n- (score 2) A single refit can get worse after a run (error rose from 0.203 to 0.273 after one raise). Do not stop or drop an intervention type on one bad refit; check whether the next run of a different type recovers it.\n- (score 2) Alternate intervention types across runs (raise one species, knock another down, raise a third) rather than repeating the same type. Mixing types excited different parameters and gave the largest combined error drop.\n- (score 1) When error stops changing across two or three consecutive refits, spend one more run on a new intervention type (a different species raised) as a prediction check before stopping; a flat fit can hide a parameter that no run has yet excited.\n- (score 1) Treat the planned run count as a ceiling. Stop early only if estimates stop moving; if error is still falling near the end, spend the remaining budget.\n- (score 1) Each measured species doubles cost at fixed points per run. When budget is tight, measure only the species the next intervention is meant to constrain.\n- (score 1) Large starting-amount changes (about 10x) can blow up the fit: relative changes reached several thousand after one raise. Refit after each run and check that the estimates stay sane before trusting them.\n- (score 1) A final run as a prediction check on a new intervention type cut prediction error for new experiments from about 0.52 to 0.01. Reserve budget for one such check before stopping.",
+  "plan": "**Experiment plan (budget 210; each run = 5 + 8 points \u00d7 3 measured species = 29, so 7 runs = 203, leaving 7 spare)**\n\n1. **Run 1, baseline:** default start amounts, 8 points, early-weighted spacing, measuring Ca_cyt, CaER, and CaM. This gives the reference trajectories and a first fit of all 11 parameters.\n2. **Refit and rank:** after each run, rank parameters by relative uncertainty and sensitivity score. Pick the next intervention from that ranking, not from this fixed list.\n3. **Run 2, raise CaER ~10x:** CaER feeds the most reactions (channel, leak, and pump terms), so it should excite several v1/v3/v5/v7 parameters at once.\n4. **Run 3, knock Ca_cyt down to 0.1x:** this exposes the cytosolic-side channel and pump parameters (v1_Kch, v1_K1, v9_Kin, v9_K2) that the baseline leaves flat.\n5. **Run 4, raise CaPr ~10x (hidden species, unmeasured):** intervene on it while measuring the three observable species, to constrain the v11_Kminus and v12_Kplus binding/release pair.\n6. **Run 5, knock CaM down to 0.1x:** tests the v7_Km and v7_K3 terms that CaM participates in. Use this only if refits still show CaM-linked parameters with large error.\n7. **Run 6, raise Pr ~10x (hidden species):** a different intervention type to excite remaining Pr-linked parameters. Alternate types, and do not repeat the same type twice in a row.\n8. **After each refit, sanity-check:** if any estimate moves by more than about 10x or becomes negative, treat that fit as unreliable and check the next run before trusting it. A single worse refit is not a reason to drop an intervention type.\n9. **Run 7, prediction check:** spend the last run on the intervention type not yet used (or the one that most reduces the top-ranked uncertainty), and compare its prediction to the data before refitting.\n10. **Stopping rule:** stop early only if the estimates stop moving across two or three refits and the sensitivity score is low. Otherwise, use all 7 runs.\n11. **Cost control:** keep 8 points per run and measure only the three observable species. Dropping to 2 species (21 per run) would allow about 10 runs, but only if the ranking shows the hidden-species interventions are not needed.",
+  "profile_likelihood": {
+    "v1_Kch": {
+      "estimate": 2893.6600790260563,
+      "ci95_low": 1825.7760792906267,
+      "ci95_high": 7268.545489906488,
+      "identifiable": true
+    },
+    "v1_K1": {
+      "estimate": 4.792560845365907,
+      "ci95_low": 1.2038368559658705,
+      "ci95_high": 7.595697058276104,
+      "identifiable": true
+    },
+    "v3_Kleak": {
+      "estimate": 0.00019705897681772782,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v5_Kpump": {
+      "estimate": 15.036728465220405,
+      "ci95_low": 9.4875342620852,
+      "ci95_high": 23.831608581414063,
+      "identifiable": true
+    },
+    "v7_Kout": {
+      "estimate": 54.564033203217896,
+      "ci95_low": 8.647816477700221,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v7_K3": {
+      "estimate": 3.5217344057837563,
+      "ci95_low": 1.402027719727473,
+      "ci95_high": 5.58157288538276,
+      "identifiable": true
+    },
+    "v7_Km": {
+      "estimate": 0.034198233052122905,
+      "ci95_low": 0.021577626312482244,
+      "ci95_high": 0.08590207758523,
+      "identifiable": true
+    },
+    "v9_Kin": {
+      "estimate": 250.18681451521445,
+      "ci95_low": 157.85720811047838,
+      "ci95_high": 628.4408647233711,
+      "identifiable": true
+    },
+    "v9_K2": {
+      "estimate": 0.7742081124028865,
+      "ci95_low": 0.4884922946767482,
+      "ci95_high": 1.2270371668955034,
+      "identifiable": true
+    },
+    "v11_Kminus": {
+      "estimate": 0.009484120083184373,
+      "ci95_low": 0.005984075222417282,
+      "ci95_high": 0.01503131735632264,
+      "identifiable": true
+    },
+    "v12_Kplus": {
+      "estimate": 0.10426487349375008,
+      "ci95_low": 0.06578668770217984,
+      "ci95_high": 0.16524868821306368,
+      "identifiable": true
+    }
+  }
+}

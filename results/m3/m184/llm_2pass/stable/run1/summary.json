@@ -1,0 +1,184 @@
+{
+  "model": "m184",
+  "agent": "llm_2pass",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.02450796649569258,
+    1.9599684947480855,
+    5.611723237488343,
+    0.046896342646946164,
+    0.08768822635199017,
+    0.07337655630122057,
+    18.20845933393727,
+    0.031801282929719864,
+    0.2373515108817609,
+    0.03966312974506669,
+    0.03686328925588498,
+    0.3717348234575978
+  ],
+  "estimate": [
+    0.04735453776081575,
+    0.4743127713617954,
+    10.574803370047457,
+    0.21513878723977295,
+    0.08106025389011862,
+    0.10182753932482523,
+    7.461672356330825,
+    0.07336793788007362,
+    0.4051000959256484,
+    0.047365237826141264,
+    0.28309356832747934,
+    0.08168782417737279
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.40232813841008336,
+  "param_error_final": 0.07125601583170199,
+  "param_error_all_initial": 0.434334937582368,
+  "param_error_all_final": 0.1369168824592171,
+  "heldout_error_initial": 0.6495838177330538,
+  "heldout_error_final": 0.013641567255141814,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 12,
+  "n_params": 12,
+  "llm_cost_usd": 0.00943517,
+  "llm_usage": {
+    "total_usd": 0.009435,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1291,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2227,
+        "usd": 0.000924
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 4151,
+        "cache_read_input_tokens": 30062,
+        "cache_creation_input_tokens": 49051,
+        "usd": 0.008511
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Prefer perturbation experiments over repeated plain baselines. After one or two baseline runs, spend the remaining budget on starting-amount changes (raise or knock down a species, including hidden ones that can be intervened on but not measured). These expose parameters a default trajectory cannot. Knockdowns of intervenable hidden species were the largest single improvements in the last run.\n- (score 5) Rank candidate experiments by a predicted-uncertainty score (for example, A-optimal) before buying, and refit after every purchase. Track parameter error or prediction error on held-out candidate experiments rather than relying only on the max parameter change, which can stay large (over 10%) even when predictions are good. Stop early only if predicted errors on candidates are small and the most recent purchases no longer reduce them.\n- (score 5) Use early-dense time spacing to catch fast transients, but alternate it with even spacing rather than relying on it alone. Early spacing gave only a modest gain on its own, while its combination with knockdowns and raised starting amounts gave most of the improvement. Keep about 10 points per measured species and split the budget evenly across roughly six runs.\n- (score 3) A raise of a species that is already well identified can add little or even worsen the fit (here a 10x Rho raise increased parameter error slightly). Before buying, prefer interventions that move the parameter with the largest remaining predicted error, and reject candidates whose predicted gain is small.\n- (score 3) Fit in log-space, since parameters can span several orders of magnitude and initial guesses may be off by up to 10x. Log-space fitting keeps relative errors comparable across parameters and makes the mean |log10 error| a fair summary of how well each parameter is identified.\n- (score 3) Spread interventions across different hidden species, not just the measured ones: knocking down or raising each intervenable hidden species probes different reaction rates, and each new perturbation kind should target the parameter with the largest current predicted error.\n- (score 3) Measure the same two or more observable species in every run so each purchase contributes to all rate constants. Choose the intervention after refitting, and let the fit's least-identified parameter decide which hidden species to perturb next.\n- (score 2) Expect a temporary fit deterioration after some perturbations (error can rise before falling), so judge a purchase by the held-out prediction error after the next refit, not by the immediate change in the fit.\n- (score 1) Watch the fit's chi-squared per point after each purchase. Values well above 1 (here 2 to 5) suggest model mismatch or underestimated noise, so check residuals for a structural problem before spending more budget on the same kind of experiment.\n- (score 1) If the default start is all zeros, the system may sit near zero and reveal little. Begin with nonzero reference amounts for the baseline run.\n- (score 1) Knocking a hidden species down to a low value (about 10% of its reference) isolates the rate of its outflow or source, which cannot be measured directly. This was the most informative single step.\n- (score 1) Stop once the parameter change between refits is small and held-out prediction error on candidate experiments is near zero. Stopping early with budget left (100 of 150 here) lost no accuracy.\n- (score 1) Raising a measured species that drives flux through several reactions (a substrate-like species) at a high starting amount can give the largest single error drop. Rank it highly when the A-optimal score is large, even ahead of knockdowns.\n- (score 1) Knockdowns of hidden species are not always the top pick. Rank them by predicted error reduction after each refit, and do not assume a knockdown will help just because it has a high score on paper.\n- (score 1) When the budget runs out with several parameters still uncertain, spend the last run on the candidate that targets the worst-identified parameter instead of the one that scores best overall. Plan at least one run per remaining uncertain parameter group before the budget ends.",
+  "plan": "**Experiment plan (budget 150; 6 runs \u00d7 10 time points \u00d7 2 measured species = 6 \u00d7 25 = 150)**\n\n1. **Run 1, baseline:** Start from reference amounts (X=0.1, Y=1.5, Z=0.1), measure X and Y at 10 evenly spaced points up to t=460. This gives a reference trajectory and the first fit.\n2. **Refit in log-space** and record per-parameter log10 error, chi-squared per point, and residual structure. Values well above 1 would indicate model mismatch, which should be checked before more purchases.\n3. **Run 2, early-dense baseline:** Same reference start with early-dense spacing to catch fast transients in X and Y. This is the second and last plain baseline.\n4. **Run 3, raise Y (about 10x, measured substrate-like species):** Y drives flux through several reactions, so this should probe vM2, vM3, kip3, and k2 strongly. Use even spacing.\n5. **Runs 4 and 5, knock down hidden species to 0.1x reference:** Run Z knockdown first (probes kf, kdeg, and vp/kp routes), then X knockdown. Use early-dense spacing to resolve the fast change after the knockdown. Choose between these by which one targets the largest current predicted error.\n6. **Refit after each purchase.** Judge each run by held-out prediction error on candidate experiments after the next refit, not by the immediate fit change, since fit can worsen temporarily after perturbations.\n7. **Run 6, last purchase:** Choose by A-optimal score, but prioritize the worst-identified parameter group (for example, the vin/kout inflow-outflow pair or the k_CaA/k_CaI pair) over the best-scoring candidate. Use a raise or knockdown of whichever hidden species it requires.\n8. **Stopping rule:** Stop early only if the parameter change between refits is small and held-out prediction error is near zero. Otherwise spend the full budget, since each run costs the same and there is no benefit to leftover budget.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.04735453776081575,
+      "ci95_low": 0.029878693394651348,
+      "ci95_high": 0.07505188452925961,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.4743127713617954,
+      "ci95_low": 0.2992711266714795,
+      "ci95_high": 0.7517350824286742,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 10.574803370047457,
+      "ci95_low": 2.656270510110399,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "k_CaA": {
+      "estimate": 0.21513878723977295,
+      "ci95_low": 0.0340971999330656,
+      "ci95_high": 0.34097199933065603,
+      "identifiable": true
+    },
+    "k_CaI": {
+      "estimate": 0.08106025389011862,
+      "ci95_low": 0.03227066832054323,
+      "ci95_high": 0.20361415188131066,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.10182753932482523,
+      "ci95_low": 0.06424883380734418,
+      "ci95_high": 0.16138577388098185,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 7.461672356330825,
+      "ci95_low": 2.970545269376111,
+      "ci95_high": 11.825953721924,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.07336793788007362,
+      "ci95_low": 0.046292039254799036,
+      "ci95_high": 0.1842919276687947,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.4051000959256484,
+      "ci95_low": 0.1612732529799102,
+      "ci95_high": 1.0175654343588656,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.047365237826141264,
+      "ci95_low": 0.0298854446794549,
+      "ci95_high": 0.11897609822070859,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.28309356832747934,
+      "ci95_low": 0.1786199661113285,
+      "ci95_high": 0.44867306927174716,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.08168782417737279,
+      "ci95_low": 0.05154153261932007,
+      "ci95_high": 0.12946647644567846,
+      "identifiable": true
+    }
+  }
+}

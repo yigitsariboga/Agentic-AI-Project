@@ -1,0 +1,99 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Budget cost is 5 + (number of measured values), so measuring 2 species at 10 points costs 25, not 21. Recompute costs from n_points x species before committing to a plan.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The cost formula (5 + measured values x points) matched the 37-per-experiment cost, and the budget check showed four experiments fit in 150."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Start with one plain baseline run to get the overall dynamics, then use interventions (raise a starting amount about 10x, or knock one down to about 0.1x) to isolate parameters that plain runs leave poorly determined. Hidden species' initial amounts are especially valuable to perturb because they expose parameters no measured trajectory reveals.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Plain baseline first, then interventions on initial amounts, including a hidden species (G knockdown), gave the largest parameter-error drops (1.16 to 0.157 after the R raise, to 0.147 at the end)."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Refit after every experiment and track the max relative parameter change and per-parameter uncertainty. Always spend the full budget; if changes have not settled, keep using interventions rather than stopping. Use early spacing after interventions to catch fast transients and even spacing for slow behaviour.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Refitting after every experiment and using the full budget worked (148 of 150 used). However, max relative change never settled to a few percent (29.5% at the end), so the stopping rule was not reached; the refit-and-continue part still helped."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Before each intervention, score the candidate perturbations (raise or knock down each species, measured or hidden) by predicted uncertainty reduction under the current fit, and pick the best one. In this run, sensitivity-ranked choices (raising a hidden species, then knocking one down) cut the predicted uncertainty score each time.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 5,
+   "text": "A plain baseline run can leave parameters badly determined: the parameter error after the baseline fit was worse than at the start, and the first intervention gave the biggest improvement. Plan for at least one or two interventions early rather than spending most of the budget on plain runs.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 6,
+   "text": "Do not treat a large max relative parameter change after an early fit as a failure. Early fits on poorly identified parameters swing widely (here over 3000x), so judge progress by the change in mean log-error and predicted-prediction error across experiments, not by one fit's max change.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The cost formula (5 + measured values x points) matched the 37-per-experiment cost, and the budget check showed four experiments fit in 150."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Plain baseline first, then interventions on initial amounts, including a hidden species (G knockdown), gave the largest parameter-error drops (1.16 to 0.157 after the R raise, to 0.147 at the end)."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Refitting after every experiment and using the full budget worked (148 of 150 used). However, max relative change never settled to a few percent (29.5% at the end), so the stopping rule was not reached; the refit-and-continue part still helped.",
+    "new_text": "Refit after every experiment and track the max relative parameter change and per-parameter uncertainty. Always spend the full budget; if changes have not settled, keep using interventions rather than stopping. Use early spacing after interventions to catch fast transients and even spacing for slow behaviour."
+   }
+  ],
+  "new_lessons": [
+   "Before each intervention, score the candidate perturbations (raise or knock down each species, measured or hidden) by predicted uncertainty reduction under the current fit, and pick the best one. In this run, sensitivity-ranked choices (raising a hidden species, then knocking one down) cut the predicted uncertainty score each time.",
+   "A plain baseline run can leave parameters badly determined: the parameter error after the baseline fit was worse than at the start, and the first intervention gave the biggest improvement. Plan for at least one or two interventions early rather than spending most of the budget on plain runs.",
+   "Do not treat a large max relative parameter change after an early fit as a failure. Early fits on poorly identified parameters swing widely (here over 3000x), so judge progress by the change in mean log-error and predicted-prediction error across experiments, not by one fit's max change."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001089,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1416,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3047,
+    "usd": 0.001089
+   }
+  }
+ }
+}

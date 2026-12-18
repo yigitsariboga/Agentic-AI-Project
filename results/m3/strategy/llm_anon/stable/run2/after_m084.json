@@ -1,0 +1,99 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start the first experiment from the reference (non-zero) initial amounts rather than zeros, so the dynamics excite most rate parameters in a single run.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Starting from reference non-zero amounts gave a informative baseline; parameter error fell from 0.497 to 0.252 over the run with no sign of unexcited parameters from that start."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Compare sampling schedules cheaply: a dense-early time grid often sharpens fast initial rates more than another even-spaced run, so try one early-dense run after a baseline before buying interventions.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The early-dense run (sp1 elevated, dense early sampling) produced the largest single drop in parameter error (0.577 to 0.253). The plain early-dense comparison was skipped, so the grid effect is not isolated, but early sampling clearly helped fast-rate identification."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use single-species interventions on hidden species (elevate to about 3-5x or knock down to about 0.1x) when a plain run cannot separate parameters. After each one, refit and check that parameter error actually dropped; a predicted sensitivity gain can fail to materialize. Stop when parameter error and prediction error stop changing.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Single-species interventions helped mainly when the species was elevated early. The sp3 knockdown slightly worsened parameter error (0.253 to 0.261) despite a sensitivity-score gain, and the run never used the stopping rule because it spent the full budget, so the stopping part was not tested."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Rank candidate interventions by a sensitivity score, but verify each one after refitting: a knockdown that was predicted to help can leave parameter error flat or slightly worse, so do not assume every planned run is worth its cost.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 5,
+   "text": "Elevating an upstream hidden species (about 5x initial amount) with early-dense sampling was the single most informative run; try this type of intervention before knockdowns when parameters governing early dynamics are poorly determined.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 6,
+   "text": "Do not spend the whole budget on a fixed plan of small runs by default; if the last refit still shows large changes in parameter estimates, one more informative run is worth it, but if the fit has stabilized, keep the remainder.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Starting from reference non-zero amounts gave a informative baseline; parameter error fell from 0.497 to 0.252 over the run with no sign of unexcited parameters from that start."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "The early-dense run (sp1 elevated, dense early sampling) produced the largest single drop in parameter error (0.577 to 0.253). The plain early-dense comparison was skipped, so the grid effect is not isolated, but early sampling clearly helped fast-rate identification."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "Single-species interventions helped mainly when the species was elevated early. The sp3 knockdown slightly worsened parameter error (0.253 to 0.261) despite a sensitivity-score gain, and the run never used the stopping rule because it spent the full budget, so the stopping part was not tested.",
+    "new_text": "Use single-species interventions on hidden species (elevate to about 3-5x or knock down to about 0.1x) when a plain run cannot separate parameters. After each one, refit and check that parameter error actually dropped; a predicted sensitivity gain can fail to materialize. Stop when parameter error and prediction error stop changing."
+   }
+  ],
+  "new_lessons": [
+   "Rank candidate interventions by a sensitivity score, but verify each one after refitting: a knockdown that was predicted to help can leave parameter error flat or slightly worse, so do not assume every planned run is worth its cost.",
+   "Elevating an upstream hidden species (about 5x initial amount) with early-dense sampling was the single most informative run; try this type of intervention before knockdowns when parameters governing early dynamics are poorly determined.",
+   "Do not spend the whole budget on a fixed plan of small runs by default; if the last refit still shows large changes in parameter estimates, one more informative run is worth it, but if the fit has stabilized, keep the remainder."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001262,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1738,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3137,
+    "usd": 0.001262
+   }
+  }
+ }
+}

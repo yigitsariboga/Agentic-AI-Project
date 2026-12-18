@@ -1,0 +1,155 @@
+{
+  "model": "m098",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 4,
+  "budget_used": 90.0,
+  "budget": 90.0,
+  "param_ids": [
+    "v0",
+    "v1",
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "true_params": [
+    1.0,
+    7.3,
+    65.0,
+    1.0,
+    500.0,
+    2.0,
+    0.9,
+    1.0,
+    10.0
+  ],
+  "initial_guess": [
+    0.668869723993781,
+    0.7354332414802315,
+    50.73872039106954,
+    1.3322801331752332,
+    672.1419992930062,
+    0.3357629457125239,
+    2.368952634318552,
+    0.6895536924327456,
+    19.76150372175785
+  ],
+  "estimate": [
+    2.2058367455067414,
+    0.7476249663722554,
+    13.589635565555032,
+    0.15229928203379522,
+    33557.98272330475,
+    0.5220213410380388,
+    2.5857677526284735,
+    12.919401082507038,
+    8.266675622559989
+  ],
+  "scored_params": [
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "param_error_initial": 0.2876033463705414,
+  "param_error_final": 0.7942048228292482,
+  "param_error_all_initial": 0.3538512767090935,
+  "param_error_all_final": 0.7658495767885273,
+  "heldout_error_initial": 0.5543944840481683,
+  "heldout_error_final": 0.15214825313241812,
+  "not_identifiable_fim": [
+    "v1",
+    "Vm3"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 9,
+  "llm_cost_usd": 0.003957875,
+  "llm_usage": {
+    "total_usd": 0.003958,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1090,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1900,
+        "usd": 0.000783
+      },
+      "executor": {
+        "calls": 4,
+        "input_tokens": 16,
+        "output_tokens": 1675,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 18687,
+        "usd": 0.003175
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Design interventions that isolate one term at a time: raise a single species by about 5-10x, or knock a species down toward 0.1x, so that its production and decay terms dominate the measured trajectory. Judge each intervention by how much it moves the parameter error, not by a fixed rule about which species to hit first.\n- (score 4) Measure every species you can afford at each run (the marginal cost is small), and refit after each experiment. Stop once refit changes fall well below the noise level or the parameter error stops improving; spend a late, cheap check on whichever coupling still moves most, using even spacing so late-time plateaus are covered.\n- (score 3) Run one baseline experiment from the reference state first, then expect its refit to be poorly identified (large relative jumps in some couplings). Use it only to set time scales, not as the main source of parameter estimates.\n- (score 3) Before planning raises, check which species start at zero by default. Raising a zero-start species does nothing, so intervene on species with nonzero starting amounts, or knock down a reactant to test its association term.\n- (score 2) Track parameter error, not only chi2 per point: a refit can fit the data better while parameter error rises. If error rises after a run, the next experiment should use a different species or intervention type rather than repeating the same lever (here, repeated Y raises at 10x and 5x gave redundant information).\n- (score 1) Once error drops to about 0.05 or below and refits barely move, spend leftover budget on a few cheap late-time checks of the least-constrained coupling, rather than running more full-size interventions.\n- (score 1) After each refit, check which intervention most reduced error and which parameter still moves most. Target the next experiment at the species tied to that parameter, not at a fixed plan order. Probing the last species (here Z) only at the end left its couplings weakly constrained.\n- (score 1) Do not spend an early run on a knockdown that barely changes the trajectories. If a planned experiment leaves error essentially unchanged after refit, switch to a different species or a raise rather than finishing the planned sequence.\n- (score 1) Do not commit the whole budget up front. Plan in stages and stop spending when two consecutive refits fail to reduce parameter error, keeping some budget for a targeted run chosen from the latest refit.\n- (score 1) Prediction error on new experiments can improve even when parameter error does not (here 0.531 to 0.293 while parameter error stayed about 0.34). When the goal is accurate parameter values, judge each run by parameter error, and treat prediction gains as a secondary signal.\n- (score 1) Right after the baseline, the first intervention (a 10x raise of a measured, nonzero-start upstream species) gave the largest single error drop, so spend the second run there before trying knockdowns.\n- (score 1) Before starting, count how many runs the budget allows (cost per run = points x measured species, plus any overhead). Leave the last run for the parameter still moving most after the previous refit, not for a pre-set species.\n- (score 1) Once two consecutive refits show no error drop, stop and keep the remaining budget unless a specific parameter still moves more than the noise level; a fixed-order plan that runs to the budget limit can waste the final runs on flat returns.",
+  "plan": "1. **Budget:** Only Z is measurable, so each run costs 5 + (points). With 20 points, a run costs 25. The plan is four runs: 25 + 25 + 25 + 15 = 90 (last run uses 10 points).\n2. **Run 1 (baseline):** Reference state (Z=0.15, Y=1.6), even spacing over t=0\u20135, 20 points on Z. Use it only to set time scales and check that Z responds measurably.\n3. **Run 2 (upstream raise):** Raise Y 10x (to 16), even spacing, 20 points on Z. Y starts nonzero and is upstream of Z, so this should isolate v0/v1 and the Vm2/K2 branch with the largest expected error drop.\n4. **Refit, then check error:** Compare parameter error (not just chi2) against the baseline refit. Note which parameter moves most.\n5. **Run 3 (targeted):** If Run 2 helped, run a Z intervention next: knock Z down to 0.1x (0.015) to expose its production and decay terms (Vm3, Kr, Ka, kf, k), using 20 points. If error rose after Run 2, switch to a Z raise (5\u201310x) rather than repeating a Y lever.\n6. **Refit, then choose Run 4:** Pick the species tied to the parameter still moving most. Use the last 10-point run (cost 15) on that lever, with early spacing if fast initial changes are the concern, or even spacing otherwise.\n7. **Stopping rule:** Stop early if two consecutive refits fail to reduce parameter error, or if refit changes fall well below the 10% noise level. Keep leftover budget rather than running flat-return experiments.\n8. **Watch for redundancy:** Do not repeat the same intervention type at a different strength. Judge every run by parameter error, not prediction error.\n9. **Coverage:** Ensure the final time grid covers late-time plateaus (t up to 5) so the Vm3/k and late Z balance are constrained.",
+  "profile_likelihood": {
+    "v0": {
+      "estimate": 2.2058367455067414,
+      "ci95_low": 1.3917888953017652,
+      "ci95_high": 3.496015641634212,
+      "identifiable": true
+    },
+    "v1": {
+      "estimate": 0.7476249663722554,
+      "ci95_low": 0.471719463449332,
+      "ci95_high": 1.1849057197173565,
+      "identifiable": true
+    },
+    "Vm2": {
+      "estimate": 13.589635565555032,
+      "ci95_low": 8.574480368896193,
+      "ci95_high": 21.5381208958756,
+      "identifiable": true
+    },
+    "K2": {
+      "estimate": 0.15229928203379522,
+      "ci95_low": 0.09609435055828346,
+      "ci95_high": 0.24137809531207727,
+      "identifiable": true
+    },
+    "Vm3": {
+      "estimate": 33557.98272330475,
+      "ci95_low": 21173.65566520857,
+      "ci95_high": 53185.81837089335,
+      "identifiable": true
+    },
+    "Kr": {
+      "estimate": 0.5220213410380388,
+      "ci95_low": 0.3293731991033503,
+      "ci95_high": 0.8273480697306089,
+      "identifiable": true
+    },
+    "Ka": {
+      "estimate": 2.5857677526284735,
+      "ci95_low": 1.6315091546409788,
+      "ci95_high": 4.0981657084263405,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 12.919401082507038,
+      "ci95_low": 8.151590999293175,
+      "ci95_high": 20.47587082634014,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 8.266675622559989,
+      "ci95_low": 5.215919698489598,
+      "ci95_high": 13.10179791847956,
+      "identifiable": true
+    }
+  }
+}

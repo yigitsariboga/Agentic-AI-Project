@@ -1,0 +1,510 @@
+{
+ "plan": "**Budget:** 150. Each experiment with 2 measured species (Z, Y) at 10 time points costs 5 + 20 = 25, so the budget covers exactly six experiments.\n\n1. **Baseline (25):** Plain run with default initial amounts, Z and Y measured at 10 evenly spaced points over t = 0\u20135. This gives the overall dynamics and a first fit.\n2. **Refit and rank candidates (0):** Score each possible perturbation (Z, Rho, Y, up or down) by predicted uncertainty reduction under the current fit. Use the top-ranked one for the next slot.\n3. **Experiment 2 (25): Rho intervention.** Rho defaults to 0, so a 0.1x knockdown or 10x raise does nothing. Set Rho to its reference value (0.891) instead. Rho is hidden, so this probes parameters no measured trajectory reveals. Use early spacing to catch fast transients.\n4. **Experiment 3 (25): Y raised to about 10x** (0.36 \u2192 3.6), early spacing. This targets the Y-driven terms (v3 and the Y-dependent parts of the model).\n5. **Experiment 4 (25): Z knocked down to 0.1x** (0.438 \u2192 0.0438), even spacing. This is a different target from the earlier Rho and Y probes, which avoids repeating the same kind of perturbation.\n6. **Experiments 5 and 6 (25 each): Pick from the ranked list after refitting.** Prefer a species not yet probed, and use early spacing after any intervention.\n7. **After every experiment:** Refit all 11 parameters and track the mean log-error and the predicted-prediction error across experiments. Do not stop on a large max relative change after an early fit, since early fits on poorly identified parameters can swing widely.\n8. **Spend the full budget:** Even if the fit looks settled, keep using the remaining slots; late interventions still cut error noticeably.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run gives overall dynamics and a first fit of all parameters (cost 25).",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 29.87,
+    "chi2_per_point": 0.5446,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.092,
+      0.87
+     ],
+     [
+      0.311,
+      0.709
+     ],
+     [
+      0.242,
+      0.354
+     ],
+     [
+      0.218,
+      0.309
+     ],
+     [
+      0.0863,
+      1.06
+     ],
+     [
+      0.295,
+      0.504
+     ],
+     [
+      0.259,
+      0.35
+     ],
+     [
+      0.208,
+      0.279
+     ],
+     [
+      0.087,
+      0.906
+     ],
+     [
+      0.256,
+      0.563
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising Rho highest (predicted score drops 14400 -> 6090), and the simulated trajectory shows a clear signal.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 42.13,
+    "chi2_per_point": 8.426,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0104,
+      0.396
+     ],
+     [
+      0.0215,
+      0.356
+     ],
+     [
+      0.0447,
+      0.419
+     ],
+     [
+      0.0995,
+      0.317
+     ],
+     [
+      0.22,
+      0.146
+     ],
+     [
+      0.0571,
+      0.417
+     ],
+     [
+      0.085,
+      0.7
+     ],
+     [
+      0.197,
+      0.676
+     ],
+     [
+      0.0792,
+      0.571
+     ],
+     [
+      0.214,
+      0.653
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising Y 10x gives by far the largest predicted uncertainty drop (484 -> 1.6), and vin_v0/vin_v1 are poorly identified.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 24.16,
+    "chi2_per_point": 4.978,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0269,
+      3.71
+     ],
+     [
+      0.0566,
+      4.32
+     ],
+     [
+      0.0808,
+      3.94
+     ],
+     [
+      0.133,
+      3.43
+     ],
+     [
+      0.32,
+      2.95
+     ],
+     [
+      0.238,
+      3.75
+     ],
+     [
+      0.334,
+      2.88
+     ],
+     [
+      0.285,
+      2.18
+     ],
+     [
+      0.245,
+      1.18
+     ],
+     [
+      0.166,
+      0.278
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks Y knockdown highest (score 10000 -> 820), far above Z or Rho perturbations; it probes the poorly identified vin_v0 and v3 terms.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.2105,
+    "chi2_per_point": 3.822,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0096,
+      0.038
+     ],
+     [
+      0.0213,
+      0.038
+     ],
+     [
+      0.0355,
+      0.0359
+     ],
+     [
+      0.0466,
+      0.0366
+     ],
+     [
+      0.0558,
+      0.0317
+     ],
+     [
+      0.0556,
+      0.0315
+     ],
+     [
+      0.0589,
+      0.0328
+     ],
+     [
+      0.0501,
+      0.0358
+     ],
+     [
+      0.0552,
+      0.0327
+     ],
+     [
+      0.058,
+      0.0368
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks Z knockdown highest (predicted score 900 -> 380), the largest drop among candidates, and Z has not been probed by a knockdown yet.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.08549,
+    "chi2_per_point": 3.713,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0416,
+      0.321
+     ],
+     [
+      0.0409,
+      0.397
+     ],
+     [
+      0.0428,
+      0.361
+     ],
+     [
+      0.037,
+      0.408
+     ],
+     [
+      0.0357,
+      0.431
+     ],
+     [
+      0.0451,
+      0.486
+     ],
+     [
+      0.041,
+      0.659
+     ],
+     [
+      0.0464,
+      0.803
+     ],
+     [
+      0.0393,
+      1.04
+     ],
+     [
+      0.0438,
+      0.996
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising Z 10x as the best remaining perturbation (score 227 -> 3.9), and vin_v0 is the least identified parameter; Z has only been knocked down so far.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.06279,
+    "chi2_per_point": 3.556,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      3.84,
+      0.377
+     ],
+     [
+      3.65,
+      0.521
+     ],
+     [
+      3.07,
+      0.531
+     ],
+     [
+      2.64,
+      0.806
+     ],
+     [
+      1.25,
+      1.01
+     ],
+     [
+      0.291,
+      1.82
+     ],
+     [
+      0.269,
+      1.25
+     ],
+     [
+      0.254,
+      0.824
+     ],
+     [
+      0.214,
+      0.404
+     ],
+     [
+      0.248,
+      0.831
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010582,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1385,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1867,
+    "usd": 0.000926
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 38,
+    "output_tokens": 4743,
+    "cache_read_input_tokens": 44546,
+    "cache_creation_input_tokens": 54678,
+    "usd": 0.009656
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1385,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1867,
+    "usd": 0.0009263,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

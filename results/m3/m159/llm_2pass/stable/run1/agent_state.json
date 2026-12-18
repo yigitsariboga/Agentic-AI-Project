@@ -1,0 +1,353 @@
+{
+ "plan": "**Experiment plan (budget 150; each run with 2 measured species \u00d7 10 points costs 25, so six runs fit exactly)**\n\n1. **Run 1, baseline:** Start at reference amounts (x=0.919, y=0.807, y0=1.3). Measure x and y at 10 even time points over 0\u201355. This is the reference trajectory, and it avoids the all-zero default, which would reveal little.\n2. **Run 2, early-dense baseline:** Same starts, but use early spacing to catch fast transients. The guess alpha_xy=12.5 is large, so fast early x\u2192y dynamics are likely and should be resolved.\n3. **Run 3, knock down hidden y0:** Set y0 to 0.1 \u00d7 reference (0.13) and keep x and y at reference. Measure x and y, 10 points each, even spacing. This isolates the y0 source term, which is the main route to alpha_0.\n4. **Run 4, knock down y:** Set y to 0.1 \u00d7 reference, keep the others at reference, and measure x and y with early spacing. This targets beta_y and alpha_y, which control y's outflow.\n5. **Run 5, raise x:** Set x to 10 \u00d7 reference (9.19), measure x and y. x drives flux into y through alpha_xy, so this should sharpen alpha_xy and beta_x.\n6. **After each purchase:** Refit in log-space on all data so far. Check chi-squared per point (values well above 1 suggest model mismatch, so check residuals before buying more). Track held-out prediction error on candidate experiments, not just the max parameter change.\n7. **Run 6, targeted:** Choose the intervention that moves the least-identified parameter after the refit. Use a knockdown of x (to 0.1 \u00d7 reference) or a raise of y0 (10\u00d7) depending on which is weaker. Keep two measured species and 10 points.\n8. **Stopping rule:** Stop early if the parameter change between refits is small and predicted errors on candidates are near zero. Otherwise, use the full budget and make sure each still-uncertain parameter group gets at least one run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline at reference amounts gives the reference trajectory for x and y and anchors all parameters before perturbing hidden species.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 5.721,
+    "chi2_per_point": 0.8077,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.802,
+      0.219
+     ],
+     [
+      0.135,
+      0.736
+     ],
+     [
+      0.101,
+      0.771
+     ],
+     [
+      0.119,
+      0.739
+     ],
+     [
+      0.123,
+      0.781
+     ],
+     [
+      0.14,
+      0.832
+     ],
+     [
+      0.145,
+      0.629
+     ],
+     [
+      0.172,
+      0.679
+     ],
+     [
+      0.177,
+      0.589
+     ],
+     [
+      0.165,
+      0.545
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows the y0 knockdown gives by far the largest A-optimal improvement (0.012 after vs. 8.7e8 now), and it is the only candidate that constrains alpha_0 and the beta_y/alpha_y group.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.1453,
+    "chi2_per_point": 0.6889,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0166,
+      0.000773
+     ],
+     [
+      0.0328,
+      0.0013
+     ],
+     [
+      0.0786,
+      0.00354
+     ],
+     [
+      0.166,
+      0.00682
+     ],
+     [
+      0.354,
+      0.0144
+     ],
+     [
+      0.83,
+      0.0245
+     ],
+     [
+      1.1,
+      0.0525
+     ],
+     [
+      1.13,
+      0.0966
+     ],
+     [
+      0.886,
+      0.131
+     ],
+     [
+      0.771,
+      0.123
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising x 10x gives the lowest A-optimal score after the candidate (0.0058 vs 0.0122 now), sharpening alpha_xy, beta_x and beta_y through x's flux into y.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.01266,
+    "chi2_per_point": 0.6082,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      8.29,
+      0.000525
+     ],
+     [
+      9.04,
+      0.00245
+     ],
+     [
+      10.4,
+      0.0102
+     ],
+     [
+      7.95,
+      0.0465
+     ],
+     [
+      7.14,
+      0.239
+     ],
+     [
+      0.879,
+      0.855
+     ],
+     [
+      0.0515,
+      1.86
+     ],
+     [
+      0.0399,
+      2.6
+     ],
+     [
+      0.0576,
+      1.37
+     ],
+     [
+      0.149,
+      0.648
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising hidden y0 10x has the lowest predicted A-optimal score (0.0049 vs 0.0066 now), mainly sharpening alpha_y and alpha_0, the least-constrained parameters.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.01207,
+    "chi2_per_point": 0.6398,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0241,
+      4.74
+     ],
+     [
+      0.0163,
+      4.85
+     ],
+     [
+      0.0216,
+      3.86
+     ],
+     [
+      0.0273,
+      3.14
+     ],
+     [
+      0.0416,
+      2.79
+     ],
+     [
+      0.0472,
+      1.88
+     ],
+     [
+      0.0712,
+      1.15
+     ],
+     [
+      0.101,
+      0.871
+     ],
+     [
+      0.101,
+      0.697
+     ],
+     [
+      0.132,
+      0.679
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.005824,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1372,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2105,
+    "usd": 0.00095
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 22,
+    "output_tokens": 2574,
+    "cache_read_input_tokens": 16768,
+    "cache_creation_input_tokens": 27344,
+    "usd": 0.004875
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1372,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2105,
+    "usd": 0.0009495,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

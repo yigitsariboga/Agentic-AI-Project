@@ -1,0 +1,444 @@
+{
+ "plan": "**Plan: 6 experiments at 15 each (5 fixed + 10 Z readings), using the full 90 budget**\n\n1. **Run 1 (baseline):** Default amounts (Z 0.15, Y 1.6), early-dense spacing, 10 points on [0, 5], measuring Z only. Cost 15. It is the cheapest broad fit and gives the largest early error drop.\n2. **Refit after Run 1:** Compute the parameter uncertainty and identify the least-identified parameters (likely among v0, K2, Kr, Ka, kf).\n3. **Run 2 (Y knockdown, 0.1x):** Y is the species most likely to drive a separate reaction branch. Knocking it down changes the Z response through that branch and should expose the kinetics of the Y-dependent terms. Cost 15.\n4. **Run 3 (Z knockdown, 0.1x):** Z is the only measured species, so this tests the Z-consumption terms (v0, v1, Vm2/K2) under a different regime. Use a different intervention type from Run 2 so the two do not repeat the same perturbation. Cost 15.\n5. **Run 4 (Y raise, 10x):** Compare with Run 2 to separate the Y-saturation and Y-production parameters (Vm3, Kr, Ka). Judge it by the refit, not by single-step error, since error can rise temporarily. Cost 15.\n6. **Refit after Runs 2\u20134:** Rank the parameters by remaining uncertainty and check whether the mean error is still falling.\n7. **Run 5 (refit-driven choice):** Pick whichever of Z raise (10x), Z knockdown at a different level, or Y knockdown at a different level best shrinks the least-certain parameter's uncertainty. Do not repeat a plain baseline. Cost 15.\n8. **Run 6 (final, refit-driven):** Spend the last 15 on the intervention still predicted to cut the largest remaining uncertainty. Keep 10 points, even or early spacing depending on whether it probes fast transients.\n9. **Stopping rule:** If any run lowers mean error by under about 0.01 while others gave larger gains, switch species or factor rather than repeating that type. Stop only when the weakest parameters stop moving between refits.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with early-dense spacing gives the broad initial fit and is the cheapest informative first step.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 33.53,
+    "chi2_per_point": 0.5787,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.161
+     ],
+     [
+      0.144
+     ],
+     [
+      0.212
+     ],
+     [
+      0.21
+     ],
+     [
+      0.202
+     ],
+     [
+      0.27
+     ],
+     [
+      0.285
+     ],
+     [
+      0.264
+     ],
+     [
+      0.27
+     ],
+     [
+      0.267
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Y 0.1x start gives the largest predicted reduction in the aggregate uncertainty score (61k vs 68k for Z raise, 91k for Y knockdown), and Y drives the Ka/k branch.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 12.14,
+    "chi2_per_point": 0.5387,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.145
+     ],
+     [
+      0.16
+     ],
+     [
+      0.153
+     ],
+     [
+      0.171
+     ],
+     [
+      0.186
+     ],
+     [
+      0.18
+     ],
+     [
+      0.171
+     ],
+     [
+      0.283
+     ],
+     [
+      0.265
+     ],
+     [
+      0.222
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity predicts a Y 10x raise gives the lowest post-experiment aggregate uncertainty (3590 vs 7740 for Z raise), and the Y 0.1x run already used the Y-low regime.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 4.581,
+    "chi2_per_point": 1.105,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.184
+     ],
+     [
+      0.277
+     ],
+     [
+      1.27
+     ],
+     [
+      11.0
+     ],
+     [
+      7.2
+     ],
+     [
+      2.38
+     ],
+     [
+      0.23
+     ],
+     [
+      0.238
+     ],
+     [
+      0.488
+     ],
+     [
+      0.181
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a Z knockdown is the only candidate that substantially reduces uncertainty in the unidentified v0 and v1 (score 24400 to 865), far more than the alternatives.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 325.0,
+    "chi2_per_point": 0.7042,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0153
+     ],
+     [
+      0.0184
+     ],
+     [
+      0.0135
+     ],
+     [
+      0.0161
+     ],
+     [
+      0.0142
+     ],
+     [
+      0.0156
+     ],
+     [
+      0.0166
+     ],
+     [
+      0.015
+     ],
+     [
+      0.0144
+     ],
+     [
+      0.0174
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z 10x raise is predicted to cut the aggregate uncertainty most (1.03M to 30k), mainly for the unidentified v0, v1 and Vm2, which a Y knockdown would not help.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 33.65,
+    "chi2_per_point": 1.172,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.85
+     ],
+     [
+      2.36
+     ],
+     [
+      1.89
+     ],
+     [
+      1.82
+     ],
+     [
+      1.07
+     ],
+     [
+      0.234
+     ],
+     [
+      0.264
+     ],
+     [
+      0.234
+     ],
+     [
+      0.264
+     ],
+     [
+      0.22
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the largest predicted drop in the aggregate uncertainty (72.6 to 70.2) among the affordable options, mainly for Ka and k; v0 barely responds to any option, so this is the best remaining use of the last 15.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.0004993,
+    "chi2_per_point": 1.134,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.15
+     ],
+     [
+      0.13
+     ],
+     [
+      0.146
+     ],
+     [
+      0.138
+     ],
+     [
+      0.175
+     ],
+     [
+      0.181
+     ],
+     [
+      0.163
+     ],
+     [
+      0.146
+     ],
+     [
+      0.155
+     ],
+     [
+      0.17
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008225,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1160,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1996,
+    "usd": 0.00083
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3668,
+    "cache_read_input_tokens": 28750,
+    "cache_creation_input_tokens": 42162,
+    "usd": 0.007395
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1160,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1996,
+    "usd": 0.0008299,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

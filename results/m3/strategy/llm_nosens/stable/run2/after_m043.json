@@ -1,0 +1,168 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run (no intervention, both measurable species, evenly spaced over the full time range), then refit before choosing anything else. The baseline alone rarely pins every parameter, so use it only as the reference for later interventions.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The even-spaced baseline over the full range gave a usable reference, and the refit after it was the starting point for every later decision. Parameter error went from 0.497 at start to 0.613 after this first refit, then fell to 0.039 once the interventions were added."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The even-spaced baseline dropped parameter error from 0.587 to 0.396, a useful reference, though it did not pin everything."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Use initial-amount raises (about 10x or 5x) on species that drive decay terms; they gave the largest gains among interventions. Knockdowns of a species whose input is weak or already constrained can give no gain, so check the baseline fit before spending on one.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Initial-amount raises and knockdowns on R, x1, x2 and x3 were the largest source of improvement. Parameter error dropped from 0.252 to 0.139 after the R raise and from 0.139 to 0.085 after the x1 raise. The x2 raise was the step that brought the fit to a stable state."
+    },
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Y raise helped a little, but the Y knockdown gave zero gain and the Z knockdown made error worse. Raises and knockdowns do not reliably give large drops, so the 'large drop per group' claim overstated it."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use early spacing for intervention runs to catch fast transients. Keep buying runs while the max relative change in parameters is still above about 0.1 or chi2 per point is well away from 1.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Early spacing for intervention runs seemed to work, but the stopping rule was never tested. The max relative change stayed above 0.1 (0.261 and 0.473 after the last two runs), so the agent kept buying runs and used 203 of 210. Spacing advice and stopping advice should be kept separate."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Switching to early spacing for the unperturbed run gave the biggest single gain (0.33 to 0.15), so early sampling of fast transients was valuable."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "If a production input is zero by default, you cannot raise it by a multiplier. Instead, raise or knock down the species that input feeds, or set the input to a fixed nonzero value, and use the response to constrain its term.",
+   "score": 1,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The zero-default input situation came up, but the agent handled it by running a Z knockdown and a plain run instead, so this lesson was not directly tested."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Track the drop in parameter error per run. Once a run gives only a small gain (about 0.01 or less in this run's terms), further runs of the same kind are low value. Spend the remaining budget on a species or group that is still poorly constrained rather than repeating a run type.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Gains per run were 0.07, 0, 0, 0.18, 0.006; tracking per-run gain showed when runs of the same type stopped helping."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Measuring all measurable species in every run costs little extra (1 per value) and each run then constrains several parameter groups at once. Prefer full measurement over narrow measurement when the budget is limited.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Both species were measured in every run at the same cost, which kept each run informative for several parameter groups."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "When an even-spaced baseline leaves the fit poor, repeat an unperturbed run with early spacing; early sampling of fast transients can give a bigger gain than another intervention.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 8,
+   "text": "Check chi2 per point after each run. Values rising well above 1 (e.g. 2 to 4) after an intervention signal model misfit or unstable fitting, so refit or re-examine the data before buying more runs of the same type.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 9,
+   "text": "Do not trust a 'max relative change' that is very large (above 1) as a stopping signal; it can reflect poorly identified parameters rather than real progress. Use the drop in parameter error per run instead.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The even-spaced baseline dropped parameter error from 0.587 to 0.396, a useful reference, though it did not pin everything."
+   },
+   {
+    "id": 2,
+    "vote": -1,
+    "why": "Y raise helped a little, but the Y knockdown gave zero gain and the Z knockdown made error worse. Raises and knockdowns do not reliably give large drops, so the 'large drop per group' claim overstated it.",
+    "new_text": "Use initial-amount raises (about 10x or 5x) on species that drive decay terms; they gave the largest gains among interventions. Knockdowns of a species whose input is weak or already constrained can give no gain, so check the baseline fit before spending on one."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Switching to early spacing for the unperturbed run gave the biggest single gain (0.33 to 0.15), so early sampling of fast transients was valuable."
+   },
+   {
+    "id": 4,
+    "vote": 0,
+    "why": "The zero-default input situation came up, but the agent handled it by running a Z knockdown and a plain run instead, so this lesson was not directly tested."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Gains per run were 0.07, 0, 0, 0.18, 0.006; tracking per-run gain showed when runs of the same type stopped helping."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Both species were measured in every run at the same cost, which kept each run informative for several parameter groups."
+   }
+  ],
+  "new_lessons": [
+   "When an even-spaced baseline leaves the fit poor, repeat an unperturbed run with early spacing; early sampling of fast transients can give a bigger gain than another intervention.",
+   "Check chi2 per point after each run. Values rising well above 1 (e.g. 2 to 4) after an intervention signal model misfit or unstable fitting, so refit or re-examine the data before buying more runs of the same type.",
+   "Do not trust a 'max relative change' that is very large (above 1) as a stopping signal; it can reflect poorly identified parameters rather than real progress. Use the drop in parameter error per run instead."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001293,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1597,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3950,
+    "usd": 0.001293
+   }
+  }
+ }
+}

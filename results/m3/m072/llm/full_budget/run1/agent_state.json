@@ -1,0 +1,511 @@
+{
+ "plan": "1. **Budget:** 150 total. Each experiment measures RL and Ga (the only measurable species) at 10 time points, costing 5 + 2\u00d710 = 25. That gives 6 experiments exactly.\n2. **Exp 1 (reference):** default initial amounts, `early` spacing over t = 0\u20131300. Fast L+R\u2192RL binding (k1\u00b7L \u2248 1 per unit time) needs dense early samples, and this run anchors the baseline.\n3. **Exp 2 (sensitivity-ranked):** raise Ga 10x, `even` spacing. Ga is measurable, so this directly exposes its decay and downstream rates (reaction_4\u20136), which are the least constrained by the baseline.\n4. **Exp 3:** knock Gbg down to 0.1x, `even` spacing. Tests the G-protein cycle (reaction_2/3) through the measured Ga output.\n5. **Exp 4:** raise R 10x, `early` spacing. Increases RL formation and probes the k2 unbinding rate and reaction_1_v.\n6. **Refit after each run.** Judge each purchase by parameter error against the truth-proxy, not chi2. Do not repeat any intervention that failed to reduce error.\n7. **Exp 5:** choose between a knockdown of the hidden species that the refit still leaves poorly constrained (e.g., Gd or Gbg at 0.1x) and a knockdown of RL, based on the A-optimal ranking re-run after Exp 4. Vary species or direction rather than repeating a failed one.\n8. **Exp 6 (final slot):** pick the run that best shrinks the widest remaining parameter interval, even if its chi2 per point rises.\n9. **Stop rule:** if an intervention shows no parameter-error drop, switch to a different species or direction rather than spending the remaining budget on it.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ga",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity analysis shows a 10x Ga raise gives by far the largest drop in A-optimal score among candidates tested, and Ga is measurable so it probes reaction_4-6 directly.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 25.07,
+    "chi2_per_point": 0.7321,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6960.0,
+      5870.0
+     ],
+     [
+      3750.0,
+      4410.0
+     ],
+     [
+      2490.0,
+      2600.0
+     ],
+     [
+      2150.0,
+      1850.0
+     ],
+     [
+      1620.0,
+      1650.0
+     ],
+     [
+      1420.0,
+      1590.0
+     ],
+     [
+      1220.0,
+      1130.0
+     ],
+     [
+      1280.0,
+      1160.0
+     ],
+     [
+      1240.0,
+      963.0
+     ],
+     [
+      1120.0,
+      861.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking after the Ga raise: a 10x R raise gives the lowest projected A-optimal score (15700 vs 22100 for RL knockdown, 25900 for Gbg knockdown, 46100 for Ga knockdown), and R has not been tested yet.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 2594.0,
+    "chi2_per_point": 0.704,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      92200.0,
+      5860.0
+     ],
+     [
+      90700.0,
+      7020.0
+     ],
+     [
+      100000.0,
+      9710.0
+     ],
+     [
+      95400.0,
+      8810.0
+     ],
+     [
+      90600.0,
+      8850.0
+     ],
+     [
+      92400.0,
+      7350.0
+     ],
+     [
+      55300.0,
+      8090.0
+     ],
+     [
+      31700.0,
+      8090.0
+     ],
+     [
+      10800.0,
+      5250.0
+     ],
+     [
+      1650.0,
+      1190.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gd"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking after the R raise: Gd knockdown to 0.1x gives the lowest projected A-optimal score (5780), better than Gbg (7790), RL (9530) or G (13000) knockdowns; it targets the poorly constrained reaction_3 and reaction_6 parameters.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 1634.0,
+    "chi2_per_point": 0.7016,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5710.0,
+      5630.0
+     ],
+     [
+      4100.0,
+      3740.0
+     ],
+     [
+      3270.0,
+      2330.0
+     ],
+     [
+      1870.0,
+      1710.0
+     ],
+     [
+      1690.0,
+      1580.0
+     ],
+     [
+      1440.0,
+      1340.0
+     ],
+     [
+      1180.0,
+      1190.0
+     ],
+     [
+      1120.0,
+      1180.0
+     ],
+     [
+      960.0,
+      949.0
+     ],
+     [
+      971.0,
+      1060.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Ga"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking now puts Ga knockdown to 0.1x lowest (A-optimal score 1430 vs 2240-2550 for RL, Gbg, G candidates), and it has not been tried yet.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 10.1,
+    "chi2_per_point": 0.8005,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6710.0,
+      520.0
+     ],
+     [
+      3500.0,
+      460.0
+     ],
+     [
+      2790.0,
+      421.0
+     ],
+     [
+      2010.0,
+      442.0
+     ],
+     [
+      1770.0,
+      536.0
+     ],
+     [
+      1200.0,
+      509.0
+     ],
+     [
+      1140.0,
+      439.0
+     ],
+     [
+      1090.0,
+      452.0
+     ],
+     [
+      816.0,
+      460.0
+     ],
+     [
+      895.0,
+      513.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "G",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking: a 10x G raise gives the lowest projected A-optimal score (3870 vs 5860 for Gbg knockdown, 6340 for RL knockdown), and G has not been tested yet.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 5.249,
+    "chi2_per_point": 0.7879,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6260.0,
+      26100.0
+     ],
+     [
+      4170.0,
+      20400.0
+     ],
+     [
+      2870.0,
+      12900.0
+     ],
+     [
+      1870.0,
+      12000.0
+     ],
+     [
+      1850.0,
+      9810.0
+     ],
+     [
+      1260.0,
+      7340.0
+     ],
+     [
+      1300.0,
+      7210.0
+     ],
+     [
+      1080.0,
+      5850.0
+     ],
+     [
+      1160.0,
+      6970.0
+     ],
+     [
+      1060.0,
+      5240.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gd"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Gd knockdown with early sampling gives the lowest projected A-optimal score (3490 vs 4140 even-spaced, 4490-4510 for Gbg/RL), targeting the still-unidentified reaction_3 and reaction_6 parameters. Repeating Gd knockdown is a different sampling design, so it is not a repeat of a failed intervention.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 447.9,
+    "chi2_per_point": 0.7973,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9490.0,
+      735.0
+     ],
+     [
+      10100.0,
+      2260.0
+     ],
+     [
+      10500.0,
+      3830.0
+     ],
+     [
+      11500.0,
+      6500.0
+     ],
+     [
+      8320.0,
+      9070.0
+     ],
+     [
+      7920.0,
+      8070.0
+     ],
+     [
+      5700.0,
+      6080.0
+     ],
+     [
+      3620.0,
+      3400.0
+     ],
+     [
+      1480.0,
+      1510.0
+     ],
+     [
+      975.0,
+      927.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011436,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1597,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1633,
+    "usd": 0.001003
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 5221,
+    "cache_read_input_tokens": 31695,
+    "cache_creation_input_tokens": 60019,
+    "usd": 0.010433
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1597,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1633,
+    "usd": 0.001003,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

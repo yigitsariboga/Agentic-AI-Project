@@ -1,0 +1,101 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Interventions drove all the gains here (the baseline alone was 0.611 and the best steps were intervention runs). But the baseline-first plan was not the lesson's ideal, and the single raise of Z did not help, so the lesson should say which intervention is worth buying rather than that any raise works."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Parameter error rose after several runs (0.289 to 0.335 after the Y raise) while chi2 and prediction error looked acceptable, so chi2 alone was misleading. This supports judging runs by parameter error."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The A-optimal ranking was used before each purchase. It picked the best run (Rho lowered 0.1x, error 0.747 to 0.289), but its top choice Z raised 10x did not help, so the ranking is useful only as a guide and must be checked against refits."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 5,
+   "text": "Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 6,
+   "text": "Keep the final budget slot for the run that best reduces the widest remaining parameter intervals, even if its chi2 looks worse. The final purchase here raised chi2 per point to 10.6 yet gave the lowest parameter error of the run.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Interventions drove all the gains here (the baseline alone was 0.611 and the best steps were intervention runs). But the baseline-first plan was not the lesson's ideal, and the single raise of Z did not help, so the lesson should say which intervention is worth buying rather than that any raise works.",
+    "new_text": "Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Parameter error rose after several runs (0.289 to 0.335 after the Y raise) while chi2 and prediction error looked acceptable, so chi2 alone was misleading. This supports judging runs by parameter error.",
+    "new_text": "Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "The A-optimal ranking was used before each purchase. It picked the best run (Rho lowered 0.1x, error 0.747 to 0.289), but its top choice Z raised 10x did not help, so the ranking is useful only as a guide and must be checked against refits.",
+    "new_text": "Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result."
+   }
+  ],
+  "new_lessons": [
+   "Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.",
+   "Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.",
+   "Keep the final budget slot for the run that best reduces the widest remaining parameter intervals, even if its chi2 looks worse. The final purchase here raised chi2 per point to 10.6 yet gave the lowest parameter error of the run."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001468,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1902,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4131,
+    "usd": 0.001468
+   }
+  }
+ }
+}

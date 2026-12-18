@@ -1,0 +1,99 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Before spending budget, consider whether a plain run from default starts is informative. If the default state is near zero or idle, start from reference-like amounts instead, since a quiet system reveals little about rate constants.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The run skipped a plain default-start run because several species started at zero, and went straight to reference-like amounts. The baseline gave a usable fit (chi2 0.38), so the advice held."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Interventions that change the system work better than repeated plain runs. Knock down each species (to about 0.1x) and raise each species' starting amount (about 2-3x), measuring the observable species. Each intervention exposes parameters that a single trajectory cannot separate, and this cut parameter error from about 0.5 to under 0.02 in one run.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Interventions were the main source of improvement. Parameter error fell from 0.56 after the baseline to 0.05 at the end, with most of the drop coming from raised-start and knockdown runs. Plain runs were not used after the baseline."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Refit after every experiment and aim the next run at the least-constrained parameter, chosen from a sensitivity or uncertainty ranking rather than a fixed list. Use early spacing for fast transients (it helped after a large starting-amount change) and even spacing for slow approach to steady state. Keep a real reserve (at least one run's cost) for a final confirmation run; do not spend it on extra exploration, and stop once the fit stabilizes within noise.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Refitting after each run and targeting the least-constrained parameters reduced error steadily. The budget was fully spent, so the planned reserve for a confirmation run was not kept. The reserve advice should be enforced, not just planned."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Raising a starting amount strongly (about 3x to 10x) and sampling early in the run exposed fast production and early-chain rates that even-spaced later samples missed; after the baseline, prefer early-spaced intervention runs when the ranking shows fast-timescale parameters are poorly constrained.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 5,
+   "text": "Use a model-based sensitivity or uncertainty score to rank candidate interventions before buying them; in this run the predicted drop in total uncertainty matched the observed gains reasonably well, so re-rank after each refit rather than following a pre-written priority list.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 6,
+   "text": "Measure only the species that are cheap to observe and spend budget on interventions for hidden upstream species: a knockdown or raised start of a hidden species changed the measured downstream trajectories enough to pin several rates at once, while a fixed-budget baseline alone left about half the parameter error unresolved.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The run skipped a plain default-start run because several species started at zero, and went straight to reference-like amounts. The baseline gave a usable fit (chi2 0.38), so the advice held."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Interventions were the main source of improvement. Parameter error fell from 0.56 after the baseline to 0.05 at the end, with most of the drop coming from raised-start and knockdown runs. Plain runs were not used after the baseline."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Refitting after each run and targeting the least-constrained parameters reduced error steadily. The budget was fully spent, so the planned reserve for a confirmation run was not kept. The reserve advice should be enforced, not just planned.",
+    "new_text": "Refit after every experiment and aim the next run at the least-constrained parameter, chosen from a sensitivity or uncertainty ranking rather than a fixed list. Use early spacing for fast transients (it helped after a large starting-amount change) and even spacing for slow approach to steady state. Keep a real reserve (at least one run's cost) for a final confirmation run; do not spend it on extra exploration, and stop once the fit stabilizes within noise."
+   }
+  ],
+  "new_lessons": [
+   "Raising a starting amount strongly (about 3x to 10x) and sampling early in the run exposed fast production and early-chain rates that even-spaced later samples missed; after the baseline, prefer early-spaced intervention runs when the ranking shows fast-timescale parameters are poorly constrained.",
+   "Use a model-based sensitivity or uncertainty score to rank candidate interventions before buying them; in this run the predicted drop in total uncertainty matched the observed gains reasonably well, so re-rank after each refit rather than following a pre-written priority list.",
+   "Measure only the species that are cheap to observe and spend budget on interventions for hidden upstream species: a knockdown or raised start of a hidden species changed the measured downstream trajectories enough to pin several rates at once, while a fixed-budget baseline alone left about half the parameter error unresolved."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001201,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1291,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4442,
+    "usd": 0.001201
+   }
+  }
+ }
+}

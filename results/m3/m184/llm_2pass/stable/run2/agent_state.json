@@ -1,0 +1,511 @@
+{
+ "plan": "**Experiment plan (budget 150; about 25 per 10-point run, so roughly 6 runs)**\n\n1. **Run 1, baseline, early-dense spacing, 10 points, measure X and Y.** Cost \u2248 25. This catches the fast initial transients and gives the reference trajectory. Do not skip it.\n2. **Refit after Run 1.** Record mean error and per-parameter uncertainty. Identify the least-certain parameters.\n3. **Run 2, raise X 10x (most upstream species), early spacing, 10 points, measure X and Y.** Cost \u2248 25. X feeds the largest consumption pool, so this should give the biggest single error drop.\n4. **Refit, then Run 3, knock down Y to 0.1x, early spacing, 10 points, measure X and Y.** Cost \u2248 25. This targets a different reaction branch from the X raise.\n5. **Refit, then Run 4, Z intervention (raise Z 10x, or knock Z to 0.1x if raising showed little effect).** Cost \u2248 25. Z is hidden, so only its effect on X and Y reveals its parameters. This covers the species not yet perturbed.\n6. **Refit, then Run 5, choose the intervention that most shrinks the least-certain parameter.** Compare candidates by predicted uncertainty reduction. Do not repeat a species and factor that has stopped moving error.\n7. **Keep Run 6 (about 25) as a reserve for a refit-driven choice.** If the earlier runs stall, use it on an unperturbed species or factor. Do not spend it on a plain baseline with different spacing.\n8. **Stopping rule.** Stop when mean error and the weakest parameters stop changing across two runs, and every observed species has had at least one knockdown or raise. Re-fit after every purchase, and judge each run by the refit on all data, not by one step's error.\n9. **Spacing and points.** Use 10 points per run, shortening only after the fit stops changing. Measure both X and Y in every run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline early-dense run to capture fast transients and reference trajectory before any perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 8.23,
+    "chi2_per_point": 0.622,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.303,
+      1.07
+     ],
+     [
+      0.344,
+      1.21
+     ],
+     [
+      0.265,
+      1.22
+     ],
+     [
+      0.3,
+      0.766
+     ],
+     [
+      0.222,
+      0.564
+     ],
+     [
+      0.0978,
+      0.464
+     ],
+     [
+      0.0233,
+      0.872
+     ],
+     [
+      0.0318,
+      2.79
+     ],
+     [
+      0.0708,
+      0.453
+     ],
+     [
+      0.033,
+      2.8
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Following the plan: raise the most upstream species X 10x to probe the parameters the baseline cannot separate.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 10.32,
+    "chi2_per_point": 0.8458,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.407,
+      2.06
+     ],
+     [
+      0.421,
+      2.0
+     ],
+     [
+      0.478,
+      1.76
+     ],
+     [
+      0.356,
+      1.73
+     ],
+     [
+      0.239,
+      0.871
+     ],
+     [
+      0.117,
+      0.474
+     ],
+     [
+      0.0348,
+      0.76
+     ],
+     [
+      0.0289,
+      2.89
+     ],
+     [
+      0.0812,
+      0.39
+     ],
+     [
+      0.0327,
+      2.42
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a Y knockdown gives the largest predicted drop in the a-optimal score (562 to 124), the best of the candidates tested.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 238.2,
+    "chi2_per_point": 8.106,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0084,
+      0.128
+     ],
+     [
+      0.00934,
+      0.154
+     ],
+     [
+      0.00922,
+      0.14
+     ],
+     [
+      0.00954,
+      0.15
+     ],
+     [
+      0.0109,
+      0.121
+     ],
+     [
+      0.00877,
+      0.155
+     ],
+     [
+      0.0109,
+      0.118
+     ],
+     [
+      0.0109,
+      0.149
+     ],
+     [
+      0.00971,
+      0.142
+     ],
+     [
+      0.00875,
+      0.129
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z is the only unperturbed species; a 10x Z raise gives the largest predicted drop in the a-optimal score (29.1 to 14.7) among candidates tested, and it targets kip3, kp and vp which are least identified.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 4.78,
+    "chi2_per_point": 1.017,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.392,
+      1.41
+     ],
+     [
+      0.334,
+      1.17
+     ],
+     [
+      0.322,
+      1.01
+     ],
+     [
+      0.314,
+      0.772
+     ],
+     [
+      0.184,
+      0.589
+     ],
+     [
+      0.115,
+      0.339
+     ],
+     [
+      0.0476,
+      0.621
+     ],
+     [
+      0.0251,
+      2.85
+     ],
+     [
+      0.0862,
+      0.331
+     ],
+     [
+      0.0288,
+      2.2
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Y raise gives the largest predicted drop in the a-optimal score (2070 to 499) and constrains vM3, k_CaA, k_CaI, which are least identified; Y has not been raised yet.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.2854,
+    "chi2_per_point": 0.9455,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.49,
+      15.3
+     ],
+     [
+      1.5,
+      14.2
+     ],
+     [
+      1.62,
+      9.85
+     ],
+     [
+      1.85,
+      9.44
+     ],
+     [
+      1.23,
+      6.59
+     ],
+     [
+      0.627,
+      2.62
+     ],
+     [
+      0.125,
+      0.452
+     ],
+     [
+      0.0234,
+      1.77
+     ],
+     [
+      0.506,
+      1.76
+     ],
+     [
+      0.0257,
+      1.53
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks an X 10x raise as the best remaining candidate (a-optimal score 1860 to 1370), and it uses the last affordable run (25 of 25 budget left).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1329,
+    "chi2_per_point": 0.9061,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.419,
+      1.68
+     ],
+     [
+      0.403,
+      1.63
+     ],
+     [
+      0.461,
+      1.88
+     ],
+     [
+      0.39,
+      1.2
+     ],
+     [
+      0.268,
+      0.86
+     ],
+     [
+      0.143,
+      0.412
+     ],
+     [
+      0.0369,
+      0.665
+     ],
+     [
+      0.0308,
+      2.54
+     ],
+     [
+      0.101,
+      0.401
+     ],
+     [
+      0.0337,
+      2.56
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008244,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1140,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2089,
+    "usd": 0.000832
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 3413,
+    "cache_read_input_tokens": 23757,
+    "cache_creation_input_tokens": 43720,
+    "usd": 0.007412
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1140,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2089,
+    "usd": 0.0008315,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

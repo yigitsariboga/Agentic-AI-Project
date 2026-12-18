@@ -1,0 +1,524 @@
+{
+ "plan": "**Experiment plan (budget 150; 8 points \u00d7 2 species = 21 per run, so 7 runs = 147)**\n\n1. **Run 1, reference:** M=1, P=1, 8 points, even spacing over 0\u201360, measuring M and P. This gives the overall dynamics and sets the baseline for all refits.\n2. **Run 2, P raised 5x (P=5, M=1):** early-dense spacing (more points in 0\u201310) to catch fast protein decay. This should constrain ProteinD_D and the DBT terms that act on P.\n3. **Run 3, M raised 5x (M=5, P=1):** early-dense spacing. This excites mRNA decay (mRNAD_D) and the M-dependent part of the DBT/translation response.\n4. **Run 4, M knocked down to 0.1x:** even spacing. With M low, P's trajectory mainly reflects TL_V and protein decay, and M's recovery isolates TC_Vm, TC_Pcrit, and TC_Keq.\n5. **Run 5, P knocked down to 0.1x:** even spacing. This isolates TL_V and the protein-side DBT terms (DBT_k1, DBT_k2, DBT_J, DBT_Keq) without M feedback.\n6. **Run 6, adaptive:** after refitting, pick the parameter with the largest relative uncertainty (likely a DBT parameter, given the high initial guesses for DBT_k1 and DBT_Keq). Raise whichever species most strongly drives it, at 10x if the parameter is weakly coupled, or at 2\u20133x if a 5x raise worsened the error on the previous refit.\n7. **Run 7, final:** repeat the adaptive choice on the remaining largest-uncertainty parameter, using a different factor or spacing than run 6 for coverage.\n\n**Convergence checks:** judge progress by the parameter-error trend and by stability of the fit across two consecutive refits, not by a single max-relative-change value. Do not stop early because the budget is nearly spent if the error is still falling or the max change is above about 0.5.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Unperturbed reference run gives baseline dynamics of M and P over 0-60 before planning interventions.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 17.29,
+    "chi2_per_point": 3.089,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      2.46,
+      0.809
+     ],
+     [
+      1.48,
+      3.95
+     ],
+     [
+      0.63,
+      1.83
+     ],
+     [
+      2.31,
+      0.0552
+     ],
+     [
+      1.35,
+      3.67
+     ],
+     [
+      0.796,
+      2.16
+     ],
+     [
+      0.921,
+      0.0521
+     ],
+     [
+      1.66,
+      2.58
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 5
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising P 5x excites the fast protein-side transients, which should constrain ProteinD_D and the DBT terms acting on P. Early spacing captures these fast changes.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 14.75,
+    "chi2_per_point": 4.955,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.913,
+      5.51
+     ],
+     [
+      0.925,
+      4.94
+     ],
+     [
+      1.02,
+      5.71
+     ],
+     [
+      0.838,
+      4.49
+     ],
+     [
+      0.683,
+      4.33
+     ],
+     [
+      0.384,
+      2.46
+     ],
+     [
+      1.73,
+      2.86
+     ],
+     [
+      0.471,
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 5
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising M 5x excites the mRNA-side transients (mRNAD_D, TC terms) that the reference and P-raise runs constrain weakly.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 2.846,
+    "chi2_per_point": 1.178,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      5.03,
+      1.15
+     ],
+     [
+      5.44,
+      1.58
+     ],
+     [
+      4.52,
+      2.01
+     ],
+     [
+      4.75,
+      2.98
+     ],
+     [
+      3.45,
+      5.02
+     ],
+     [
+      1.68,
+      9.64
+     ],
+     [
+      0.599,
+      4.01
+     ],
+     [
+      2.39,
+      1.01
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Knocking M down to 0.1x isolates the M-driven production of P and the TC terms, which the three runs so far constrain weakly. It is also the cheapest remaining informative run in the plan.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 28.91,
+    "chi2_per_point": 0.7371,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      0.0977,
+      0.00029
+     ],
+     [
+      0.107,
+      0.000291
+     ],
+     [
+      0.0999,
+      0.000275
+     ],
+     [
+      0.0937,
+      0.00028
+     ],
+     [
+      0.103,
+      0.000243
+     ],
+     [
+      0.102,
+      0.000241
+     ],
+     [
+      0.108,
+      0.000251
+     ],
+     [
+      0.0916,
+      0.000274
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "P knockdown isolates TL_V and protein-side DBT terms without M feedback; the plan's run 5 is still the least-constrained side.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 101.9,
+    "chi2_per_point": 0.7089,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.991,
+      0.0884
+     ],
+     [
+      1.05,
+      0.108
+     ],
+     [
+      1.28,
+      0.0962
+     ],
+     [
+      1.53,
+      0.104
+     ],
+     [
+      2.44,
+      0.101
+     ],
+     [
+      5.37,
+      0.0977
+     ],
+     [
+      7.17,
+      0.107
+     ],
+     [
+      8.93,
+      0.104
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "P-side parameters (ProteinD_D, TL_V, DBT terms) still have the largest error; a stronger 10x P raise with even spacing covers the late-time protein decay that the earlier early-spaced P runs missed. This leaves 24 budget for one more run.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 0.1178,
+    "chi2_per_point": 0.7448,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      0.442,
+      5.19
+     ],
+     [
+      0.237,
+      2.2
+     ],
+     [
+      2.24,
+      1.13
+     ],
+     [
+      1.27,
+      3.96
+     ],
+     [
+      0.607,
+      2.04
+     ],
+     [
+      2.76,
+      0.135
+     ],
+     [
+      1.4,
+      3.12
+     ],
+     [
+      0.677,
+      2.22
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "The last affordable run (23 of 24 budget). M is the upstream driver and the 5x M raise was the most informative so far; a 10x raise with early spacing should tighten the TC and mRNA parameters that remain least constrained.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.03409,
+    "chi2_per_point": 0.8288,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.142,
+     0.337,
+     0.8,
+     1.9,
+     4.5,
+     10.7,
+     25.3,
+     60.0
+    ],
+    "values": [
+     [
+      10.1,
+      1.24
+     ],
+     [
+      10.8,
+      1.51
+     ],
+     [
+      10.6,
+      2.28
+     ],
+     [
+      8.34,
+      4.74
+     ],
+     [
+      7.01,
+      8.93
+     ],
+     [
+      7.63,
+      10.5
+     ],
+     [
+      3.36,
+      19.6
+     ],
+     [
+      0.802,
+      8.38
+     ],
+     [
+      0.561,
+      2.19
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006959,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1542,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2036,
+    "usd": 0.001026
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 28,
+    "output_tokens": 2887,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 35894,
+    "usd": 0.005933
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1542,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2036,
+    "usd": 0.0010259,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

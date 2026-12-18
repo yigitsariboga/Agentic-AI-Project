@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each experiment with 2 measured species \u00d7 10 time points costs 25, so 6 experiments fit exactly)**\n\n1. **Baseline, default ICs (X=0.1, Y=1.5, Z=0.1), measure X and Y, 10 points, \"early\" spacing.** This captures fast initial transients and gives a reference trajectory to fit all 12 parameters against.\n2. **Raise X to 10\u00d7 (X=1.0), measure X and Y, 10 points, even spacing.** Pushes the X-driven fluxes (likely vM2, k2, kip3-type terms) into a regime the baseline cannot reveal.\n3. **Knock down Y to 0.1\u00d7 (Y=0.15), measure X and Y, 10 points, early spacing.** Isolates Y-dependent terms (kp, vp, kf) and the Y-related export/decay, since Y's own dynamics are directly measured.\n4. **Knock down Z to 0.1\u00d7 (intervene on hidden Z), measure X and Y, 10 points, even spacing.** Z is not measurable, so its influence must appear through X and Y. This targets the Z-dependent terms (kdeg, vM3, k_CaA) that the first three runs barely excite.\n5. **Raise Y to 10\u00d7 (Y=15) or X to 0.1\u00d7 as a complementary perturbation, chosen after refitting.** Use whichever of the two has the larger remaining parameter uncertainty in the refit. Keep 10 points, even spacing.\n6. **Final run at default ICs, measure X and Y, 10 points, weighted late (even spacing over full t_end=460).** Constrains slow-timescale parameters (kout, vin, kdeg) that dominate late behavior. Spend it last so the earlier fits indicate which regime is still weakest.\n\n**Rules:** Refit after every experiment and check the parameter sensitivity or confidence. Do not repeat a perturbation type unless the refit shows a parameter is still poorly constrained. Keep 10 points per species to stay within budget; drop to 8 points if the cost needs trimming.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline reference trajectory at default initial amounts, with dense early sampling to catch fast transients; needed to anchor all 12 parameters.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 8.23,
+    "chi2_per_point": 0.622,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.303,
+      1.07
+     ],
+     [
+      0.344,
+      1.21
+     ],
+     [
+      0.265,
+      1.22
+     ],
+     [
+      0.3,
+      0.766
+     ],
+     [
+      0.222,
+      0.564
+     ],
+     [
+      0.0978,
+      0.464
+     ],
+     [
+      0.0233,
+      0.872
+     ],
+     [
+      0.0318,
+      2.79
+     ],
+     [
+      0.0708,
+      0.453
+     ],
+     [
+      0.033,
+      2.8
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising X tenfold pushes the X-driven fluxes into a regime the baseline cannot excite, so it should constrain the X-dependent parameters.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 15.83,
+    "chi2_per_point": 0.5522,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0324,
+      0.761
+     ],
+     [
+      0.0296,
+      2.56
+     ],
+     [
+      0.0461,
+      4.0
+     ],
+     [
+      0.427,
+      2.09
+     ],
+     [
+      0.0271,
+      0.789
+     ],
+     [
+      0.0265,
+      2.72
+     ],
+     [
+      0.0429,
+      4.04
+     ],
+     [
+      0.411,
+      1.67
+     ],
+     [
+      0.0273,
+      0.749
+     ],
+     [
+      0.0327,
+      2.42
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Y knockdown gives the lowest A-optimal score (58.7 vs 1720 now), best constraining the poorly identified vM3, k_CaA, k_CaI, kip3, vM2, kf, vp.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 13.2,
+    "chi2_per_point": 0.8913,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0084,
+      0.128
+     ],
+     [
+      0.00934,
+      0.154
+     ],
+     [
+      0.00922,
+      0.14
+     ],
+     [
+      0.00954,
+      0.15
+     ],
+     [
+      0.0109,
+      0.121
+     ],
+     [
+      0.00877,
+      0.155
+     ],
+     [
+      0.0109,
+      0.118
+     ],
+     [
+      0.0109,
+      0.149
+     ],
+     [
+      0.00971,
+      0.142
+     ],
+     [
+      0.00875,
+      0.129
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Y tenfold has the lowest A-optimal score (48 vs 521 now) among candidates, best constraining vM3, kip3, k_CaA, kf and vp that remain poorly identified.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 3.092,
+    "chi2_per_point": 0.9179,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.56,
+      16.2
+     ],
+     [
+      1.43,
+      13.7
+     ],
+     [
+      1.53,
+      12.4
+     ],
+     [
+      1.69,
+      10.2
+     ],
+     [
+      1.18,
+      8.26
+     ],
+     [
+      0.721,
+      2.72
+     ],
+     [
+      0.123,
+      0.428
+     ],
+     [
+      0.0206,
+      1.87
+     ],
+     [
+      0.373,
+      1.31
+     ],
+     [
+      0.0237,
+      1.36
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Z x10 gives the largest A-optimal improvement among affordable candidates (kip3, kp, vp, kdeg, kf uncertainty drop most), and Z is hidden so it must be probed via its intervention.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 2.335,
+    "chi2_per_point": 0.9285,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.373,
+      1.32
+     ],
+     [
+      0.351,
+      1.21
+     ],
+     [
+      0.341,
+      0.805
+     ],
+     [
+      0.344,
+      0.714
+     ],
+     [
+      0.192,
+      0.47
+     ],
+     [
+      0.1,
+      0.327
+     ],
+     [
+      0.0484,
+      0.656
+     ],
+     [
+      0.0286,
+      2.7
+     ],
+     [
+      0.117,
+      0.445
+     ],
+     [
+      0.0312,
+      2.48
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Of the remaining affordable experiments, X knockdown gives the largest A-optimal improvement (1.58 to 0.85), mainly constraining vM3, vM2 and kf.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 1.567,
+    "chi2_per_point": 0.8904,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00984,
+      0.917
+     ],
+     [
+      0.00931,
+      0.663
+     ],
+     [
+      0.0107,
+      0.474
+     ],
+     [
+      0.00991,
+      0.22
+     ],
+     [
+      0.00944,
+      0.255
+     ],
+     [
+      0.0106,
+      0.283
+     ],
+     [
+      0.0109,
+      0.278
+     ],
+     [
+      0.00961,
+      0.292
+     ],
+     [
+      0.011,
+      0.305
+     ],
+     [
+      0.011,
+      0.319
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00747,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1572,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 942,
+    "usd": 0.000904
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 3429,
+    "cache_read_input_tokens": 19464,
+    "cache_creation_input_tokens": 37232,
+    "usd": 0.006566
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1572,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 942,
+    "usd": 0.0009041,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

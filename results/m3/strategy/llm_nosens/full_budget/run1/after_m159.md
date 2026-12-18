@@ -1,0 +1,14 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 4] Start with a strong intervention (a large, about 10x, raise of a measured species) rather than a plain unperturbed run. Unperturbed runs rarely move parameters that the default trajectory does not excite.
+- [id 2, score 4] Spend budget on distinct interventions, each targeting a different species (raise or knock down measured species, and raise or knock down hidden ones). Hidden-species interventions are the only way to constrain their feedback parameters. Avoid repeating the same perturbation.
+- [id 3, score 3] Choose each next run from the refit: check per-step error and the widest-uncertainty parameters first. When the error stops moving after a run (changes under about 0.01), further runs of the same type add little; switch species or stop buying.
+- [id 4, score 3] Prefer large raises of species first. Use knockdowns only for species whose parameters are still uncertain, since knockdowns of fitted species gave little gain.
+- [id 5, score 1] Do not commit to a fixed multi-run plan up front. The plan was written for all six runs before any data, which limits adaptivity. Buy one or two runs, refit, and then pick the next intervention by which parameter is still widest.
+- [id 6, score 1] Before buying, check that a planned intervention actually targets a parameter that is still uncertain. Keep at least one run in reserve for the last poorly constrained parameter, rather than spreading budget evenly over every species.
+- [id 7, score 1] Early fits on few runs can get worse, not better (error rose from 0.412 to 0.517 after the first run). Do not judge a run by the first refit alone; compare error after several runs.
+- [id 8, score 1] Watch the fit diagnostics for blow-ups: a max relative parameter change in the thousands (e.g. 2500x or 2700x) signals a poorly identified parameter being pushed around. Respond with a targeted run on that parameter's species, not by trusting the jump.
+- [id 9, score 1] Use each run to predict the next one: the prediction error on new experiments fell from 0.474 to 0.01, so a run whose predictions already match the data adds little, and a run that misses them is the most informative choice for what to buy next.
+- [id 10, score 1] Raise each hidden species once (within the budget) as an early run: a hidden-species raise can expose feedback parameters that measured-species interventions cannot reach, and it gave the largest drop after the first raise.
+- [id 11, score 1] Measure every observable species at every run, with dense early times, so each intervention is informative about all coupled parameters.
+- [id 12, score 1] Budget tip: if the first two or three runs cover all species and the error is near its floor, reserve the remaining budget rather than spending it on repeat knockdowns; a run that adds little can be skipped.

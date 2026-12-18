@@ -1,0 +1,492 @@
+{
+ "plan": "**Budget:** 150 total. Each run costs 5 + 2n (two measured species, n points). Five runs with 12, 12, 12, 13, 13 points cost 29+29+29+31+31 = 149, which fits and uses nearly all the budget.\n\n1. **Exp 1 (baseline, 12 pts, even spacing, 0\u20131300):** Measure RL and Ga to get overall dynamics. Cost 29.\n2. **Refit and rank:** Refit all 8 parameters. Score each candidate perturbation (raise or knock down each intervenable species) by predicted uncertainty reduction, and record max relative change and per-parameter uncertainty.\n3. **Exp 2 (12 pts, early spacing):** Raise R about 10x (to ~100,000) to expose the L+R\u2194RL binding parameters (reaction_0 k1/k2), which the baseline barely constrains. Cost 29.\n4. **Refit and re-rank.**\n5. **Exp 3 (12 pts, early spacing):** Knock RL down to 0.1x to isolate the dissociation/downstream steps that feed Ga (reaction_1 and reaction_6 region). Cost 29.\n6. **Refit and re-rank.** Choose the next intervention from the top-ranked candidate, diversifying targets rather than repeating a species.\n7. **Exp 4 (12 pts, early spacing):** Apply the top-ranked intervention. If a hidden species (G, Gbg, Gd) is chosen, use a nonzero reference value and perturb it at 10x or 0.1x. Cost 29.\n8. **Refit and re-rank.**\n9. **Exp 5 (13 pts, early spacing, last slot):** Spend on the best remaining candidate after the final refit. Cost 31. Total spend 149.\n10. Use early spacing for all intervention runs and even spacing only for the baseline.\n11. Judge progress by mean log-error and prediction error across experiments, not by any single fit's max parameter change, which can swing widely early on.\n12. Track chi2 per point as a fit",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline run gives overall RL and Ga dynamics before any perturbation; costs 29 of 150.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 98.8,
+    "chi2_per_point": 0.7397,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     108.0,
+     217.0,
+     325.0,
+     433.0,
+     542.0,
+     650.0,
+     758.0,
+     867.0,
+     975.0,
+     1080.0,
+     1190.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6610.0,
+      3690.0
+     ],
+     [
+      5660.0,
+      3740.0
+     ],
+     [
+      3510.0,
+      2140.0
+     ],
+     [
+      2650.0,
+      1950.0
+     ],
+     [
+      1870.0,
+      1840.0
+     ],
+     [
+      1850.0,
+      1160.0
+     ],
+     [
+      1570.0,
+      1010.0
+     ],
+     [
+      1230.0,
+      963.0
+     ],
+     [
+      1100.0,
+      976.0
+     ],
+     [
+      1070.0,
+      898.0
+     ],
+     [
+      1230.0,
+      867.0
+     ],
+     [
+      1100.0,
+      748.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "G",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x raise of G as the best reduction in the predicted uncertainty score (23500 to 8320); G starts at a nonzero reference value, so the raise is informative.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 4967.0,
+    "chi2_per_point": 0.7785,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.44,
+     4.56,
+     8.55,
+     16.0,
+     30.0,
+     56.3,
+     105.0,
+     198.0,
+     370.0,
+     694.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8440.0,
+      6110.0
+     ],
+     [
+      9210.0,
+      11400.0
+     ],
+     [
+      10400.0,
+      23000.0
+     ],
+     [
+      9070.0,
+      26700.0
+     ],
+     [
+      8700.0,
+      34300.0
+     ],
+     [
+      7550.0,
+      34400.0
+     ],
+     [
+      8810.0,
+      29900.0
+     ],
+     [
+      6520.0,
+      28300.0
+     ],
+     [
+      5260.0,
+      25500.0
+     ],
+     [
+      2480.0,
+      16000.0
+     ],
+     [
+      1540.0,
+      8000.0
+     ],
+     [
+      1080.0,
+      6660.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gd",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x raise of Gd highest (score 1890 to 1210), and reaction_3_k1 (poorly identified) is almost entirely driven by Gd.",
+   "cost": 29.0,
+   "remaining_budget": 63.0,
+   "fit": {
+    "max_relative_change": 5430.0,
+    "chi2_per_point": 0.8718,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.44,
+     4.56,
+     8.55,
+     16.0,
+     30.0,
+     56.3,
+     105.0,
+     198.0,
+     370.0,
+     694.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9300.0,
+      817.0
+     ],
+     [
+      10800.0,
+      2090.0
+     ],
+     [
+      9240.0,
+      3580.0
+     ],
+     [
+      10300.0,
+      5070.0
+     ],
+     [
+      8810.0,
+      6350.0
+     ],
+     [
+      6890.0,
+      9470.0
+     ],
+     [
+      8940.0,
+      7570.0
+     ],
+     [
+      6690.0,
+      6000.0
+     ],
+     [
+      4550.0,
+      4210.0
+     ],
+     [
+      2480.0,
+      2760.0
+     ],
+     [
+      1570.0,
+      1470.0
+     ],
+     [
+      917.0,
+      1060.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gd"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity says a Gd knockdown gives the largest predicted reduction in the uncertainty score (3090 to 1640), and it is the best lever on the poorly identified reaction_3_k1.",
+   "cost": 31.0,
+   "remaining_budget": 32.0,
+   "fit": {
+    "max_relative_change": 4281.0,
+    "chi2_per_point": 0.8385,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.31,
+     4.11,
+     7.31,
+     13.0,
+     23.1,
+     41.1,
+     73.1,
+     130.0,
+     231.0,
+     411.0,
+     731.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8980.0,
+      830.0
+     ],
+     [
+      10500.0,
+      1710.0
+     ],
+     [
+      9800.0,
+      2930.0
+     ],
+     [
+      9100.0,
+      4780.0
+     ],
+     [
+      9770.0,
+      5780.0
+     ],
+     [
+      9340.0,
+      6870.0
+     ],
+     [
+      9280.0,
+      7270.0
+     ],
+     [
+      7050.0,
+      7180.0
+     ],
+     [
+      6410.0,
+      5400.0
+     ],
+     [
+      4850.0,
+      4370.0
+     ],
+     [
+      3740.0,
+      2380.0
+     ],
+     [
+      1540.0,
+      1230.0
+     ],
+     [
+      1040.0,
+      1020.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x raise of R as the largest predicted reduction in the uncertainty score (2530 to 735), targeting the poorly identified reaction_0_k2 and reaction_2_k1. This is the last affordable slot (31 of 32 left).",
+   "cost": 31.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 165.0,
+    "chi2_per_point": 0.8078,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.31,
+     4.11,
+     7.31,
+     13.0,
+     23.1,
+     41.1,
+     73.1,
+     130.0,
+     231.0,
+     411.0,
+     731.0,
+     1300.0
+    ],
+    "values": [
+     [
+      87200.0,
+      4770.0
+     ],
+     [
+      91400.0,
+      8380.0
+     ],
+     [
+      95700.0,
+      8480.0
+     ],
+     [
+      81800.0,
+      9320.0
+     ],
+     [
+      77200.0,
+      9010.0
+     ],
+     [
+      93600.0,
+      8720.0
+     ],
+     [
+      79400.0,
+      9510.0
+     ],
+     [
+      79100.0,
+      9040.0
+     ],
+     [
+      53700.0,
+      9590.0
+     ],
+     [
+      40300.0,
+      8050.0
+     ],
+     [
+      22500.0,
+      5890.0
+     ],
+     [
+      7350.0,
+      4060.0
+     ],
+     [
+      1900.0,
+      1130.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010316,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2000,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2342,
+    "usd": 0.001293
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 32,
+    "output_tokens": 4116,
+    "cache_read_input_tokens": 43275,
+    "cache_creation_input_tokens": 52234,
+    "usd": 0.009023
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 2000,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2342,
+    "usd": 0.0012932,
+    "stop_reason": "max_tokens"
+   }
+  ]
+ }
+}

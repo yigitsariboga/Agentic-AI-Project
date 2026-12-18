@@ -1,0 +1,144 @@
+{
+  "model": "m072",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    2.220647483659353e-18,
+    0.0010074427965482623,
+    3.122382793296587,
+    0.0005329120532700933,
+    1.3442839985860124,
+    1.6788147285626196e-06,
+    0.01052867837474912,
+    0.07585090616760201
+  ],
+  "estimate": [
+    3.2135754874435003e-18,
+    0.01059751651782487,
+    3.8360324588772063,
+    0.027058790445195435,
+    0.013442861150454696,
+    1.082360853465314e-05,
+    0.0038445184597367247,
+    0.11354452703578166
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4392924868295467,
+  "param_error_final": 0.02048250591816004,
+  "param_error_all_initial": 0.3611051877363297,
+  "param_error_all_final": 0.47808146382457306,
+  "heldout_error_initial": 0.9287615404112313,
+  "heldout_error_final": 0.012082814223416507,
+  "not_identifiable_fim": [
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 8,
+  "llm_cost_usd": 0.005794049999999999,
+  "llm_usage": {
+    "total_usd": 0.005794,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1622,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1390,
+        "usd": 0.000985
+      },
+      "executor": {
+        "calls": 6,
+        "input_tokens": 24,
+        "output_tokens": 3098,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 26060,
+        "usd": 0.004809
+      }
+    }
+  },
+  "strategy_used": "- (score 1) Run one baseline experiment from the reference state first, then expect its refit to be poorly identified (large relative jumps in some couplings). Use it only to set time scales, not as the main source of parameter estimates.\n- (score 1) Design interventions that isolate one term at a time: raise a single species by about 5-10x with the others zeroed (or knock a species down toward 0.1x), so that its decay and production terms dominate the measured trajectory. Each such run cut the parameter error substantially in this run, while the early-spacing runs gave the fastest gains.\n- (score 1) Measure every species you can afford at each run (the marginal cost is small), and refit after each experiment. Stop once refit changes fall well below the noise level or the parameter error stops improving; spend a late, cheap check on whichever coupling still moves most, using even spacing so late-time plateaus are covered.",
+  "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25)**\n\n1. **Baseline (default amounts, 10 points, even spacing, t to 1300, measure RL and Ga, cost 25).** Use it only to set time scales and check that both measured species respond. Expect a poorly identified refit.\n2. **Knock R down to 0.1x (cost 25).** Reduced R slows RL formation, so the L+R association term (reaction_0 k1) dominates the RL trace.\n3. **Raise RL to about 5-10x, with others at default (cost 25).** The RL dissociation rate (reaction_0 k2) and downstream reaction_1 v should dominate the RL decay curve.\n4. **Raise Ga to about 5-10x (cost 25).** Ga decay (reaction_5 k1) and the Ga-consuming recombination term (reaction_3 k1, via Gbg) become visible in the Ga trace.\n5. **Knock Gbg down to 0.1x (cost 25).** This isolates reaction_2 k1 and reaction_3 k1, since Gbg is needed for G-trimer reformation.\n6. **Knock Gd (or G) down to 0.1x (cost 25).** This tests reaction_4 k1 and reaction_6 k1, the slow terms that the baseline barely excites.\n\n**Spacing and refits:** Use \"early\" spacing for the intervention runs, where the fast responses occur, and \"even\" spacing for the baseline and the final check. Refit after every experiment, and measure both RL and Ga each time.\n\n**Stopping and reserve:** After run 6 (about 150 spent), stop if refits move less than the noise level. If budget remains (for example, after reducing points), spend a cheap late check (5 points, cost 15) on whichever coupling still moves most. Keep at least 10 spare if you cut earlier runs short.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.2135754874435003e-18,
+      "ci95_low": 2.0276290558439973e-18,
+      "ci95_high": 5.093173913509099e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.01059751651782487,
+      "ci95_low": 0.0066865808801717655,
+      "ci95_high": 0.01679593178609484,
+      "identifiable": true
+    },
+    "reaction_1_v": {
+      "estimate": 3.8360324588772063,
+      "ci95_low": 2.420372853592988,
+      "ci95_high": 6.079701730134351,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.027058790445195435,
+      "ci95_low": null,
+      "ci95_high": 0.10772298502736762,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.013442861150454696,
+      "ci95_low": 0.002130549912455561,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 1.082360853465314e-05,
+      "ci95_low": 6.829235298717902e-06,
+      "ci95_high": 1.7154263484435766e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.0038445184597367247,
+      "ci95_low": 0.002425727158160567,
+      "ci95_high": 0.006093151135127819,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.11354452703578166,
+      "ci95_low": 0.07164175325875631,
+      "ci95_high": 0.1799559479402272,
+      "identifiable": true
+    }
+  }
+}

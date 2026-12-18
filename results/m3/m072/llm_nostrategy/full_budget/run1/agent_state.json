@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each experiment costs 5 + 1 per measured value)**\n\n1. **Baseline, early spacing (cost ~25):** Run default amounts, 10 points, measure RL and Ga. Dense early sampling captures the fast ligand binding (reaction_0) and the initial Ga rise.\n2. **Ligand-free receptor test (cost ~25):** Set R to 10x (100000) with the same sampling. The RL formation rate then depends mainly on reaction_0_k1 and the amount of L, which separates k1 from k2.\n3. **Pre-formed complex (cost ~25):** Start with RL at 1x (9840) and measure to 1300 with early spacing. This isolates the dissociation rate (reaction_0_k2) and the RL decay (reaction_5/6).\n4. **G-protein knockdown (cost ~25):** Knock Gbg down to 0.1x and measure Ga. This tests reassociation (reaction_2_k1) and whether Ga turnover depends on Gbg.\n5. **Ga and Gd perturbation (cost ~25):** Start Ga at 10x (or knock Gd down) and measure Ga and RL. This isolates the Ga hydrolysis rate (reaction_3_k1) and the activation step (reaction_1_v).\n6. **Late-time check (cost ~25 if budget allows):** Repeat the baseline with even spacing over the full 1300 time units. This pins down the slow parameters (reaction_4_k1, reaction_6_k1) that have small initial guesses.\n\nSpacing: use \"early\" for experiments 1\u20133 and 5 so fast transients are sampled, and \"even\" for experiment 6 so the slow tail is covered. Use about 10 points per experiment on both RL and Ga; fit after each run and redirect the remaining budget toward whichever parameters still have the widest uncertainty. Keep roughly 25 in reserve for one final targeted run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with default amounts to see the dynamics of RL and Ga and to start fitting; early spacing catches fast transients.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.6929,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      10100.0,
+      747.0
+     ],
+     [
+      8810.0,
+      2030.0
+     ],
+     [
+      8380.0,
+      3110.0
+     ],
+     [
+      9600.0,
+      4040.0
+     ],
+     [
+      8740.0,
+      4840.0
+     ],
+     [
+      8130.0,
+      5280.0
+     ],
+     [
+      6230.0,
+      3680.0
+     ],
+     [
+      4430.0,
+      2970.0
+     ],
+     [
+      2070.0,
+      1390.0
+     ],
+     [
+      1120.0,
+      786.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ga",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity analysis shows raising Ga 10x gives the largest reduction in overall parameter uncertainty (score 29600 -> 5820), and it probes the Ga hydrolysis and reassociation parameters.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 3542.0,
+    "chi2_per_point": 0.6656,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9230.0,
+      43700.0
+     ],
+     [
+      9070.0,
+      30100.0
+     ],
+     [
+      10000.0,
+      29700.0
+     ],
+     [
+      9580.0,
+      17200.0
+     ],
+     [
+      9160.0,
+      10000.0
+     ],
+     [
+      9460.0,
+      6370.0
+     ],
+     [
+      5870.0,
+      5690.0
+     ],
+     [
+      3740.0,
+      3950.0
+     ],
+     [
+      1980.0,
+      1840.0
+     ],
+     [
+      1110.0,
+      909.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "RL",
+     "factor": 0.1
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Starting with little complex isolates dissociation (reaction_0_k2) and Ga production/decay; sensitivity shows the largest drop in overall uncertainty (11200 -> 4670) among candidates tested.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 3542.0,
+    "chi2_per_point": 0.7328,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6240.0,
+      3700.0
+     ],
+     [
+      4440.0,
+      2830.0
+     ],
+     [
+      3500.0,
+      1930.0
+     ],
+     [
+      1980.0,
+      1490.0
+     ],
+     [
+      1770.0,
+      1420.0
+     ],
+     [
+      1490.0,
+      1220.0
+     ],
+     [
+      1200.0,
+      1090.0
+     ],
+     [
+      1130.0,
+      1080.0
+     ],
+     [
+      968.0,
+      870.0
+     ],
+     [
+      977.0,
+      973.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising R 10x gave the largest predicted reduction in uncertainty (4720 -> 3720), mainly for reaction_0 and reaction_1 parameters.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 1.679,
+    "chi2_per_point": 0.7997,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      97100.0,
+      6170.0
+     ],
+     [
+      82200.0,
+      8370.0
+     ],
+     [
+      93600.0,
+      8310.0
+     ],
+     [
+      89500.0,
+      8710.0
+     ],
+     [
+      94300.0,
+      10500.0
+     ],
+     [
+      67300.0,
+      9820.0
+     ],
+     [
+      55000.0,
+      8170.0
+     ],
+     [
+      31900.0,
+      7500.0
+     ],
+     [
+      7470.0,
+      4840.0
+     ],
+     [
+      1330.0,
+      1410.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gd"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Gd knockdown most strongly reduces the uncertainty of reaction_3_k1 (9.66 to 2.41), which is the largest remaining uncertainty among identifiable parameters.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 2.5,
+    "chi2_per_point": 0.7831,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6260.0,
+      5740.0
+     ],
+     [
+      4170.0,
+      3910.0
+     ],
+     [
+      2870.0,
+      2260.0
+     ],
+     [
+      1870.0,
+      1980.0
+     ],
+     [
+      1850.0,
+      1550.0
+     ],
+     [
+      1260.0,
+      1140.0
+     ],
+     [
+      1300.0,
+      1100.0
+     ],
+     [
+      1080.0,
+      886.0
+     ],
+     [
+      1160.0,
+      1050.0
+     ],
+     [
+      1060.0,
+      787.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gbg"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Gbg knockdown gives the largest drop in the overall uncertainty score (2430 -> 2320) among the remaining candidates, and it probes the poorly determined reassociation and hydrolysis parameters. This is the last affordable experiment.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 13.45,
+    "chi2_per_point": 0.7901,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6550.0,
+      3450.0
+     ],
+     [
+      4320.0,
+      3150.0
+     ],
+     [
+      3130.0,
+      1990.0
+     ],
+     [
+      2570.0,
+      1630.0
+     ],
+     [
+      1540.0,
+      1510.0
+     ],
+     [
+      1380.0,
+      1220.0
+     ],
+     [
+      1110.0,
+      1040.0
+     ],
+     [
+      1050.0,
+      872.0
+     ],
+     [
+      886.0,
+      811.0
+     ],
+     [
+      975.0,
+      846.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009923,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1387,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1107,
+    "usd": 0.000832
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4873,
+    "cache_read_input_tokens": 32405,
+    "cache_creation_input_tokens": 50612,
+    "usd": 0.009091
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1387,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1107,
+    "usd": 0.0008323,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

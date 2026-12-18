@@ -1,0 +1,487 @@
+{
+ "plan": "1. **Run 1 (baseline, cost 35):** Use reference amounts (x=0.977, y=0.8, y0=0.1), measure x and y at 15 points with \"early\" spacing, dense over 0 to about 4 and sparser to t=17.5. Refit all six parameters.\n2. **Run 2 (hidden source boost, cost 35):** Boost y0 by 10x (starting amount about 1.0) with the same 15-point, two-species layout. y0 is the hidden source feeding y, so this isolates alpha_0 and the production terms that a plain trajectory cannot separate. Refit.\n3. **Run 3 (second source, cost 35):** Boost x to 10x (about 9.8) or use a knockdown if the signal is small. Use x and y at 15 points to separate beta_x and the alpha_k/k terms. Pick boost over knockdown unless the design ranking clearly favors a knockdown. Refit and check that error fell; if it rose, revert to the previous fit.\n4. **Run 4 (targeted, cost 35):** Choose the intervention the design-score ranking puts first among the remaining options, most likely a y-related change (boost or knockdown to 0.1). Refit and recompute relative uncertainty for each parameter.\n5. **Reserve (cost about 10):** Keep the last 10 units for a cheap run of 5 points on y (5 + 5 = 10), placed at late times, aimed at whichever parameter still has the largest relative uncertainty.\n6. **Budget split:** 35 + 35 + 35 + 35 + 10 = 150. Do not exceed this; avoid extra 35-cost runs beyond the four planned.\n7. **Spacing:** Use \"early\" for the baseline to catch fast initial changes in y and x. Use \"even\" for intervention runs so late-time behavior of the boosted source is covered.\n8. **Judging runs:** After each refit, judge the run by the change in parameter error, not by chi2 per point, which can rise after an intervention without the fit getting worse.\n9. **Stop rule:** Stop early only if the largest relative parameter change across the last refit is a few percent. If any parameter still moves by tens of percent, spend the next run on it (most likely alpha_0 or k, which have the widest initial ranges).\n10. **Alternation:** Use a different source (y0, then x, then y) for each intervention so each run gives a new error drop rather than repeating one type.\n11. **Measurement:** Measure only x and y (both measurable). Do not spend budget on unmeasured y0, which is only an intervention target.\n12. **Initial values:** Keep alpha_0 and k in mind as the most uncertain parameters: alpha_0 spans a wide initial guess and k is very small (1.34e-4), so their relative errors may stay large unless a boost makes their terms visible.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Baseline reference run at reference amounts with dense early sampling to anchor the fit before interventions.",
+   "cost": 35.0,
+   "remaining_budget": 115.0,
+   "fit": {
+    "max_relative_change": 7.663,
+    "chi2_per_point": 0.6347,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0287,
+     0.0469,
+     0.0769,
+     0.126,
+     0.206,
+     0.338,
+     0.553,
+     0.906,
+     1.48,
+     2.43,
+     3.98,
+     6.52,
+     10.7,
+     17.5
+    ],
+    "values": [
+     [
+      0.000196,
+      0.753
+     ],
+     [
+      0.000246,
+      0.955
+     ],
+     [
+      0.000219,
+      0.683
+     ],
+     [
+      0.000236,
+      0.761
+     ],
+     [
+      0.000238,
+      0.853
+     ],
+     [
+      0.000357,
+      0.601
+     ],
+     [
+      0.00056,
+      0.547
+     ],
+     [
+      0.00201,
+      0.496
+     ],
+     [
+      0.0332,
+      0.423
+     ],
+     [
+      0.202,
+      0.282
+     ],
+     [
+      0.743,
+      0.253
+     ],
+     [
+      0.991,
+      0.538
+     ],
+     [
+      0.000276,
+      0.777
+     ],
+     [
+      0.894,
+      0.529
+     ],
+     [
+      0.975,
+      0.646
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks a 10x y0 boost with x and y measured as the largest reduction in the design score (0.153 to 0.022), and it targets alpha_0, the most uncertain parameter.",
+   "cost": 35.0,
+   "remaining_budget": 80.0,
+   "fit": {
+    "max_relative_change": 0.1539,
+    "chi2_per_point": 0.6597,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     1.17,
+     2.33,
+     3.5,
+     4.67,
+     5.83,
+     7.0,
+     8.17,
+     9.33,
+     10.5,
+     11.7,
+     12.8,
+     14.0,
+     15.2,
+     16.3,
+     17.5
+    ],
+    "values": [
+     [
+      0.000318,
+      0.754
+     ],
+     [
+      0.0564,
+      0.412
+     ],
+     [
+      0.482,
+      0.335
+     ],
+     [
+      0.789,
+      0.407
+     ],
+     [
+      0.709,
+      0.745
+     ],
+     [
+      0.204,
+      0.866
+     ],
+     [
+      0.000515,
+      0.609
+     ],
+     [
+      0.0954,
+      0.379
+     ],
+     [
+      0.547,
+      0.317
+     ],
+     [
+      0.705,
+      0.465
+     ],
+     [
+      0.696,
+      0.649
+     ],
+     [
+      0.155,
+      0.858
+     ],
+     [
+      0.000784,
+      0.598
+     ],
+     [
+      0.157,
+      0.32
+     ],
+     [
+      0.615,
+      0.325
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "Current model predicts the x boost gives the largest reduction in the design score, mainly for k (the weakest parameter at ~13% relative uncertainty).",
+   "cost": 35.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.6016,
+    "chi2_per_point": 0.7042,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     1.17,
+     2.33,
+     3.5,
+     4.67,
+     5.83,
+     7.0,
+     8.17,
+     9.33,
+     10.5,
+     11.7,
+     12.8,
+     14.0,
+     15.2,
+     16.3,
+     17.5
+    ],
+    "values": [
+     [
+      7.42,
+      3.54
+     ],
+     [
+      1.17e-05,
+      6.7
+     ],
+     [
+      1.39e-05,
+      4.57
+     ],
+     [
+      3.03e-05,
+      2.32
+     ],
+     [
+      6.97e-05,
+      1.1
+     ],
+     [
+      0.000516,
+      0.713
+     ],
+     [
+      0.24,
+      0.295
+     ],
+     [
+      0.711,
+      0.277
+     ],
+     [
+      0.845,
+      0.511
+     ],
+     [
+      0.445,
+      0.824
+     ],
+     [
+      0.000199,
+      0.815
+     ],
+     [
+      0.00502,
+      0.567
+     ],
+     [
+      0.336,
+      0.283
+     ],
+     [
+      0.629,
+      0.35
+     ],
+     [
+      0.976,
+      0.618
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Among the options I checked, an unperturbed run with early spacing gave the largest predicted score drop (0.279 to 0.193) and the biggest k improvement (0.525 to 0.436), and k is the weakest parameter. Cost 35 leaves 10 for a final cheap run.",
+   "cost": 35.0,
+   "remaining_budget": 10.0,
+   "fit": {
+    "max_relative_change": 0.2226,
+    "chi2_per_point": 0.7715,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0287,
+     0.0469,
+     0.0769,
+     0.126,
+     0.206,
+     0.338,
+     0.553,
+     0.906,
+     1.48,
+     2.43,
+     3.98,
+     6.52,
+     10.7,
+     17.5
+    ],
+    "values": [
+     [
+      0.000198,
+      0.833
+     ],
+     [
+      0.000223,
+      0.828
+     ],
+     [
+      0.000216,
+      0.772
+     ],
+     [
+      0.000217,
+      0.771
+     ],
+     [
+      0.000267,
+      0.645
+     ],
+     [
+      0.000329,
+      0.606
+     ],
+     [
+      0.000552,
+      0.575
+     ],
+     [
+      0.00192,
+      0.539
+     ],
+     [
+      0.0362,
+      0.384
+     ],
+     [
+      0.225,
+      0.298
+     ],
+     [
+      0.89,
+      0.243
+     ],
+     [
+      0.985,
+      0.564
+     ],
+     [
+      0.000268,
+      0.777
+     ],
+     [
+      0.947,
+      0.504
+     ],
+     [
+      0.655,
+      0.522
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x"
+    ],
+    "n_points": 5,
+    "spacing": "even"
+   },
+   "reason": "Final cheap run (cost 10): sensitivity shows the x boost measured on x gives the largest score drop among affordable options, mainly helping the weakest parameter k.",
+   "cost": 10.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.01394,
+    "chi2_per_point": 0.7438,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     3.5,
+     7.0,
+     10.5,
+     14.0,
+     17.5
+    ],
+    "values": [
+     [
+      1.4e-05
+     ],
+     [
+      0.000593
+     ],
+     [
+      0.881
+     ],
+     [
+      0.00621
+     ],
+     [
+      0.846
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007676,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1603,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1788,
+    "usd": 0.001025
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3306,
+    "cache_read_input_tokens": 37594,
+    "cache_creation_input_tokens": 36948,
+    "usd": 0.006651
+   }
+  }
+ }
+}

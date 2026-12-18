@@ -1,0 +1,290 @@
+{
+  "model": "mapk",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "J0_V1",
+    "J0_Ki",
+    "J0_K1",
+    "J1_V2",
+    "J1_KK2",
+    "J2_k3",
+    "J2_KK3",
+    "J3_k4",
+    "J3_KK4",
+    "J4_V5",
+    "J4_KK5",
+    "J5_V6",
+    "J5_KK6",
+    "J6_k7",
+    "J6_KK7",
+    "J7_k8",
+    "J7_KK8",
+    "J8_V9",
+    "J8_KK9",
+    "J9_V10",
+    "J9_KK10"
+  ],
+  "true_params": [
+    2.5,
+    9.0,
+    10.0,
+    0.25,
+    8.0,
+    0.025,
+    15.0,
+    0.025,
+    15.0,
+    0.75,
+    15.0,
+    0.75,
+    15.0,
+    0.025,
+    15.0,
+    0.025,
+    15.0,
+    0.5,
+    15.0,
+    0.5,
+    15.0
+  ],
+  "initial_guess": [
+    1.6721743099844524,
+    0.9066985168934361,
+    7.805956983241468,
+    0.3330700332938083,
+    10.7542719886881,
+    0.004197036821406549,
+    39.4825439053092,
+    0.01723884231081864,
+    29.64225558263678,
+    3.4096301039892385,
+    7.717720801653562,
+    2.622174785215912,
+    8.471110471579186,
+    0.09041778348787761,
+    39.458152592930574,
+    0.004490806466650355,
+    1.523863570784738,
+    0.24151895531143808,
+    77.44015265139335,
+    0.06102159384525461,
+    1.6361952758960543
+  ],
+  "estimate": [
+    2.593544321340164,
+    8.3520213370543,
+    9.56289384367285,
+    0.24714391971017025,
+    7.90439353297924,
+    0.025521078600015266,
+    7.293467997087916,
+    0.02493039591201861,
+    17.31209148877981,
+    0.7581539260341768,
+    14.955582895682367,
+    0.7819494437207664,
+    17.486855513696703,
+    0.03298122751786892,
+    16.375148925296653,
+    0.025437447152114587,
+    23.348932017016356,
+    0.5010322900431271,
+    19.427349953703565,
+    0.47981088176697567,
+    9.186722242088898
+  ],
+  "scored_params": [
+    "J0_V1",
+    "J0_Ki",
+    "J0_K1",
+    "J1_V2",
+    "J1_KK2",
+    "J2_k3",
+    "J2_KK3",
+    "J3_k4",
+    "J3_KK4",
+    "J4_V5",
+    "J4_KK5",
+    "J5_V6",
+    "J5_KK6",
+    "J6_k7",
+    "J6_KK7",
+    "J7_k8",
+    "J7_KK8",
+    "J8_V9",
+    "J8_KK9",
+    "J9_V10",
+    "J9_KK10"
+  ],
+  "param_error_initial": 0.502115117190211,
+  "param_error_final": 0.059833936187196575,
+  "param_error_all_initial": 0.502115117190211,
+  "param_error_all_final": 0.059833936187196575,
+  "heldout_error_initial": 1.5937051008372827,
+  "heldout_error_final": 0.0879506454874606,
+  "not_identifiable_fim": [
+    "J2_KK3",
+    "J6_KK7",
+    "J9_KK10"
+  ],
+  "n_identifiable_learned": 18,
+  "n_params": 21,
+  "llm_cost_usd": 0.006922175,
+  "llm_usage": {
+    "total_usd": 0.006922,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1822,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2619,
+        "usd": 0.001239
+      },
+      "executor": {
+        "calls": 6,
+        "input_tokens": 24,
+        "output_tokens": 2470,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 35568,
+        "usd": 0.005683
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Start with one unperturbed reference run measuring the observable species over the full time horizon (about 10 evenly spaced points). It shows the overall dynamics, but it usually leaves some parameters weakly constrained, so plan perturbations next.\n- (score 4) Follow the reference run with interventions that change the system: raise a starting amount (about 5x) to excite fast transients, or knock a species down (to about 0.1x) to isolate its own decay and production terms. Vary one species per run, and include hidden species as intervention targets even though they cannot be measured. Each such run should reduce the parameter error sharply, as the reference run alone did not.\n- (score 4) Do not treat a small max-relative-change as a stop signal unless it has actually dropped below a few percent across consecutive refits. If it stays large (hundreds or more) after several runs, some parameters are still unidentifiable, so plan the next run around the parameter with the largest uncertainty rather than assuming convergence.\n- (score 3) Knocking down a hidden or downstream species can increase error. Raising a hidden species' starting amount (about 10x) was more informative than knocking it down, so prefer raises for hidden targets.\n- (score 3) Re-check the ranking of remaining interventions after every refit. The most useful run was not always the one planned in advance (a Y raise beat the planned X raise), so choose each next run from the current uncertainty.\n- (score 2) Rank candidate interventions by the parameter error they actually reduce after each refit, not by a fixed rule about which species is the driver. Hidden-species raises can be the most informative, so test them early rather than deferring them.\n- (score 2) Do not assume the fit has converged just because the budget is nearly spent. If the max relative change is still above about 0.5 after the planned runs, keep using the remaining budget on the parameter with the largest uncertainty.\n- (score 2) Max relative change is not monotone across refits (it jumped to 182 then fell to 0.04 and rose to 0.21). Judge convergence by the parameter error trend and by stability across at least two consecutive refits, not by one value.\n- (score 1) Use about 10 points per run (cost ~25 of a 150 budget), giving 5 to 6 experiments. Use early-dense spacing for perturbation runs and even spacing for source or initial-amount runs. Do not assume a reserve is left; plan the total number of runs against the budget from the start.\n- (score 1) Expect a raise of a starting amount to sometimes increase parameter error (here a 5x Z raise did, 0.274 to 0.309). If a run makes the fit worse, do not assume that species is informative; check the next candidate and consider a milder factor (2 to 3x) before repeating a large raise.\n- (score 1) Hidden upstream species raises (about 5x to 10x) were the most informative runs. A raise of a measured product (x3p) gave only a small gain, so test hidden upstream raises before measured-product raises.\n- (score 1) Do not trust max relative change to judge progress. Watch the parameter error trend across refits; a large max change can coexist with a rapidly falling error, and the final run may give the biggest drop.\n- (score 1) Plan a fixed total run count from the budget at the start, then spend the last slot on the hidden species or parameter with the largest remaining uncertainty; the final run is often the most valuable.",
+  "plan": "**Budget:** 210 = 6 runs \u00d7 (5 + 10 points \u00d7 3 measured species = 35). Fix this at six runs and use all of it.\n\n1. **Run 1 (reference):** default amounts, even spacing, 10 points over 0\u20134000, measure MKKK_P, MKK_PP, MAPK_PP. This gives the overall dynamics and the baseline fit.\n2. **Refit after Run 1:** check which parameters have the largest relative uncertainty, and rank candidate interventions by the error they reduce, not by a fixed rule.\n3. **Run 2 (hidden upstream raise):** MKKK \u00d710 (hidden), early-dense spacing (more points in the first ~200 time units, sparse later) to catch the fast transient. Targets J0 (V1, Ki, K1).\n4. **Run 3 (hidden mid-cascade raise):** MKK \u00d75 (hidden), early-dense spacing. Targets J1 and J2 (V2, KK2, k3, KK3).\n5. **Run 4 (hidden downstream raise):** MAPK \u00d75 (hidden), early-dense spacing. Targets J8 and J9 (V9, KK9, V10, KK10), which are otherwise weakly constrained by the reference run.\n6. **Refit after each run.** Judge convergence by the error trend and by stability across two consecutive refits, not by one max-relative-change value.\n7. **Run 5 (adaptive):** choose the next-largest uncertainty. Likely MKK_P \u00d75 (hidden) or MKKK_P knocked to 0.1\u00d7 (measured, to isolate its decay). Prefer raises over knockdowns for hidden species.\n8. **Run 6 (final slot):** spend on the parameter group with the largest remaining error. If Run 2\u20134 raises increased error, try a milder 2\u20133\u00d7 factor instead of repeating a large raise.\n9. **Spacing rule:** early-dense for perturbation runs, even for the reference and any initial-amount-only runs.\n10. **Do not stop early.** If max relative change is still large (\u22650.5) after Run 6, the budget is already spent, so report the remaining uncertainty and which parameters are weakest.",
+  "profile_likelihood": {
+    "J0_V1": {
+      "estimate": 2.593544321340164,
+      "ci95_low": 1.6364158377844749,
+      "ci95_high": 4.110490739238204,
+      "identifiable": true
+    },
+    "J0_Ki": {
+      "estimate": 8.3520213370543,
+      "ci95_low": 5.269769203869694,
+      "ci95_high": 13.237061760387325,
+      "identifiable": true
+    },
+    "J0_K1": {
+      "estimate": 9.56289384367285,
+      "ci95_low": 6.033778105149809,
+      "ci95_high": 15.156165353065388,
+      "identifiable": true
+    },
+    "J1_V2": {
+      "estimate": 0.24714391971017025,
+      "ci95_low": 0.1559372712847551,
+      "ci95_high": 0.3916967159068049,
+      "identifiable": true
+    },
+    "J1_KK2": {
+      "estimate": 7.90439353297924,
+      "ci95_low": 4.987335153294993,
+      "ci95_high": 12.527619500952445,
+      "identifiable": true
+    },
+    "J2_k3": {
+      "estimate": 0.025521078600015266,
+      "ci95_low": 0.01610271198173592,
+      "ci95_high": 0.04044818373742919,
+      "identifiable": true
+    },
+    "J2_KK3": {
+      "estimate": 7.293467997087916,
+      "ci95_low": null,
+      "ci95_high": 29.035819078431533,
+      "identifiable": false
+    },
+    "J3_k4": {
+      "estimate": 0.02493039591201861,
+      "ci95_low": 0.015730016401487124,
+      "ci95_high": 0.039512014766318666,
+      "identifiable": true
+    },
+    "J3_KK4": {
+      "estimate": 17.31209148877981,
+      "ci95_low": 10.923191273158666,
+      "ci95_high": 27.4378159478311,
+      "identifiable": true
+    },
+    "J4_V5": {
+      "estimate": 0.7581539260341768,
+      "ci95_low": 0.478362787877757,
+      "ci95_high": 1.2015929962092333,
+      "identifiable": true
+    },
+    "J4_KK5": {
+      "estimate": 14.955582895682367,
+      "ci95_low": 9.436334869013146,
+      "ci95_high": 23.703001520654848,
+      "identifiable": true
+    },
+    "J5_V6": {
+      "estimate": 0.7819494437207664,
+      "ci95_low": 0.49337674452781904,
+      "ci95_high": 1.2393063502017971,
+      "identifiable": true
+    },
+    "J5_KK6": {
+      "estimate": 17.486855513696703,
+      "ci95_low": 11.0334599182309,
+      "ci95_high": 27.71479826120899,
+      "identifiable": true
+    },
+    "J6_k7": {
+      "estimate": 0.03298122751786892,
+      "ci95_low": 0.020809747732371653,
+      "ci95_high": 0.052271722972081595,
+      "identifiable": true
+    },
+    "J6_KK7": {
+      "estimate": 16.375148925296653,
+      "ci95_low": null,
+      "ci95_high": 103.32020481372871,
+      "identifiable": false
+    },
+    "J7_k8": {
+      "estimate": 0.025437447152114587,
+      "ci95_low": 0.01604994410545347,
+      "ci95_high": 0.04031563682497574,
+      "identifiable": true
+    },
+    "J7_KK8": {
+      "estimate": 23.348932017016356,
+      "ci95_low": 9.295377260740342,
+      "ci95_high": 58.649865523782985,
+      "identifiable": true
+    },
+    "J8_V9": {
+      "estimate": 0.5010322900431271,
+      "ci95_low": 0.3161300032244414,
+      "ci95_high": 0.7940826656925543,
+      "identifiable": true
+    },
+    "J8_KK9": {
+      "estimate": 19.427349953703565,
+      "ci95_low": 12.25782913707621,
+      "ci95_high": 30.790274689184507,
+      "identifiable": true
+    },
+    "J9_V10": {
+      "estimate": 0.47981088176697567,
+      "ci95_low": 0.302740199812391,
+      "ci95_high": 0.760449000181244,
+      "identifiable": true
+    },
+    "J9_KK10": {
+      "estimate": 9.186722242088898,
+      "ci95_low": null,
+      "ci95_high": 57.96429870345538,
+      "identifiable": false
+    }
+  }
+}

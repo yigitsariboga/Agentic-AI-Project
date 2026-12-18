@@ -1,0 +1,510 @@
+{
+ "plan": "1. **Baseline (cost 25):** Run the reference amounts (sp1 0.919, sp2 0.807, sp3 1.3) with 10 evenly spaced points over 0\u201355, measuring sp1 and sp2. This is the single anchor run.\n2. **Refit and rank:** Fit all five parameters and rank them by sensitivity and identifiability. Use the ranking to choose the next intervention.\n3. **Knock down sp3 to 0.1x (cost 25):** sp3 is the most abundant species (1.3) and is hidden, so it is sampled only through sp1 and sp2. Use 10 early-spaced points to resolve the fast transient.\n4. **Refit and re-rank.**\n5. **Knock down sp1 to 0.1x (cost 25):** Use early spacing. This is a different measured species from the previous knockdown, which avoids repeating one intervention type.\n6. **Raise sp2 by 5\u201310x (cost 25):** Use early spacing. This targets a different species and a different intervention type.\n7. **Refit and re-rank.** If any parameter remains uncertain and its refits still move more than about 0.1 in log10, keep buying.\n8. **Remaining budget (about 50 across two runs):** Spend it on the top-ranked still-uncertain parameter. Choose the intervention from the ranking, not a fixed order. Use an sp2 or sp1 raise, or a knockdown of whichever species the ranking favours.\n9. **Stopping rule:** Stop early if the last two refits barely change the estimates and the ranking points to a single hard-to-identify parameter, or if the error is below about 0.02 and the gains are marginal.\n10. **Budget check:** Each experiment with 10 points over 2 species costs 25, so six runs use exactly 150. Shift to 15-point runs only if a dense early window is needed.\n11. **Sampling:** Use even spacing for the baseline and early spacing for every perturbation, so the fast post-intervention transients are captured.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor at reference amounts; all parameters are unidentified without data.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 5.721,
+    "chi2_per_point": 0.8077,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.802,
+      0.219
+     ],
+     [
+      0.135,
+      0.736
+     ],
+     [
+      0.101,
+      0.771
+     ],
+     [
+      0.119,
+      0.739
+     ],
+     [
+      0.123,
+      0.781
+     ],
+     [
+      0.14,
+      0.832
+     ],
+     [
+      0.145,
+      0.629
+     ],
+     [
+      0.172,
+      0.679
+     ],
+     [
+      0.177,
+      0.589
+     ],
+     [
+      0.165,
+      0.545
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows sp3 knockdown gives by far the best identifiability gain (a-optimal score 0.012 vs 0.057 for the sp2 raise), and it informs par3-par5, which are currently unidentified.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.1453,
+    "chi2_per_point": 0.6889,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0166,
+      0.000773
+     ],
+     [
+      0.0328,
+      0.0013
+     ],
+     [
+      0.0786,
+      0.00354
+     ],
+     [
+      0.166,
+      0.00682
+     ],
+     [
+      0.354,
+      0.0144
+     ],
+     [
+      0.83,
+      0.0245
+     ],
+     [
+      1.1,
+      0.0525
+     ],
+     [
+      1.13,
+      0.0966
+     ],
+     [
+      0.886,
+      0.131
+     ],
+     [
+      0.771,
+      0.123
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 8
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking shows an sp1 raise gives the largest a-optimal improvement (0.0122 -> 0.0061) among candidates, and it informs all parameters including par5.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.01243,
+    "chi2_per_point": 0.6165,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      6.63,
+      0.00042
+     ],
+     [
+      7.24,
+      0.00196
+     ],
+     [
+      8.36,
+      0.00814
+     ],
+     [
+      6.43,
+      0.0372
+     ],
+     [
+      6.12,
+      0.193
+     ],
+     [
+      1.11,
+      0.713
+     ],
+     [
+      0.06,
+      1.61
+     ],
+     [
+      0.0454,
+      2.29
+     ],
+     [
+      0.064,
+      1.23
+     ],
+     [
+      0.148,
+      0.65
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 8
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "All parameters already have relative uncertainty below 0.05; the sp3 raise gives the largest a-optimal improvement (0.0068 to 0.0051) and mainly constrains par5, the most uncertain parameter.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.02394,
+    "chi2_per_point": 0.6849,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0174,
+      0.065
+     ],
+     [
+      0.0293,
+      0.123
+     ],
+     [
+      0.0686,
+      0.239
+     ],
+     [
+      0.114,
+      0.525
+     ],
+     [
+      0.113,
+      1.29
+     ],
+     [
+      0.0411,
+      2.31
+     ],
+     [
+      0.0262,
+      3.21
+     ],
+     [
+      0.0235,
+      3.8
+     ],
+     [
+      0.0324,
+      2.18
+     ],
+     [
+      0.136,
+      0.662
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 5
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "All parameters now have relative uncertainty about 0.03; par5 is the least certain and the sp2 raise is the remaining candidate that informs it most. Gains are small, so this is the last purchase.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.0333,
+    "chi2_per_point": 0.7186,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0117,
+      3.87
+     ],
+     [
+      0.0183,
+      3.99
+     ],
+     [
+      0.0226,
+      3.3
+     ],
+     [
+      0.0214,
+      3.83
+     ],
+     [
+      0.0286,
+      3.61
+     ],
+     [
+      0.0266,
+      2.76
+     ],
+     [
+      0.0414,
+      2.27
+     ],
+     [
+      0.0676,
+      1.09
+     ],
+     [
+      0.179,
+      0.587
+     ],
+     [
+      0.154,
+      0.507
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp2"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Remaining relative uncertainties are all about 0.02-0.04; the sp2 knockdown gives the largest A-optimal reduction (0.0046 to 0.0040) of the affordable candidates, and it is the last affordable run.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.02939,
+    "chi2_per_point": 0.7266,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0169,
+      0.0753
+     ],
+     [
+      0.0361,
+      0.091
+     ],
+     [
+      0.0801,
+      0.0759
+     ],
+     [
+      0.186,
+      0.0799
+     ],
+     [
+      0.282,
+      0.0913
+     ],
+     [
+      0.551,
+      0.0863
+     ],
+     [
+      0.792,
+      0.0825
+     ],
+     [
+      1.02,
+      0.0745
+     ],
+     [
+      0.947,
+      0.0727
+     ],
+     [
+      1.08,
+      0.0782
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008014,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1421,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1551,
+    "usd": 0.000905
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4091,
+    "cache_read_input_tokens": 30474,
+    "cache_creation_input_tokens": 38043,
+    "usd": 0.007109
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1421,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1551,
+    "usd": 0.0009048,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

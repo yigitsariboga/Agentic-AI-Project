@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150, cost = 5 + 2 species \u00d7 points)**\n\n1. **Budget split:** Use 10 points per run, so each experiment costs 5 + 20 = 25. Six experiments use the full 150. Twelve-point runs (29 each) would give only 5 experiments and leave 5 unspent.\n2. **Exp 1 (baseline):** Default M = 1, P = 1, measure M and P at 10 evenly spaced times over 0\u201360. This sets the overall dynamics and the first fit.\n3. **Refit after every run:** Track the max relative parameter change, per-parameter uncertainty, mean log-error, and chi\u00b2 per point. Do not stop early because one fit swings widely; judge progress by prediction error across runs.\n4. **Candidate pool for each later slot:** Raise M to 10\u00d7, knock M down to 0.1\u00d7, raise P to 10\u00d7, knock P down to 0.1\u00d7. There are no hidden species, so these four are the only options.\n5. **Choose by sensitivity:** Before each intervention, rank the four candidates by predicted uncertainty reduction under the current fit. Pick the top one and record the choice explicitly so the run matches the plan.\n6. **Spacing:** Use early spacing for every intervention run to catch fast transients. Keep even spacing for the baseline only.\n7. **Diversify targets:** Avoid repeating the same perturbation on the same species back-to-back unless the ranking clearly still favours it.\n8. **Exp 2\u20135:** Run the top-ranked intervention in each slot, refitting after each one. Expect the DBT-related parameters (k1, k2, J, Keq), which are poorly constrained, to need the most interventions.\n9. **Exp 6 (last slot):** Re-rank after the fifth fit and spend the final run on the top candidate. Do not reserve budget for later.\n10. **Stopping rule:** Spend all six runs. If the error is still falling at the end, the remaining budget is best used on the top-ranked intervention, not on extra plain runs.\n11. **Final check:** Compare mean log-error and prediction error at the start and end to confirm the interventions improved the fit, and report chi\u00b2 per point as a secondary check.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default M=1, P=1 to see overall dynamics and give the first fit. Cost 5+20=25.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 30.28,
+    "chi2_per_point": 0.8047,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      2.33,
+      0.0799
+     ],
+     [
+      1.97,
+      3.56
+     ],
+     [
+      0.949,
+      2.66
+     ],
+     [
+      0.562,
+      1.67
+     ],
+     [
+      2.07,
+      0.0641
+     ],
+     [
+      1.88,
+      2.5
+     ],
+     [
+      1.04,
+      2.64
+     ],
+     [
+      0.536,
+      1.58
+     ],
+     [
+      1.96,
+      0.038
+     ],
+     [
+      1.66,
+      2.74
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising P 10x as the best candidate (score 430 vs 534 for raising M), so it targets the poorly determined DBT and mRNA parameters.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.114,
+    "chi2_per_point": 0.8224,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.913,
+      11.0
+     ],
+     [
+      0.927,
+      9.87
+     ],
+     [
+      1.03,
+      11.5
+     ],
+     [
+      0.884,
+      9.17
+     ],
+     [
+      0.813,
+      9.6
+     ],
+     [
+      0.639,
+      8.49
+     ],
+     [
+      0.596,
+      5.91
+     ],
+     [
+      0.275,
+      2.7
+     ],
+     [
+      1.54,
+      3.42
+     ],
+     [
+      0.569,
+      2.41
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks lowering M to 0.1x as the best remaining candidate (a-optimal score 211 after vs 1760 for raising M, 2980 for knockdown P), so it best reduces uncertainty in the DBT and TC parameters.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 68.56,
+    "chi2_per_point": 0.8615,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.103,
+      1.0
+     ],
+     [
+      0.115,
+      1.13
+     ],
+     [
+      0.105,
+      0.94
+     ],
+     [
+      0.139,
+      0.645
+     ],
+     [
+      0.252,
+      0.197
+     ],
+     [
+      1.21,
+      0.0168
+     ],
+     [
+      2.64,
+      1.25
+     ],
+     [
+      1.2,
+      3.01
+     ],
+     [
+      2.02,
+      0.0471
+     ],
+     [
+      1.15,
+      3.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks holding P at 0.1x as the best candidate (a-optimal score 20.7 after vs 32-33 for the others), mainly improving the DBT_k1, DBT_k2, DBT_J and DBT_Keq estimates.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 1.528,
+    "chi2_per_point": 0.7305,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.02,
+      0.105
+     ],
+     [
+      1.18,
+      0.106
+     ],
+     [
+      1.2,
+      0.0997
+     ],
+     [
+      1.34,
+      0.102
+     ],
+     [
+      1.96,
+      0.088
+     ],
+     [
+      2.86,
+      0.0876
+     ],
+     [
+      4.7,
+      0.0911
+     ],
+     [
+      5.87,
+      0.0994
+     ],
+     [
+      8.08,
+      0.0908
+     ],
+     [
+      8.95,
+      0.102
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising M 10x gives the best predicted a-optimal reduction (393 to 272) among remaining candidates and is not a repeat of the P perturbations already run.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.2067,
+    "chi2_per_point": 0.7253,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      9.44,
+      1.12
+     ],
+     [
+      9.22,
+      1.69
+     ],
+     [
+      9.5,
+      2.13
+     ],
+     [
+      7.96,
+      3.69
+     ],
+     [
+      7.17,
+      6.23
+     ],
+     [
+      7.79,
+      10.5
+     ],
+     [
+      5.14,
+      17.4
+     ],
+     [
+      2.91,
+      17.5
+     ],
+     [
+      0.558,
+      7.92
+     ],
+     [
+      0.637,
+      2.21
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Last affordable experiment (25 of 25 left). Knockdown of M is the only remaining untested candidate and gives the largest predicted uncertainty reduction available.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1715,
+    "chi2_per_point": 0.7067,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.0926,
+      0.935
+     ],
+     [
+      0.0937,
+      1.14
+     ],
+     [
+      0.0904,
+      0.898
+     ],
+     [
+      0.105,
+      0.807
+     ],
+     [
+      0.101,
+      0.187
+     ],
+     [
+      0.111,
+      0.000341
+     ],
+     [
+      0.0982,
+      0.00027
+     ],
+     [
+      0.0968,
+      0.000254
+     ],
+     [
+      0.0957,
+      0.000313
+     ],
+     [
+      0.109,
+      0.000276
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009291,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1365,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2150,
+    "usd": 0.000952
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4439,
+    "cache_read_input_tokens": 36620,
+    "cache_creation_input_tokens": 45999,
+    "usd": 0.008339
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1365,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2150,
+    "usd": 0.0009516,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

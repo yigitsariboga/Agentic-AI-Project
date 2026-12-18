@@ -1,0 +1,429 @@
+{
+ "plan": "**Experiment plan (budget 90; cost = 5 per run + 1 per measured Z value)**\n\n1. **Run 1, baseline:** Measure Z only, reference amounts (Z=0.15, Y=1.6), 20 points evenly spaced on [0, 5]. Cost 25. This anchors the fit and gives the reference trajectory.\n2. **Refit and check:** Refit all 9 parameters and check chi2 per point (expect about 0.7-0.8) and the refit spread for each parameter. Use these to rank the next candidates.\n3. **Run 2, hidden-species knockdown:** Set Y to 0.1x (initial Y=0.16), measure Z, 20 points with early spacing (dense in 0-1, sparse to 5). Cost 25. Y is hidden and feeds Z, so this should expose the saturating (Km-type) terms that the baseline cannot.\n4. **Refit and judge by observed error:** Keep Run 2 only if parameter error drops and the refit stays consistent (chi2 near 1). If error rises, do not repeat a Y knockdown.\n5. **Run 3, second intervention:** Choose between a Z knockdown (Z=0.015, early spacing, 20 points, cost 25) and a Y raise (10x, even spacing) based on the refit ranking. Prefer the Z knockdown, since the strategy notes favour knockdowns over raises of measured species. Cost 25.\n6. **Refit and track best fit:** After each run, record the parameter error or refit spread and report the best fit seen, not the last one.\n7. **Run 4, final spend (cost 15, 10 points):** Use the remaining budget on a verification or repeat of the best intervention so far, with a smaller point count (10 Z values, early spacing if it was a knockdown). Do not start a new intervention type with the last spend.\n8. **Final check:** Compare all fits and keep the parameter set with the lowest error. If the last run worsened the fit, discard it and keep the earlier best estimate.\n\nTotal: 4 runs, 70 measured points, 90 budget used.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Baseline run to anchor the fit at reference amounts before any perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 69.31,
+    "chi2_per_point": 4.604,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0
+    ],
+    "values": [
+     [
+      0.265
+     ],
+     [
+      0.255
+     ],
+     [
+      0.248
+     ],
+     [
+      0.336
+     ],
+     [
+      0.283
+     ],
+     [
+      1.24
+     ],
+     [
+      0.215
+     ],
+     [
+      0.208
+     ],
+     [
+      0.23
+     ],
+     [
+      0.27
+     ],
+     [
+      0.273
+     ],
+     [
+      0.359
+     ],
+     [
+      0.311
+     ],
+     [
+      0.406
+     ],
+     [
+      0.28
+     ],
+     [
+      0.241
+     ],
+     [
+      0.266
+     ],
+     [
+      0.241
+     ],
+     [
+      0.283
+     ],
+     [
+      0.255
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Hidden-species Y raise has the largest predicted a-optimal improvement (6.4e4 vs 6.8e6 for Y knockdown), and it probes the saturating terms that the baseline cannot.",
+   "cost": 25.0,
+   "remaining_budget": 40.0,
+   "fit": {
+    "max_relative_change": 16.66,
+    "chi2_per_point": 8.024,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0
+    ],
+    "values": [
+     [
+      2.21
+     ],
+     [
+      0.258
+     ],
+     [
+      0.202
+     ],
+     [
+      0.198
+     ],
+     [
+      0.256
+     ],
+     [
+      0.287
+     ],
+     [
+      0.287
+     ],
+     [
+      0.303
+     ],
+     [
+      0.362
+     ],
+     [
+      0.492
+     ],
+     [
+      0.252
+     ],
+     [
+      0.191
+     ],
+     [
+      0.225
+     ],
+     [
+      0.249
+     ],
+     [
+      0.264
+     ],
+     [
+      0.322
+     ],
+     [
+      0.365
+     ],
+     [
+      1.18
+     ],
+     [
+      0.224
+     ],
+     [
+      0.213
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Y is hidden and feeds Z; the Y knockdown gives the largest predicted a-optimal reduction (635 to 587) and the Z knockdown predicts no gain. Early spacing captures the fast transient.",
+   "cost": 25.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 16.18,
+    "chi2_per_point": 8.001,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00719,
+     0.0103,
+     0.0149,
+     0.0214,
+     0.0308,
+     0.0443,
+     0.0637,
+     0.0916,
+     0.132,
+     0.19,
+     0.273,
+     0.392,
+     0.564,
+     0.812,
+     1.17,
+     1.68,
+     2.42,
+     3.48,
+     5.0
+    ],
+    "values": [
+     [
+      0.137
+     ],
+     [
+      0.145
+     ],
+     [
+      0.151
+     ],
+     [
+      0.149
+     ],
+     [
+      0.177
+     ],
+     [
+      0.137
+     ],
+     [
+      0.141
+     ],
+     [
+      0.14
+     ],
+     [
+      0.166
+     ],
+     [
+      0.168
+     ],
+     [
+      0.17
+     ],
+     [
+      0.171
+     ],
+     [
+      0.156
+     ],
+     [
+      0.173
+     ],
+     [
+      0.161
+     ],
+     [
+      0.186
+     ],
+     [
+      0.146
+     ],
+     [
+      0.158
+     ],
+     [
+      0.152
+     ],
+     [
+      0.183
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Last affordable run (15 budget = 10 Z points). Z raise 10x is predicted to reduce the a-optimal score most (2660 to 2360) and tightens k, Ka and kf, which are the best-constrained remaining handles.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 35.45,
+    "chi2_per_point": 6.972,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      2.01
+     ],
+     [
+      2.35
+     ],
+     [
+      1.67
+     ],
+     [
+      1.66
+     ],
+     [
+      1.02
+     ],
+     [
+      0.262
+     ],
+     [
+      0.206
+     ],
+     [
+      0.246
+     ],
+     [
+      0.278
+     ],
+     [
+      0.281
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005331,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1092,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2028,
+    "usd": 0.0008
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 22,
+    "output_tokens": 2298,
+    "cache_read_input_tokens": 16890,
+    "cache_creation_input_tokens": 25691,
+    "usd": 0.004531
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1092,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2028,
+    "usd": 0.0007999,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

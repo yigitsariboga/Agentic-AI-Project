@@ -1,0 +1,509 @@
+{
+ "plan": "1. **Baseline (25 budget):** Run at default amounts (X=0.1, Y=1.5, Z=0.1), measure X and Y only (Z is not measurable), 10 points, \"early\" spacing to catch fast early changes. Cost is 5 + 2\u00d710 = 25.\n2. **Refit and rank:** Fit all 12 parameters, then compute the A-optimal or expected-information score for each candidate intervention. Identify the least-identified parameters and the species that feed their rate terms.\n3. **Perturbation 1 (25):** Raise hidden Z to 10\u00d7 (1.0), measure X and Y, 10 points, even spacing. Z is upstream and hidden, so this exposes the Z-driven terms (likely kf, vp, kp, kdeg) that a plain run cannot separate.\n4. **Perturbation 2 (25):** Knock down Y to 0.1\u00d7 (0.15) to separate the Y-dependent terms (vM2, k2, kip3, k_CaI) from the X/Z pathways.\n5. **Perturbation 3 (25):** Raise X to 10\u00d7 (1.0) to probe the vin/kout and vM3/k_CaA terms.\n6. **Refit after each run:** Check whether the target parameter's uncertainty actually dropped. If not, choose the next intervention from the score ranking, not by habit.\n7. **Perturbation 4 (25):** Knock down whichever species feeds the still-worst parameter (likely Z at 0.1\u00d7 = 0.01 if Z-linked terms remain loose). Prefer hidden or upstream species over raising measured ones.\n8. **Reserve (25):** Keep one run in reserve for a final targeted check of the least-identified parameter. Do not buy it just to spend the budget.\n9. **Stopping rule:** Stop when the well-identified estimates stop moving between fits. Ignore a few poorly identified parameters with large relative changes.\n10. **Budget summary:** Baseline + 4 perturbations = 125, leaving 25 spare (exactly one more 10-point run). Using 8-point runs (21 each) would allow 7 runs if more coverage is needed.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to get a first fit and check species scales.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 14.96,
+    "chi2_per_point": 0.6222,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.29,
+      1.2
+     ],
+     [
+      0.357,
+      1.46
+     ],
+     [
+      0.303,
+      0.96
+     ],
+     [
+      0.278,
+      0.889
+     ],
+     [
+      0.182,
+      0.699
+     ],
+     [
+      0.119,
+      0.374
+     ],
+     [
+      0.0274,
+      0.875
+     ],
+     [
+      0.0323,
+      2.67
+     ],
+     [
+      0.066,
+      0.491
+     ],
+     [
+      0.0309,
+      2.63
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks raising hidden Z to 10x as the largest A-optimal improvement (35900 -> 110), exposing the Z-driven rate terms.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 10.58,
+    "chi2_per_point": 0.6112,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0476,
+      0.643
+     ],
+     [
+      0.0276,
+      2.26
+     ],
+     [
+      0.0427,
+      4.39
+     ],
+     [
+      0.567,
+      2.39
+     ],
+     [
+      0.0461,
+      0.632
+     ],
+     [
+      0.0248,
+      2.38
+     ],
+     [
+      0.0437,
+      3.59
+     ],
+     [
+      0.556,
+      2.36
+     ],
+     [
+      0.0484,
+      0.675
+     ],
+     [
+      0.0241,
+      2.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows Y knockdown is the best candidate (A-optimal score 806 -> 8.6), targeting the poorly identified kinetic terms vM2, k2, kip3, k_CaI, kf.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 18.42,
+    "chi2_per_point": 0.8262,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0107,
+      0.155
+     ],
+     [
+      0.0115,
+      0.182
+     ],
+     [
+      0.00962,
+      0.166
+     ],
+     [
+      0.0104,
+      0.146
+     ],
+     [
+      0.00869,
+      0.133
+     ],
+     [
+      0.00685,
+      0.176
+     ],
+     [
+      0.00968,
+      0.148
+     ],
+     [
+      0.00857,
+      0.139
+     ],
+     [
+      0.00792,
+      0.133
+     ],
+     [
+      0.00719,
+      0.146
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z knockdown gives the largest A-optimal improvement (50.5 to 17.9) and targets the hidden upstream species feeding the poorly identified k_CaA, k2, vM2 terms.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.08079,
+    "chi2_per_point": 0.7093,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0241,
+      1.68
+     ],
+     [
+      0.0267,
+      1.7
+     ],
+     [
+      0.0251,
+      1.65
+     ],
+     [
+      0.0243,
+      1.78
+     ],
+     [
+      0.0282,
+      1.71
+     ],
+     [
+      0.031,
+      2.05
+     ],
+     [
+      0.0392,
+      2.87
+     ],
+     [
+      0.0431,
+      4.66
+     ],
+     [
+      0.0662,
+      6.49
+     ],
+     [
+      0.0948,
+      9.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks X knockdown as the best remaining A-optimal gain (score 22.3 to 10.2), targeting the poorly identified k2, vM2 and kf terms.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 6.715,
+    "chi2_per_point": 0.7168,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00949,
+      0.959
+     ],
+     [
+      0.00934,
+      0.834
+     ],
+     [
+      0.00976,
+      0.415
+     ],
+     [
+      0.00844,
+      0.258
+     ],
+     [
+      0.00815,
+      0.249
+     ],
+     [
+      0.0103,
+      0.287
+     ],
+     [
+      0.00936,
+      0.33
+     ],
+     [
+      0.0106,
+      0.318
+     ],
+     [
+      0.00897,
+      0.348
+     ],
+     [
+      0.01,
+      0.314
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Final affordable run (25 of 25 left). Raising Y to 10x gives the largest A-optimal improvement (1.17 to 0.40), mainly for vM3, k_CaA, k_CaI, kip3, vM2, k2.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.7696,
+    "chi2_per_point": 0.6874,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.42,
+      12.8
+     ],
+     [
+      1.48,
+      15.7
+     ],
+     [
+      1.46,
+      12.7
+     ],
+     [
+      1.6,
+      12.5
+     ],
+     [
+      1.23,
+      7.29
+     ],
+     [
+      0.77,
+      3.5
+     ],
+     [
+      0.132,
+      0.392
+     ],
+     [
+      0.0246,
+      1.52
+     ],
+     [
+      0.433,
+      1.74
+     ],
+     [
+      0.0266,
+      1.43
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008832,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1619,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1443,
+    "usd": 0.00099
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4004,
+    "cache_read_input_tokens": 26160,
+    "cache_creation_input_tokens": 44600,
+    "usd": 0.007842
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1619,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1443,
+    "usd": 0.0009903,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

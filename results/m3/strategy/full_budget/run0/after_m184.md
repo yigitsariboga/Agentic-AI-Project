@@ -1,0 +1,14 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 3] Do not rely on a single unperturbed baseline run. A baseline fit alone can be unstable (parameters shifted by several-fold between fits), so the next experiment should be an intervention that changes the system.
+- [id 3, score 3] After the basic structure is identified, vary starting amounts and knock species down, using both high (about 5-10x) and low (about 0.1-0.2x) levels, with time spacing matched to the fast transient. Expect diminishing returns after about three to four interventions, and judge each new run by the refit change in parameter error.
+- [id 5, score 2] Optimal-design scores are only rough guides to realized gains. Run the cheapest informative intervention, refit, and check whether parameter error actually fell before committing more budget. Some runs will make error worse, so refit before deciding.
+- [id 6, score 2] Spend the budget early and keep a reserve only if the fit is still unstable. Late runs on hidden species, once the error is already low, rarely justify their cost.
+- [id 7, score 1] Knocking down an upstream or input species (to about 0.1x) produced one of the largest parameter-error drops in this run (0.218 to 0.130). Knockdowns of input-side species are a strong candidate when raises stall.
+- [id 8, score 1] Shorter runs (about 8 points on the measured species, cost about 21) gave gains comparable to 12-point runs. When budget is tight, prefer more runs with fewer points over fewer full-length runs, provided the points still cover the fast transient.
+- [id 9, score 1] Measured species alone may not reveal hidden-species couplings. Interventions that change a hidden species' starting amount (or knock it down) were needed to constrain its parameters, so include at least one such intervention early.
+
+# Removed lessons (not shown to the agent)
+
+- [id 2, removed after m072] Do not assume a source-species knockdown is the best test. Choose interventions by the realized drop in parameter error after refitting, not by a predicted design score. A knockdown can temporarily make the fit worse. (why: The G knockdown was the first experiment and raised parameter error from 0.44 to 0.54. The largest realized drop came from raising R 10x (0.54 to 0.20), and Gd knockdown also helped more. Knockdown of a source species was not reliably the best first test.)
+- [id 4, removed after m184] Do not assume a 10x raise of the abundant species will help. In one run it increased parameter error until later refits corrected it. Choose the intervention by its measured refit effect, and treat the direction of the change as something to test. (why: Raising the abundant Y 10x made parameter error worse (0.232 to 0.343) on this model, so the claim that raising the abundant species gives the largest gain did not hold. Knockdowns and low-amount starts helped more.)

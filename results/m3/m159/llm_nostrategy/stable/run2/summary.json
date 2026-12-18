@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm_nostrategy",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "stable",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.04143120983952962,
+    6.133478558975611,
+    0.13413258639059922,
+    0.01937863362170192,
+    0.05628541232468072
+  ],
+  "estimate": [
+    0.29616738651018315,
+    3.1994008452847877,
+    0.3675378261228844,
+    0.09773496861820292,
+    0.10528619874092113
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.5158314402175912,
+  "param_error_final": 0.014948952442561735,
+  "param_error_all_initial": 0.5158314402175912,
+  "param_error_all_final": 0.014948952442561735,
+  "heldout_error_initial": 0.7999000998040514,
+  "heldout_error_final": 0.01099341976555304,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.007026725,
+  "llm_usage": {
+    "total_usd": 0.007027,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1371,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 821,
+        "usd": 0.000789
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 3870,
+        "cache_read_input_tokens": 22130,
+        "cache_creation_input_tokens": 32628,
+        "usd": 0.006238
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 150; each experiment costs 5 + 1 per measured value)**\n\n1. **Baseline (25):** Reference start (x=0.919, y=0.807, y0=1.3), 10 evenly spaced points on [0, 55], measuring x and y. This shows the overall dynamics and the scale of each species.\n2. **Early-spacing baseline (25):** Same start, 10 points with \"early\" spacing. This captures fast initial x decay and the x\u2192y transfer, which the even run may undersample.\n3. **y0 knockdown to 0.1\u00d7 (25):** Tests whether y production depends on y0 (alpha_0). Measure x and y on even spacing.\n4. **x knockdown to 0.1\u00d7 (25):** Isolates x's contribution to y (alpha_xy) and x's own decay (beta_x), since x's trajectory is then almost flat and y's rise is driven by the remaining terms.\n5. **y knockdown to 0.1\u00d7 (25):** Isolates the y self-terms (beta_y, alpha_y) by removing the y-driven contribution.\n6. **Final targeted run (~29, 12 points):** Choose the start (raised y0 at 10\u00d7 or raised x at 10\u00d7) that best informs whichever parameter still has the widest fit uncertainty after experiments 1\u20135. Use early spacing if the uncertain parameter governs fast dynamics.\n\n**Split:** about 60% of the budget goes to measurement-rich runs (1\u20132), with the knockdown experiments (3\u20135) taking the remaining budget. Measure only x and y throughout, because y0 is hidden and cannot be measured. Refit after each run and drop or repeat experiments based on which parameters stay poorly determined.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.29616738651018315,
+      "ci95_low": 0.18686898771410415,
+      "ci95_high": 0.46939367470898874,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.1994008452847877,
+      "ci95_low": 2.018685461268575,
+      "ci95_high": 5.070708619646192,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.3675378261228844,
+      "ci95_low": 0.23190069076651812,
+      "ci95_high": 0.582508198594116,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09773496861820292,
+      "ci95_low": 0.06166659626219635,
+      "ci95_high": 0.15489948642839038,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.10528619874092113,
+      "ci95_low": 0.06643110036798547,
+      "ci95_high": 0.16686737964459375,
+      "identifiable": true
+    }
+  }
+}

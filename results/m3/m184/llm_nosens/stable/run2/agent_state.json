@@ -1,0 +1,479 @@
+{
+ "plan": "1. **Baseline (45):** No intervention, even spacing, 20 points over 0\u2013460, measure X and Y. Refit all 12 parameters and use this fit as the reference.\n2. **Early-spaced Y raise (45):** Set Y to 15 (10x), dense sampling at the start, 20 points, measure X and Y. Y drives the decay terms (kp, vp, kdeg), so this should constrain them. Refit and check chi2 per point.\n3. **Z intervention (45):** Knock Z down to 0.1x or raise it 10x, using early spacing with 20 points, measuring X and Y. Z is hidden, so its terms (kf, k2, vM2, vM3) are only visible through X and Y responses. Pick the direction that most changes the fit to the weakest parameter group.\n4. **Final run (15):** Use the remaining budget on one 5-point-per-species run (5 + 2\u00d75 = 15), aimed at the group still poorly constrained. Good candidates are an X raise (5x or 10x, early spacing) or a second Z perturbation. Use the early-spaced option if fast transients are still unresolved.\n5. **Stopping rules:** After each run, compare the drop in parameter error. If a run gains about 0.01 or less, don't repeat that run type. Watch chi2 per point; if it climbs to 2\u20134 after an intervention, re-examine the fit before buying more.\n6. **Budget check:** 45 + 45 + 45 + 15 = 150. Measure both X and Y in every run, since full measurement costs only 1 per value.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference run over the full time range, measuring both measurable species, as the anchor for later intervention fits.",
+   "cost": 45.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 36.99,
+    "chi2_per_point": 1.193,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     23.0,
+     46.0,
+     69.0,
+     92.0,
+     115.0,
+     138.0,
+     161.0,
+     184.0,
+     207.0,
+     230.0,
+     253.0,
+     276.0,
+     299.0,
+     322.0,
+     345.0,
+     368.0,
+     391.0,
+     414.0,
+     437.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.102,
+      0.369
+     ],
+     [
+      0.0286,
+      1.02
+     ],
+     [
+      0.0238,
+      2.1
+     ],
+     [
+      0.0354,
+      2.32
+     ],
+     [
+      0.0419,
+      3.22
+     ],
+     [
+      0.0398,
+      4.41
+     ],
+     [
+      0.0595,
+      4.02
+     ],
+     [
+      0.269,
+      0.775
+     ],
+     [
+      0.0893,
+      0.379
+     ],
+     [
+      0.0251,
+      1.06
+     ],
+     [
+      0.0268,
+      1.89
+     ],
+     [
+      0.0249,
+      2.75
+     ],
+     [
+      0.034,
+      2.92
+     ],
+     [
+      0.0433,
+      3.47
+     ],
+     [
+      0.0675,
+      5.55
+     ],
+     [
+      0.307,
+      0.74
+     ],
+     [
+      0.0768,
+      0.421
+     ],
+     [
+      0.0235,
+      1.14
+     ],
+     [
+      0.0248,
+      1.78
+     ],
+     [
+      0.0304,
+      3.04
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Raising Y 10x with early sampling should expose the Y-driven decay terms (kp, vp, kdeg) that the baseline leaves poorly constrained.",
+   "cost": 45.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 2.254,
+    "chi2_per_point": 1.025,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.662,
+     0.952,
+     1.37,
+     1.97,
+     2.83,
+     4.07,
+     5.86,
+     8.43,
+     12.1,
+     17.4,
+     25.1,
+     36.1,
+     51.9,
+     74.7,
+     107.0,
+     155.0,
+     222.0,
+     320.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.47,
+      13.7
+     ],
+     [
+      1.52,
+      13.8
+     ],
+     [
+      1.75,
+      13.2
+     ],
+     [
+      1.45,
+      16.0
+     ],
+     [
+      1.36,
+      12.6
+     ],
+     [
+      1.38,
+      12.7
+     ],
+     [
+      1.59,
+      10.9
+     ],
+     [
+      1.31,
+      10.2
+     ],
+     [
+      1.16,
+      7.61
+     ],
+     [
+      1.18,
+      5.94
+     ],
+     [
+      0.799,
+      3.76
+     ],
+     [
+      0.545,
+      1.88
+     ],
+     [
+      0.273,
+      0.825
+     ],
+     [
+      0.0952,
+      0.408
+     ],
+     [
+      0.0349,
+      0.644
+     ],
+     [
+      0.0302,
+      1.9
+     ],
+     [
+      0.0504,
+      3.73
+     ],
+     [
+      0.289,
+      0.813
+     ],
+     [
+      0.0379,
+      2.66
+     ],
+     [
+      0.0317,
+      1.77
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 20,
+    "spacing": "early"
+   },
+   "reason": "Z is hidden and feeds X and Y through kf, k2, vM2, vM3; a 10x Z raise with early sampling is the planned perturbation to constrain that group.",
+   "cost": 45.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 81.32,
+    "chi2_per_point": 1.188,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.662,
+     0.952,
+     1.37,
+     1.97,
+     2.83,
+     4.07,
+     5.86,
+     8.43,
+     12.1,
+     17.4,
+     25.1,
+     36.1,
+     51.9,
+     74.7,
+     107.0,
+     155.0,
+     222.0,
+     320.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.307,
+      0.982
+     ],
+     [
+      0.339,
+      1.16
+     ],
+     [
+      0.335,
+      1.02
+     ],
+     [
+      0.349,
+      1.05
+     ],
+     [
+      0.406,
+      0.801
+     ],
+     [
+      0.318,
+      0.942
+     ],
+     [
+      0.364,
+      0.636
+     ],
+     [
+      0.317,
+      0.688
+     ],
+     [
+      0.234,
+      0.532
+     ],
+     [
+      0.164,
+      0.385
+     ],
+     [
+      0.142,
+      0.4
+     ],
+     [
+      0.113,
+      0.381
+     ],
+     [
+      0.0939,
+      0.335
+     ],
+     [
+      0.0316,
+      0.721
+     ],
+     [
+      0.0284,
+      1.73
+     ],
+     [
+      0.0323,
+      2.21
+     ],
+     [
+      0.0433,
+      4.68
+     ],
+     [
+      0.0849,
+      0.446
+     ],
+     [
+      0.038,
+      3.94
+     ],
+     [
+      0.0361,
+      2.89
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 5,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget of 15 only buys one small run; a 10x X raise with early sampling tests the X-driven terms (vin, kout, k_CaA, kip3) that remain loosely constrained.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 48.51,
+    "chi2_per_point": 1.192,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     2.59,
+     14.5,
+     81.8,
+     460.0
+    ],
+    "values": [
+     [
+      0.434,
+      2.44
+     ],
+     [
+      0.386,
+      1.75
+     ],
+     [
+      0.195,
+      0.606
+     ],
+     [
+      0.0311,
+      2.07
+     ],
+     [
+      0.0294,
+      2.86
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.003653,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1262,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1626,
+    "usd": 0.000835
+   },
+   "executor": {
+    "calls": 4,
+    "input_tokens": 16,
+    "output_tokens": 1249,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 17535,
+    "usd": 0.002818
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1262,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1626,
+    "usd": 0.0008347,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

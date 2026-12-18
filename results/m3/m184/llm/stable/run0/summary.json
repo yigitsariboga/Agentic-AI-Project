@@ -1,0 +1,190 @@
+{
+  "model": "m184",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 5,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.03344348619968905,
+    0.050372139827413114,
+    31.22382793296587,
+    0.19984201997628498,
+    0.20164259978790186,
+    0.016788147285626196,
+    39.4825439053092,
+    0.06895536924327456,
+    0.9880751860878926,
+    0.22730867359928256,
+    0.15435441603307123,
+    0.27969864375636394
+  ],
+  "estimate": [
+    0.04998691601777059,
+    0.5117344897171322,
+    111.77820596892904,
+    0.14078278820408954,
+    0.1482497660974212,
+    0.08879145804391277,
+    41.21578696903048,
+    0.10269613978288687,
+    1.3289811094128505,
+    0.06118835114132996,
+    0.3480096362638838,
+    0.0840206671156056
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.4793166261955293,
+  "param_error_final": 0.12337303522287828,
+  "param_error_all_initial": 0.38954250525117695,
+  "param_error_all_final": 0.1324411166460233,
+  "heldout_error_initial": 0.639278336505717,
+  "heldout_error_final": 0.028041026740289503,
+  "not_identifiable_fim": [
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "vM2",
+    "kf"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 12,
+  "llm_cost_usd": 0.005678700000000001,
+  "llm_usage": {
+    "total_usd": 0.005679,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1226,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1334,
+        "usd": 0.00078
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 24,
+        "output_tokens": 2379,
+        "cache_read_input_tokens": 10815,
+        "cache_creation_input_tokens": 28788,
+        "usd": 0.004899
+      }
+    }
+  },
+  "strategy_used": "- (score 2) Start with one reference run (no intervention) using dense early time points; it usually recovers most rates. Mean parameter error dropped from about 0.31 to 0.09 after this single run in the last calibration.\n- (score 1) Intervene on hidden or unmeasured source species (e.g. a starting amount that drives production) with a knockdown or large boost. These runs isolate the parameters that a plain trajectory cannot separate, and the fitted error kept falling after each one.\n- (score 1) When a species feeds the measured complex, a large boost (around 10x) of its starting amount was the most informative single intervention. Prefer boosts over knockdowns when the measured signal is small, because a knockdown can push the signal toward the noise floor.\n- (score 1) An intervention can temporarily worsen the fit (a source knockdown raised parameter error), so refit after every run and judge the experiment by the change in parameter error, not by the design score predicted before running it.\n- (score 1) Keep the stop rule conditional: stop early only when the largest relative change falls to a few percent across the last refit. If it is still tens of percent or more, spend the next run on the parameter that stays weakest, such as the one with the largest uncertainty.",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Run 1, reference:** default amounts (X=0.1, Y=1.5, Z=0.1), no intervention. Measure X and Y at 15 early-spaced points over 0\u2013460 (cost 35). Early spacing captures the fast initial transients that set vin, kout, and the Y-driven rates. Refit all 12 parameters.\n2. **Run 2, boost hidden source Z 10x** (Z = 1.0), measure X and Y at 15 early-spaced points (cost 35). Z is unmeasured, so its effect must show up in X and Y. A boost is preferred over a knockdown because the measured signal is small. Refit and record the change in parameter error.\n3. **Run 3, boost X 10x** (X = 1.0), measure X and Y at 15 points, mixed spacing (cost 35). This separates the X-dependent rates (k2, kf, vM2-type terms) that the reference run cannot disentangle. Refit.\n4. **Run 4, targeted run on the weakest parameter:** choose the parameter with the largest relative uncertainty after the refit. If it is Y-related (vp, kp), boost Y or use a knockdown of Z depending on which one is more sensitive. Use 10 points, even spacing (cost 25). Refit.\n5. **Run 5 (optional, remaining ~15):** a small confirmation run with 5 points on the most uncertain species (cost 15). Use it only if budget allows and the previous refit still shows large changes.\n6. **Split summary:** about 35% of the budget on the reference, 50% on the two boosts, 15% on refinement. Total spend is about 145 of 150.\n7. **Refit after every run** and judge each experiment by the change in parameter error, not the predicted design score. A knockdown or boost may temporarily worsen the fit.\n8. **Stop rule (conditional):** stop early only if the largest relative parameter change across the last refit is a few percent or less. If changes are still tens of percent, spend the next run on the weakest parameter.\n9. Do not spend the budget on extra reference runs; the marginal information is low once X, Y, and Z have each been perturbed.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.04998691601777059,
+      "ci95_low": 0.031539611789326974,
+      "ci95_high": 0.07922392290868999,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.5117344897171322,
+      "ci95_low": 0.3228826347108485,
+      "ci95_high": 0.8110445091002445,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 111.77820596892904,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "k_CaA": {
+      "estimate": 0.14078278820408954,
+      "ci95_low": 0.0888279341937698,
+      "ci95_high": 0.22312568264035626,
+      "identifiable": true
+    },
+    "k_CaI": {
+      "estimate": 0.1482497660974212,
+      "ci95_low": 0.09353927873663864,
+      "ci95_high": 0.23496004507175522,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.08879145804391277,
+      "ci95_low": 0.0560236225799117,
+      "ci95_high": 0.14072497740249393,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 41.21578696903048,
+      "ci95_low": 26.00540349664083,
+      "ci95_high": 65.3226201891439,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.10269613978288687,
+      "ci95_low": 0.06479688364577704,
+      "ci95_high": 0.16276241283393236,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 1.3289811094128505,
+      "ci95_low": 0.8385303916594733,
+      "ci95_high": 2.1062931132178453,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.06118835114132996,
+      "ci95_low": 0.03860723954925516,
+      "ci95_high": 0.15369818899835047,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.3480096362638838,
+      "ci95_low": 0.21957923595057807,
+      "ci95_high": 0.5515581034254977,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.0840206671156056,
+      "ci95_low": 0.05301345700471682,
+      "ci95_high": 0.13316378333756465,
+      "identifiable": true
+    }
+  }
+}

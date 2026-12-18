@@ -1,0 +1,524 @@
+{
+ "plan": "1. **Baseline (buy first, cost 21):** run from reference amounts (sp1=1, sp2=0.438, sp3=0.891, sp4=0.36, sp5=1) over t\u2208[0,5] with 8 evenly spaced points, measuring sp2 and sp4. Reference amounts excite every species, unlike the default (only sp4 nonzero), so the baseline carries more information.\n2. **Keep the grid fixed:** use the same 8-point even grid for every run so fits stay comparable. Early spacing is not worth tuning here.\n3. **Knockdown of measured species sp4 to 0.1x (cost 21):** this separates sp4's production and degradation terms, which are coupled in a plain run.\n4. **Knockdown of sp2 to 0.1x (cost 21):** sp2 is measurable and feeds the downstream rate constants; this tests its production and loss terms.\n5. **Knockdown of hidden sp3 to 0.1x (cost 21):** sp3 is intervenable but not measured. Its knockdown should reveal the linked parameters through the sp2 and sp4 readouts. Do not skip it.\n6. **Refit after every run** and record the mean relative error across all 11 parameters and how much it fell. Large max changes in weakly identified parameters are expected early and are not a warning sign by themselves.\n7. **Rank the next candidates by A-optimal score.** Likely next choices are a 5x raise of sp3 (21) or a repeat knockdown on whichever species feeds the parameters that are still poorly constrained. Par1 (~26800) and par10 (~22700) have very large initial guesses and are the most likely to be weakly identified, so favour interventions that move them.\n8. **Budget:** 150 total, so about 7 runs of 21 each (147). Spend at most 6\u20137 runs; a 7th run is only worth buying if the error is still falling.\n9. **Stopping rule:** stop when predicted outcomes of new candidate experiments match the data and mean error stops improving across two consecutive refits. Unspent budget costs nothing.\n10. **Diversify:** do not repeat the same species knockdown. If a run gives essentially no error reduction, switch species or stop.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from the default state gives the reference trajectories for sp2 and sp4 needed before any intervention, on the fixed 8-point grid.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 4.403,
+    "chi2_per_point": 4.886,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.292,
+      0.657
+     ],
+     [
+      0.277,
+      0.609
+     ],
+     [
+      0.211,
+      0.304
+     ],
+     [
+      0.0961,
+      0.912
+     ],
+     [
+      0.232,
+      0.631
+     ],
+     [
+      0.254,
+      0.295
+     ],
+     [
+      0.0867,
+      0.674
+     ],
+     [
+      0.257,
+      0.531
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 5
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 5x sp3 raise cuts the A-optimal score from 680 to 41, the largest gain among candidates tested.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 0.07413,
+    "chi2_per_point": 7.845,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.0838,
+      0.971
+     ],
+     [
+      0.222,
+      0.562
+     ],
+     [
+      0.248,
+      0.399
+     ],
+     [
+      0.0733,
+      0.727
+     ],
+     [
+      0.256,
+      0.616
+     ],
+     [
+      0.188,
+      0.4
+     ],
+     [
+      0.0776,
+      0.573
+     ],
+     [
+      0.232,
+      0.665
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 5
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 5x raise of sp2 gives the largest A-optimal drop (43 to 12), beating the sp4, sp2 and sp3 knockdowns.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 17.51,
+    "chi2_per_point": 10.13,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.265,
+      0.884
+     ],
+     [
+      0.272,
+      0.641
+     ],
+     [
+      0.208,
+      0.38
+     ],
+     [
+      0.217,
+      0.281
+     ],
+     [
+      0.229,
+      0.212
+     ],
+     [
+      0.252,
+      0.78
+     ],
+     [
+      0.255,
+      0.496
+     ],
+     [
+      0.196,
+      0.325
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Predicted A-optimal score falls most for an sp3 knockdown (305 to 189), beating sp4 knockdown, sp3 at 10x, and sp2 knockdown; it also constrains par1, par2, par6, par8, par10 and par11, which are still poorly identified. Same 8-point even grid as before.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 63.32,
+    "chi2_per_point": 4.708,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.0745,
+      1.18
+     ],
+     [
+      0.0995,
+      1.93
+     ],
+     [
+      0.109,
+      2.42
+     ],
+     [
+      0.12,
+      2.97
+     ],
+     [
+      0.153,
+      2.89
+     ],
+     [
+      0.179,
+      3.06
+     ],
+     [
+      0.226,
+      3.19
+     ],
+     [
+      0.194,
+      3.38
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp4",
+     "factor": 10
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 10x sp4 raise gives the largest A-optimal drop (0.213 to 0.077) among candidates, and it tightens par2, par3, par6 and par11.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 1.385,
+    "chi2_per_point": 3.434,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.287,
+      2.46
+     ],
+     [
+      0.271,
+      2.37
+     ],
+     [
+      0.273,
+      1.61
+     ],
+     [
+      0.228,
+      1.26
+     ],
+     [
+      0.212,
+      0.817
+     ],
+     [
+      0.251,
+      0.489
+     ],
+     [
+      0.204,
+      0.356
+     ],
+     [
+      0.216,
+      0.297
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp2"
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Largest remaining uncertainty is par2 (0.164) and par10 (0.104); sp2 knockdown is the top-ranked untried candidate for reducing the A-optimal score on the 8-point grid.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 1.83,
+    "chi2_per_point": 5.695,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.0406,
+      0.635
+     ],
+     [
+      0.0411,
+      0.987
+     ],
+     [
+      0.0396,
+      0.941
+     ],
+     [
+      0.0462,
+      1.13
+     ],
+     [
+      0.0441,
+      0.973
+     ],
+     [
+      0.0489,
+      1.19
+     ],
+     [
+      0.0431,
+      0.95
+     ],
+     [
+      0.0424,
+      0.895
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp2",
+     "sp4"
+    ],
+    "n_points": 9,
+    "spacing": "even"
+   },
+   "reason": "Last affordable experiment (23 of 24 left). A 10x sp3 raise gives the largest predicted A-optimal drop (0.176 to 0.140), mainly tightening par2, par3, par6 and par11.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 51.03,
+    "chi2_per_point": 5.74,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.556,
+     1.11,
+     1.67,
+     2.22,
+     2.78,
+     3.33,
+     3.89,
+     4.44,
+     5.0
+    ],
+    "values": [
+     [
+      0.0845,
+      0.781
+     ],
+     [
+      0.277,
+      0.579
+     ],
+     [
+      0.26,
+      0.37
+     ],
+     [
+      0.159,
+      0.375
+     ],
+     [
+      0.275,
+      0.734
+     ],
+     [
+      0.301,
+      0.378
+     ],
+     [
+      0.226,
+      0.382
+     ],
+     [
+      0.0738,
+      0.656
+     ],
+     [
+      0.232,
+      0.665
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.012471,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1851,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1756,
+    "usd": 0.001145
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 44,
+    "output_tokens": 6289,
+    "cache_read_input_tokens": 42925,
+    "cache_creation_input_tokens": 61983,
+    "usd": 0.011326
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1851,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1756,
+    "usd": 0.0011454,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

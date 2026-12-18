@@ -1,0 +1,523 @@
+{
+ "plan": "**Budget plan (150 units):** Each measured value costs 1 and each run has a fixed overhead of 5. We measure sp1 and sp2, so an 8-point run costs 5 + 2\u00d78 = 21. Six 8-point runs plus one 9-point run cost 6\u00d721 + 23 = 149, which uses nearly the full budget. Keep to these point counts and recompute if any run deviates.\n\n1. **Run 1 (baseline, even spacing, 8 points, t = 0 to 17.5):** sp2 starts at 0.8 and sp1 at 0. Measure sp1 and sp2 to set the timescale.\n2. **Run 2 (early-dense, 8 points):** Place most points in the first ~3 time units to capture fast initial kinetics that even spacing smears out.\n3. **Fit after runs 1 and 2,** then rank all candidate interventions by predicted A-optimal reduction in parameter uncertainty. Buy the top one.\n4. **Priority perturbations:** Raise the hidden-pathway start amount, sp3, by about 5\u201310x (e.g., 0.1 \u2192 0.5\u20131.0), since large hidden-species raises were the most informative in earlier models. Also try a knockdown of the mid-pathway visible species, sp2, to 0.1x (0.08), and a raise of sp1 to about 5x its reference (0.977 \u2192 ~5) as a check on sp1-linked parameters.\n5. **Runs 3\u20135:** Spread perturbations across distinct species (sp3 raise, sp2 knockdown, sp1 changes) rather than repeating one target. Re-rank after each fit.\n6. **Judge perturbations by the fits after the next one or two runs,** not the immediate fit, since a single refit can look worse after a strong raise.\n7. **Track two signals:** prediction error on candidate experiments and per-parameter uncertainty. Do not stop based on the max relative parameter change alone, since poorly identified parameters keep it large.\n8. **Final run (9 points, ~23 units):** Target whichever parameters remain least identified at the end. Use leftover budget only for this.\n9. **Stop** when prediction error on candidate experiments stops improving and no parameter remains poorly constrained.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline run to set the timescale of the system, as the plan's first step.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 31.76,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.19,
+     4.38,
+     6.56,
+     8.75,
+     10.9,
+     13.1,
+     15.3,
+     17.5
+    ],
+    "values": [
+     [
+      0.52,
+      0.234
+     ],
+     [
+      1.0,
+      0.9
+     ],
+     [
+      0.00029,
+      0.63
+     ],
+     [
+      0.377,
+      0.289
+     ],
+     [
+      0.784,
+      0.73
+     ],
+     [
+      0.00026,
+      0.655
+     ],
+     [
+      0.291,
+      0.268
+     ],
+     [
+      0.841,
+      0.511
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Early-dense baseline to capture fast initial kinetics that the even-spaced baseline smeared out.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 18.98,
+    "chi2_per_point": 0.6797,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      0.000186,
+      0.874
+     ],
+     [
+      0.000203,
+      0.771
+     ],
+     [
+      0.000276,
+      0.855
+     ],
+     [
+      0.000481,
+      0.604
+     ],
+     [
+      0.0331,
+      0.445
+     ],
+     [
+      0.549,
+      0.272
+     ],
+     [
+      0.000293,
+      0.69
+     ],
+     [
+      0.831,
+      0.556
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 8
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising hidden-pathway start sp3 8x has the largest predicted A-optimal reduction (0.090 -> 0.036) among candidates tested.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 0.04321,
+    "chi2_per_point": 0.6951,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      0.000198,
+      0.829
+     ],
+     [
+      0.000216,
+      0.969
+     ],
+     [
+      0.000187,
+      0.884
+     ],
+     [
+      0.000228,
+      0.753
+     ],
+     [
+      0.000355,
+      0.594
+     ],
+     [
+      0.125,
+      0.407
+     ],
+     [
+      0.367,
+      0.823
+     ],
+     [
+      0.688,
+      0.309
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp3"
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks the sp3 knockdown best (A-optimal score 0.035 -> 0.026), and it probes the hidden pathway that the earlier raise did not isolate.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 1.034,
+    "chi2_per_point": 0.646,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     2.19,
+     4.38,
+     6.56,
+     8.75,
+     10.9,
+     13.1,
+     15.3,
+     17.5
+    ],
+    "values": [
+     [
+      0.648,
+      0.155
+     ],
+     [
+      2.53,
+      0.0357
+     ],
+     [
+      4.24,
+      0.0141
+     ],
+     [
+      5.78,
+      0.0109
+     ],
+     [
+      8.32,
+      0.00891
+     ],
+     [
+      10.2,
+      0.00878
+     ],
+     [
+      12.9,
+      0.00911
+     ],
+     [
+      12.7,
+      0.00994
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Raising sp1 10x has the largest predicted reduction in the poorly identified par5 (A-score 0.477 -> 0.40), the top candidate tested.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.4154,
+    "chi2_per_point": 0.649,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.19,
+     4.38,
+     6.56,
+     8.75,
+     10.9,
+     13.1,
+     15.3,
+     17.5
+    ],
+    "values": [
+     [
+      0.0658,
+      4.87
+     ],
+     [
+      2.2e-05,
+      2.99
+     ],
+     [
+      0.000193,
+      0.767
+     ],
+     [
+      0.402,
+      0.266
+     ],
+     [
+      0.702,
+      0.704
+     ],
+     [
+      0.000269,
+      0.715
+     ],
+     [
+      0.312,
+      0.315
+     ],
+     [
+      0.917,
+      0.625
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x sp3 raise with early sampling gives the largest A-optimal reduction for the poorly identified par5 (0.656 -> 0.558) among tested candidates.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 0.03847,
+    "chi2_per_point": 0.7082,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0469,
+     0.126,
+     0.338,
+     0.906,
+     2.43,
+     6.52,
+     17.5
+    ],
+    "values": [
+     [
+      0.00018,
+      0.776
+     ],
+     [
+      0.000179,
+      0.987
+     ],
+     [
+      0.000168,
+      0.864
+     ],
+     [
+      0.000194,
+      0.998
+     ],
+     [
+      0.000254,
+      0.756
+     ],
+     [
+      0.0903,
+      0.489
+     ],
+     [
+      0.476,
+      0.801
+     ],
+     [
+      0.581,
+      0.277
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 10
+    },
+    "measure": [
+     "sp1",
+     "sp2"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "Final affordable run (cost 23 of 24 left). The sp3 10x raise gives the largest predicted A-optimal reduction (0.518 -> 0.355), mainly for the poorly identified par5.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.3,
+    "chi2_per_point": 0.7278,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0415,
+     0.0984,
+     0.233,
+     0.553,
+     1.31,
+     3.11,
+     7.38,
+     17.5
+    ],
+    "values": [
+     [
+      0.000196,
+      0.787
+     ],
+     [
+      0.00021,
+      0.747
+     ],
+     [
+      0.000204,
+      0.752
+     ],
+     [
+      0.000165,
+      0.891
+     ],
+     [
+      0.000167,
+      0.868
+     ],
+     [
+      0.000533,
+      0.477
+     ],
+     [
+      0.29,
+      0.336
+     ],
+     [
+      0.0561,
+      0.78
+     ],
+     [
+      0.529,
+      0.306
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010171,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1019,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1963,
+    "usd": 0.000755
+   },
+   "executor": {
+    "calls": 15,
+    "input_tokens": 44,
+    "output_tokens": 5275,
+    "cache_read_input_tokens": 51543,
+    "cache_creation_input_tokens": 50071,
+    "usd": 0.009416
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1019,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1963,
+    "usd": 0.0007553,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

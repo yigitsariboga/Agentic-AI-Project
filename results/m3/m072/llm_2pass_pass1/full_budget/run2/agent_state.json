@@ -1,0 +1,509 @@
+{
+ "plan": "**Budget:** 150 total. Use a fixed 10 points x 2 measured species (RL, Ga) per run, costing 25 each. That allows exactly 6 runs (150), so the final purchase is affordable without leftover.\n\n1. **Run 1, baseline (25):** Reference amounts, even spacing over t = 0 to 1300, measuring RL and Ga. This gives the common anchor for all later fits.\n2. **Run 2, RL knockdown to 0.1 (25):** Early spacing (dense before about t = 100). This isolates RL's own decay and the reverse binding (reaction_0_k2) and the Ga production it drives.\n3. **Run 3, Ga knockdown to 0.1 (25):** Early spacing. This isolates Ga's decay and its feedback on the G-protein cycle, which pins reaction_3/reaction_5 rates.\n4. **Run 4, pick by refit (25):** Compare a 10x raise of R (probes binding k1 against the huge L pool) with a G knockdown (probes reaction_2 and the Gbg/Gd supply). Buy whichever candidate has the widest remaining confidence interval.\n5. **Run 5, pick by refit (25):** Choose the next intervention from the remaining widest intervals. Prefer a different species from the previous intervention, and rank candidates by predicted design score before buying. Hidden species (G, Gbg, Gd) are constrained only through their effect on RL and Ga, so favor interventions that move those outputs strongly.\n6. **Run 6, final reserved purchase (25):** After a last refit, buy the candidate with the lowest predicted design score, even if it is a small targeted knockdown. Keep the same 10 x 2 format so the cost stays exactly 150.\n\n**Rules during the plan:** Refit after every run. Do not repeat a 10x raise on the same species back to back. Avoid large raises that push max relative change high unless the knockdown alternative is predicted to be weaker. Judge each run by how much it shrinks the widest confidence intervals, not by whether the fit looks smoother.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference-like conditions gives a common anchor for all subsequent fits.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.63,
+    "chi2_per_point": 0.6491,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6410.0,
+      3140.0
+     ],
+     [
+      4770.0,
+      2820.0
+     ],
+     [
+      2580.0,
+      2380.0
+     ],
+     [
+      2350.0,
+      1420.0
+     ],
+     [
+      1870.0,
+      1260.0
+     ],
+     [
+      1270.0,
+      1230.0
+     ],
+     [
+      1150.0,
+      879.0
+     ],
+     [
+      1070.0,
+      903.0
+     ],
+     [
+      1080.0,
+      829.0
+     ],
+     [
+      1070.0,
+      900.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "RL"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Following the plan: an RL knockdown isolates RL's own decay and reverse binding (reaction_0_k2) and the Ga production it drives, which the baseline mixes together.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 5.772,
+    "chi2_per_point": 0.773,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      940.0,
+      123.0
+     ],
+     [
+      958.0,
+      247.0
+     ],
+     [
+      1090.0,
+      435.0
+     ],
+     [
+      889.0,
+      828.0
+     ],
+     [
+      829.0,
+      827.0
+     ],
+     [
+      853.0,
+      911.0
+     ],
+     [
+      1010.0,
+      849.0
+     ],
+     [
+      888.0,
+      890.0
+     ],
+     [
+      870.0,
+      791.0
+     ],
+     [
+      1050.0,
+      805.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x R raise gives the largest predicted drop in the A-optimal score (26500 to 7240), and it probes reaction_0 binding and reaction_0_k2 which are poorly known.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 65.71,
+    "chi2_per_point": 0.9284,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      73300.0,
+      4610.0
+     ],
+     [
+      88100.0,
+      8480.0
+     ],
+     [
+      87900.0,
+      8350.0
+     ],
+     [
+      92000.0,
+      8960.0
+     ],
+     [
+      105000.0,
+      7200.0
+     ],
+     [
+      77400.0,
+      9070.0
+     ],
+     [
+      73900.0,
+      6630.0
+     ],
+     [
+      41100.0,
+      7500.0
+     ],
+     [
+      10900.0,
+      4530.0
+     ],
+     [
+      1540.0,
+      1080.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Among the candidates I checked, the R knockdown gave the lowest predicted A-optimal score (3350, from 10300 now). It is the only one that moves reaction_0_k2 and reaction_2_k1 much, and both of those are poorly known.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 8358.0,
+    "chi2_per_point": 0.9955,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      2630.0,
+      194.0
+     ],
+     [
+      4960.0,
+      722.0
+     ],
+     [
+      11000.0,
+      2550.0
+     ],
+     [
+      26400.0,
+      5880.0
+     ],
+     [
+      44400.0,
+      9260.0
+     ],
+     [
+      84900.0,
+      8450.0
+     ],
+     [
+      110000.0,
+      9770.0
+     ],
+     [
+      113000.0,
+      10500.0
+     ],
+     [
+      118000.0,
+      7950.0
+     ],
+     [
+      139000.0,
+      8830.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "G"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "G knockdown has the lowest predicted A-optimal score (57 vs 118 now) and is the best for the poorly identified reaction_2_k1 and reaction_3_k1.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 62.56,
+    "chi2_per_point": 1.004,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8920.0,
+      63.5
+     ],
+     [
+      9330.0,
+      156.0
+     ],
+     [
+      9790.0,
+      235.0
+     ],
+     [
+      11500.0,
+      425.0
+     ],
+     [
+      9040.0,
+      520.0
+     ],
+     [
+      7300.0,
+      489.0
+     ],
+     [
+      5920.0,
+      470.0
+     ],
+     [
+      3630.0,
+      277.0
+     ],
+     [
+      2020.0,
+      135.0
+     ],
+     [
+      1110.0,
+      71.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gd",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Among the candidates checked, a 10x Gd raise gave the largest A-optimal score drop (1910 to 1370) and moves reaction_3_k1, the widest remaining interval (relative uncertainty 43). This is the final affordable run at 25 of the 25 remaining budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 91.75,
+    "chi2_per_point": 0.9607,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9040.0,
+      665.0
+     ],
+     [
+      9150.0,
+      1720.0
+     ],
+     [
+      10400.0,
+      4470.0
+     ],
+     [
+      9430.0,
+      5810.0
+     ],
+     [
+      8520.0,
+      8270.0
+     ],
+     [
+      8550.0,
+      7280.0
+     ],
+     [
+      6920.0,
+      5380.0
+     ],
+     [
+      3790.0,
+      3500.0
+     ],
+     [
+      1990.0,
+      1660.0
+     ],
+     [
+      1150.0,
+      993.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011737,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1753,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1917,
+    "usd": 0.001117
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 42,
+    "output_tokens": 4653,
+    "cache_read_input_tokens": 52632,
+    "cache_creation_input_tokens": 62106,
+    "usd": 0.01062
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1753,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1917,
+    "usd": 0.0011165,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

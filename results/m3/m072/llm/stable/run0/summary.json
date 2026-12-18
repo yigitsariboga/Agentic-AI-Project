@@ -1,0 +1,145 @@
+{
+  "model": "m072",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 4,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    2.220647483659353e-18,
+    0.0010074427965482623,
+    3.122382793296587,
+    0.0005329120532700933,
+    1.3442839985860124,
+    1.6788147285626196e-06,
+    0.01052867837474912,
+    0.07585090616760201
+  ],
+  "estimate": [
+    3.4237004078412102e-18,
+    0.0025786126236817955,
+    3.872133911929203,
+    0.0357454787581235,
+    0.01344284025193524,
+    1.0650490116111168e-05,
+    0.00382025194948575,
+    0.11949103967401706
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4392924868295467,
+  "param_error_final": 0.1165602371907676,
+  "param_error_all_initial": 0.3611051877363297,
+  "param_error_all_final": 0.5652539390338914,
+  "heldout_error_initial": 0.9287615404112313,
+  "heldout_error_final": 0.007601542162419827,
+  "not_identifiable_fim": [
+    "reaction_0_k2",
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 5,
+  "n_params": 8,
+  "llm_cost_usd": 0.0064512200000000006,
+  "llm_usage": {
+    "total_usd": 0.006451,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1314,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1341,
+        "usd": 0.000825
+      },
+      "executor": {
+        "calls": 9,
+        "input_tokens": 26,
+        "output_tokens": 2686,
+        "cache_read_input_tokens": 30297,
+        "cache_creation_input_tokens": 31821,
+        "usd": 0.005626
+      }
+    }
+  },
+  "strategy_used": "- (score 1) Start with one reference run (no intervention) using dense early time points; it usually recovers most rates. Mean parameter error dropped from about 0.31 to 0.09 after this single run in the last calibration.\n- (score 1) Intervene on hidden or unmeasured source species (e.g. a starting amount that drives production) with a knockdown or large boost. These runs isolate the parameters that a plain trajectory cannot separate, and the fitted error kept falling after each one.\n- (score 1) Stop once refits show the largest relative parameter change is small and the parameter error is low, rather than spending the full budget. Unused budget is fine if the fit is stable; keep the remaining budget for a clearly weak parameter only.",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + number of measured values)**\n\n1. **Reference run, no intervention (cost about 45).** Use 20 points with \"early\" spacing, measuring RL and Ga over t = 0 to 1300. Dense early points capture the fast binding and activation transients, which recover most rates.\n2. **Refit and check which parameters are weak.** Look at the relative change and the uncertainty for each of the 8 parameters. Note that reaction_0_k1 (2.22e-18) multiplies the huge L pool, so its effect is hard to see in a plain run. reaction_4_k1 (1.68e-6) is also likely weak.\n3. **Boost R to 10x (cost about 35).** Set R to 100000 with 15 \"early\" points on RL and Ga. This raises the binding flux, so it isolates reaction_0 and separates the binding rate from the dissociation rate (reaction_0_k2).\n4. **Knock down G to 0.1x (cost about 35).** Use 15 points on RL and Ga. This tests the G-dependent steps, reaction_1_v and reaction_2_k1, which a plain trajectory cannot separate. Gbg and Gd are hidden, so intervene on G as the upstream source.\n5. **Refit after each run.** Watch whether the largest relative parameter change shrinks with each experiment.\n6. **Optional final run (about 35 left).** Spend the remaining budget only if a specific parameter is still weak, such as reaction_4_k1 or reaction_6_k1. Use a knockdown or boost of Ga or Gbg (for example Ga at 10x or Gbg at 0.1x) with about 15 points on RL and Ga.\n7. **Stop early if the fit is stable.** If the last refit changes all parameters by only a few percent, stop and keep the unused budget.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.4237004078412102e-18,
+      "ci95_low": 2.1602089176272488e-18,
+      "ci95_high": 8.59994660001018e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.0025786126236817955,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 3.872133911929203,
+      "ci95_low": 2.4431513305425523,
+      "ci95_high": 6.136918677314415,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.0357454787581235,
+      "ci95_low": null,
+      "ci95_high": 0.14230531408476685,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.01344284025193524,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 1.0650490116111168e-05,
+      "ci95_low": 6.720004961074048e-06,
+      "ci95_high": 1.6879889281398962e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.00382025194948575,
+      "ci95_low": 0.0015208696944112544,
+      "ci95_high": 0.006054691308226262,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.11949103967401706,
+      "ci95_low": 0.07539374908189522,
+      "ci95_high": 0.18938053533945048,
+      "identifiable": true
+    }
+  }
+}

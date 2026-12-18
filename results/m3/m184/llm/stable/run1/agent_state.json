@@ -1,0 +1,491 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline run (cost 29):** default amounts (X 0.1, Y 1.5, Z 0.1), measure X and Y at 12 points with \"early\" spacing. This captures fast initial transients and the slow late-time behavior over t_end = 460.\n2. **Raise Y \u00d78 (Y = 12) (cost 29):** 12 points, X and Y, \"early\" spacing. A high Y drives the Y-dependent terms (vp, kp, vM2/k2 saturation) and separates them from the baseline.\n3. **Raise X \u00d78 (X = 0.8) (cost 29):** 12 points, X and Y, \"early\" spacing. This probes the X-driven rates (vin, kout, kf, vM3, k_CaA) and their saturation.\n4. **Knock down Z to 0.1\u00d7 (Z \u2248 0.01) (cost 29):** 12 points, X and Y, \"even\" spacing. Z is hidden, so this reveals the Z-coupled parameters (kdeg, kip3, k_CaI) through its effect on measurable X and Y.\n5. **Reserve (cost \u2264 34):** after fitting, choose the single experiment that most reduces the uncertainty of the worst-determined parameters. Likely options are a Y knockdown (Y \u2192 0.15) or a late-time sampled run with 20 points (cost 5 + 2\u00d720 = 45 would exceed the reserve, so use about 14 points on X and Y, cost 33).\n6. **Spacing rule:** use \"early\" spacing for the perturbation runs to catch fast changes and \"even\" spacing for slow-recovery checks. Spread points so that at least half fall before t \u2248 100.\n7. **Budget split:** about 116 on the four main perturbation runs and about 34 on the final adaptive run, for a total of about 150.\n8. **Refit after each run:** update all 12 parameters, then check which estimates still move by more than about 10% between fits. Spend the next experiment on those parameters.\n9. **Parameter ranges:** all starting values are within 10\u00d7 of the truth, so the fit should converge. If a fit lands on a bound, add a run that changes the species most tied to that parameter.\n10. **Avoid wasting budget:** do not repeat the baseline. Each new run should use a different intervention (initial amount or knockdown) so that the data add new information.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to see the natural X and Y dynamics over t_end=460, with dense early sampling to catch fast transients.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 7.654,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.329,
+      1.24
+     ],
+     [
+      0.27,
+      1.37
+     ],
+     [
+      0.259,
+      1.1
+     ],
+     [
+      0.294,
+      0.944
+     ],
+     [
+      0.249,
+      0.867
+     ],
+     [
+      0.192,
+      0.71
+     ],
+     [
+      0.113,
+      0.43
+     ],
+     [
+      0.044,
+      0.765
+     ],
+     [
+      0.0309,
+      1.86
+     ],
+     [
+      0.0445,
+      3.51
+     ],
+     [
+      0.0245,
+      1.52
+     ],
+     [
+      0.0338,
+      3.05
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 8
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity analysis shows raising Y gives the largest reduction in the a-optimal score among candidate interventions, so it is the most informative next run.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 90.29,
+    "chi2_per_point": 0.5604,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.3,
+      11.5
+     ],
+     [
+      1.22,
+      8.73
+     ],
+     [
+      1.39,
+      10.6
+     ],
+     [
+      1.35,
+      8.76
+     ],
+     [
+      1.26,
+      7.39
+     ],
+     [
+      1.17,
+      4.32
+     ],
+     [
+      0.562,
+      2.22
+     ],
+     [
+      0.172,
+      0.531
+     ],
+     [
+      0.04,
+      0.762
+     ],
+     [
+      0.0357,
+      2.76
+     ],
+     [
+      0.0738,
+      0.422
+     ],
+     [
+      0.0251,
+      1.42
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Z is hidden and coupled to kdeg, kip3, k_CaI; the knockdown gives the largest predicted reduction in the a-optimal score (7.99 to 3.5) among candidates tested.",
+   "cost": 29.0,
+   "remaining_budget": 63.0,
+   "fit": {
+    "max_relative_change": 14.67,
+    "chi2_per_point": 0.6273,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     38.3,
+     76.7,
+     115.0,
+     153.0,
+     192.0,
+     230.0,
+     268.0,
+     307.0,
+     345.0,
+     383.0,
+     422.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0312,
+      2.76
+     ],
+     [
+      0.0419,
+      3.9
+     ],
+     [
+      0.0564,
+      4.39
+     ],
+     [
+      0.0495,
+      5.17
+     ],
+     [
+      0.0632,
+      6.9
+     ],
+     [
+      0.0698,
+      7.72
+     ],
+     [
+      0.0691,
+      8.4
+     ],
+     [
+      0.0755,
+      9.56
+     ],
+     [
+      0.0715,
+      8.51
+     ],
+     [
+      0.0778,
+      10.2
+     ],
+     [
+      0.0938,
+      10.5
+     ],
+     [
+      0.0758,
+      12.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a Y knockdown gives the largest drop in the A-optimal score (148 to 3.6), best among candidates, and it constrains the poorly determined vM2, kf, vM3 and k2.",
+   "cost": 29.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 5.587,
+    "chi2_per_point": 0.6425,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.862,
+     1.62,
+     3.03,
+     5.67,
+     10.6,
+     19.9,
+     37.3,
+     69.9,
+     131.0,
+     245.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0111,
+      0.172
+     ],
+     [
+      0.00873,
+      0.152
+     ],
+     [
+      0.00991,
+      0.139
+     ],
+     [
+      0.0095,
+      0.146
+     ],
+     [
+      0.0102,
+      0.177
+     ],
+     [
+      0.0079,
+      0.168
+     ],
+     [
+      0.00821,
+      0.145
+     ],
+     [
+      0.00847,
+      0.149
+     ],
+     [
+      0.00665,
+      0.152
+     ],
+     [
+      0.00753,
+      0.169
+     ],
+     [
+      0.00791,
+      0.144
+     ],
+     [
+      0.00939,
+      0.138
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 8
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 14,
+    "spacing": "early"
+   },
+   "reason": "Raising X is the remaining untested perturbation; sensitivity shows it gives the largest drop in the A-optimal score for the remaining budget (14.2 to ~9.7-10.5), and 14 points on X and Y costs 33 of 34.",
+   "cost": 33.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.1754,
+    "chi2_per_point": 0.7292,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.783,
+     1.33,
+     2.26,
+     3.85,
+     6.56,
+     11.2,
+     19.0,
+     32.3,
+     54.9,
+     93.4,
+     159.0,
+     270.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.395,
+      1.76
+     ],
+     [
+      0.403,
+      1.77
+     ],
+     [
+      0.404,
+      1.41
+     ],
+     [
+      0.355,
+      1.55
+     ],
+     [
+      0.422,
+      1.35
+     ],
+     [
+      0.296,
+      0.919
+     ],
+     [
+      0.255,
+      0.68
+     ],
+     [
+      0.139,
+      0.382
+     ],
+     [
+      0.0918,
+      0.47
+     ],
+     [
+      0.0244,
+      0.919
+     ],
+     [
+      0.0339,
+      3.08
+     ],
+     [
+      0.0413,
+      4.45
+     ],
+     [
+      0.0283,
+      2.12
+     ],
+     [
+      0.033,
+      2.2
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006383,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1446,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.000841
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 28,
+    "output_tokens": 2926,
+    "cache_read_input_tokens": 19077,
+    "cache_creation_input_tokens": 31084,
+    "usd": 0.005542
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1446,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.0008413,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so 6 runs total 150)**\n\n1. **Baseline (default amounts, X=0.1, Y=1.5, Z=0.1):** measure X and Y at 10 even points over 0\u2013460. This gives the overall time-scale and the slow-mode information.\n2. **Early-spacing baseline with Y raised \u00d710 (Y=15):** measure X and Y, 10 points, \"early\" spacing. A large Y pool drives the vM2/k2/kf/kp branch and exposes its saturation and rate constants. The dense early points catch fast transients.\n3. **Knock down Z to 0.1\u00d7 (Z\u22480.01):** measure X and Y, 10 points, even. Z is hidden, so this intervention is the only way to learn how Z feeds back, and it separates vM3, kdeg and kip3 effects.\n4. **Raise X \u00d710 (X=1.0) with Y at default:** measure X and Y, 10 points, early spacing. This probes the vin/kout and k_CaA/k_CaI Ca-dependent terms, which a plain run leaves confounded.\n5. **Knock down Y to 0.1\u00d7 (Y\u22480.15):** measure X and Y, 10 points, even. This tests the Y-dependent production and degradation terms (vp, kp) at low Y.\n6. **Final discriminating run:** choose the combination (for example Z raised \u00d710 or X knockdown) that the fit from runs 1\u20135 leaves most uncertain. Use 10 points, with early or even spacing depending on where the fitted parameters are least certain.\n\n**Between runs:** refit all 12 parameters after each experiment, and check which estimates have the widest confidence intervals before choosing the next intervention. Stop buying if the budget cannot cover another 25-cost run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default amounts to see the overall time scale of X and Y.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 15.35,
+    "chi2_per_point": 0.5421,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0275,
+      0.996
+     ],
+     [
+      0.0288,
+      3.02
+     ],
+     [
+      0.0377,
+      3.95
+     ],
+     [
+      0.288,
+      0.757
+     ],
+     [
+      0.0239,
+      1.1
+     ],
+     [
+      0.0326,
+      3.33
+     ],
+     [
+      0.0434,
+      4.09
+     ],
+     [
+      0.308,
+      0.852
+     ],
+     [
+      0.028,
+      1.03
+     ],
+     [
+      0.0346,
+      2.45
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Y tenfold drives the vM2/k2/kf/kp branch and early spacing catches fast transients the baseline missed.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 2.193,
+    "chi2_per_point": 0.5078,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      1.54,
+      14.4
+     ],
+     [
+      1.46,
+      10.9
+     ],
+     [
+      1.65,
+      12.9
+     ],
+     [
+      1.53,
+      10.0
+     ],
+     [
+      1.25,
+      7.08
+     ],
+     [
+      0.812,
+      2.37
+     ],
+     [
+      0.124,
+      0.383
+     ],
+     [
+      0.0242,
+      1.77
+     ],
+     [
+      0.495,
+      1.68
+     ],
+     [
+      0.0258,
+      1.36
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z is hidden and only reachable by intervention; knocking it down reveals how Z feeds back into X and Y, separating vM3, kdeg and kip3 effects.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.3074,
+    "chi2_per_point": 0.5785,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0327,
+      2.99
+     ],
+     [
+      0.0448,
+      4.31
+     ],
+     [
+      0.0608,
+      4.86
+     ],
+     [
+      0.0537,
+      5.72
+     ],
+     [
+      0.0686,
+      7.57
+     ],
+     [
+      0.0758,
+      8.41
+     ],
+     [
+      0.0747,
+      9.08
+     ],
+     [
+      0.0812,
+      10.2
+     ],
+     [
+      0.0765,
+      9.04
+     ],
+     [
+      0.0827,
+      10.8
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising X tenfold probes the vin/kout and Ca-dependent terms, which the baseline and Y/Z runs leave confounded.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.4808,
+    "chi2_per_point": 0.6927,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.45,
+      2.28
+     ],
+     [
+      0.362,
+      1.92
+     ],
+     [
+      0.415,
+      1.58
+     ],
+     [
+      0.372,
+      1.32
+     ],
+     [
+      0.3,
+      0.985
+     ],
+     [
+      0.116,
+      0.478
+     ],
+     [
+      0.0312,
+      0.711
+     ],
+     [
+      0.0307,
+      2.66
+     ],
+     [
+      0.0691,
+      0.409
+     ],
+     [
+      0.0262,
+      2.78
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Only Z knockdown has been run; raising Z tenfold tests the opposite direction of the hidden Z feedback (vM3, kdeg, kip3), which is still poorly constrained.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.8727,
+    "chi2_per_point": 0.772,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0512,
+      0.561
+     ],
+     [
+      0.0293,
+      2.27
+     ],
+     [
+      0.04,
+      3.15
+     ],
+     [
+      0.531,
+      2.51
+     ],
+     [
+      0.0551,
+      0.605
+     ],
+     [
+      0.0264,
+      2.02
+     ],
+     [
+      0.0424,
+      3.66
+     ],
+     [
+      0.557,
+      2.01
+     ],
+     [
+      0.0501,
+      0.658
+     ],
+     [
+      0.03,
+      1.9
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Budget allows exactly one more 10-point, 2-species run (25). Y knockdown tests the Y-dependent production and degradation terms (vp, kp) that no run so far isolates.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2299,
+    "chi2_per_point": 0.7514,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00913,
+      0.14
+     ],
+     [
+      0.00912,
+      0.169
+     ],
+     [
+      0.00954,
+      0.141
+     ],
+     [
+      0.0107,
+      0.148
+     ],
+     [
+      0.00815,
+      0.17
+     ],
+     [
+      0.00869,
+      0.16
+     ],
+     [
+      0.00794,
+      0.153
+     ],
+     [
+      0.00812,
+      0.138
+     ],
+     [
+      0.00722,
+      0.135
+     ],
+     [
+      0.0082,
+      0.145
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.004784,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1373,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.000805
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2181,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 23087,
+    "usd": 0.003979
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1373,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.0008048,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

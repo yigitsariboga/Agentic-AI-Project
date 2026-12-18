@@ -1,0 +1,520 @@
+{
+ "plan": "**Experiment plan (budget 150; cost 21 per run at 8 points \u00d7 2 measured species, so about 7 runs max)**\n\n1. **Run 1, baseline:** default starts, t_end 1300, 8 points, early spacing, measure RL and Ga (cost 21). This gives the reference trajectory and a first fit for the fast RL binding transient and the slow G-cycle.\n2. **Refit and rank:** after each run, refit all 8 parameters and compute relative uncertainty and sensitivity for each. Pick the next intervention from the largest remaining uncertainty, not from a fixed order.\n3. **Run 2, raise R about 10x (to 1e5):** speeds RL formation and should expose reaction_0_k1 and reaction_0_k2, which the baseline barely constrains. Use early spacing to catch the faster binding.\n4. **Run 3, raise G about 10x:** G feeds the most downstream reactions, so it should constrain reaction_2_k1 and the G-cycle steps. Use even spacing for the slower trend.\n5. **Run 4, knock RL down to 0.1x at start:** isolates the RL-dependent activation rate (reaction_1_v) and the Ga production step. Measure RL and Ga.\n6. **Run 5, a different type, knock Gbg down to 0.1x or raise Ga 10x:** tests the recombination and decay steps (reaction_3_k1, reaction_4_k1, reaction_5_k1, reaction_6_k1). Alternating types gives the largest combined error drop.\n7. **Run 6, optional refinement:** target whichever parameter still has the largest relative error, using the intervention that excites it (raise or knock down the species it depends on).\n8. **Reserve (about 21 left after 6 runs):** use one final run as a prediction check on a new intervention type. Stop early if refits no longer move and the score is low, since the planned count is a ceiling.\n9. **Spacing and points:** keep 8 points per run. Use early spacing for fast binding and activation transients, and even spacing for slow G-cycle trends. Measure only RL and Ga, which are the only observable species.\n10. **Do not overreact to one bad refit:** if error rises after a run, check whether the next run of a different type recovers it before dropping that intervention type.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline reference trajectory with default starts; all parameters currently unidentifiable, so a first fit is needed.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.7481,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     3.49,
+     9.36,
+     25.1,
+     67.3,
+     181.0,
+     485.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9290.0,
+      643.0
+     ],
+     [
+      11200.0,
+      2210.0
+     ],
+     [
+      8570.0,
+      4440.0
+     ],
+     [
+      10100.0,
+      3930.0
+     ],
+     [
+      8780.0,
+      3960.0
+     ],
+     [
+      4870.0,
+      3580.0
+     ],
+     [
+      2140.0,
+      1510.0
+     ],
+     [
+      988.0,
+      835.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising R 10x gives the largest predicted drop in the a-optimal score and constrains reaction_0 and reaction_1 parameters.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 1139.0,
+    "chi2_per_point": 0.9421,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     3.49,
+     9.36,
+     25.1,
+     67.3,
+     181.0,
+     485.0,
+     1300.0
+    ],
+    "values": [
+     [
+      87800.0,
+      5580.0
+     ],
+     [
+      95700.0,
+      9130.0
+     ],
+     [
+      106000.0,
+      9240.0
+     ],
+     [
+      81600.0,
+      11400.0
+     ],
+     [
+      64500.0,
+      9130.0
+     ],
+     [
+      42600.0,
+      9080.0
+     ],
+     [
+      15700.0,
+      6050.0
+     ],
+     [
+      1400.0,
+      1360.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ga",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising Ga 10x gives the largest predicted drop in the a-optimal score (15900 to 4960) and excites the Gbg/Gd recombination and decay parameters that are still poorly determined.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 9984.0,
+    "chi2_per_point": 1.181,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     3.49,
+     9.36,
+     25.1,
+     67.3,
+     181.0,
+     485.0,
+     1300.0
+    ],
+    "values": [
+     [
+      7330.0,
+      34300.0
+     ],
+     [
+      8820.0,
+      34400.0
+     ],
+     [
+      8710.0,
+      20300.0
+     ],
+     [
+      8850.0,
+      10800.0
+     ],
+     [
+      9260.0,
+      5980.0
+     ],
+     [
+      5290.0,
+      5200.0
+     ],
+     [
+      2840.0,
+      1680.0
+     ],
+     [
+      1290.0,
+      952.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "G",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising G 10x gives the largest predicted drop in the a-optimal score (16600 to 8620) and constrains the G-cycle steps (reaction_2, reaction_3, reaction_5) that are poorly identified.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 9984.0,
+    "chi2_per_point": 1.17,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     3.49,
+     9.36,
+     25.1,
+     67.3,
+     181.0,
+     485.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9370.0,
+      6760.0
+     ],
+     [
+      8880.0,
+      17100.0
+     ],
+     [
+      9130.0,
+      30000.0
+     ],
+     [
+      10100.0,
+      33200.0
+     ],
+     [
+      7540.0,
+      35700.0
+     ],
+     [
+      5600.0,
+      23300.0
+     ],
+     [
+      2110.0,
+      13700.0
+     ],
+     [
+      851.0,
+      7220.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gd",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising Gd 10x gives the largest predicted drop in the a-optimal score (3240 to 2420) and targets reaction_3, which is currently unidentifiable.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 30.62,
+    "chi2_per_point": 1.13,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     162.0,
+     325.0,
+     488.0,
+     650.0,
+     812.0,
+     975.0,
+     1140.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5530.0,
+      6140.0
+     ],
+     [
+      3280.0,
+      3580.0
+     ],
+     [
+      2290.0,
+      1750.0
+     ],
+     [
+      2030.0,
+      1430.0
+     ],
+     [
+      1360.0,
+      1150.0
+     ],
+     [
+      1070.0,
+      1000.0
+     ],
+     [
+      1020.0,
+      1130.0
+     ],
+     [
+      967.0,
+      1030.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gd"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Gd knockdown gives the largest predicted reduction in reaction_3_k1 uncertainty (5.73 to 2.18) among the remaining options, with a different intervention type from prior runs.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 133.4,
+    "chi2_per_point": 1.03,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     162.0,
+     325.0,
+     488.0,
+     650.0,
+     812.0,
+     975.0,
+     1140.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5600.0,
+      4510.0
+     ],
+     [
+      3220.0,
+      2770.0
+     ],
+     [
+      2440.0,
+      2330.0
+     ],
+     [
+      1660.0,
+      1370.0
+     ],
+     [
+      1280.0,
+      1280.0
+     ],
+     [
+      1260.0,
+      1040.0
+     ],
+     [
+      1200.0,
+      904.0
+     ],
+     [
+      1010.0,
+      910.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "G",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising G 10x gives the largest predicted drop in the A-optimal score (2540 to 2290) among affordable runs; the remaining budget (24) fits exactly one 8-point, 2-species run (cost 21).",
+   "cost": 21.0,
+   "remaining_budget": 3.0,
+   "fit": {
+    "max_relative_change": 4250.0,
+    "chi2_per_point": 1.058,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     3.49,
+     9.36,
+     25.1,
+     67.3,
+     181.0,
+     485.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9440.0,
+      4790.0
+     ],
+     [
+      10900.0,
+      14300.0
+     ],
+     [
+      10300.0,
+      29500.0
+     ],
+     [
+      7890.0,
+      34600.0
+     ],
+     [
+      7310.0,
+      33600.0
+     ],
+     [
+      5800.0,
+      22000.0
+     ],
+     [
+      2850.0,
+      12100.0
+     ],
+     [
+      1180.0,
+      7370.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.013589,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1577,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1886,
+    "usd": 0.001025
+   },
+   "executor": {
+    "calls": 16,
+    "input_tokens": 46,
+    "output_tokens": 5763,
+    "cache_read_input_tokens": 60215,
+    "cache_creation_input_tokens": 72608,
+    "usd": 0.012564
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1577,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1886,
+    "usd": 0.0010246,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

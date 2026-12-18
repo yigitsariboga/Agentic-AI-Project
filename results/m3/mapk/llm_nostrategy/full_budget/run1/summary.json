@@ -1,0 +1,290 @@
+{
+  "model": "mapk",
+  "agent": "llm_nostrategy",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 209.0,
+  "budget": 210.0,
+  "param_ids": [
+    "J0_V1",
+    "J0_Ki",
+    "J0_K1",
+    "J1_V2",
+    "J1_KK2",
+    "J2_k3",
+    "J2_KK3",
+    "J3_k4",
+    "J3_KK4",
+    "J4_V5",
+    "J4_KK5",
+    "J5_V6",
+    "J5_KK6",
+    "J6_k7",
+    "J6_KK7",
+    "J7_k8",
+    "J7_KK8",
+    "J8_V9",
+    "J8_KK9",
+    "J9_V10",
+    "J9_KK10"
+  ],
+  "true_params": [
+    2.5,
+    9.0,
+    10.0,
+    0.25,
+    8.0,
+    0.025,
+    15.0,
+    0.025,
+    15.0,
+    0.75,
+    15.0,
+    0.75,
+    15.0,
+    0.025,
+    15.0,
+    0.025,
+    15.0,
+    0.5,
+    15.0,
+    0.5,
+    15.0
+  ],
+  "initial_guess": [
+    1.225398324784629,
+    35.27943290546554,
+    1.4029308093720858,
+    0.0781605710782436,
+    4.676705405439476,
+    0.018344139075305143,
+    18.20845933393727,
+    0.007950320732429966,
+    7.120545326452827,
+    0.5949469461760002,
+    1.8431644627942492,
+    3.4850139699149794,
+    1.5050053356638669,
+    0.07364078441187612,
+    73.9094434416285,
+    0.002605781050388993,
+    1.511593279939588,
+    1.284652908078028,
+    69.81914417080154,
+    0.13132628564021917,
+    3.363532591194105
+  ],
+  "estimate": [
+    2.3905991872856873,
+    9.109131994154232,
+    8.117107847504942,
+    0.241027038623566,
+    7.506146925033316,
+    0.034293891929583466,
+    0.9999456189389202,
+    0.02285658947488313,
+    17.00452795946832,
+    0.756434829192348,
+    16.20971699366812,
+    1.0223300788098184,
+    16.154380799254767,
+    0.034132069195085706,
+    43.84529539291263,
+    0.02499407231969114,
+    14.889833164096245,
+    0.49352709111539517,
+    13.748109368657355,
+    0.4405035975858044,
+    9.882536833074347
+  ],
+  "scored_params": [
+    "J0_V1",
+    "J0_Ki",
+    "J0_K1",
+    "J1_V2",
+    "J1_KK2",
+    "J2_k3",
+    "J2_KK3",
+    "J3_k4",
+    "J3_KK4",
+    "J4_V5",
+    "J4_KK5",
+    "J5_V6",
+    "J5_KK6",
+    "J6_k7",
+    "J6_KK7",
+    "J7_k8",
+    "J7_KK8",
+    "J8_V9",
+    "J8_KK9",
+    "J9_V10",
+    "J9_KK10"
+  ],
+  "param_error_initial": 0.5551729027778293,
+  "param_error_final": 0.12637332854099667,
+  "param_error_all_initial": 0.5551729027778293,
+  "param_error_all_final": 0.12637332854099667,
+  "heldout_error_initial": 1.532633856674148,
+  "heldout_error_final": 0.0723634090351469,
+  "not_identifiable_fim": [
+    "J2_KK3",
+    "J6_KK7",
+    "J9_KK10"
+  ],
+  "n_identifiable_learned": 18,
+  "n_params": 21,
+  "llm_cost_usd": 0.00969494,
+  "llm_usage": {
+    "total_usd": 0.009695,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1698,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1513,
+        "usd": 0.001039
+      },
+      "executor": {
+        "calls": 9,
+        "input_tokens": 32,
+        "output_tokens": 3608,
+        "cache_read_input_tokens": 12159,
+        "cache_creation_input_tokens": 53821,
+        "usd": 0.008656
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 210; each run costs 5 + 1 per measured value)**\n\n1. **Baseline (default amounts), measure MKKK_P, MKK_PP, MAPK_PP, 8 points, \"early\" spacing (~29 cost).** Dense early sampling captures the fast activation of the cascade, which is most informative for J0 (V1, Ki, K1) and the first steps.\n2. **Baseline, same species, 8 points, \"even\" spacing to t=4000 (~29).** This pins down the slow, late-time approach to steady state, which constrains the deactivation rates (k4, k7, k8) and the later Michaelis constants.\n3. **Raise MKK and MKK_P starting amounts (~3x) with early spacing (~29).** Higher substrate levels push J1 and J2 toward saturation, which separates V2/KK2 and k3/KK3 that are confounded in the baseline.\n4. **Knock down MKK_PP to 0.1x of reference (intervention on a hidden-to-us species), even spacing (~29).** Removing the upstream feed-forward isolates J3/J4 (k4, KK4, V5, KK5) and shows how MAPK_PP responds without the MKK_PP signal.\n5. **Raise MAPK starting amount (~3x), early spacing (~29).** Increased enzyme substrate tests J5 and J8 (V6, KK6, V9, KK9), which are otherwise weakly identified.\n6. **Knock down MAPK_P to 0.1x, even spacing (~29).** Isolates the second phosphorylation step (J6, J7: k7, KK7, k8, KK8) and the phosphatase J9 (V10, KK10).\n7. **Adaptive reserve (~45\u201350 left).** After each fit, check which parameters still have wide confidence intervals and spend the remainder on the run that targets them (e.g., a 3-species, 6-point run at a rescaled starting amount). Keep at least ~5 cost in reserve for a final check.\n\n**Split:** about 175 on six structured experiments (\u22488 points each, 3 measured species), about 35 on adaptive follow-up. Use the measurable species (MKKK_P, MKK_PP, MAPK_PP) in every run, since they are the only readouts. Refit after each experiment and let the fit residuals decide the last runs.",
+  "profile_likelihood": {
+    "J0_V1": {
+      "estimate": 2.3905991872856873,
+      "ci95_low": 1.5083661149262855,
+      "ci95_high": 3.7888443778321563,
+      "identifiable": true
+    },
+    "J0_Ki": {
+      "estimate": 9.109131994154232,
+      "ci95_low": 5.7474737335511215,
+      "ci95_high": 14.437001286764769,
+      "identifiable": true
+    },
+    "J0_K1": {
+      "estimate": 8.117107847504942,
+      "ci95_low": 5.121548812321055,
+      "ci95_high": 12.864748969983262,
+      "identifiable": true
+    },
+    "J1_V2": {
+      "estimate": 0.241027038623566,
+      "ci95_low": 0.15207778023785018,
+      "ci95_high": 0.38200211271355167,
+      "identifiable": true
+    },
+    "J1_KK2": {
+      "estimate": 7.506146925033316,
+      "ci95_low": 4.736058531097188,
+      "ci95_high": 11.89644116309822,
+      "identifiable": true
+    },
+    "J2_k3": {
+      "estimate": 0.034293891929583466,
+      "ci95_low": 0.021637982983780717,
+      "ci95_high": 0.05435215586219394,
+      "identifiable": true
+    },
+    "J2_KK3": {
+      "estimate": 0.9999456189389202,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "J3_k4": {
+      "estimate": 0.02285658947488313,
+      "ci95_low": 0.01442153299894619,
+      "ci95_high": 0.0362252530616206,
+      "identifiable": true
+    },
+    "J3_KK4": {
+      "estimate": 17.00452795946832,
+      "ci95_low": 10.72913180544533,
+      "ci95_high": 26.950360603976005,
+      "identifiable": true
+    },
+    "J4_V5": {
+      "estimate": 0.756434829192348,
+      "ci95_low": 0.4772781110995324,
+      "ci95_high": 1.1988684113274375,
+      "identifiable": true
+    },
+    "J4_KK5": {
+      "estimate": 16.20971699366812,
+      "ci95_low": 10.2276399891003,
+      "ci95_high": 25.690670114985824,
+      "identifiable": true
+    },
+    "J5_V6": {
+      "estimate": 1.0223300788098184,
+      "ci95_low": 0.6450466717080697,
+      "ci95_high": 1.620283982353915,
+      "identifiable": true
+    },
+    "J5_KK6": {
+      "estimate": 16.154380799254767,
+      "ci95_low": 10.192725210819612,
+      "ci95_high": 25.6029681571634,
+      "identifiable": true
+    },
+    "J6_k7": {
+      "estimate": 0.034132069195085706,
+      "ci95_low": 0.013588221492391757,
+      "ci95_high": 0.054095684111903006,
+      "identifiable": true
+    },
+    "J6_KK7": {
+      "estimate": 43.84529539291263,
+      "ci95_low": null,
+      "ci95_high": 276.64511149061815,
+      "identifiable": false
+    },
+    "J7_k8": {
+      "estimate": 0.02499407231969114,
+      "ci95_low": 0.015770193498578222,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "J7_KK8": {
+      "estimate": 14.889833164096245,
+      "ci95_low": 9.394849592971282,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "J8_V9": {
+      "estimate": 0.49352709111539517,
+      "ci95_low": 0.3113945428392041,
+      "ci95_high": 0.7821877270039256,
+      "identifiable": true
+    },
+    "J8_KK9": {
+      "estimate": 13.748109368657355,
+      "ci95_low": 8.674470578871311,
+      "ci95_high": 21.789284947595895,
+      "identifiable": true
+    },
+    "J9_V10": {
+      "estimate": 0.4405035975858044,
+      "ci95_low": 0.1106495009806938,
+      "ci95_high": 1.7536764085352097,
+      "identifiable": true
+    },
+    "J9_KK10": {
+      "estimate": 9.882536833074347,
+      "ci95_low": null,
+      "ci95_high": 98.8253683307435,
+      "identifiable": false
+    }
+  }
+}

@@ -1,0 +1,521 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 per run + 1 per measured value)**\n\n1. **E1, baseline:** default amounts (X=0.1, Y=1.5, Z=0.1), measure X and Y, 8 points, \"early\" spacing. Cost 21. Dense early sampling catches the fast transients that constrain the rate constants, and the sparse tail constrains the slow decay (kout, kdeg).\n2. **E2, raise Y:** set Y to about 5x its reference value, measure X and Y, 8 points, \"early\" spacing. Cost 21. This separates the Y-driven terms (vM2, k2, kip3) from the baseline dynamics.\n3. **E3, raise X:** set X to about 5x, measure X and Y, 8 points, even spacing. Cost 21. This probes the X-dependent input and degradation terms (vin, kout, kdeg).\n4. **E4, raise hidden Z:** set Z to about 5x (Z is intervenable but not measurable), measure X and Y, 8 points. Cost 21. Z's effect shows up only through X and Y, which constrains kf, vp, kp and vM3.\n5. **E5, knock down Y:** set Y to 0.1x, measure X and Y, 6 points. Cost 17. This isolates the Y-removal rates and the k_Ca/kip3 saturation terms.\n6. **E6, knock down Z (or X, whichever the fit shows least constrained):** set to 0.1x, measure X and Y, 6 points. Cost 17.\n7. **Reserve (about 30):** after each fit, check parameter sensitivity and confidence. Spend the remainder on the weakest parameters, using a repeat of the most informative intervention with different time points, or a 10-point even run.\n8. **Stopping rule:** if an intervention moves parameters strongly, prioritise follow-up experiments on that axis over running the remaining planned ones.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts with dense early sampling to capture fast transients and slow tail; this is the reference for all later interventions.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 40.78,
+    "chi2_per_point": 0.3127,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.329,
+      1.24
+     ],
+     [
+      0.27,
+      1.33
+     ],
+     [
+      0.247,
+      0.95
+     ],
+     [
+      0.214,
+      0.599
+     ],
+     [
+      0.0949,
+      0.467
+     ],
+     [
+      0.0259,
+      2.08
+     ],
+     [
+      0.608,
+      2.62
+     ],
+     [
+      0.0364,
+      3.01
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline alone cannot separate Y-driven terms (vM2, k2, kip3); raising Y 5x shows how X and Y respond to Y-dependent production and removal.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 24.0,
+    "chi2_per_point": 0.6179,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.929,
+      7.06
+     ],
+     [
+      0.889,
+      5.21
+     ],
+     [
+      0.978,
+      5.68
+     ],
+     [
+      0.758,
+      3.28
+     ],
+     [
+      0.294,
+      0.808
+     ],
+     [
+      0.0377,
+      0.632
+     ],
+     [
+      0.0439,
+      4.15
+     ],
+     [
+      0.0253,
+      1.99
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Raising X 5x probes the X-dependent input and degradation terms (vin, kout, kdeg), which the baseline and Y-raised runs do not separate.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 5.072,
+    "chi2_per_point": 0.6008,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     57.5,
+     115.0,
+     172.0,
+     230.0,
+     288.0,
+     345.0,
+     402.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0217,
+      1.23
+     ],
+     [
+      0.0358,
+      3.16
+     ],
+     [
+      0.728,
+      2.9
+     ],
+     [
+      0.0235,
+      0.768
+     ],
+     [
+      0.0345,
+      3.01
+     ],
+     [
+      0.0582,
+      4.78
+     ],
+     [
+      0.0608,
+      0.554
+     ],
+     [
+      0.0309,
+      2.92
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Z is hidden and only reaches X and Y through kf, vp, kp and vM3; raising Z 5x tests those terms, which the X and Y interventions did not constrain.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 7.794,
+    "chi2_per_point": 0.7033,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     57.5,
+     115.0,
+     172.0,
+     230.0,
+     288.0,
+     345.0,
+     402.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0253,
+      1.38
+     ],
+     [
+      0.0301,
+      3.26
+     ],
+     [
+      0.399,
+      3.89
+     ],
+     [
+      0.0285,
+      0.769
+     ],
+     [
+      0.0353,
+      3.38
+     ],
+     [
+      0.0456,
+      5.08
+     ],
+     [
+      0.068,
+      0.461
+     ],
+     [
+      0.0296,
+      2.49
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 6,
+    "spacing": "even"
+   },
+   "reason": "Knocking Y down to 0.1x isolates Y-removal rates and the Ca/IP3 saturation terms, which the earlier raised-initial runs only partly constrain. Cost 17 leaves budget for a Z knockdown.",
+   "cost": 17.0,
+   "remaining_budget": 49.0,
+   "fit": {
+    "max_relative_change": 7.731,
+    "chi2_per_point": 0.6919,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     76.7,
+     153.0,
+     230.0,
+     307.0,
+     383.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00872,
+      0.145
+     ],
+     [
+      0.00882,
+      0.15
+     ],
+     [
+      0.00876,
+      0.126
+     ],
+     [
+      0.00777,
+      0.15
+     ],
+     [
+      0.00976,
+      0.151
+     ],
+     [
+      0.00792,
+      0.132
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z",
+     "factor": 0.1
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "The planned Z knockdown tests the hidden Z terms (kf, vp, kp, vM3) that no run so far has isolated; early spacing catches any fast transient. Cost 17 leaves 32 for a follow-up.",
+   "cost": 17.0,
+   "remaining_budget": 32.0,
+   "fit": {
+    "max_relative_change": 1.064,
+    "chi2_per_point": 0.7145,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.83,
+     7.29,
+     29.0,
+     116.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0255,
+      1.48
+     ],
+     [
+      0.0259,
+      1.85
+     ],
+     [
+      0.0288,
+      1.73
+     ],
+     [
+      0.0391,
+      2.58
+     ],
+     [
+      0.0461,
+      5.78
+     ],
+     [
+      0.0879,
+      10.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Remaining budget (32) allows one final run; a 10x X start with 12 even points per species gives the most information on the X-dependent input and degradation terms (vin, kout, kdeg) that the weakest fits depend on. Cost 29.",
+   "cost": 29.0,
+   "remaining_budget": 3.0,
+   "fit": {
+    "max_relative_change": 0.3136,
+    "chi2_per_point": 0.7463,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     38.3,
+     76.7,
+     115.0,
+     153.0,
+     192.0,
+     230.0,
+     268.0,
+     307.0,
+     345.0,
+     383.0,
+     422.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0681,
+      0.597
+     ],
+     [
+      0.032,
+      1.95
+     ],
+     [
+      0.0382,
+      3.82
+     ],
+     [
+      0.0471,
+      3.91
+     ],
+     [
+      0.227,
+      0.797
+     ],
+     [
+      0.0301,
+      0.67
+     ],
+     [
+      0.0296,
+      2.06
+     ],
+     [
+      0.0338,
+      3.72
+     ],
+     [
+      0.0544,
+      5.57
+     ],
+     [
+      0.156,
+      0.441
+     ],
+     [
+      0.023,
+      1.12
+     ],
+     [
+      0.0332,
+      2.48
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005652,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1255,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.000746
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 28,
+    "output_tokens": 2831,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 27907,
+    "usd": 0.004907
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1255,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.0007458,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

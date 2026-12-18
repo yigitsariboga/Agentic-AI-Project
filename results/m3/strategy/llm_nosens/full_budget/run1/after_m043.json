@@ -1,0 +1,101 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with a strong intervention (a large, about 10x, raise of a measured species) rather than a plain unperturbed run. Unperturbed runs rarely move parameters that the default trajectory does not excite.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The run opened with a 10x raise of a measured species (Y) and the overall error fell from 0.344 to 0.151. The baseline-vs-intervention comparison was not tested here, so the wording stays general."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Spend budget on distinct interventions, each targeting a different species (raise or knock down measured species, and raise or knock down hidden ones). Hidden-species interventions are the only way to constrain their feedback parameters. Avoid repeating the same perturbation.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Distinct interventions on different species, including hidden ones (Rho raised and knocked down), were used and the error kept dropping. No repeated perturbations were bought."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Keep buying informative runs until the budget is gone, but choose each next run from the refit: check the per-step error and the widest-uncertainty parameters first. A run that leaves the error flat is a signal to switch species or intervention type.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The full budget was spent and the last run still helped (0.151). But the two knockdown runs (Z and Y at 0.1x) left the error flat at 0.162, so 'keep buying' was not the real lesson. The useful part is to choose each next run from the refit uncertainty."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Raises of a species (larger starting amounts) produced the biggest error drops in this run (Z raise: 0.467 to 0.331), while 0.1x knockdowns of already-fitted species gave almost no gain (0.162 to 0.162). Prefer raises first and use knockdowns mainly for species whose parameters are still uncertain.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 5,
+   "text": "Do not commit to a fixed multi-run plan up front. The plan was written for all six runs before any data, which limits adaptivity. Buy one or two runs, refit, and then pick the next intervention by which parameter is still widest.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 6,
+   "text": "Before buying, check that a planned intervention actually targets a parameter that is still uncertain. Keep at least one run in reserve for the last poorly constrained parameter, rather than spreading budget evenly over every species.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The run opened with a 10x raise of a measured species (Y) and the overall error fell from 0.344 to 0.151. The baseline-vs-intervention comparison was not tested here, so the wording stays general.",
+    "new_text": "Start with a strong intervention (a large, about 10x, raise of a measured species) rather than a plain unperturbed run. Unperturbed runs rarely move parameters that the default trajectory does not excite."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Distinct interventions on different species, including hidden ones (Rho raised and knocked down), were used and the error kept dropping. No repeated perturbations were bought.",
+    "new_text": "Spend budget on distinct interventions, each targeting a different species (raise or knock down measured species, and raise or knock down hidden ones). Hidden-species interventions are the only way to constrain their feedback parameters. Avoid repeating the same perturbation."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "The full budget was spent and the last run still helped (0.151). But the two knockdown runs (Z and Y at 0.1x) left the error flat at 0.162, so 'keep buying' was not the real lesson. The useful part is to choose each next run from the refit uncertainty.",
+    "new_text": "Keep buying informative runs until the budget is gone, but choose each next run from the refit: check the per-step error and the widest-uncertainty parameters first. A run that leaves the error flat is a signal to switch species or intervention type."
+   }
+  ],
+  "new_lessons": [
+   "Raises of a species (larger starting amounts) produced the biggest error drops in this run (Z raise: 0.467 to 0.331), while 0.1x knockdowns of already-fitted species gave almost no gain (0.162 to 0.162). Prefer raises first and use knockdowns mainly for species whose parameters are still uncertain.",
+   "Do not commit to a fixed multi-run plan up front. The plan was written for all six runs before any data, which limits adaptivity. Buy one or two runs, refit, and then pick the next intervention by which parameter is still widest.",
+   "Before buying, check that a planned intervention actually targets a parameter that is still uncertain. Keep at least one run in reserve for the last poorly constrained parameter, rather than spreading budget evenly over every species."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001323,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1746,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3597,
+    "usd": 0.001323
+   }
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one unperturbed reference run measuring the observable species over the full time horizon (about 10 evenly spaced points). It shows the overall dynamics, but it usually leaves some parameters weakly constrained, so plan perturbations next.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 2,
+   "text": "Follow the reference run with interventions that change the system: raise a starting amount (about 5x) to excite fast transients, or knock a species down (to about 0.1x) to isolate its own decay and production terms. Vary one species per run, and include hidden species as intervention targets even though they cannot be measured. Each such run should reduce the parameter error sharply, as the reference run alone did not.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 3,
+   "text": "Use about 10 points per run (cost ~25 of a 150 budget) so that 4 to 5 experiments fit. Use early-dense spacing for perturbation runs where fast transients carry information, and even spacing for source or y0-style runs. Stop once the fit's max relative change falls below a few percent across two consecutive refits; this run stabilized after 5 experiments and used 125 of 150, so a reserve is rarely needed.",
+   "score": 1,
+   "added": "m159"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [],
+  "new_lessons": [
+   "Start with one unperturbed reference run measuring the observable species over the full time horizon (about 10 evenly spaced points). It shows the overall dynamics, but it usually leaves some parameters weakly constrained, so plan perturbations next.",
+   "Follow the reference run with interventions that change the system: raise a starting amount (about 5x) to excite fast transients, or knock a species down (to about 0.1x) to isolate its own decay and production terms. Vary one species per run, and include hidden species as intervention targets even though they cannot be measured. Each such run should reduce the parameter error sharply, as the reference run alone did not.",
+   "Use about 10 points per run (cost ~25 of a 150 budget) so that 4 to 5 experiments fit. Use early-dense spacing for perturbation runs where fast transients carry information, and even spacing for source or y0-style runs. Stop once the fit's max relative change falls below a few percent across two consecutive refits; this run stabilized after 5 experiments and used 125 of 150, so a reserve is rarely needed."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.000658,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 550,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3060,
+    "usd": 0.000658
+   }
+  }
+ }
+}

@@ -1,0 +1,507 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline run first.** Start from default amounts, t_end = 5, and measure Z and Y at 10 time points with \"early\" spacing (about 25 cost). This captures fast initial transients and gives the reference for all later comparisons.\n2. **Refit and rank interventions by sensitivity.** Before buying more, compute the sensitivity and identifiability of each candidate intervention (Z, Rho, Y knockdowns to 0.1x, and Y raised 10x). Identify the widest-uncertainty parameters, likely among a, vin_v0/v1, v2, v3, v4, v5, and v7.\n3. **Buy the top-ranked knockdown next, probably Rho or Z at 0.1x.** Knockdowns of driving species tend to expose the Km-type and rate constants that a plain run cannot. Use 10 points, early spacing, measuring Z and Y (about 25 cost).\n4. **Buy the second knockdown (the other of Z or Rho) if its predicted gain is still large after refit** (about 25 cost).\n5. **Test Y as an intervention only if the sensitivity ranking favors it.** Y is a measured downstream species, so raising it 10x mostly constrains terms already well identified. Skip it unless the widest-uncertainty parameter depends on Y.\n6. **Refit after every run and judge each intervention on the refit error, not a single run.** If error does not fall after a run, reconsider which parameter is actually uncertain before buying the next one. Do not repeat a run type that already failed to reduce error.\n7. **Treat v6_Kd (50000) as likely unidentifiable.** It sits at the edge of the plausible range, so do not spend budget on it unless it dominates the uncertainty.\n8. **Keep roughly 40\u201350 in reserve for one or two targeted runs** chosen from the refit uncertainties, such as a knockdown of the species that most affects the widest-uncertainty rate constant.\n9. **Spacing:** use early (dense) sampling for fast transients in knockdown runs, and even spacing for slow late-time dynamics in baseline-like runs.\n10. **Point allocation:** about 10 points per run (cost about 25) gives roughly 5 runs within budget. Use fewer points if a run is clearly uninformative, and stop buying once refits stop changing parameter estimates meaningfully.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run from default amounts gives the reference trajectory for Z and Y and fast early transients, needed before any intervention comparison.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 24.08,
+    "chi2_per_point": 0.6958,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0115,
+      0.304
+     ],
+     [
+      0.0261,
+      0.36
+     ],
+     [
+      0.0359,
+      0.405
+     ],
+     [
+      0.062,
+      0.333
+     ],
+     [
+      0.0711,
+      0.431
+     ],
+     [
+      0.0639,
+      0.663
+     ],
+     [
+      0.0883,
+      0.788
+     ],
+     [
+      0.22,
+      0.555
+     ],
+     [
+      0.0754,
+      0.661
+     ],
+     [
+      0.274,
+      0.599
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks Y raised 10x as the largest reduction in the optimal-design score (90200 -> 2330), well ahead of the Z and Rho knockdowns.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 22.24,
+    "chi2_per_point": 1.218,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0253,
+      3.71
+     ],
+     [
+      0.05,
+      3.76
+     ],
+     [
+      0.0949,
+      3.65
+     ],
+     [
+      0.113,
+      4.51
+     ],
+     [
+      0.288,
+      3.46
+     ],
+     [
+      0.268,
+      3.54
+     ],
+     [
+      0.313,
+      3.01
+     ],
+     [
+      0.265,
+      2.55
+     ],
+     [
+      0.241,
+      1.29
+     ],
+     [
+      0.217,
+      0.281
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows the Rho knockdown gives the largest predicted drop in the design score (505 to 347), constraining the widest-uncertainty terms like vin_v1 and v2_K2.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 30.8,
+    "chi2_per_point": 1.971,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.00907,
+      0.306
+     ],
+     [
+      0.0205,
+      0.367
+     ],
+     [
+      0.0365,
+      0.336
+     ],
+     [
+      0.0545,
+      0.385
+     ],
+     [
+      0.0734,
+      0.372
+     ],
+     [
+      0.0649,
+      0.646
+     ],
+     [
+      0.0902,
+      0.759
+     ],
+     [
+      0.109,
+      1.64
+     ],
+     [
+      0.135,
+      2.64
+     ],
+     [
+      0.209,
+      2.93
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows an even-spaced plain run gives the largest predicted score drop (348 -> 126) among candidates, better than knockdowns, and it costs 25 without perturbing the system.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 11.66,
+    "chi2_per_point": 2.126,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0969,
+      1.12
+     ],
+     [
+      0.237,
+      0.623
+     ],
+     [
+      0.226,
+      0.418
+     ],
+     [
+      0.237,
+      0.308
+     ],
+     [
+      0.0904,
+      1.05
+     ],
+     [
+      0.278,
+      0.557
+     ],
+     [
+      0.218,
+      0.431
+     ],
+     [
+      0.176,
+      0.346
+     ],
+     [
+      0.0772,
+      0.776
+     ],
+     [
+      0.261,
+      0.552
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising Rho 10x gives the largest predicted score drop (2.54 to 0.84) and constrains vin_v1, the widest-uncertainty parameter.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 3.947,
+    "chi2_per_point": 2.173,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.011,
+      0.413
+     ],
+     [
+      0.0218,
+      0.396
+     ],
+     [
+      0.0424,
+      0.296
+     ],
+     [
+      0.129,
+      0.307
+     ],
+     [
+      0.238,
+      0.128
+     ],
+     [
+      0.0614,
+      0.371
+     ],
+     [
+      0.0736,
+      0.829
+     ],
+     [
+      0.192,
+      0.728
+     ],
+     [
+      0.0854,
+      0.603
+     ],
+     [
+      0.278,
+      0.703
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks an even-spaced plain run as the largest score reduction (14.1 -> 9.15), and it targets vin_v1, the widest-uncertainty parameter. It costs exactly the remaining 25.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.0003978,
+    "chi2_per_point": 2.233,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0934,
+      0.771
+     ],
+     [
+      0.245,
+      0.5
+     ],
+     [
+      0.254,
+      0.442
+     ],
+     [
+      0.212,
+      0.272
+     ],
+     [
+      0.089,
+      0.936
+     ],
+     [
+      0.283,
+      0.56
+     ],
+     [
+      0.259,
+      0.365
+     ],
+     [
+      0.209,
+      0.29
+     ],
+     [
+      0.103,
+      0.899
+     ],
+     [
+      0.295,
+      0.603
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009961,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1361,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1673,
+    "usd": 0.00089
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4213,
+    "cache_read_input_tokens": 27945,
+    "cache_creation_input_tokens": 53451,
+    "usd": 0.009071
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1361,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1673,
+    "usd": 0.00089,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

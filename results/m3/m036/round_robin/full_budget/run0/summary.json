@@ -1,0 +1,146 @@
+{
+  "model": "m036",
+  "agent": "round_robin",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.668869723993781,
+    0.010074427965482623,
+    156.11913966482936,
+    0.6661400665876166,
+    0.13442839985860125,
+    0.016788147285626196,
+    26.3216959368728,
+    0.020686610772982367,
+    0.09880751860878927,
+    909.2346943971302
+  ],
+  "estimate": [
+    1.006344227617031,
+    0.08775186436654285,
+    19.114080400070428,
+    0.5066131462191565,
+    0.10021789633961734,
+    0.10399607621852525,
+    33.84775730966797,
+    0.0002534867381769714,
+    0.0643275933728568,
+    2114.486114189786
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.4149704052742968,
+  "param_error_final": 0.4243841050981067,
+  "param_error_all_initial": 0.3842307493809674,
+  "param_error_all_final": 0.48391335330858026,
+  "heldout_error_initial": 0.9430345597725124,
+  "heldout_error_final": 0.11651672956306543,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.0,
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 1.006344227617031,
+      "ci95_low": 0.634960281490213,
+      "ci95_high": 1.5949481156227696,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.08775186436654285,
+      "ci95_low": 0.055367683313899976,
+      "ci95_high": 0.13907733246030474,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 19.114080400070428,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.5066131462191565,
+      "ci95_low": 0.31965128541719484,
+      "ci95_high": 0.8029277266540479,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.10021789633961734,
+      "ci95_low": 0.06323321774383624,
+      "ci95_high": 0.15883466167143306,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.10399607621852525,
+      "ci95_low": 0.06561708808720047,
+      "ci95_high": 0.16482267324140779,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 33.84775730966797,
+      "ci95_low": 21.356491068718153,
+      "ci95_high": 53.645080140168645,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.0002534867381769714,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.0643275933728568,
+      "ci95_low": 0.04058796749133941,
+      "ci95_high": 0.10195236482404738,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 2114.486114189786,
+      "ci95_low": 1334.1505435494303,
+      "ci95_high": 3351.234647932944,
+      "identifiable": true
+    }
+  }
+}

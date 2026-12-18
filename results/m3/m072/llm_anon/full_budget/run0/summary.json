@@ -1,0 +1,144 @@
+{
+  "model": "m072",
+  "agent": "llm_anon",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    2.220647483659353e-18,
+    0.0010074427965482623,
+    3.122382793296587,
+    0.0005329120532700933,
+    1.3442839985860124,
+    1.6788147285626196e-06,
+    0.01052867837474912,
+    0.07585090616760201
+  ],
+  "estimate": [
+    3.805902307510386e-18,
+    0.011703619427409655,
+    3.8257867944205075,
+    5.329153989404759e-06,
+    0.013442839985965323,
+    9.064107744228905e-06,
+    0.003913436207611161,
+    0.10140885521162063
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4392924868295467,
+  "param_error_final": 0.039078741606910466,
+  "param_error_all_initial": 0.3611051877363297,
+  "param_error_all_final": 0.49767289277412163,
+  "heldout_error_initial": 0.9287615404112313,
+  "heldout_error_final": 0.0076505392848554565,
+  "not_identifiable_fim": [
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 8,
+  "llm_cost_usd": 0.010790015,
+  "llm_usage": {
+    "total_usd": 0.01079,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1142,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1314,
+        "usd": 0.000736
+      },
+      "executor": {
+        "calls": 13,
+        "input_tokens": 42,
+        "output_tokens": 5396,
+        "cache_read_input_tokens": 34654,
+        "cache_creation_input_tokens": 56045,
+        "usd": 0.010054
+      }
+    }
+  },
+  "strategy_used": "- (score 1) Start with one plain baseline run plus one early-dense run (more points in the first part of the time window). Together they set the timescale and capture fast initial kinetics that even spacing smears out.\n- (score 1) Interventions that change starting amounts or knock a species down (roughly 5x up or 0.1-0.2x down) revealed parameters that plain runs could not, including ones tied to hidden species. Measuring the visible species under these perturbations is the main way to pin down hidden-pathway terms.\n- (score 1) After each fit, rank candidate experiments by predicted reduction in parameter uncertainty (e.g. A-optimal score) and buy the top one. Keep runs to about 8-9 points so several experiments fit the budget, and stop once the max relative parameter change between fits is small (a few percent) and no parameter remains poorly constrained.",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + 2 species \u00d7 8 points = 21, so about 7 runs fit)**\n\n1. **Run 1, baseline, even spacing, 8 points, measure sp6 and sp7 (cost 21).** Sets the overall timescale over t = 0 to 1300 and gives the reference trajectory.\n2. **Run 2, baseline, early-dense spacing, 8 points, sp6 and sp7 (cost 21).** Captures the fast initial kinetics that even spacing smears out. Running 1 and 2 together fixes the timescale. Remaining budget: 108.\n3. **Fit all 8 parameters, then rank candidate interventions by predicted reduction in parameter uncertainty (A-optimal).** Buy the top-ranked experiment next. Do not spend on a fixed order.\n4. **Likely high-value interventions (candidates for step 3):**\n   - sp2 knocked to 0.1\u00d7 (10000 \u2192 1000), to probe its consumption and production terms.\n   - sp3 raised about 5\u00d7 (7000 \u2192 35000), to test its contribution to the hidden pathway.\n   - sp4 knocked to 0.1\u00d7, and sp5 raised about 5\u00d7, to separate the two intermediate routes.\n   - sp6 raised from 0 to about 4540 (near its reference value), to test its feedback or reverse terms, which a plain run cannot reveal.\n   - sp7 raised toward its reference value (9840), to probe its production and decay separately.\n5. **Use 8 points per run, spaced early-dense if the perturbation changes fast early dynamics, otherwise even.** Keep to 8 points so that about 5 interventions fit after the two baselines (5 \u00d7 21 = 105, which fits the remaining 108).\n6. **Stop when the maximum relative parameter change between successive fits is a few percent and no parameter stays poorly constrained.** Any leftover budget (about 3) cannot buy another run, so it is effectively unused.\n7. **Check identifiability at each stage.** Parameters with the largest relative uncertainty, which are likely the tiny-magnitude ones (par1 and par6, whose guesses differ by orders of magnitude), should drive the choice of the next intervention.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.805902307510386e-18,
+      "ci95_low": 1.515156999045981e-18,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_0_k2": {
+      "estimate": 0.011703619427409655,
+      "ci95_low": 0.004659294815481,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 3.8257867944205075,
+      "ci95_low": 2.413908276354954,
+      "ci95_high": 6.063463446284688,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 5.329153989404759e-06,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.013442839985965323,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 9.064107744228905e-06,
+      "ci95_low": 5.719065352381025e-06,
+      "ci95_high": 1.4365642659562449e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.003913436207611161,
+      "ci95_low": null,
+      "ci95_high": 0.006202378404573765,
+      "identifiable": false
+    },
+    "reaction_6_k1": {
+      "estimate": 0.10140885521162063,
+      "ci95_low": 0.06398466199110057,
+      "ci95_high": 0.16072220428017225,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,575 @@
+{
+ "plan": "1. **Run 1 (baseline):** Run the unperturbed system with early-dense spacing, 10 points to t=4000, measuring all three observables (MKKK_P, MKK_PP, MAPK_PP). Cost is 5 + 30 = 35, leaving 175. This run gives the largest single early error drop.\n2. **Refit after Run 1:** Compute per-parameter uncertainty and identify the least-certain parameters. Map each to its reaction step (J0 for V1/Ki/K1, J1 for V2/KK2, and so on).\n3. **Run 2 (first intervention):** Compare a 10x raise of MKKK (probes J0 saturation) against a 0.1x knockdown of MKK or MKK_P (probes the mid-cascade branch). Choose whichever targets the weakest parameter group. Use early spacing if the target is a fast transient, otherwise even spacing. Cost 35 per run, leaving 140.\n4. **Runs 3\u20134:** Alternate between species groups, not repeating the same species at the same factor. Candidates are a 0.1x knockdown of MAPK or MAPK_P (last-step kinetics, J5\u2013J9) and a 10x raise of MKK_PP or MAPK (feedback/high-KM parameters such as J9_KK10). Refit after each run and drop any option that lowers mean error by less than about 0.01.\n5. **Budget split:** Keep at most 10 points per run (35 each). Five full runs use 175, leaving 35, which buys one more 10-point run or a 2-run mix with 8 points (29) plus a cheaper run. Plan 6 runs total (6 \u00d7 35 = 210) or 5 full runs plus one 8-point run (5 \u00d7 35 + 29 = 204).\n6. **Final run:** Reserve the last purchase for the refit-suggested target, choosing the intervention on the species whose parameters are still moving most. Do not spend it on a plain baseline with different spacing.\n7. **Stopping check:** Before stopping, confirm that the least-identified parameters have stopped moving across the last two refits. If they have not, try one knockdown on each observed species not yet perturbed.\n8. **Spacing rule:** Use early spacing for any run that probes fast transients (early phosphorylation steps after a perturbation). Use even spacing for late, slow-relaxation runs where the steady-state approach matters.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline early-dense run to anchor the fit across all three observables; cheapest way to get broad information before perturbations.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.91,
+    "chi2_per_point": 0.2593,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.9,
+      7.91,
+      11.0
+     ],
+     [
+      18.1,
+      7.81,
+      10.3
+     ],
+     [
+      30.2,
+      7.46,
+      9.21
+     ],
+     [
+      45.2,
+      11.6,
+      7.68
+     ],
+     [
+      75.9,
+      37.2,
+      13.5
+     ],
+     [
+      79.3,
+      148.0,
+      142.0
+     ],
+     [
+      49.1,
+      274.0,
+      298.0
+     ],
+     [
+      3.88,
+      79.9,
+      302.0
+     ],
+     [
+      45.4,
+      74.7,
+      147.0
+     ],
+     [
+      6.44,
+      0.756,
+      146.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKK_P"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a MKK_P 0.1x knockdown gives the largest predicted reduction in the aggregate uncertainty (score 24400 vs 65500 for MKKK raise and 36100 for MAPK raise), and it constrains the mid-cascade J3/J4 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 48.78,
+    "chi2_per_point": 0.5544,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.1,
+      9.23,
+      9.35
+     ],
+     [
+      19.0,
+      8.63,
+      9.37
+     ],
+     [
+      24.8,
+      7.45,
+      6.76
+     ],
+     [
+      51.4,
+      2.99,
+      6.34
+     ],
+     [
+      96.3,
+      3.16,
+      2.19
+     ],
+     [
+      107.0,
+      3.41,
+      0.825
+     ],
+     [
+      106.0,
+      3.82,
+      0.532
+     ],
+     [
+      93.4,
+      3.84,
+      0.529
+     ],
+     [
+      106.0,
+      4.61,
+      0.501
+     ],
+     [
+      108.0,
+      4.03,
+      0.496
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MAPK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity predicts a MAPK 0.1x knockdown gives the largest reduction in the aggregate uncertainty (score 532 after vs 22600 now), targeting J5-J9 parameters on a species not yet perturbed.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 50.14,
+    "chi2_per_point": 0.7415,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      10.9,
+      7.95,
+      8.6
+     ],
+     [
+      18.5,
+      7.93,
+      8.51
+     ],
+     [
+      26.6,
+      8.62,
+      9.66
+     ],
+     [
+      39.0,
+      12.6,
+      7.17
+     ],
+     [
+      103.0,
+      34.3,
+      15.3
+     ],
+     [
+      85.5,
+      169.0,
+      120.0
+     ],
+     [
+      47.1,
+      233.0,
+      984.0
+     ],
+     [
+      0.375,
+      68.4,
+      2330.0
+     ],
+     [
+      0.437,
+      0.00198,
+      1800.0
+     ],
+     [
+      0.982,
+      0.0193,
+      700.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks an MKKK 0.1x knockdown best (aggregate score 15.4 -> 4.47), targeting J0/J1 and the upstream parameters still uncertain, on a species not yet knocked down.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 4.701,
+    "chi2_per_point": 0.7752,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      11.9,
+      11.3,
+      8.67
+     ],
+     [
+      14.6,
+      8.14,
+      9.52
+     ],
+     [
+      20.0,
+      7.71,
+      7.85
+     ],
+     [
+      32.6,
+      8.59,
+      6.27
+     ],
+     [
+      46.9,
+      20.9,
+      5.55
+     ],
+     [
+      77.1,
+      68.1,
+      50.5
+     ],
+     [
+      33.1,
+      161.0,
+      303.0
+     ],
+     [
+      1.43,
+      1.95,
+      245.0
+     ],
+     [
+      21.4,
+      88.7,
+      324.0
+     ],
+     [
+      22.3,
+      3.67,
+      14.5
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x MKK raise gives the largest predicted drop in the aggregate uncertainty (score 10.3 to 1.5), constraining J2/J3 and the still-weak J2_KK3.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 1.411,
+    "chi2_per_point": 0.8309,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.3,
+      10.7,
+      9.11
+     ],
+     [
+      20.0,
+      8.82,
+      7.55
+     ],
+     [
+      33.2,
+      8.0,
+      8.27
+     ],
+     [
+      44.4,
+      11.8,
+      6.63
+     ],
+     [
+      76.1,
+      49.8,
+      13.5
+     ],
+     [
+      88.4,
+      171.0,
+      184.0
+     ],
+     [
+      50.1,
+      330.0,
+      289.0
+     ],
+     [
+      3.72,
+      186.0,
+      294.0
+     ],
+     [
+      43.1,
+      28.1,
+      43.0
+     ],
+     [
+      4.74,
+      1.2,
+      201.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x MAPK raise gives the largest drop in the aggregate uncertainty (1.77 to 1.2), the lowest of the candidates, and uses the exact remaining budget of 35.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.946,
+    "chi2_per_point": 0.8102,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.5,
+      7.86,
+      8.94
+     ],
+     [
+      15.4,
+      9.38,
+      10.1
+     ],
+     [
+      27.1,
+      7.63,
+      7.8
+     ],
+     [
+      49.5,
+      13.6,
+      6.91
+     ],
+     [
+      88.8,
+      38.9,
+      14.0
+     ],
+     [
+      78.5,
+      162.0,
+      157.0
+     ],
+     [
+      47.2,
+      270.0,
+      990.0
+     ],
+     [
+      0.218,
+      40.7,
+      2750.0
+     ],
+     [
+      0.297,
+      0.0013,
+      2530.0
+     ],
+     [
+      0.681,
+      0.0047,
+      1390.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.014561,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1589,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2669,
+    "usd": 0.001129
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4901,
+    "cache_read_input_tokens": 34286,
+    "cache_creation_input_tokens": 85082,
+    "usd": 0.013432
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1589,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2669,
+    "usd": 0.0011285,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

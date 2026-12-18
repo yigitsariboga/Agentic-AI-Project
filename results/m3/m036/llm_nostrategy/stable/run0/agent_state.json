@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 per run + 1 per value)**\n\n1. **Baseline (default M=1, P=1):** measure M and P, 10 points, even spacing over 0\u201360. Cost 25. This gives reference dynamics and a first fit of mRNA and protein decay and synthesis.\n2. **Raise P to 10x (P\u2080=10), measure M and P, early spacing, 10 points.** Cost 25. High P drives the repression term, so this isolates TC_Pcrit, TC_Keq and the DBT terms, and the early dense points catch fast P-driven changes.\n3. **Raise M to 10x (M\u2080=10), measure M and P, early spacing, 10 points.** Cost 25. Excess mRNA shows translation output directly, which constrains TL_V and ProteinD_D without repression confounding it.\n4. **Knock down P to 0.1 (intervene on P), measure M and P, even spacing, 10 points.** Cost 25. Removing repression reveals basal transcription (TC_Vm) and the feedback strength.\n5. **Knock down M to 0.1, measure P (and M), even spacing, 10 points.** Cost 25. Starves translation, so the P decline rate isolates mRNAD_D/ProteinD_D from the synthesis terms.\n6. **Reserve (cost ~25):** a final run chosen from the refit. If DBT_J or DBT_Keq remain poorly constrained, repeat run 2 or 3 with P or M at 0.3x or 3x and more points late in time (t 30\u201360).\n\nNotes: Re-fit after each run and check which parameters still have wide confidence intervals before buying the next experiment. Keep total spend \u2264150 (runs 1\u20135 cost 125; the reserve uses the remaining 25). Measure both species in every run, since each measured value costs the same and the coupling between M and P is what identifies the parameters.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default amounts gives reference dynamics for M and P, the first constraint on synthesis and decay parameters.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 30.28,
+    "chi2_per_point": 0.8047,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      2.33,
+      0.0799
+     ],
+     [
+      1.97,
+      3.56
+     ],
+     [
+      0.949,
+      2.66
+     ],
+     [
+      0.562,
+      1.67
+     ],
+     [
+      2.07,
+      0.0641
+     ],
+     [
+      1.88,
+      2.5
+     ],
+     [
+      1.04,
+      2.64
+     ],
+     [
+      0.536,
+      1.58
+     ],
+     [
+      1.96,
+      0.038
+     ],
+     [
+      1.66,
+      2.74
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising P to 10x gives the largest reduction in the design score (1400 to 430), constraining repression and DBT parameters.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.114,
+    "chi2_per_point": 0.8224,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.913,
+      11.0
+     ],
+     [
+      0.927,
+      9.87
+     ],
+     [
+      1.03,
+      11.5
+     ],
+     [
+      0.884,
+      9.17
+     ],
+     [
+      0.813,
+      9.6
+     ],
+     [
+      0.639,
+      8.49
+     ],
+     [
+      0.596,
+      5.91
+     ],
+     [
+      0.275,
+      2.7
+     ],
+     [
+      1.54,
+      3.42
+     ],
+     [
+      0.569,
+      2.41
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Following the plan, raising M 10x best reduces uncertainty in TL_V, mRNA decay and the DBT parameters per the sensitivity check.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 186.1,
+    "chi2_per_point": 0.8744,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      10.1,
+      1.31
+     ],
+     [
+      10.9,
+      1.9
+     ],
+     [
+      9.17,
+      2.46
+     ],
+     [
+      10.0,
+      3.46
+     ],
+     [
+      8.23,
+      5.51
+     ],
+     [
+      5.83,
+      12.6
+     ],
+     [
+      6.02,
+      16.0
+     ],
+     [
+      2.67,
+      15.6
+     ],
+     [
+      0.557,
+      6.18
+     ],
+     [
+      0.518,
+      2.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows knocking down M cuts the DBT parameter uncertainty (score 846 to 185), the largest gain among options.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.002151,
+    "chi2_per_point": 0.684,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.0977,
+      0.00029
+     ],
+     [
+      0.107,
+      0.000291
+     ],
+     [
+      0.0999,
+      0.000275
+     ],
+     [
+      0.0937,
+      0.00028
+     ],
+     [
+      0.103,
+      0.000243
+     ],
+     [
+      0.102,
+      0.000241
+     ],
+     [
+      0.108,
+      0.000251
+     ],
+     [
+      0.0916,
+      0.000274
+     ],
+     [
+      0.101,
+      0.00025
+     ],
+     [
+      0.106,
+      0.000282
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Holding P low removes repression, which should expose basal transcription (TC_Vm) and the feedback strength. This is the next planned run and it is affordable.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 4.41,
+    "chi2_per_point": 0.6447,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      4.14,
+      0.0884
+     ],
+     [
+      5.8,
+      0.108
+     ],
+     [
+      7.05,
+      0.0962
+     ],
+     [
+      6.57,
+      0.104
+     ],
+     [
+      6.59,
+      0.101
+     ],
+     [
+      8.49,
+      0.0977
+     ],
+     [
+      7.81,
+      0.107
+     ],
+     [
+      8.88,
+      0.104
+     ],
+     [
+      7.56,
+      0.113
+     ],
+     [
+      8.44,
+      0.102
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 0.3
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows starting M at 0.3x gives the largest drop in the design score (4200 to 1820), mainly for DBT_k2 and DBT_Keq; this uses the remaining 25 budget exactly.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 849.5,
+    "chi2_per_point": 0.6779,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.279,
+      0.94
+     ],
+     [
+      0.283,
+      1.15
+     ],
+     [
+      0.276,
+      0.929
+     ],
+     [
+      0.333,
+      0.886
+     ],
+     [
+      0.392,
+      0.379
+     ],
+     [
+      1.7,
+      0.0165
+     ],
+     [
+      2.38,
+      1.2
+     ],
+     [
+      1.21,
+      2.99
+     ],
+     [
+      2.12,
+      0.0545
+     ],
+     [
+      1.55,
+      3.19
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00681,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1334,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 929,
+    "usd": 0.000784
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 3245,
+    "cache_read_input_tokens": 18299,
+    "cache_creation_input_tokens": 33739,
+    "usd": 0.006026
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1334,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 929,
+    "usd": 0.0007835,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,236 @@
+{
+  "model": "m084",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    0.01,
+    0.1,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0,
+    1.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "initial_guess": [
+    0.668869723993781,
+    0.010074427965482623,
+    0.007805956983241468,
+    0.13322801331752332,
+    1.3442839985860124,
+    0.016788147285626196,
+    0.789650878106184,
+    0.6895536924327456,
+    1.9761503721757852,
+    0.4546173471985651,
+    0.15435441603307123,
+    3.4962330469545493,
+    0.564740698105279,
+    0.36167113395151046,
+    0.7891630518586115,
+    0.17963225866601418
+  ],
+  "estimate": [
+    1.1805176952757126,
+    0.0006463053551786317,
+    0.7804742666496818,
+    0.09751360942522498,
+    0.9992860340523371,
+    0.08226379288144889,
+    0.39119522976594734,
+    1.330457570969289,
+    0.9980526431435205,
+    0.10716643993817374,
+    0.3639107919072515,
+    1.2443635542590317,
+    1.0044448456209063,
+    0.09128143616396525,
+    0.3017525836396638,
+    1.0038378074518006
+  ],
+  "scored_params": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2",
+    "v3_k3",
+    "v3_Km3",
+    "v4_Vm4",
+    "v4_Km4",
+    "v5_k5",
+    "v5_Km5",
+    "v6_Vm6",
+    "v6_Km6",
+    "v7_k7",
+    "v7_Km7",
+    "v8_Vm8",
+    "v8_Km8"
+  ],
+  "param_error_initial": 0.41541474892066665,
+  "param_error_final": 0.29654788247323816,
+  "param_error_all_initial": 0.41541474892066665,
+  "param_error_all_final": 0.29654788247323816,
+  "heldout_error_initial": 0.952151215769371,
+  "heldout_error_final": 0.022641348895797733,
+  "not_identifiable_fim": [
+    "v1_Vm1",
+    "v1_Km1",
+    "v2_Vm2",
+    "v2_Km2"
+  ],
+  "n_identifiable_learned": 12,
+  "n_params": 16,
+  "llm_cost_usd": 0.0063503000000000006,
+  "llm_usage": {
+    "total_usd": 0.00635,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1695,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2153,
+        "usd": 0.001117
+      },
+      "executor": {
+        "calls": 6,
+        "input_tokens": 24,
+        "output_tokens": 2456,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 32023,
+        "usd": 0.005233
+      }
+    }
+  },
+  "strategy_used": "- (score 3) Design interventions that isolate one term at a time: raise a single species by about 5-10x, or knock a species down toward 0.1x, so that its production and decay terms dominate the measured trajectory. Judge each intervention by how much it moves the parameter error, not by a fixed rule about which species to hit first.\n- (score 3) Measure every species you can afford at each run (the marginal cost is small), and refit after each experiment. Stop once refit changes fall well below the noise level or the parameter error stops improving; spend a late, cheap check on whichever coupling still moves most, using even spacing so late-time plateaus are covered.\n- (score 2) Run one baseline experiment from the reference state first, then expect its refit to be poorly identified (large relative jumps in some couplings). Use it only to set time scales, not as the main source of parameter estimates.\n- (score 2) Before planning raises, check which species start at zero by default. Raising a zero-start species does nothing, so intervene on species with nonzero starting amounts, or knock down a reactant to test its association term.\n- (score 1) Once error drops to about 0.05 or below and refits barely move, spend leftover budget on a few cheap late-time checks of the least-constrained coupling, rather than running more full-size interventions.\n- (score 1) After each refit, check which intervention most reduced error and which parameter still moves most. Target the next experiment at the species tied to that parameter, not at a fixed plan order. Probing the last species (here Z) only at the end left its couplings weakly constrained.\n- (score 1) Do not spend an early run on a knockdown that barely changes the trajectories. If a planned experiment leaves error essentially unchanged after refit, switch to a different species or a raise rather than finishing the planned sequence.\n- (score 1) Track parameter error, not only chi2 per point: a refit can fit the data better while parameter error rises. If error rises after a run, the next experiment should use a different species or intervention type rather than repeating the same lever (here, repeated Y raises at 10x and 5x gave redundant information).\n- (score 1) Do not commit the whole budget up front. Plan in stages and stop spending when two consecutive refits fail to reduce parameter error, keeping some budget for a targeted run chosen from the latest refit.\n- (score 1) Prediction error on new experiments can improve even when parameter error does not (here 0.531 to 0.293 while parameter error stayed about 0.34). When the goal is accurate parameter values, judge each run by parameter error, and treat prediction gains as a secondary signal.",
+  "plan": "**Experiment plan (budget 210; each 10-point run with 3 measured species costs 35, so about 6 runs total)**\n\n1. **Run 1, baseline at defaults:** Measure x1p, x2p, x3p at 10 even points over 0\u201340. Use it only to set time scales, since it will be poorly identified alone.\n2. **Run 2, raise x1 to 10x (x1 = 10):** x1 starts nonzero, so this isolates the v3 flux into x1p. Use \"early\" spacing to catch the fast Km3 \u2248 0.017 saturation. Refit.\n3. **Run 3, knock R down to 0.1x:** This tests the v1 R\u2192Rin step (Km1 is small, so the response should be driven by Vm1). Use even spacing. Refit and check which parameter moves most.\n4. **Run 4, knock x2 down to 0.1x:** This isolates v4 and v5 consumption of x2 (Km4 \u2248 0.69 is poorly constrained). Refit.\n5. **Run 5, raise x3 by 10x:** This targets the v6/v7/v8 block, where Km6 \u2248 3.5 is the weakest parameter. Refit.\n6. **Choosing runs after each refit:** Pick the next run from the parameter that still moves most, targeting its species. Do not repeat the same lever if error rises. Rin starts at 0, so raising it does nothing; use R or x-knockdowns to probe Rin-linked couplings instead.\n7. **Stopping rule:** Stop early if two consecutive refits fail to reduce parameter error (not just chi2).\n8. **Reserve:** Hold about 35 for one final late-time check (even spacing, covering the plateau) on the least-constrained coupling. Use it only if refit changes are still above noise.\n9. **Judging progress:** Track parameter error after each refit. Treat prediction-error gains as secondary.\n10. **Avoid:** Raising zero-start species (Rin, x1p, x2p, x3p) and spending early budget on knockdowns that barely change the trajectories.",
+  "profile_likelihood": {
+    "v1_Vm1": {
+      "estimate": 1.1805176952757126,
+      "ci95_low": 0.4699725594545496,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v1_Km1": {
+      "estimate": 0.0006463053551786317,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v2_Vm2": {
+      "estimate": 0.7804742666496818,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v2_Km2": {
+      "estimate": 0.09751360942522498,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v3_k3": {
+      "estimate": 0.9992860340523371,
+      "ci95_low": 0.6305068624218065,
+      "ci95_high": 1.5837616326910136,
+      "identifiable": true
+    },
+    "v3_Km3": {
+      "estimate": 0.08226379288144889,
+      "ci95_low": 0.020663730514342584,
+      "ci95_high": 0.20663730514342588,
+      "identifiable": true
+    },
+    "v4_Vm4": {
+      "estimate": 0.39119522976594734,
+      "ci95_low": 0.15573762605614652,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v4_Km4": {
+      "estimate": 1.330457570969289,
+      "ci95_low": 0.5296646991200623,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v5_k5": {
+      "estimate": 0.9980526431435205,
+      "ci95_low": 0.6297286453692736,
+      "ci95_high": 1.5818068398359866,
+      "identifiable": true
+    },
+    "v5_Km5": {
+      "estimate": 0.10716643993817374,
+      "ci95_low": 0.06761745236078624,
+      "ci95_high": 0.16984736111830437,
+      "identifiable": true
+    },
+    "v6_Vm6": {
+      "estimate": 0.3639107919072515,
+      "ci95_low": 0.22961218688948357,
+      "ci95_high": 0.9141025804717314,
+      "identifiable": true
+    },
+    "v6_Km6": {
+      "estimate": 1.2443635542590317,
+      "ci95_low": 0.7851403237632135,
+      "ci95_high": 1.9721833260918549,
+      "identifiable": true
+    },
+    "v7_k7": {
+      "estimate": 1.0044448456209063,
+      "ci95_low": 0.6337618524697847,
+      "ci95_high": 1.5919377980272285,
+      "identifiable": true
+    },
+    "v7_Km7": {
+      "estimate": 0.09128143616396525,
+      "ci95_low": 0.03633979427529588,
+      "ci95_high": 0.14467132677434225,
+      "identifiable": true
+    },
+    "v8_Vm8": {
+      "estimate": 0.3017525836396638,
+      "ci95_low": 0.19039300886331967,
+      "ci95_high": 0.47824561561805595,
+      "identifiable": true
+    },
+    "v8_Km8": {
+      "estimate": 1.0038378074518006,
+      "ci95_low": 0.6333788372786077,
+      "ci95_high": 1.590975707365449,
+      "identifiable": true
+    }
+  }
+}

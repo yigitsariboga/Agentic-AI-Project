@@ -1,0 +1,524 @@
+{
+ "plan": "**Experiment plan (budget 150; 8 time points \u00d7 2 measured species = 21 per run, so 7 runs = 147)**\n\n1. **Baseline (default amounts):** Measure RL and Ga at 8 points, \"early\" spacing (dense from 0 to ~100, sparse to 1300). This captures fast L-R binding (reaction_0) and the initial Ga rise.\n2. **Raise R (e.g., 10\u00d7) with defaults:** Pushes binding toward saturation and separates reaction_0_k1 from k2, since the binding rate scales with R while dissociation does not.\n3. **Pre-load RL (set RL high, R and L at baseline):** Isolates the dissociation/decay of the complex (reaction_0_k2) without the binding step.\n4. **Raise G (e.g., 10\u00d7):** Tests activation of G by RL (reaction_2_k1) and the Ga production rate; the Ga response should be strongly G-dependent.\n5. **Knock down Ga (set to 0.1\u00d7):** Reveals Ga consumption/hydrolysis rates (reactions 3, 5, 6), since the recovery of Ga is governed by them.\n6. **Knock down Gbg or Gd (0.1\u00d7):** Probes the G-subunit recombination and reaction_4 (tiny k1, so this may be weakly identifiable; accept a rough estimate).\n7. **Final run, pre-loaded Ga plus an intervention matching the least-constrained parameter:** Use whichever parameter has the widest fit confidence interval after runs 1\u20136 (likely reaction_1_v or reaction_4).\n\n**Notes:** Use \"early\" spacing for runs that involve fast binding (1\u20133) and \"even\" spacing for slow G-cycle runs (4\u20136). Refit after every run. If an early run already identifies a parameter tightly, drop the planned run for it and use the leftover budget on a repeat of the most sensitive intervention.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with default amounts to see the RL binding and Ga activation dynamics; all parameters are currently unidentified.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.9342,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     3.49,
+     9.36,
+     25.1,
+     67.3,
+     181.0,
+     485.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8900.0,
+      721.0
+     ],
+     [
+      11600.0,
+      2670.0
+     ],
+     [
+      9790.0,
+      3480.0
+     ],
+     [
+      9300.0,
+      4560.0
+     ],
+     [
+      7200.0,
+      4910.0
+     ],
+     [
+      5930.0,
+      2890.0
+     ],
+     [
+      2510.0,
+      1520.0
+     ],
+     [
+      1010.0,
+      798.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising R 10x is predicted to most reduce uncertainty in reaction_0_k1 and reaction_1_v, and the sensitivity scores show it as the most useful candidate.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 901.8,
+    "chi2_per_point": 0.7894,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     3.49,
+     9.36,
+     25.1,
+     67.3,
+     181.0,
+     485.0,
+     1300.0
+    ],
+    "values": [
+     [
+      84300.0,
+      5960.0
+     ],
+     [
+      92300.0,
+      8610.0
+     ],
+     [
+      102000.0,
+      10500.0
+     ],
+     [
+      84800.0,
+      8530.0
+     ],
+     [
+      70700.0,
+      9200.0
+     ],
+     [
+      41300.0,
+      8520.0
+     ],
+     [
+      16500.0,
+      5570.0
+     ],
+     [
+      1470.0,
+      1250.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "G",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising G 10x cuts the A-optimal score from 16000 to about 1480, the largest gain, and it probes reaction_2_k1 and reaction_3_k1, which are the least identified.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 615.1,
+    "chi2_per_point": 0.9041,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     162.0,
+     325.0,
+     488.0,
+     650.0,
+     812.0,
+     975.0,
+     1140.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5760.0,
+      26100.0
+     ],
+     [
+      3820.0,
+      21500.0
+     ],
+     [
+      2160.0,
+      14100.0
+     ],
+     [
+      1780.0,
+      9470.0
+     ],
+     [
+      1270.0,
+      7160.0
+     ],
+     [
+      911.0,
+      8380.0
+     ],
+     [
+      1200.0,
+      6560.0
+     ],
+     [
+      1020.0,
+      5910.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ga",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Raising Ga 10x gives the largest predicted reduction in the A-optimal score among candidates, and it probes the poorly identified k2 and reaction_2/3 rates.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 374.4,
+    "chi2_per_point": 0.7649,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     162.0,
+     325.0,
+     488.0,
+     650.0,
+     812.0,
+     975.0,
+     1140.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5560.0,
+      5630.0
+     ],
+     [
+      3710.0,
+      3410.0
+     ],
+     [
+      2280.0,
+      2120.0
+     ],
+     [
+      1570.0,
+      1570.0
+     ],
+     [
+      1390.0,
+      1090.0
+     ],
+     [
+      1200.0,
+      948.0
+     ],
+     [
+      1180.0,
+      911.0
+     ],
+     [
+      962.0,
+      950.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gd"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Gd knockdown cuts reaction_3_k1 uncertainty most (20.6 to 5.1) and gives the best A-optimal gain among candidates.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 125.2,
+    "chi2_per_point": 0.744,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     162.0,
+     325.0,
+     488.0,
+     650.0,
+     812.0,
+     975.0,
+     1140.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5400.0,
+      4720.0
+     ],
+     [
+      3230.0,
+      3480.0
+     ],
+     [
+      2230.0,
+      2040.0
+     ],
+     [
+      1410.0,
+      1600.0
+     ],
+     [
+      1100.0,
+      1250.0
+     ],
+     [
+      1220.0,
+      1060.0
+     ],
+     [
+      1030.0,
+      1070.0
+     ],
+     [
+      1110.0,
+      991.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "RL",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising RL 10x gives the largest A-optimal gain (981 to 857), mainly pinning reaction_0_k2 and reaction_2_k1 which are least identified.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 11.98,
+    "chi2_per_point": 0.7991,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     3.49,
+     9.36,
+     25.1,
+     67.3,
+     181.0,
+     485.0,
+     1300.0
+    ],
+    "values": [
+     [
+      98800.0,
+      6790.0
+     ],
+     [
+      99600.0,
+      10900.0
+     ],
+     [
+      93900.0,
+      9600.0
+     ],
+     [
+      103000.0,
+      11000.0
+     ],
+     [
+      83100.0,
+      9030.0
+     ],
+     [
+      59100.0,
+      10300.0
+     ],
+     [
+      16200.0,
+      5910.0
+     ],
+     [
+      1550.0,
+      1180.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gbg"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 9,
+    "spacing": "even"
+   },
+   "reason": "Of the candidates I checked, Gbg knockdown gave the largest A-optimal improvement (527 to 497), and at 9 points x 2 species it costs 23, which fits the remaining 24 budget.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 14.9,
+    "chi2_per_point": 0.8586,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     144.0,
+     289.0,
+     433.0,
+     578.0,
+     722.0,
+     867.0,
+     1010.0,
+     1160.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6120.0,
+      3520.0
+     ],
+     [
+      4200.0,
+      2430.0
+     ],
+     [
+      2830.0,
+      1790.0
+     ],
+     [
+      1710.0,
+      1620.0
+     ],
+     [
+      1270.0,
+      1320.0
+     ],
+     [
+      1530.0,
+      774.0
+     ],
+     [
+      1130.0,
+      1070.0
+     ],
+     [
+      1090.0,
+      881.0
+     ],
+     [
+      925.0,
+      886.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.013758,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1600,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1108,
+    "usd": 0.000939
+   },
+   "executor": {
+    "calls": 18,
+    "input_tokens": 52,
+    "output_tokens": 6590,
+    "cache_read_input_tokens": 69401,
+    "cache_creation_input_tokens": 70598,
+    "usd": 0.012819
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1600,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1108,
+    "usd": 0.0009389,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

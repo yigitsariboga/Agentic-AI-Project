@@ -1,0 +1,510 @@
+{
+ "plan": "**Budget:** 150 = 6 runs \u00d7 25. Each run measures Z and Y at 10 time points (5 + 20 = 25), within the 20-point cap. Only Z, Y are measurable, so every run measures both.\n\n1. **Run 1 (baseline):** reference amounts (EC 1, Z 0.438, Rho 0.891, Y 0.36), even spacing over t = 0 to 5. This anchors all parameters at once.\n2. **Run 2 (Rho up 10x):** Rho is unmeasured but intervenable, so raising it excites the pathways a baseline leaves unconstrained. Use early spacing to resolve the fast transient, then fill in later times.\n3. **Run 3 (Z knockdown 0.1x):** set Z to 0.0438 to probe the Z-dependent terms (v2, v5), with early spacing for the fast response.\n4. **Run 4 (Y up 10x):** Y = 3.6 to probe the v3 saturation (Vm3, Ky) and the Y-driven terms. Use even spacing.\n5. **Run 5 (Z up 10x):** Z = 4.38 to test saturation in the Z-related kinetics (v2_K2, v5_K, v7_Kr). Use even spacing.\n6. **Run 6 (final check):** choose the least-certain pathway from the fit, and run at a different level (e.g., Rho 0.1x or Y 3x) to check for nonlinearity. Use this only if the error is still dropping.\n\n**After each run:** refit all 11 parameters and log per-parameter error and max relative change. Continue spending while the error is still falling substantially. If it has stopped falling after runs 3\u20134, use run 6 as the nonlinearity check rather than buying extra replicates.\n\n**Watch for:** `a` (\u22485520) and `v6_Kd` (50000) may be only weakly identifiable, because their terms are likely saturated or near-inactive at these amounts. Flag them as low-confidence rather than spending budget on them directly. EC and Fraction_Inactive_Channels cannot be set or measured, so their pathways are only constrained through Z, Y, Rho responses.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default amounts anchors all parameters before any perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 14.66,
+    "chi2_per_point": 0.4741,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.096,
+      0.776
+     ],
+     [
+      0.3,
+      0.587
+     ],
+     [
+      0.212,
+      0.451
+     ],
+     [
+      0.236,
+      0.266
+     ],
+     [
+      0.105,
+      0.854
+     ],
+     [
+      0.242,
+      0.625
+     ],
+     [
+      0.221,
+      0.349
+     ],
+     [
+      0.205,
+      0.291
+     ],
+     [
+      0.0933,
+      0.835
+     ],
+     [
+      0.274,
+      0.599
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Rho is intervenable but unmeasured, so raising it 10x excites pathways the baseline leaves unconstrained; early spacing resolves the fast transient.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 14.86,
+    "chi2_per_point": 4.77,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0109,
+      0.371
+     ],
+     [
+      0.0223,
+      0.377
+     ],
+     [
+      0.0467,
+      0.369
+     ],
+     [
+      0.0957,
+      0.424
+     ],
+     [
+      0.2,
+      0.145
+     ],
+     [
+      0.0587,
+      0.445
+     ],
+     [
+      0.0809,
+      0.76
+     ],
+     [
+      0.188,
+      0.736
+     ],
+     [
+      0.0676,
+      0.504
+     ],
+     [
+      0.281,
+      0.643
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z knockdown to 0.1x probes the Z-dependent terms (v2, v5) that the baseline and Rho runs leave weakly constrained; early spacing captures the fast response.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 52.63,
+    "chi2_per_point": 5.941,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.035,
+      0.31
+     ],
+     [
+      0.0393,
+      0.377
+     ],
+     [
+      0.0396,
+      0.35
+     ],
+     [
+      0.0426,
+      0.393
+     ],
+     [
+      0.0516,
+      0.347
+     ],
+     [
+      0.0432,
+      0.514
+     ],
+     [
+      0.0541,
+      0.482
+     ],
+     [
+      0.054,
+      0.772
+     ],
+     [
+      0.0482,
+      0.869
+     ],
+     [
+      0.0434,
+      0.837
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Y is measurable and intervenable but has not been raised yet; Y 10x probes the v3 saturation (Vm3, Ky) and Y-driven terms that the first three runs leave weakly constrained.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 9.114,
+    "chi2_per_point": 4.265,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.311,
+      3.56
+     ],
+     [
+      0.266,
+      2.59
+     ],
+     [
+      0.271,
+      2.06
+     ],
+     [
+      0.309,
+      1.57
+     ],
+     [
+      0.259,
+      1.4
+     ],
+     [
+      0.274,
+      0.852
+     ],
+     [
+      0.231,
+      0.653
+     ],
+     [
+      0.19,
+      0.467
+     ],
+     [
+      0.176,
+      0.271
+     ],
+     [
+      0.198,
+      0.273
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Z is measurable and intervenable but has not been raised; Z 10x tests saturation in the Z-dependent terms (v2_K2, v5_K, v7_Kr) that the existing four runs constrain only weakly.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.0682,
+    "chi2_per_point": 5.565,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.265,
+      1.46
+     ],
+     [
+      0.25,
+      1.05
+     ],
+     [
+      0.255,
+      0.542
+     ],
+     [
+      0.289,
+      0.407
+     ],
+     [
+      0.217,
+      0.302
+     ],
+     [
+      0.186,
+      0.268
+     ],
+     [
+      0.188,
+      0.315
+     ],
+     [
+      0.184,
+      0.298
+     ],
+     [
+      0.127,
+      0.451
+     ],
+     [
+      0.456,
+      0.632
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Y has been raised (10x) but never knocked down; a 0.1x Y knockdown probes the low-Y regime of v3 (Vm3, Ky) at a different level, and it is the last affordable run (25 of 25 budget left).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.000979,
+    "chi2_per_point": 4.554,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.00966,
+      0.0304
+     ],
+     [
+      0.0185,
+      0.0309
+     ],
+     [
+      0.038,
+      0.0396
+     ],
+     [
+      0.0493,
+      0.0318
+     ],
+     [
+      0.0513,
+      0.0371
+     ],
+     [
+      0.058,
+      0.0347
+     ],
+     [
+      0.0596,
+      0.0326
+     ],
+     [
+      0.0525,
+      0.0342
+     ],
+     [
+      0.0599,
+      0.0357
+     ],
+     [
+      0.0601,
+      0.0374
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005718,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1679,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1618,
+    "usd": 0.001042
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2354,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 27969,
+    "usd": 0.004676
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1679,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1618,
+    "usd": 0.0010422,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

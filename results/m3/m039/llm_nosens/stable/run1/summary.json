@@ -1,0 +1,178 @@
+{
+  "model": "m039",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 209.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "true_params": [
+    4100.0,
+    5.0,
+    0.05,
+    20.0,
+    125.0,
+    5.0,
+    0.00625,
+    300.0,
+    0.8,
+    0.01,
+    0.1
+  ],
+  "initial_guess": [
+    2009.6532526467915,
+    19.599684947480856,
+    0.007014654046860429,
+    6.252845686259488,
+    73.07352195999181,
+    3.6688278150610287,
+    0.007586858055807196,
+    95.40384878915958,
+    0.37976241741081745,
+    0.007932625949013337,
+    0.012287763085294995
+  ],
+  "estimate": [
+    7959.870910442603,
+    6.709262126061307,
+    0.15918255256687547,
+    19.954073779464192,
+    33.641652124665576,
+    3.977667941207069,
+    0.05249276445190353,
+    67.39802447885992,
+    0.7521340977558008,
+    0.011216102488394176,
+    0.11480165473294784
+  ],
+  "scored_params": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "param_error_initial": 0.4131705446403362,
+  "param_error_final": 0.29985484760516773,
+  "param_error_all_initial": 0.4131705446403362,
+  "param_error_all_final": 0.29985484760516773,
+  "heldout_error_initial": 0.40460489938151806,
+  "heldout_error_final": 0.23576329902700877,
+  "not_identifiable_fim": [
+    "v7_Kout"
+  ],
+  "n_identifiable_learned": 10,
+  "n_params": 11,
+  "llm_cost_usd": 0.007640575,
+  "llm_usage": {
+    "total_usd": 0.007641,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 2000,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2118,
+        "usd": 0.001265
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 28,
+        "output_tokens": 3465,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 37121,
+        "usd": 0.006375
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Do not treat a small max_relative_change between fits as proof of convergence. Refit after every run and track parameter error or prediction error on held-out interventions, not only the fit change.\n- (score 3) Spread the budget over about 5-6 distinct interventions (baseline, each species raised, each species knocked down) with 6-8 points each. Keep a final run of about 9 points for whichever intervention is most promising, rather than always capping at 8.\n- (score 3) Raise each species not yet raised at least once, and knock down each species that feeds a production or binding step to about 0.1x. Knockdowns of upstream feeders often isolate parameters that raises cannot.\n- (score 3) Knockdowns (to about 0.1x) of species that feed a binding or complex-forming step are high-value and often reveal parameters that raises cannot. Include at least one knockdown per such species in the plan.\n- (score 2) A baseline run with no intervention is a useful anchor but alone may not pin down every parameter, so pair it early with an intervention run. Its effect on fit error varies by model; judge it by the refit, not in advance.\n- (score 2) Plan the budget so the final two or three runs are chosen after a refit, each aimed at a specific parameter still flagged as uncertain. Do not fill the remaining budget with coverage runs for species that have already been tested.\n- (score 2) Use early spacing for raises and knockdowns that change fast dynamics, and even spacing for baseline and slow-decay checks. Early spacing gave informative fits for the perturbed runs here.\n- (score 1) Keep a reserve of about 20-25 for a final run aimed at the parameter that is still poorly constrained after the last refit. Name that parameter explicitly, then choose the intervention that isolates it.\n- (score 1) Cost per run is 5 plus (number of measured species) per point (here 3 species: 10 points = 35, 8 points = 29). Confirm from the first run's cost before planning the exact point count for the remaining budget.\n- (score 1) Stop once refit parameter error and held-out prediction error on new interventions are both low, even if budget remains. Spending the rest adds little when predictions already match, and this run finished at 84 of 150 with error 0.012.\n- (score 1) When a species appears in both a production term and a decay or self-loss term, a knockdown and a raise of that species together separate the two effects better than a single run.\n- (score 1) Starting amounts matter: if a species starts at zero, raising it does nothing, so use a knockdown of its upstream feeder or raise a species that starts above zero instead.\n- (score 1) Parameter error often drops most on the first perturbation of each new species and then plateaus; when about 3 parameters remain uncertain near the end, choose the last run to target one of them by name.\n- (score 1) Using nearly all the budget was fine here (parameter error 0.08, prediction error 0.013), but reserve roughly 20-25 for a post-refit targeted run so that the final choice can respond to what the last fit still leaves uncertain.",
+  "plan": "1. **Cost check:** each run costs 5 + 3 per time point (3 measured species). An 8-point run costs 29, and a 9-point run costs 32. Confirm this from the first run's cost.\n2. **Run 1, baseline:** 8 points, even spacing, to anchor the slow decay and pump behaviour (v5, v7, v11). Cost 29.\n3. **Run 2, Ca_cyt raised \u00d710:** 8 points, early spacing, to probe the fast Ca handling and ER-channel terms (v1_Kch, v1_K1, v3_Kleak). Cost 29.\n4. **Run 3, CaER knocked down \u00d70.1:** 8 points, early spacing, to isolate ER release and the pump/outflow terms (v7_Kout, v7_K3, v7_Km). Cost 29.\n5. **Run 4, Pr knocked down \u00d70.1:** 8 points, early spacing. Pr feeds the CaPr binding step, so this isolates v12_Kplus and the Pr-side production (v9_Kin, v9_K2). Cost 29.\n6. **Run 5, CaM knocked down \u00d70.1:** 8 points. CaM is a binding partner, so this separates v11_Kminus from the binding production terms. Cost 29.\n7. **Run 6, CaPr raised \u00d72:** 8 points, even spacing. CaPr starts high, so a moderate raise tests reverse binding (v11_Kminus) without saturating. Cost 29.\n8. **Refit after each run:** track parameter error and held-out prediction error on a withheld intervention, not just the max_relative_change between fits.\n9. **Budget after six runs:** 174 spent, 36 left. Do not spend on coverage runs for species already tested.\n10. **Final run (9 points, cost 32):** choose the int",
+  "profile_likelihood": {
+    "v1_Kch": {
+      "estimate": 7959.870910442603,
+      "ci95_low": 5022.339012058004,
+      "ci95_high": 12615.545218829726,
+      "identifiable": true
+    },
+    "v1_K1": {
+      "estimate": 6.709262126061307,
+      "ci95_low": 4.233258214481177,
+      "ci95_high": 10.633463870031743,
+      "identifiable": true
+    },
+    "v3_Kleak": {
+      "estimate": 0.15918255256687547,
+      "ci95_low": 0.10043740065517452,
+      "ci95_high": 0.2522873439218243,
+      "identifiable": true
+    },
+    "v5_Kpump": {
+      "estimate": 19.954073779464192,
+      "ci95_low": 12.590169403452581,
+      "ci95_high": 31.625075694939596,
+      "identifiable": true
+    },
+    "v7_Kout": {
+      "estimate": 33.641652124665576,
+      "ci95_low": 21.226447488505446,
+      "ci95_high": 53.31842543552742,
+      "identifiable": true
+    },
+    "v7_K3": {
+      "estimate": 3.977667941207069,
+      "ci95_low": 2.5097388014080093,
+      "ci95_high": 6.304178841889897,
+      "identifiable": true
+    },
+    "v7_Km": {
+      "estimate": 0.05249276445190353,
+      "ci95_low": 0.033120695262997345,
+      "ci95_high": 0.08319542503328663,
+      "identifiable": true
+    },
+    "v9_Kin": {
+      "estimate": 67.39802447885992,
+      "ci95_low": 42.52527854839252,
+      "ci95_high": 106.81867018187256,
+      "identifiable": true
+    },
+    "v9_K2": {
+      "estimate": 0.7521340977558008,
+      "ci95_low": 0.4745645330130061,
+      "ci95_high": 1.1920522113510503,
+      "identifiable": true
+    },
+    "v11_Kminus": {
+      "estimate": 0.011216102488394176,
+      "ci95_low": 0.0070768822414948775,
+      "ci95_high": 0.017776324479802083,
+      "identifiable": true
+    },
+    "v12_Kplus": {
+      "estimate": 0.11480165473294784,
+      "ci95_low": 0.07243494721223279,
+      "ci95_high": 0.18194836106952023,
+      "identifiable": true
+    }
+  }
+}

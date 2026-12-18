@@ -1,0 +1,176 @@
+{
+  "model": "m039",
+  "agent": "llm_nostrategy",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 210.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "true_params": [
+    4100.0,
+    5.0,
+    0.05,
+    20.0,
+    125.0,
+    5.0,
+    0.00625,
+    300.0,
+    0.8,
+    0.01,
+    0.1
+  ],
+  "initial_guess": [
+    2009.6532526467915,
+    19.599684947480856,
+    0.007014654046860429,
+    6.252845686259488,
+    73.07352195999181,
+    3.6688278150610287,
+    0.007586858055807196,
+    95.40384878915958,
+    0.37976241741081745,
+    0.007932625949013337,
+    0.012287763085294995
+  ],
+  "estimate": [
+    8243.389007579539,
+    7.163716824089151,
+    0.04975785461686978,
+    19.49307408796702,
+    34.734305503386764,
+    2.71165429962807,
+    0.004722053228345016,
+    289.7999662936607,
+    0.8190820061496205,
+    0.00935286560370083,
+    0.09427945995126072
+  ],
+  "scored_params": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "param_error_initial": 0.4131705446403362,
+  "param_error_final": 0.13602573826779463,
+  "param_error_all_initial": 0.4131705446403362,
+  "param_error_all_final": 0.13602573826779463,
+  "heldout_error_initial": 0.40460489938151806,
+  "heldout_error_final": 0.25935520598651063,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 11,
+  "n_params": 11,
+  "llm_cost_usd": 0.0094481,
+  "llm_usage": {
+    "total_usd": 0.009448,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1717,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1116,
+        "usd": 0.000998
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 4365,
+        "cache_read_input_tokens": 34660,
+        "cache_creation_input_tokens": 47336,
+        "usd": 0.00845
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 210; cost = 5 + measured values per experiment)**\n\n1. **Baseline (about 35):** Default initial amounts, all 3 measurable species (Ca_cyt, CaER, CaM), 10 points with \"early\" spacing, t_end=30. This shows the fast Ca transients and the slow relaxation, and fixes the scale of the flux terms.\n2. **Raise cytosolic Ca (about 35):** Set Ca_cyt to about 5x the default, measure Ca_cyt and CaER, 10 points, early spacing. This drives the pump (v5_Kpump), leak (v3_Kleak), and channel (v1_Kch, v1_K1) terms, which the baseline only weakly excites.\n3. **Raise ER Ca (about 35):** Set CaER to about 5x the default, measure CaER and Ca_cyt, 10 points. This probes the ER outflow terms (v7_Kout, v7_K3, v7_Km) and the reverse flux.\n4. **Perturb CaM (about 30):** Raise CaM to about 5x or knock it down, measure CaM and Ca_cyt, about 8 points. This targets the CaM binding rate v11_Kminus and any CaM-dependent term.\n5. **Hidden-species intervention (about 35):** Knock CaPr down to 0.1x (or raise Pr) and measure Ca_cyt and CaER, 10 points. This tests the Pr/CaPr pathway (v12_Kplus, v9_Kin, v9_K2), which is otherwise invisible because CaPr and Pr are not measurable.\n6. **Refit and target the weakest parameters (about 35):** After refitting, check the parameter uncertainties. Spend the last budget on the experiment type that best constrains the worst-determined parameters, using either a new starting amount or a knockdown, with even or early spacing as the dynamics require.\n\n**Notes:** Refit after every experiment and let the fit guide the next choice. Keep 5 or less in reserve. Use early spacing when fast transients matter and even spacing for slow late-phase behavior. Parameters span up to 10x, so start with the largest-leverage perturbations (steps 2 and 3) before fine-tuning.",
+  "profile_likelihood": {
+    "v1_Kch": {
+      "estimate": 8243.389007579539,
+      "ci95_low": 5201.226837739602,
+      "ci95_high": 13064.891120921584,
+      "identifiable": true
+    },
+    "v1_K1": {
+      "estimate": 7.163716824089151,
+      "ci95_low": 4.519999743935374,
+      "ci95_high": 11.353726027218045,
+      "identifiable": true
+    },
+    "v3_Kleak": {
+      "estimate": 0.04975785461686978,
+      "ci95_low": 0.031395083816091685,
+      "ci95_high": 0.0788608850537467,
+      "identifiable": true
+    },
+    "v5_Kpump": {
+      "estimate": 19.49307408796702,
+      "ci95_low": 12.299298262299336,
+      "ci95_high": 30.894440422159054,
+      "identifiable": true
+    },
+    "v7_Kout": {
+      "estimate": 34.734305503386764,
+      "ci95_low": 13.827976085094072,
+      "ci95_high": 55.050164337182295,
+      "identifiable": true
+    },
+    "v7_K3": {
+      "estimate": 2.71165429962807,
+      "ci95_low": 1.7109381960416254,
+      "ci95_high": 4.297682439788437,
+      "identifiable": true
+    },
+    "v7_Km": {
+      "estimate": 0.004722053228345016,
+      "ci95_low": 0.0018798832499394421,
+      "ci95_high": 0.007483950016043039,
+      "identifiable": true
+    },
+    "v9_Kin": {
+      "estimate": 289.7999662936607,
+      "ci95_low": 182.8514171630977,
+      "ci95_high": 2897.999662936608,
+      "identifiable": true
+    },
+    "v9_K2": {
+      "estimate": 0.8190820061496205,
+      "ci95_low": 0.5168058075116738,
+      "ci95_high": 1.2981574956139255,
+      "identifiable": true
+    },
+    "v11_Kminus": {
+      "estimate": 0.00935286560370083,
+      "ci95_low": 0.005901259244591216,
+      "ci95_high": 0.014823293025309147,
+      "identifiable": true
+    },
+    "v12_Kplus": {
+      "estimate": 0.09427945995126072,
+      "ci95_low": 0.059486317689874196,
+      "ci95_high": 0.1494228742656633,
+      "identifiable": true
+    }
+  }
+}

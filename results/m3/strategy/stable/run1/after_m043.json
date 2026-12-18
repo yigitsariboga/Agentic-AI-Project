@@ -1,0 +1,98 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run that measures the observable species densely (about 12 points, early-weighted spacing so that more than half the points fall in the fast-transient window), then use one perturbation per run. Changing a starting amount of a measured species (e.g. raising it about 8x) was the single most informative move early on, cutting parameter error sharply.",
+   "score": 1,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The dense early-spaced baseline was reasonable, but the 8x raise of measured Y made parameter error worse (0.433 to 0.471) before any later run recovered it. Its value was unclear here, so it neither clearly helped nor clearly misled."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Knocking down a hidden species (e.g. to about 0.1x its default) was the most useful perturbation for constraining parameters coupled to it, even though the species itself cannot be measured. Prefer interventions on hidden species when the fit still has poorly determined parameters.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The biggest single gain came from the hidden-species intervention (raising hidden Rho, error 0.471 to 0.293). The knockdown of measured Y barely helped (0.293 to 0.280), so the advice to prefer hidden-species interventions held up."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "A fit that reports small parameter change between refits does not guarantee accuracy: one knockdown run lowered the true error and a later run raised it, even though the reported change stayed small. After each run, compare the new fit against earlier runs and re-check parameters that moved, and avoid spending the last budget on a run whose only purpose is to confirm a fit that already looks stable. Keep a small reserve for a final run aimed at the worst-determined parameters, and cap the point count so the total cost stays within budget (cost = 5 + 1 per measured value).",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The run followed this closely. Error rose after the Y-start run and a later run (Z start) raised chi2 per point to 5.36, yet error fell to 0.18 at the end. Comparing against earlier fits and keeping the last run targeted at poorly determined parameters paid off."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Before spending budget, rank candidate interventions by predicted reduction in the parameter-covariance score (e.g. A-optimal) and pick the top one; in this run the ranking matched the largest realized gains, though the predicted gains were not always realized.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 5,
+   "text": "A large jump in chi2 per point after an intervention (e.g. above 3) can signal model mismatch or a poorly constrained parameter rather than better precision. Inspect residuals and compare the fit to earlier runs before trusting it.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 6,
+   "text": "Interventions that raise a hidden species' starting amount (even one that defaults to zero) can be the most informative, since they expose couplings that baseline runs cannot. Prefer them over knocking down measured species when the poorly determined parameters link to hidden pathways.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 0,
+    "why": "The dense early-spaced baseline was reasonable, but the 8x raise of measured Y made parameter error worse (0.433 to 0.471) before any later run recovered it. Its value was unclear here, so it neither clearly helped nor clearly misled."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "The biggest single gain came from the hidden-species intervention (raising hidden Rho, error 0.471 to 0.293). The knockdown of measured Y barely helped (0.293 to 0.280), so the advice to prefer hidden-species interventions held up."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "The run followed this closely. Error rose after the Y-start run and a later run (Z start) raised chi2 per point to 5.36, yet error fell to 0.18 at the end. Comparing against earlier fits and keeping the last run targeted at poorly determined parameters paid off."
+   }
+  ],
+  "new_lessons": [
+   "Before spending budget, rank candidate interventions by predicted reduction in the parameter-covariance score (e.g. A-optimal) and pick the top one; in this run the ranking matched the largest realized gains, though the predicted gains were not always realized.",
+   "A large jump in chi2 per point after an intervention (e.g. above 3) can signal model mismatch or a poorly constrained parameter rather than better precision. Inspect residuals and compare the fit to earlier runs before trusting it.",
+   "Interventions that raise a hidden species' starting amount (even one that defaults to zero) can be the most informative, since they expose couplings that baseline runs cannot. Prefer them over knocking down measured species when the poorly determined parameters link to hidden pathways."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001134,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1359,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3636,
+    "usd": 0.001134
+   }
+  }
+ }
+}

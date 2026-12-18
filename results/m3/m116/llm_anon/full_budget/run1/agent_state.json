@@ -1,0 +1,524 @@
+{
+ "plan": "**Budget and format:** 150 total. Measure sp3 and sp6 only, at 8 time points per run (16 values + 5 = 21 per run), which allows 7 runs (147). Keep the rest as slack.\n\n1. **Run 1 (baseline, even spacing):** t = 0, 2.5, 5, \u2026, 20 at reference amounts. This is the single anchor. Refit after it.\n2. **Run 2 (knockdown sp6 to 0.1, early spacing):** t = 0, 0.25, 0.5, 1, 2, 4, 8, 20. sp6 is the most abundant measured species and dominates the observed outputs, so this should reveal many rate constants quickly.\n3. **Run 3 (raise sp1 ~10x, early spacing):** Upstream feeder of the measured outputs, so it should expose par1/par2-type production and transfer terms. Use the same early grid.\n4. **Run 4 (knockdown sp5 to 0.1, early spacing):** sp5 is hidden, so it is sampled only through sp3 and sp6. Choose this for hidden-species identifiability.\n5. **Run 5 (knockdown sp3 to 0.1 or raise sp4 ~5x, early spacing):** Pick whichever the refit ranking flags as more uncertain. Do not repeat the sp6 knockdown.\n6. **Run 6 (raise sp2 ~5x or raise sp5 ~5x):** Use a different species from earlier runs. Keep the early grid for transients.\n7. **Run 7 (reserve):** Spend on the top-ranked still-uncertain parameter after the Run 6 refit, using whichever intervention type targets it most directly.\n\n**Rules during execution:**\n- Refit after every run and re-rank parameters by sensitivity/identifiability. Judge each run by the post-refit error, not by its predicted score.\n- If a refit makes the error worse, keep buying informative perturbations rather than stopping.\n- Stop early only when the last two refits move no parameter by more than ~0.1 in log10 and the ranking points at one hard-to-identify parameter. Then redirect the remaining budget to that parameter.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor at reference amounts with even spacing over t_end=20 to calibrate the model before perturbations.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 98.97,
+    "chi2_per_point": 0.5787,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.5,
+     5.0,
+     7.5,
+     10.0,
+     12.5,
+     15.0,
+     17.5,
+     20.0
+    ],
+    "values": [
+     [
+      6.88,
+      9.19
+     ],
+     [
+      5.62,
+      10.5
+     ],
+     [
+      5.39,
+      8.98
+     ],
+     [
+      6.33,
+      8.71
+     ],
+     [
+      6.08,
+      9.94
+     ],
+     [
+      6.34,
+      11.5
+     ],
+     [
+      6.16,
+      9.26
+     ],
+     [
+      7.06,
+      10.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp6"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "sp6 is the most abundant measured species; knocking it down to 0.1 with early sampling should expose its consumption/production rate constants and the downstream sp3 coupling quickly.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 6849.0,
+    "chi2_per_point": 0.6896,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      6.44,
+      1.01
+     ],
+     [
+      6.13,
+      0.791
+     ],
+     [
+      7.38,
+      1.01
+     ],
+     [
+      8.38,
+      0.916
+     ],
+     [
+      9.86,
+      0.926
+     ],
+     [
+      11.7,
+      0.78
+     ],
+     [
+      9.17,
+      0.891
+     ],
+     [
+      9.42,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Plan step 3: raising upstream sp1 10x should expose production and transfer parameters feeding the measured outputs sp3 and sp6.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 153.8,
+    "chi2_per_point": 0.6016,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      5.69,
+      8.82
+     ],
+     [
+      6.39,
+      8.91
+     ],
+     [
+      8.18,
+      7.99
+     ],
+     [
+      7.3,
+      7.89
+     ],
+     [
+      8.78,
+      9.16
+     ],
+     [
+      8.81,
+      9.15
+     ],
+     [
+      8.09,
+      8.8
+     ],
+     [
+      9.13,
+      6.92
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp5"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Hidden sp5 is sampled only through sp3 and sp6; knocking it down is predicted to cut the most uncertainty among candidates, and it has not been perturbed yet.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 217.7,
+    "chi2_per_point": 0.6663,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      6.63,
+      10.5
+     ],
+     [
+      5.25,
+      9.15
+     ],
+     [
+      6.07,
+      7.99
+     ],
+     [
+      6.15,
+      7.4
+     ],
+     [
+      7.92,
+      6.56
+     ],
+     [
+      8.24,
+      2.83
+     ],
+     [
+      9.03,
+      1.96
+     ],
+     [
+      9.4,
+      2.01
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp4",
+     "factor": 5
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 5x sp4 raise as the best predicted reduction in the still-unidentifiable parameters (par7, par8, par13, par14), and it is a different intervention type from the earlier knockdowns and sp1 raise.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 22.66,
+    "chi2_per_point": 0.682,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      6.19,
+      8.99
+     ],
+     [
+      6.26,
+      9.32
+     ],
+     [
+      6.22,
+      7.84
+     ],
+     [
+      5.5,
+      9.43
+     ],
+     [
+      6.88,
+      9.46
+     ],
+     [
+      5.54,
+      8.27
+     ],
+     [
+      6.46,
+      9.06
+     ],
+     [
+      5.88,
+      7.92
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 5
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 5x sp2 raise gives the largest predicted drop in a-optimal score (20.6M to 7.3M) among candidates, and sp2 has not been perturbed yet.",
+   "cost": 21.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 6.996,
+    "chi2_per_point": 0.6846,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0537,
+     0.144,
+     0.386,
+     1.04,
+     2.78,
+     7.46,
+     20.0
+    ],
+    "values": [
+     [
+      7.05,
+      8.68
+     ],
+     [
+      7.7,
+      10.5
+     ],
+     [
+      8.95,
+      8.65
+     ],
+     [
+      10.6,
+      8.96
+     ],
+     [
+      8.07,
+      10.1
+     ],
+     [
+      8.47,
+      9.36
+     ],
+     [
+      7.72,
+      8.47
+     ],
+     [
+      8.61,
+      5.34
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp5",
+     "factor": 5
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 9,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity predicts the 5x sp5 raise (hidden species) gives the largest a-optimal improvement (8.65M to 2.74M) among affordable candidates; it uses the last budget for 23 cost.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 502.9,
+    "chi2_per_point": 0.7701,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0474,
+     0.112,
+     0.267,
+     0.632,
+     1.5,
+     3.56,
+     8.43,
+     20.0
+    ],
+    "values": [
+     [
+      6.18,
+      11.2
+     ],
+     [
+      7.45,
+      10.1
+     ],
+     [
+      6.67,
+      11.7
+     ],
+     [
+      6.21,
+      8.62
+     ],
+     [
+      5.03,
+      9.52
+     ],
+     [
+      5.77,
+      8.35
+     ],
+     [
+      6.28,
+      8.88
+     ],
+     [
+      5.47,
+      10.1
+     ],
+     [
+      6.41,
+      11.5
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009976,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1698,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2180,
+    "usd": 0.001122
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 36,
+    "output_tokens": 3568,
+    "cache_read_input_tokens": 25345,
+    "cache_creation_input_tokens": 54502,
+    "usd": 0.008854
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1698,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2180,
+    "usd": 0.0011219,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

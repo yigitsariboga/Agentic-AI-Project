@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "agent_finished",
+  "n_experiments": 5,
+  "budget_used": 125.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.12429362951858888,
+    2.1083832546478662,
+    0.26826517278119844,
+    0.15502906897361535,
+    5.628541232468072e-05,
+    0.871546526729379
+  ],
+  "estimate": [
+    0.8669164088201865,
+    1.1603683063045185,
+    0.8018803393429789,
+    0.7869013393097554,
+    0.00011817469528749953,
+    1.6582155776541974
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.478219257663348,
+  "param_error_final": 0.021831693676950575,
+  "param_error_all_initial": 0.478219257663348,
+  "param_error_all_final": 0.021831693676950575,
+  "heldout_error_initial": 1.2397014599923406,
+  "heldout_error_final": 0.10778036695617671,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.0064326750000000005,
+  "llm_usage": {
+    "total_usd": 0.006433,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1443,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1715,
+        "usd": 0.000936
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 26,
+        "output_tokens": 3706,
+        "cache_read_input_tokens": 5305,
+        "cache_creation_input_tokens": 28702,
+        "usd": 0.005496
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every measurable species.\n- (score 4) Track the per-step parameter error and the fit's max relative change after each run. When successive runs stop reducing them substantially (about 3-4 diverse interventions here), use a remaining run at a different intervention level as a nonlinearity check.\n- (score 3) Start with one baseline run at reference amounts, then add interventions that each excite a different pathway. Raise and knock down measured species (about 10x or 0.1x) early, since they give large, measurable responses. Hidden-species interventions gave smaller gains in the runs so far, so try them after the measured-species interventions.\n- (score 3) Keep a per-run record of parameter error and max relative change. Stop buying only when the error and max relative change have plateaued across several runs. Choose the final run from the least-explored species or pathway, but check that it is likely to help before buying.\n- (score 3) Plan about six runs of equal cost and spend the full budget unless the error has fully plateaued. Late runs may give little gain.\n- (score 3) A knockdown or raise can temporarily worsen the fit because it exposes structural misfit. Do not judge an intervention by one step; check whether later runs recover the error.\n- (score 2) Interventions that move a measured species into a new regime (a 10x raise into saturation or a 0.1x knockdown) gave large single-step error drops. Prioritize these when saturation constants are uncertain.\n- (score 2) Keep spending the full budget while per-run error is still falling sharply. Stopping early risks leaving parameters unresolved, as the last runs here still cut error by about half.\n- (score 2) For each measured species, try both a raise (about 10x) and a knockdown (about 0.1x) so that both sides of saturation and the low-level regime are constrained.\n- (score 1) Max relative change near 0.001 after a run means the fit has converged, not that parameters are accurate. Use the remaining budget on a new intervention type to test identifiability, not on repeats of the same type.\n- (score 1) Prediction error on new experiments can drop to near zero while parameter error stays around 0.07. Judge progress by parameter error where the true values are known, not by the prediction fit alone.\n- (score 1) When a late run worsens the parameter error, consider a different intervention type next time instead of repeating a similar one, since the last-run choice did not improve the fit here.\n- (score 1) Use measured-species interventions first, since they gave the largest early drops. Save hidden-species interventions for later runs, and expect them to add smaller gains.",
+  "plan": "**Budget:** 150 total. With 10 points and 2 measured species, each run costs 5 + 20 = 25, so six runs use the full budget exactly. Keep 10 points per run.\n\n1. **Run 1 (baseline):** reference amounts (x=0.977, y=0.8, y0=0.1), measure x and y, 10 points with early spacing (dense before t\u224810, sparser to t_end=17.5). This sets the reference dynamics and the fit's starting error.\n2. **Run 2 (x-production probe):** default amounts (x=0, y=0.8, y0=0.1), same measurements and spacing. Starting from zero isolates x production (beta_x and its coupling) without the decay signal dominating.\n3. **Run 3 (y raise):** y at 10x (8.0), with x at reference. This pushes y into the saturation regime to constrain beta_y, alpha_y and the saturation constant k/alpha_k.\n4. **Run 4 (y knockdown):** y at 0.1x (0.08), with x at reference. This constrains the low-level regime and the y-dependent terms.\n5. **Run 5 (hidden-species intervention):** y0 at 10x or 0.1x, chosen after comparing runs 1\u20134, since alpha_0 is likely tied to y0 and hidden-species interventions gave smaller gains in earlier models. Measure x and y as usual.\n6. **Run 6 (final check):** a different intervention level from runs 3\u20134 (for example x at 0.1x with y at 10x) as a nonlinearity check. Buy it only if the per-run parameter error and max relative change are still falling. If they have plateaued, use it on the least-explored parameter (alpha_k or k).\n7. After each run, record the per-parameter error and the max relative change. Do not judge an intervention by one step; a knockdown can temporarily worsen the fit, so confirm recovery in the next run.\n8. Judge the final result by parameter error, not by prediction fit, since prediction error can be near zero while parameter error remains.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8669164088201865,
+      "ci95_low": 0.5469872751954904,
+      "ci95_high": 1.373969914771949,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1603683063045185,
+      "ci95_low": 0.7321429051648785,
+      "ci95_high": 1.8390598294096636,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.8018803393429789,
+      "ci95_low": 0.5059522895027222,
+      "ci95_high": 1.270894690993095,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.7869013393097554,
+      "ci95_low": 0.49650117941879074,
+      "ci95_high": 1.2471545758105642,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00011817469528749953,
+      "ci95_low": null,
+      "ci95_high": 0.00047046193571928123,
+      "identifiable": false
+    },
+    "alpha_k": {
+      "estimate": 1.6582155776541974,
+      "ci95_low": 1.046263297452382,
+      "ci95_high": 2.6280945806571103,
+      "identifiable": true
+    }
+  }
+}

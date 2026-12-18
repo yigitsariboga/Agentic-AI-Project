@@ -1,0 +1,507 @@
+{
+ "plan": "1. **Budget:** 150 total. Each run with 2 measured species \u00d7 10 points costs 25, so plan about 5 full runs plus one smaller final run (~15). Keep to about 10 points per measured species per run.\n2. **Run 1 (anchor):** Baseline, no intervention, species_2 and species_5 measured, 10 evenly spaced points over 0\u201320. Refit all 17 parameters and record chi2/point and parameter spread.\n3. **Run 2 (hidden knockdown A):** Knock down species_0 or species_1 (hidden, upstream of measured outputs, ideally next to a saturating Km-type term) to 0.1x. Use early spacing to capture the fast transient. Refit and compare error with Run 1.\n4. **Run 3 (hidden knockdown B):** Knock down a second hidden species, likely species_3 or species_4, also with early spacing. Choose whichever has the larger refit spread from the sensitivity ranking.\n5. **Decision rule after each run:** Compute parameter error (or refit spread) and keep the best fit seen, not the last one. If a knockdown worsens error, do not repeat that species. Move to the other hidden species.\n6. **Run 4:** Repeat the best-performing knockdown if it helped, or try a remaining hidden species (e.g., species_1 if it was not used) if the earlier knockdowns plateaued. Use even spacing for a raise-type run, early spacing for knockdowns.\n7. **Run 5 (optional):** Only a new hidden-species knockdown if error is still falling. Otherwise a baseline-like run with even spacing to add information on slow dynamics.\n8. **Final run (~15 cost, 2 points per species):** Verification. Repeat the best intervention with a small number of points. If the refit after it degrades error, discard it and report the earlier best fit.\n9. **Avoid:** 10x raises of measured species. They mostly increased error in earlier models and add little identifiability here.\n10. **Fit checks:** Expect chi2/point near 0.7\u20130.8 with 10% noise. Refit from several starting points if chi2 rises well above 1 (e.g., 4+).\n11. **Stopping:** Once error is near 0.03 or below and two runs bring no gain, spend the remaining budget on verification, not on new intervention types.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor run to fit all parameters before perturbations.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.99,
+    "chi2_per_point": 0.4695,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.88,
+      9.19
+     ],
+     [
+      5.62,
+      10.5
+     ],
+     [
+      5.39,
+      8.98
+     ],
+     [
+      6.33,
+      8.71
+     ],
+     [
+      6.08,
+      9.94
+     ],
+     [
+      6.34,
+      11.5
+     ],
+     [
+      6.16,
+      9.26
+     ],
+     [
+      7.06,
+      10.3
+     ],
+     [
+      7.18,
+      9.07
+     ],
+     [
+      6.7,
+      8.38
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_1"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the species_1 knockdown far above other candidates (a-optimal score drops ~1e12 to ~1e8); it is hidden and feeds measured species.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 9993.0,
+    "chi2_per_point": 0.5606,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.15,
+      10.1
+     ],
+     [
+      5.5,
+      7.91
+     ],
+     [
+      5.77,
+      10.1
+     ],
+     [
+      4.92,
+      9.23
+     ],
+     [
+      3.47,
+      9.5
+     ],
+     [
+      1.24,
+      8.25
+     ],
+     [
+      0.248,
+      9.55
+     ],
+     [
+      0.253,
+      10.7
+     ],
+     [
+      0.291,
+      10.9
+     ],
+     [
+      0.282,
+      9.49
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_3"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Species_3 knockdown has the lowest predicted a-optimal score (21.9M vs 62.7M for species_4 and 222M for species_0), so it is the most informative next hidden-species perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 1582.0,
+    "chi2_per_point": 0.6114,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.65,
+      8.82
+     ],
+     [
+      6.15,
+      8.91
+     ],
+     [
+      7.08,
+      8.02
+     ],
+     [
+      5.51,
+      8.01
+     ],
+     [
+      6.37,
+      9.36
+     ],
+     [
+      6.56,
+      9.25
+     ],
+     [
+      6.57,
+      8.03
+     ],
+     [
+      9.62,
+      1.14
+     ],
+     [
+      8.81,
+      0.434
+     ],
+     [
+      9.21,
+      0.502
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_4"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Species_4 knockdown has the largest predicted a-optimal improvement (1.4e9 to 6.9e6) among remaining hidden species, and species_4 has not been tested yet.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 13.27,
+    "chi2_per_point": 0.6947,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.63,
+      10.5
+     ],
+     [
+      5.25,
+      9.2
+     ],
+     [
+      6.05,
+      8.21
+     ],
+     [
+      6.0,
+      8.13
+     ],
+     [
+      6.93,
+      8.79
+     ],
+     [
+      6.25,
+      6.55
+     ],
+     [
+      8.34,
+      3.34
+     ],
+     [
+      9.39,
+      2.05
+     ],
+     [
+      7.39,
+      2.05
+     ],
+     [
+      8.36,
+      2.28
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_0"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "species_0 is the only untested hidden species; it feeds measured outputs through saturating terms and is the largest remaining a-optimal gain.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 24.64,
+    "chi2_per_point": 0.7158,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.19,
+      8.99
+     ],
+     [
+      6.24,
+      9.31
+     ],
+     [
+      6.12,
+      7.81
+     ],
+     [
+      5.17,
+      9.36
+     ],
+     [
+      5.38,
+      9.47
+     ],
+     [
+      1.86,
+      8.57
+     ],
+     [
+      0.121,
+      9.69
+     ],
+     [
+      0.107,
+      8.49
+     ],
+     [
+      0.121,
+      10.6
+     ],
+     [
+      0.114,
+      8.22
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_1"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the species_1 knockdown the largest predicted gain among the remaining options, and the spend exactly uses the last 25 budget units. Its earlier run only fit at chi2 0.56 and is the only hidden-species knockdown not yet repeated, so a second early run tests the same handle with fresh timepoints.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 1.405,
+    "chi2_per_point": 0.7264,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.33,
+      8.68
+     ],
+     [
+      6.15,
+      10.5
+     ],
+     [
+      6.06,
+      8.77
+     ],
+     [
+      5.89,
+      9.3
+     ],
+     [
+      3.15,
+      10.8
+     ],
+     [
+      1.04,
+      10.5
+     ],
+     [
+      0.241,
+      10.2
+     ],
+     [
+      0.245,
+      9.21
+     ],
+     [
+      0.217,
+      8.99
+     ],
+     [
+      0.247,
+      9.67
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011536,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1245,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2424,
+    "usd": 0.000926
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4205,
+    "cache_read_input_tokens": 31739,
+    "cache_creation_input_tokens": 65492,
+    "usd": 0.01061
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1245,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2424,
+    "usd": 0.0009259,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,169 @@
+{
+  "model": "m036",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.668869723993781,
+    0.010074427965482623,
+    156.11913966482936,
+    0.6661400665876166,
+    0.13442839985860125,
+    0.016788147285626196,
+    26.3216959368728,
+    0.020686610772982367,
+    0.09880751860878927,
+    909.2346943971302
+  ],
+  "estimate": [
+    0.9046176535175617,
+    0.09063402710394512,
+    9.915833711131503,
+    0.5133332078144834,
+    0.10013287755053388,
+    0.10350065858341347,
+    11.124780829850904,
+    0.007190749003032089,
+    0.058045891339962526,
+    217.11875824126224
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.4149704052742968,
+  "param_error_final": 0.09781113881579051,
+  "param_error_all_initial": 0.3842307493809674,
+  "param_error_all_final": 0.21850010099824718,
+  "heldout_error_initial": 0.9430345597725124,
+  "heldout_error_final": 0.018229432465420022,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.00695895,
+  "llm_usage": {
+    "total_usd": 0.006959,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1542,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2036,
+        "usd": 0.001026
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 28,
+        "output_tokens": 2887,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 35894,
+        "usd": 0.005933
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Start with one unperturbed reference run measuring the observable species over the full time horizon (about 10 evenly spaced points). It shows the overall dynamics, but it usually leaves some parameters weakly constrained, so plan perturbations next.\n- (score 4) Follow the reference run with interventions that change the system: raise a starting amount (about 5x) to excite fast transients, or knock a species down (to about 0.1x) to isolate its own decay and production terms. Vary one species per run, and include hidden species as intervention targets even though they cannot be measured. Each such run should reduce the parameter error sharply, as the reference run alone did not.\n- (score 4) Do not treat a small max-relative-change as a stop signal unless it has actually dropped below a few percent across consecutive refits. If it stays large (hundreds or more) after several runs, some parameters are still unidentifiable, so plan the next run around the parameter with the largest uncertainty rather than assuming convergence.\n- (score 3) Knocking down a hidden or downstream species can increase error. Raising a hidden species' starting amount (about 10x) was more informative than knocking it down, so prefer raises for hidden targets.\n- (score 3) Re-check the ranking of remaining interventions after every refit. The most useful run was not always the one planned in advance (a Y raise beat the planned X raise), so choose each next run from the current uncertainty.\n- (score 2) Rank candidate interventions by the parameter error they actually reduce after each refit, not by a fixed rule about which species is the driver. Hidden-species raises can be the most informative, so test them early rather than deferring them.\n- (score 2) Do not assume the fit has converged just because the budget is nearly spent. If the max relative change is still above about 0.5 after the planned runs, keep using the remaining budget on the parameter with the largest uncertainty.\n- (score 2) Max relative change is not monotone across refits (it jumped to 182 then fell to 0.04 and rose to 0.21). Judge convergence by the parameter error trend and by stability across at least two consecutive refits, not by one value.\n- (score 1) Use about 10 points per run (cost ~25 of a 150 budget), giving 5 to 6 experiments. Use early-dense spacing for perturbation runs and even spacing for source or initial-amount runs. Do not assume a reserve is left; plan the total number of runs against the budget from the start.\n- (score 1) Expect a raise of a starting amount to sometimes increase parameter error (here a 5x Z raise did, 0.274 to 0.309). If a run makes the fit worse, do not assume that species is informative; check the next candidate and consider a milder factor (2 to 3x) before repeating a large raise.\n- (score 1) Hidden upstream species raises (about 5x to 10x) were the most informative runs. A raise of a measured product (x3p) gave only a small gain, so test hidden upstream raises before measured-product raises.\n- (score 1) Do not trust max relative change to judge progress. Watch the parameter error trend across refits; a large max change can coexist with a rapidly falling error, and the final run may give the biggest drop.\n- (score 1) Plan a fixed total run count from the budget at the start, then spend the last slot on the hidden species or parameter with the largest remaining uncertainty; the final run is often the most valuable.",
+  "plan": "**Experiment plan (budget 150; 8 points \u00d7 2 species = 21 per run, so 7 runs = 147)**\n\n1. **Run 1, reference:** M=1, P=1, 8 points, even spacing over 0\u201360, measuring M and P. This gives the overall dynamics and sets the baseline for all refits.\n2. **Run 2, P raised 5x (P=5, M=1):** early-dense spacing (more points in 0\u201310) to catch fast protein decay. This should constrain ProteinD_D and the DBT terms that act on P.\n3. **Run 3, M raised 5x (M=5, P=1):** early-dense spacing. This excites mRNA decay (mRNAD_D) and the M-dependent part of the DBT/translation response.\n4. **Run 4, M knocked down to 0.1x:** even spacing. With M low, P's trajectory mainly reflects TL_V and protein decay, and M's recovery isolates TC_Vm, TC_Pcrit, and TC_Keq.\n5. **Run 5, P knocked down to 0.1x:** even spacing. This isolates TL_V and the protein-side DBT terms (DBT_k1, DBT_k2, DBT_J, DBT_Keq) without M feedback.\n6. **Run 6, adaptive:** after refitting, pick the parameter with the largest relative uncertainty (likely a DBT parameter, given the high initial guesses for DBT_k1 and DBT_Keq). Raise whichever species most strongly drives it, at 10x if the parameter is weakly coupled, or at 2\u20133x if a 5x raise worsened the error on the previous refit.\n7. **Run 7, final:** repeat the adaptive choice on the remaining largest-uncertainty parameter, using a different factor or spacing than run 6 for coverage.\n\n**Convergence checks:** judge progress by the parameter-error trend and by stability of the fit across two consecutive refits, not by a single max-relative-change value. Do not stop early because the budget is nearly spent if the error is still falling or the max change is above about 0.5.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.9046176535175617,
+      "ci95_low": 0.5707751524333443,
+      "ci95_high": 1.43372236084013,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.09063402710394512,
+      "ci95_low": 0.057186205061051085,
+      "ci95_high": 0.1436452525623787,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 9.915833711131503,
+      "ci95_low": 6.256468106682712,
+      "ci95_high": 15.715537346348736,
+      "identifiable": true
+    },
+    "TL_V": {
+      "estimate": 0.5133332078144834,
+      "ci95_low": 0.32389135763612564,
+      "ci95_high": 0.8135783065294009,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.10013287755053388,
+      "ci95_low": 0.06317957451444522,
+      "ci95_high": 0.15869991597138342,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.10350065858341347,
+      "ci95_low": 0.0653045006917417,
+      "ci95_high": 0.16403748920409392,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 11.124780829850904,
+      "ci95_low": 7.019262170326886,
+      "ci95_high": 17.63158940485259,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.007190749003032089,
+      "ci95_low": null,
+      "ci95_high": 0.011396569143602094,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.058045891339962526,
+      "ci95_low": 0.03662448145784861,
+      "ci95_high": 0.0919965380350441,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 217.11875824126224,
+      "ci95_low": 136.9926751367439,
+      "ci95_high": 545.3776628524353,
+      "identifiable": true
+    }
+  }
+}

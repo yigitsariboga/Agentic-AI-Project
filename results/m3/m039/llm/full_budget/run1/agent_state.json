@@ -1,0 +1,593 @@
+{
+ "plan": "**Experiment plan (budget 210; each run = 5 + 1 per measured value)**\n\n1. **Unit size:** Measure Ca_cyt, CaER, and CaM at 6 time points each (18 values, cost 23). That allows 9 runs (207 total), with 3 left over. Skip a separate baseline; the default run is the reference.\n2. **Run 1:** Knock Ca_cyt down to 0.1x, using early-dense sampling. This targets the fast cytosolic transients that constrain v1_Kch, v1_K1, and v3_Kleak.\n3. **Run 2:** Knock CaPr down to 0.1x (hidden, upstream of Pr), using early spacing. This probes v9 and v12 through the protein-bound pool.\n4. **Run 3:** Knock Pr down to 0.1x, using even spacing to capture slow dynamics for v11_Kminus and v12_Kplus.\n5. After each refit, track max_relative_change and the parameter error against the truth-proxy. Keep the best fit seen so far, not the latest.\n6. **Runs 4\u20136:** Rank the remaining candidates by an A-optimal sensitivity score, then buy the top ones. Include raises of CaER and CaM (10x) and a 0.1x knockdown of CaER. Use a different spacing for any species re-bought.\n7. Do not repeat an intervention that has failed to lower error on two tries. Switch species or direction instead.\n8. **Runs 7\u20139:** Use these on whichever species or direction has produced the largest error drop. If error plateaus, test an untried species or direction, such as a raise of CaPr or Pr.\n9. Stop early if the predicted gain is marginal. The last refit can worsen the estimate, so report the best-scoring fit, not necessarily the final one.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Pr"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks the Pr 0.1x knockdown highest among candidates for reducing the A-optimal score (all parameters currently unidentifiable), with the best ratio of gain to cost so far.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.7109,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     3.0,
+     6.0,
+     9.0,
+     12.0,
+     15.0,
+     18.0,
+     21.0,
+     24.0,
+     27.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.449,
+      0.699,
+      0.766
+     ],
+     [
+      0.479,
+      0.613,
+      1.31
+     ],
+     [
+      0.442,
+      0.671,
+      1.78
+     ],
+     [
+      0.479,
+      0.73,
+      2.85
+     ],
+     [
+      0.451,
+      0.723,
+      3.1
+     ],
+     [
+      0.519,
+      0.836,
+      3.11
+     ],
+     [
+      0.508,
+      0.661,
+      3.5
+     ],
+     [
+      0.455,
+      0.77,
+      4.51
+     ],
+     [
+      0.48,
+      0.735,
+      4.85
+     ],
+     [
+      0.466,
+      0.847,
+      3.99
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaPr"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a CaPr 0.1x knockdown gives the largest A-optimal drop (about 3.7e9 to 7e3) among candidates, and CaPr is an untried hidden upstream species.",
+   "cost": 23.0,
+   "remaining_budget": 152.0,
+   "fit": {
+    "max_relative_change": 362.4,
+    "chi2_per_point": 0.7189,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.119,
+     0.475,
+     1.89,
+     7.54,
+     30.0
+    ],
+    "values": [
+     [
+      0.345,
+      0.817,
+      0.269
+     ],
+     [
+      0.262,
+      0.755,
+      0.318
+     ],
+     [
+      0.018,
+      0.755,
+      0.295
+     ],
+     [
+      0.00555,
+      0.935,
+      0.243
+     ],
+     [
+      0.00537,
+      0.852,
+      0.273
+     ],
+     [
+      0.00722,
+      1.37,
+      0.304
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaER"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a CaER 0.1x knockdown with early sampling as the top A-optimal reducer (57.7k vs 134k now), and CaER is an untried direction.",
+   "cost": 29.0,
+   "remaining_budget": 123.0,
+   "fit": {
+    "max_relative_change": 136.5,
+    "chi2_per_point": 0.7764,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      0.145,
+      0.072,
+      0.284
+     ],
+     [
+      0.07,
+      0.0858,
+      0.249
+     ],
+     [
+      0.0338,
+      0.0657,
+      0.293
+     ],
+     [
+      0.0376,
+      0.0783,
+      0.301
+     ],
+     [
+      0.0346,
+      0.0799,
+      0.282
+     ],
+     [
+      0.0399,
+      0.0673,
+      0.274
+     ],
+     [
+      0.0303,
+      0.0843,
+      0.302
+     ],
+     [
+      0.0299,
+      0.0645,
+      0.328
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ca_cyt",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Ca_cyt raise gives the largest A-optimal drop (213k to 96k) among candidates, and this direction has not been tried yet.",
+   "cost": 35.0,
+   "remaining_budget": 88.0,
+   "fit": {
+    "max_relative_change": 8.364,
+    "chi2_per_point": 0.8677,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.582,
+      1.2,
+      0.611
+     ],
+     [
+      0.528,
+      0.916,
+      0.761
+     ],
+     [
+      0.451,
+      0.818,
+      0.979
+     ],
+     [
+      0.496,
+      0.644,
+      1.12
+     ],
+     [
+      0.337,
+      0.685,
+      0.977
+     ],
+     [
+      0.335,
+      0.527,
+      0.989
+     ],
+     [
+      0.28,
+      0.79,
+      0.785
+     ],
+     [
+      0.306,
+      0.745,
+      0.645
+     ],
+     [
+      0.316,
+      0.61,
+      0.497
+     ],
+     [
+      0.322,
+      0.821,
+      0.258
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "CaM"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a CaM 0.1x knockdown gives the largest A-optimal drop (9120 to 3320) and CaM has not been perturbed yet in the downward direction.",
+   "cost": 35.0,
+   "remaining_budget": 53.0,
+   "fit": {
+    "max_relative_change": 2.534,
+    "chi2_per_point": 0.8854,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.356,
+      0.725,
+      0.0289
+     ],
+     [
+      0.363,
+      0.736,
+      0.0243
+     ],
+     [
+      0.312,
+      0.731,
+      0.032
+     ],
+     [
+      0.321,
+      0.64,
+      0.0256
+     ],
+     [
+      0.252,
+      0.696,
+      0.0275
+     ],
+     [
+      0.0471,
+      0.904,
+      0.0308
+     ],
+     [
+      0.0853,
+      0.894,
+      0.0317
+     ],
+     [
+      0.0882,
+      0.868,
+      0.0288
+     ],
+     [
+      0.0602,
+      0.995,
+      0.0309
+     ],
+     [
+      0.0398,
+      0.863,
+      0.0301
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "CaER 10x raise is untried in the upward direction and gives the largest predicted A-optimal reduction, mainly constraining v7_Kout and v7_K3, which are the least identified parameters.",
+   "cost": 29.0,
+   "remaining_budget": 24.0,
+   "fit": {
+    "max_relative_change": 1.963,
+    "chi2_per_point": 0.8693,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0805,
+     0.216,
+     0.579,
+     1.55,
+     4.17,
+     11.2,
+     30.0
+    ],
+    "values": [
+     [
+      4.81,
+      4.47,
+      1.97
+     ],
+     [
+      3.07,
+      3.17,
+      3.85
+     ],
+     [
+      0.701,
+      0.987,
+      5.99
+     ],
+     [
+      0.579,
+      0.747,
+      7.13
+     ],
+     [
+      0.455,
+      0.767,
+      5.97
+     ],
+     [
+      0.463,
+      0.61,
+      5.45
+     ],
+     [
+      0.455,
+      0.718,
+      5.07
+     ],
+     [
+      0.491,
+      0.775,
+      5.23
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Ca_cyt"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "Ca_cyt 0.1x knockdown is untried in the downward direction and gives the largest predicted A-optimal drop (11500 to 8530) of the affordable options; 6 points x 3 species costs 23 of the 24 remaining.",
+   "cost": 23.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.448,
+    "chi2_per_point": 0.8985,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.119,
+     0.475,
+     1.89,
+     7.54,
+     30.0
+    ],
+    "values": [
+     [
+      0.0345,
+      0.893,
+      0.345
+     ],
+     [
+      0.0362,
+      0.829,
+      0.347
+     ],
+     [
+      0.035,
+      0.744,
+      0.235
+     ],
+     [
+      0.0353,
+      0.929,
+      0.256
+     ],
+     [
+      0.0361,
+      1.45,
+      0.254
+     ],
+     [
+      0.0377,
+      2.61,
+      0.326
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.013938,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1427,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2236,
+    "usd": 0.000993
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 42,
+    "output_tokens": 6599,
+    "cache_read_input_tokens": 42100,
+    "cache_creation_input_tokens": 73756,
+    "usd": 0.012944
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1427,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2236,
+    "usd": 0.0009934,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

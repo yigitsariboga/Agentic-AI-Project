@@ -1,0 +1,253 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Open with one baseline run at reference starting amounts, measuring two species with even time spacing, so the fit has a common anchor before any intervention is chosen.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The even-spaced baseline run at reference amounts gave a usable common anchor (chi2 per point 0.38), and the fit improved steadily from there."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The baseline run with two observable species and even spacing gave a common anchor; parameter error fell from 0.587 to 0.396 after it, and the refit was stable enough to guide later choices."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline run with even spacing on two species gave a common anchor; the fit converged to a low final error."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Spend the rest of the budget on interventions that change the system: knock each species down (to about 0.1) and raise each key starting amount 10x. Each intervention isolates that species' own decay and the production it drives, which a plain run mixes together. This works even for hidden species.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Knockdowns and raises were the main source of improvement. Parameter error fell from 0.60 to 0.18 after the x2 knockdown and to 0.069 by the end. Interventions on hidden or downstream species helped as well."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Raises and a knockdown of the key species drove most of the error reduction (0.321 to 0.154 after the Rho raise). Intervening on species, not just repeating plain runs, was the main gain."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Knockdowns isolated species' own decay and gave the biggest error drop (0.386 to 0.15 at the Y knockdown). The 10x raise of Y was the one intervention that made the error worse, so the raise half is less reliable."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Refit after every run and let the largest remaining confidence interval pick the next experiment. Use early time spacing for fast responses (knockdowns, decay) and even spacing for slower or saturating behavior. With a tight budget, keep a fixed run format (for example 10 points x 2 species) so the final run can be bought exactly.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Refitting after each run and choosing the next experiment from the sensitivity analysis worked. The fixed 10x3 format let the budget be spent exactly (210 of 210)."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after each run and keeping a fixed 10x2 format let the 150 budget close exactly at 6 runs. Spacing choices (early for fast responses, even for the anchor) were used, though selection followed sensitivity scores more than CI width."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Refitting after every run and choosing by widest intervals with early spacing for fast knockdown responses worked; the fixed 10x2 format let the budget be spent exactly."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Rank candidate interventions by a predicted sensitivity or optimal-design score before buying them; in practice this tracked realized error reduction reasonably well.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Ranking candidates by predicted optimal-design score before buying was followed each time, and each purchase reduced error. The ranking tracked realized gains reasonably well, as the lesson said."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Optimal-design ranking picked the X raise and the Y and X knockdowns, and each of those reduced the error. The ranking tracked realized gains reasonably well."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "A run that temporarily raises the fit's max relative change or chi2 can still be valuable. Judge each experiment by how much it shrinks the widest remaining confidence intervals, not by whether the fit looks smoother.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Raises of Y and Rho pushed chi2 per point up (2.19, 2.32), yet parameter error fell sharply. Judging runs by error and CI shrinkage, not by fit smoothness, was correct here."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The Y raise temporarily raised error (0.443 to 0.459) and max relative change jumped to 24, but later runs still reduced error. Judging by the interval shrinkage was correct."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Measure every observable species in every run when the per-point cost is the same. The extra species add constraints at no extra budget, and the cost stays predictable for the final purchase.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Both observable species were measured in every run at the same per-point cost, which added constraints for free and kept the final purchase predictable."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Measuring both X and Y in every run cost nothing extra and kept the cost predictable for the final purchase."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Do not repeat the same intervention on the same species back to back. The second raise of one species gave a much smaller gain than the first, so after one intervention on a species, prefer a different species or a knockdown until the remaining score gains are compared.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "No back-to-back repeat of the same intervention happened in this run, so it neither helped nor hurt."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Expect the largest error drop from the first one or two interventions that touch many parameters at once (a 10x raise of a central starting amount). Spend the early budget there and leave small, targeted knockdowns for the end.",
+   "score": 0,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "The largest early drop did not come from a 10x raise of a central amount. The Y raise was the first intervention and increased error, while the Y knockdown gave the largest drop. Early budget on a big raise is not guaranteed to pay off."
+    }
+   ],
+   "removed": "m184",
+   "why": "The largest early drop did not come from a 10x raise of a central amount. The Y raise was the first intervention and increased error, while the Y knockdown gave the largest drop. Early budget on a big raise is not guaranteed to pay off."
+  },
+  {
+   "id": 9,
+   "text": "Hidden species are constrained only indirectly, through the measured species they feed. Choose interventions that move the measured outputs strongly, so that hidden-state parameters are pinned by their effect on visible species.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The hidden species Z was pinned through its effect on X and Y. The final Z knockdown still gave a further error drop (0.139 to 0.061), so measured outputs carried the hidden-state information."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Prefer knockdowns of measured species (to about 0.1) with early spacing as the first interventions. In this run they gave larger error drops than 10x raises, because they isolate each species' own decay.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 11,
+   "text": "A large starting-amount raise can push max relative change very high and still fail to help. Before spending more budget on that species, check whether its knockdown is predicted to be more informative.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 12,
+   "text": "Keep the per-run cost fixed and plan the budget so the final run is affordable. Reserve the last purchase for the candidate with the lowest predicted design score after a refit, even if it is a small targeted knockdown.",
+   "score": 1,
+   "added": "m184"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Baseline run with even spacing on two species gave a common anchor; the fit converged to a low final error."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Knockdowns isolated species' own decay and gave the biggest error drop (0.386 to 0.15 at the Y knockdown). The 10x raise of Y was the one intervention that made the error worse, so the raise half is less reliable."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Refitting after every run and choosing by widest intervals with early spacing for fast knockdown responses worked; the fixed 10x2 format let the budget be spent exactly."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "Optimal-design ranking picked the X raise and the Y and X knockdowns, and each of those reduced the error. The ranking tracked realized gains reasonably well."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "The Y raise temporarily raised error (0.443 to 0.459) and max relative change jumped to 24, but later runs still reduced error. Judging by the interval shrinkage was correct."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Measuring both X and Y in every run cost nothing extra and kept the cost predictable for the final purchase."
+   },
+   {
+    "id": 7,
+    "vote": 0,
+    "why": "No back-to-back repeat of the same intervention happened in this run, so it neither helped nor hurt."
+   },
+   {
+    "id": 8,
+    "vote": -1,
+    "why": "The largest early drop did not come from a 10x raise of a central amount. The Y raise was the first intervention and increased error, while the Y knockdown gave the largest drop. Early budget on a big raise is not guaranteed to pay off."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "The hidden species Z was pinned through its effect on X and Y. The final Z knockdown still gave a further error drop (0.139 to 0.061), so measured outputs carried the hidden-state information."
+   }
+  ],
+  "new_lessons": [
+   "Prefer knockdowns of measured species (to about 0.1) with early spacing as the first interventions. In this run they gave larger error drops than 10x raises, because they isolate each species' own decay.",
+   "A large starting-amount raise can push max relative change very high and still fail to help. Before spending more budget on that species, check whether its knockdown is predicted to be more informative.",
+   "Keep the per-run cost fixed and plan the budget so the final run is affordable. Reserve the last purchase for the candidate with the lowest predicted design score after a refit, even if it is a small targeted knockdown."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001413,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1792,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4136,
+    "usd": 0.001413
+   }
+  }
+ }
+}

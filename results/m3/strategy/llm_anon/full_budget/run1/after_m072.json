@@ -1,0 +1,167 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Perturbation experiments beat extra baseline points: after one reference-condition run, each intervention (raising a starting amount ~3-10x, or knocking a species down) cut parameter error far more than another plain run. Plan for a baseline plus several varied interventions rather than repeated baselines.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Every paid run after the baseline was an intervention (raised or knocked-down starting amounts). Prediction error fell from 0.78 to 0.11 and parameter error from 0.44 to 0.32, though the gain per run shrank over time."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Error fell from 0.39 after the baseline to 0.029 after the sp2 knockdown, the largest single gain, while later plain runs gave only small improvements."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Pick each next intervention from a sensitivity or identifiability ranking of the still-uncertain parameters, not by intuition. Knockdowns of the most abundant or dominant measured species and of hidden species (sampled through measured ones) were the most informative; re-rank after every refit.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Each intervention was chosen from the a-optimal/sensitivity ranking after refits, and the ranking pointed at the parameter that stayed unidentifiable. The ranking worked as a guide, but the final pick was a repeat of an earlier intervention."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Ranking-based choice of interventions worked; the top-ranked knockdown of the abundant species sp2 gave the biggest drop, and the ranking was re-run after each refit."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Do not trust one refit as final: after a new experiment the parameter error can rise before it falls. Keep buying informative perturbations while refits still move parameters substantially (more than about 0.1 in log10). Stop early once the last two refits barely change the estimates and the ranking points only at a single hard-to-identify parameter.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Parameter error rose after the first intervention (0.36 to 0.46) and then fell over later refits, so one refit was not a reliable stopping signal. The run used the full budget, and the last refits still moved some parameters by about 0.2 in log space."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Error rose slightly at the last step (0.008 to 0.009) after the sp4 raise, so refits do not always fall monotonically. The early-stop rule was not tested because the budget ran out first."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "If a species has default starting amount 0, a multiplicative factor does nothing; set an absolute nonzero starting amount (e.g. ~1) for that intervention instead.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The agent correctly avoided a factor change on sp6 (default 0) and noted the need for an absolute amount; this was applied and not harmed the run."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Do not repeat the same intervention type to chase one stubborn parameter. Repeating the sp3 raise gave only a small gain (error 0.317 vs 0.323), so pick a different species or a knockdown of a different measured species instead.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The run did not repeat an intervention type (sp2 knock, sp5 raise, sp3 knock, sp4 raise were all different), so the specific sp3 example did not apply. Reworded to be general."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Use early-spaced sampling after a perturbation to resolve fast transients, and even spacing for the baseline. Early spacing gave the largest information gains in this run.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Early spacing was used after each perturbation; the largest gain came from the early-sampled sp2 knockdown, while the even-spaced baseline gave only a small gain."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Vary both intervention type and target across experiments (knockdowns of different species, raises of different species) rather than repeating one kind; this avoids chasing a single parameter with diminishing returns.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 8,
+   "text": "When the error is already small (below about 0.02) and the last few experiments give only marginal gains, redirect the remaining budget to the top-ranked still-uncertain parameter instead of following a fixed plan; a fixed-order plan can waste runs on already-identified parameters.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 9,
+   "text": "Use a baseline at the start only as one cheap anchor; the largest early gains came from knocking down the most abundant species, so schedule that intervention early rather than after several plain runs.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Error fell from 0.39 after the baseline to 0.029 after the sp2 knockdown, the largest single gain, while later plain runs gave only small improvements."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Ranking-based choice of interventions worked; the top-ranked knockdown of the abundant species sp2 gave the biggest drop, and the ranking was re-run after each refit."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Error rose slightly at the last step (0.008 to 0.009) after the sp4 raise, so refits do not always fall monotonically. The early-stop rule was not tested because the budget ran out first."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "The agent correctly avoided a factor change on sp6 (default 0) and noted the need for an absolute amount; this was applied and not harmed the run."
+   },
+   {
+    "id": 5,
+    "vote": 0,
+    "why": "The run did not repeat an intervention type (sp2 knock, sp5 raise, sp3 knock, sp4 raise were all different), so the specific sp3 example did not apply. Reworded to be general."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Early spacing was used after each perturbation; the largest gain came from the early-sampled sp2 knockdown, while the even-spaced baseline gave only a small gain."
+   }
+  ],
+  "new_lessons": [
+   "Vary both intervention type and target across experiments (knockdowns of different species, raises of different species) rather than repeating one kind; this avoids chasing a single parameter with diminishing returns.",
+   "When the error is already small (below about 0.02) and the last few experiments give only marginal gains, redirect the remaining budget to the top-ranked still-uncertain parameter instead of following a fixed plan; a fixed-order plan can waste runs on already-identified parameters.",
+   "Use a baseline at the start only as one cheap anchor; the largest early gains came from knocking down the most abundant species, so schedule that intervention early rather than after several plain runs."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001335,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1650,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4073,
+    "usd": 0.001335
+   }
+  }
+ }
+}

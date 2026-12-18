@@ -1,0 +1,511 @@
+{
+ "plan": "1. Budget: 150 = six runs at 5 + (2 species \u00d7 10 points) = 25 each. Keep 10 time points per measured species (RL and Ga) in every run, on the same t grid to 1300, so each purchase informs all rate constants.\n2. Run 1 (baseline): start from reference amounts, not defaults. The default has RL = 0 and Ga = 0, so the system would sit near zero and reveal little. Use even spacing.\n3. Run 2 (fast transients): same reference start, early-dense spacing. Reaction_0 (L binding R) is fast with L at 6e17, so the early points matter for k2 and the binding dynamics.\n4. Refit in log-space after each purchase. Record mean |log10 error| per parameter, chi-squared per point (flag if well above 1), and parameter change between refits.\n5. Choose run 3 from the refit's least-identified parameter. Likely candidates are the Gbg/Gd recombination (reaction_3) and the G-to-Ga/hydrolysis steps (reactions 2, 4, 5), which have little direct signal in RL or Ga.\n6. Run 3: knock down an intervenable hidden species to 0.1\u00d7 of reference (Gbg or Gd is a good first choice). This isolates its outflow or source rate, which cannot be measured directly.\n7. Run 4: knock down or raise a different hidden species (G, or Ga as a measured species at 0.1\u00d7) to probe another reaction. Do not repeat the same perturbation kind if it did not reduce held-out error.\n8. Run 5: raise a substrate-like species (R or RL) at a high start (up to 10\u00d7) only if the A-optimal score for it is large. Skip it if R is already well identified, since a raise can worsen the fit.\n9. Rank every candidate by predicted held-out error reduction after each refit. Expect a temporary fit deterioration after a perturbation; judge it by the next refit's held-out error.\n10. Run 6 (final): spend the last run on the candidate that targets the worst-identified parameter, not the top overall score. Use early spacing if the fast k2/binding dynamics are still uncertain, otherwise even spacing.\n11. Stop early only if held-out prediction errors on candidates are near zero and the last two purchases no longer change the parameters materially. Otherwise use the full budget.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline from reference amounts gives the reference trajectory of the measurable species RL and Ga, which is needed before any perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 95.52,
+    "chi2_per_point": 0.6484,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6960.0,
+      3650.0
+     ],
+     [
+      3750.0,
+      3150.0
+     ],
+     [
+      2490.0,
+      2040.0
+     ],
+     [
+      2150.0,
+      1540.0
+     ],
+     [
+      1620.0,
+      1420.0
+     ],
+     [
+      1420.0,
+      1410.0
+     ],
+     [
+      1220.0,
+      1010.0
+     ],
+     [
+      1280.0,
+      1050.0
+     ],
+     [
+      1240.0,
+      876.0
+     ],
+     [
+      1120.0,
+      786.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gd",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Gd raise 10x gives the largest predicted A-optimal drop (57700 -> ~21300) and informs reaction_2, 3, 6 which are poorly identified.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 9.41,
+    "chi2_per_point": 0.72,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6370.0,
+      6460.0
+     ],
+     [
+      3860.0,
+      3320.0
+     ],
+     [
+      2980.0,
+      2920.0
+     ],
+     [
+      2150.0,
+      1940.0
+     ],
+     [
+      1700.0,
+      1530.0
+     ],
+     [
+      1650.0,
+      1080.0
+     ],
+     [
+      1150.0,
+      1090.0
+     ],
+     [
+      1090.0,
+      1120.0
+     ],
+     [
+      1180.0,
+      1080.0
+     ],
+     [
+      1110.0,
+      909.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x R raise with early spacing cuts the A-optimal score from 17200 to about 4280, the largest predicted drop among candidates, and it tightens reaction_0 and reaction_1.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 9.178,
+    "chi2_per_point": 0.6748,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      82700.0,
+      5110.0
+     ],
+     [
+      96300.0,
+      7920.0
+     ],
+     [
+      110000.0,
+      7730.0
+     ],
+     [
+      83100.0,
+      7750.0
+     ],
+     [
+      90400.0,
+      9090.0
+     ],
+     [
+      81000.0,
+      9130.0
+     ],
+     [
+      56900.0,
+      8890.0
+     ],
+     [
+      32700.0,
+      8510.0
+     ],
+     [
+      8790.0,
+      4590.0
+     ],
+     [
+      1440.0,
+      1390.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "G",
+     "factor": 0.1
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows lowering G to 0.1x gives the largest A-optimal drop (8920 -> 3730) and is the only candidate that substantially tightens reaction_2 and reaction_3, the worst-identified parameters.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 286.3,
+    "chi2_per_point": 0.7826,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6710.0,
+      1570.0
+     ],
+     [
+      3500.0,
+      1050.0
+     ],
+     [
+      2790.0,
+      725.0
+     ],
+     [
+      2010.0,
+      591.0
+     ],
+     [
+      1770.0,
+      583.0
+     ],
+     [
+      1200.0,
+      472.0
+     ],
+     [
+      1140.0,
+      364.0
+     ],
+     [
+      1090.0,
+      348.0
+     ],
+     [
+      816.0,
+      337.0
+     ],
+     [
+      895.0,
+      364.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ga",
+     "factor": 0.1
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 0.1x Ga start gives the largest A-optimal drop (2690 -> 2190) among candidates, and it probes the Ga-driven reactions (4, 5, 6) that are only partly identified; early spacing catches the fast transient.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 185.1,
+    "chi2_per_point": 0.7983,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9070.0,
+      1110.0
+     ],
+     [
+      9810.0,
+      2150.0
+     ],
+     [
+      9670.0,
+      2940.0
+     ],
+     [
+      8370.0,
+      4560.0
+     ],
+     [
+      9960.0,
+      4770.0
+     ],
+     [
+      7220.0,
+      3940.0
+     ],
+     [
+      6640.0,
+      3750.0
+     ],
+     [
+      3730.0,
+      2380.0
+     ],
+     [
+      1940.0,
+      1590.0
+     ],
+     [
+      1060.0,
+      750.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Gbg"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Last affordable run (25 of 25 left). Gbg knockdown gives the lowest predicted A-optimal score after purchase (715 -> 667, tied with RL 0.1x) and tightens reactions 4-6; reactions 2 and 3 stay poorly identified, but no candidate helps them much.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 9.464,
+    "chi2_per_point": 0.7965,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6550.0,
+      3450.0
+     ],
+     [
+      4320.0,
+      3150.0
+     ],
+     [
+      3130.0,
+      1990.0
+     ],
+     [
+      2570.0,
+      1630.0
+     ],
+     [
+      1540.0,
+      1510.0
+     ],
+     [
+      1380.0,
+      1220.0
+     ],
+     [
+      1110.0,
+      1040.0
+     ],
+     [
+      1050.0,
+      872.0
+     ],
+     [
+      886.0,
+      811.0
+     ],
+     [
+      975.0,
+      846.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.013064,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1834,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2391,
+    "usd": 0.001216
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 42,
+    "output_tokens": 5514,
+    "cache_read_input_tokens": 62810,
+    "cache_creation_input_tokens": 67666,
+    "usd": 0.011848
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1834,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2391,
+    "usd": 0.0012163,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

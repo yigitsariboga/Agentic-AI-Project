@@ -1,0 +1,444 @@
+{
+ "plan": "**Experiment plan (budget 90; only Z is measured, so each run costs 5 + 10 points = 15)**\n\n1. **Run 1, baseline:** Z = 0.15, Y = 1.6 (reference), measure Z at 10 points with early spacing over 0\u20135 to capture the fast initial transient, then sparser late. Record parameter error and max relative change.\n2. **Run 2, Z raised 10x (Z = 1.5):** pushes Z into the saturation regime of the Vm2/K2 and Vm3/Kr terms, where the saturation constants are weakly constrained. Expected to give the largest single-step error drop.\n3. **Run 3, Z knocked down 0.1x (Z = 0.015):** probes the low-Z regime, which constrains v0 and the low-level kinetics of the Ka and kf pathways.\n4. **Run 4, Y raised 10x (Y = 16):** a hidden-species intervention that tests the Y-dependent pathway (k, kf). Expect a smaller gain, so it follows the measured-species runs.\n5. **Run 5, Y knocked down 0.1x (Y = 0.16):** completes the two-sided test on Y and checks whether Y-driven terms are identifiable.\n6. **Run 6, final nonlinearity check at an intermediate level** (for example Z \u2248 3x or a combined Z/Y change), chosen only if error is still falling after Runs 2\u20135. If error has plateaued, spend it on whichever intervention type gave the least change.\n\n**Rules during the plan:**\n- Use 10 points per run so all six runs fit the budget exactly. Do not switch to 20-point runs, which would allow only three experiments.\n- After each run, track parameter error and max relative change. Do not judge an intervention from one step, since a knockdown or raise can temporarily worsen the fit before later runs recover it.\n- Use max relative change near 0.001 only as a convergence signal, not as evidence of accuracy.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at reference amounts with early spacing to capture the fast transient in Z.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 33.53,
+    "chi2_per_point": 0.5787,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.161
+     ],
+     [
+      0.144
+     ],
+     [
+      0.212
+     ],
+     [
+      0.21
+     ],
+     [
+      0.202
+     ],
+     [
+      0.27
+     ],
+     [
+      0.285
+     ],
+     [
+      0.264
+     ],
+     [
+      0.27
+     ],
+     [
+      0.267
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising measured Z 10x pushes the system into the saturation regime of the Vm2/K2 and Vm3/Kr terms, which are weakly constrained by the baseline run.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 263.8,
+    "chi2_per_point": 1.15,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.82
+     ],
+     [
+      2.13
+     ],
+     [
+      1.94
+     ],
+     [
+      1.73
+     ],
+     [
+      1.18
+     ],
+     [
+      0.291
+     ],
+     [
+      0.197
+     ],
+     [
+      0.323
+     ],
+     [
+      0.222
+     ],
+     [
+      0.248
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z knockdown to 0.1x probes the low-Z regime, which constrains v0, Ka and kf; the Z raise gave a large error change, so the other side of the Z range is the next most informative run.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 201.2,
+    "chi2_per_point": 0.9352,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.012
+     ],
+     [
+      0.0128
+     ],
+     [
+      0.0134
+     ],
+     [
+      0.0154
+     ],
+     [
+      0.0135
+     ],
+     [
+      0.014
+     ],
+     [
+      0.0146
+     ],
+     [
+      0.015
+     ],
+     [
+      0.0177
+     ],
+     [
+      0.0121
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Hidden-species Y raise tests the Y-dependent pathway (k, kf), which the measured-species runs leave unconstrained. Even spacing captures the slower Y-driven response over the full window.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 385.1,
+    "chi2_per_point": 2.756,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.242
+     ],
+     [
+      0.285
+     ],
+     [
+      0.24
+     ],
+     [
+      0.33
+     ],
+     [
+      0.469
+     ],
+     [
+      0.238
+     ],
+     [
+      0.289
+     ],
+     [
+      0.3
+     ],
+     [
+      1.03
+     ],
+     [
+      0.259
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Y knockdown to 0.1x gives the other side of the hidden-species Y test, constraining k and kf, which the Y raise alone left poorly determined. Early spacing captures any fast Y-driven change in Z.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 0.09629,
+    "chi2_per_point": 2.935,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.148
+     ],
+     [
+      0.177
+     ],
+     [
+      0.149
+     ],
+     [
+      0.179
+     ],
+     [
+      0.165
+     ],
+     [
+      0.136
+     ],
+     [
+      0.2
+     ],
+     [
+      0.152
+     ],
+     [
+      0.165
+     ],
+     [
+      0.152
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 3
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Final budget allows one 10-point run. Z at 3x gives an intermediate-level nonlinearity check between the baseline and the 10x raise, and even spacing covers the slower late dynamics.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.04072,
+    "chi2_per_point": 2.77,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.214
+     ],
+     [
+      0.21
+     ],
+     [
+      0.265
+     ],
+     [
+      0.304
+     ],
+     [
+      0.228
+     ],
+     [
+      0.267
+     ],
+     [
+      0.275
+     ],
+     [
+      0.294
+     ],
+     [
+      0.2
+     ],
+     [
+      0.246
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005235,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1061,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1719,
+    "usd": 0.000746
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2091,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 27533,
+    "usd": 0.00449
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1061,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1719,
+    "usd": 0.0007458,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

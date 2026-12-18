@@ -1,0 +1,145 @@
+{
+  "model": "m072",
+  "agent": "llm_anon",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    1.6273289753139872e-18,
+    0.039199369894961714,
+    0.5611723237488343,
+    0.00012505691372518977,
+    0.5845881756799345,
+    7.337655630122058e-06,
+    0.004855589155716605,
+    0.03498141122269185
+  ],
+  "estimate": [
+    2.524780883147511e-18,
+    0.0030603350372802,
+    3.9823371359974016,
+    0.009717922961846285,
+    0.025694317369595952,
+    1.0555790222295566e-05,
+    0.003969410472764414,
+    0.1172114021360156
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4120142558118253,
+  "param_error_final": 0.1149115484435632,
+  "param_error_all_initial": 0.4012734741144404,
+  "param_error_all_final": 0.45814320839026806,
+  "heldout_error_initial": 0.47390176655273525,
+  "heldout_error_final": 0.005198604286014644,
+  "not_identifiable_fim": [
+    "reaction_0_k2",
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 5,
+  "n_params": 8,
+  "llm_cost_usd": 0.009806755,
+  "llm_usage": {
+    "total_usd": 0.009807,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1825,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1399,
+        "usd": 0.001088
+      },
+      "executor": {
+        "calls": 13,
+        "input_tokens": 38,
+        "output_tokens": 5422,
+        "cache_read_input_tokens": 41968,
+        "cache_creation_input_tokens": 44676,
+        "usd": 0.008719
+      }
+    }
+  },
+  "strategy_used": "- (score 2) Prefer intervention experiments (raising a starting amount by roughly 5-10x, or knocking a species down to about 0.1x) over repeated reference-condition runs. In past runs, the baseline alone did little to pin parameters, while raising a measured or upstream species gave the largest error reduction. Start with one baseline, then spend the rest on interventions.\n- (score 1) Interventions on a species with a default of zero (or near zero) do nothing when scaled by a factor. Set an absolute level (for example, a known reference value times a multiple) and confirm the tool accepts it before buying.\n- (score 1) Watch chi2 per point after each refit. If it climbs well above 1 while the fit stalls, suspect a local minimum or structural mismatch. Refit from several starting points, or buy an experiment that probes the mismatched species, rather than repeating similar runs.\n- (score 1) Before each purchase, compare how much each candidate intervention changes the simulated measured trajectories relative to the noise (about 10%). Interventions that barely move the measured species will not constrain anything, whatever a ranking says.",
+  "plan": "**Budget:** 150 total. With 2 measured species (sp6, sp7) and 10 time points, each experiment costs 5 + 20 = 25, so six experiments use the full budget. Hold back the last one until after a refit if chi2 stays high.\n\n1. **E1, baseline (default amounts), 10 points, even spacing, measure sp6 and sp7 (cost 25).** sp6 and sp7 start at zero in the defaults, so this run gives the basic production dynamics. Check that the reference values (sp6 \u2248 4540, sp7 \u2248 9840) match the late-time levels; if they do not, the model is structurally off and I should probe before continuing.\n2. **E2, raise sp2 about 10x (to 1e5), even spacing (cost 25).** sp2 is the largest upstream pool, so this tests its contribution to sp6 and sp7 production.\n3. **E3, raise sp4 about 10x (to 3e4), early spacing (cost 25).** Dense early sampling catches fast transients from the sp4 pathway.\n4. **E4, knock sp5 down to 0.1x (300), even spacing (cost 25).** Removing sp5 should show whether it drives the sp6 or sp7 kinetics.\n5. **E5, set sp6 to an absolute level of about 4540 (reference), early spacing (cost 25).** sp6 defaults to zero, so a fold-change would do nothing; this absolute setting probes sp6 decay and consumption (par6, par7).\n6. **E6, decide after refit.** If chi2 per point is well above 1, buy a knockdown of sp3 (0.1x) or a raise of sp7 to an absolute level (about 9840) to probe whichever species the mismatch points to. If chi2 is near 1, use this slot for a repeat of the most sensitive intervention at 5x instead.\n7. **Before each purchase,** simulate the candidate and confirm that the sp6/sp7 trajectories move by well over 10% relative to the baseline. Skip any intervention that barely changes them.\n8. **After each refit,** refit from two or three starting points to avoid local minima, since par1 (about 1.6e-18) and par6 (about 7e-6) span many orders of magnitude.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 2.524780883147511e-18,
+      "ci95_low": 1.5930290414251138e-18,
+      "ci95_high": 6.341962842913029e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.0030603350372802,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 3.9823371359974016,
+      "ci95_low": 2.5126848641537785,
+      "ci95_high": 6.31157901692737,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.009717922961846285,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.025694317369595952,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 1.0555790222295566e-05,
+      "ci95_low": 6.6602533675496e-06,
+      "ci95_high": 1.6729800064363825e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.003969410472764414,
+      "ci95_low": 0.002504528691047304,
+      "ci95_high": 0.0062910916363681695,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.1172114021360156,
+      "ci95_low": 0.07395539503454046,
+      "ci95_high": 0.18576755332419315,
+      "identifiable": true
+    }
+  }
+}

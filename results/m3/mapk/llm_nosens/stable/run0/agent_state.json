@@ -1,0 +1,578 @@
+{
+ "plan": "**Budget:** 210 = 6 runs \u00d7 (5 + 10 points \u00d7 3 measured species = 35). Fix this at six runs and use all of it.\n\n1. **Run 1 (reference):** default amounts, even spacing, 10 points over 0\u20134000, measure MKKK_P, MKK_PP, MAPK_PP. This gives the overall dynamics and the baseline fit.\n2. **Refit after Run 1:** check which parameters have the largest relative uncertainty, and rank candidate interventions by the error they reduce, not by a fixed rule.\n3. **Run 2 (hidden upstream raise):** MKKK \u00d710 (hidden), early-dense spacing (more points in the first ~200 time units, sparse later) to catch the fast transient. Targets J0 (V1, Ki, K1).\n4. **Run 3 (hidden mid-cascade raise):** MKK \u00d75 (hidden), early-dense spacing. Targets J1 and J2 (V2, KK2, k3, KK3).\n5. **Run 4 (hidden downstream raise):** MAPK \u00d75 (hidden), early-dense spacing. Targets J8 and J9 (V9, KK9, V10, KK10), which are otherwise weakly constrained by the reference run.\n6. **Refit after each run.** Judge convergence by the error trend and by stability across two consecutive refits, not by one max-relative-change value.\n7. **Run 5 (adaptive):** choose the next-largest uncertainty. Likely MKK_P \u00d75 (hidden) or MKKK_P knocked to 0.1\u00d7 (measured, to isolate its decay). Prefer raises over knockdowns for hidden species.\n8. **Run 6 (final slot):** spend on the parameter group with the largest remaining error. If Run 2\u20134 raises increased error, try a milder 2\u20133\u00d7 factor instead of repeating a large raise.\n9. **Spacing rule:** early-dense for perturbation runs, even for the reference and any initial-amount-only runs.\n10. **Do not stop early.** If max relative change is still large (\u22650.5) after Run 6, the budget is already spent, so report the remaining uncertainty and which parameters are weakest.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Reference run over the full horizon to get baseline dynamics and a first fit; costs 35 of 210.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.89,
+    "chi2_per_point": 0.372,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      46.6,
+      253.0,
+      353.0
+     ],
+     [
+      6.52,
+      141.0,
+      262.0
+     ],
+     [
+      4.05,
+      0.954,
+      194.0
+     ],
+     [
+      27.8,
+      6.55,
+      41.2
+     ],
+     [
+      34.5,
+      101.0,
+      284.0
+     ],
+     [
+      3.42,
+      3.66,
+      255.0
+     ],
+     [
+      12.0,
+      1.74,
+      92.4
+     ],
+     [
+      44.0,
+      107.0,
+      185.0
+     ],
+     [
+      5.15,
+      30.2,
+      288.0
+     ],
+     [
+      7.21,
+      0.83,
+      141.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Hidden upstream raise (MKKK x10) excites the fast cascade transient and targets J0 parameters (V1, Ki, K1), which the reference fit leaves poorly constrained.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 50.37,
+    "chi2_per_point": 0.5938,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.0,
+      10.3,
+      9.02
+     ],
+     [
+      18.9,
+      9.36,
+      10.7
+     ],
+     [
+      27.8,
+      8.45,
+      7.64
+     ],
+     [
+      56.6,
+      11.9,
+      7.61
+     ],
+     [
+      105.0,
+      50.4,
+      16.4
+     ],
+     [
+      107.0,
+      210.0,
+      237.0
+     ],
+     [
+      60.1,
+      288.0,
+      294.0
+     ],
+     [
+      11.8,
+      212.0,
+      312.0
+     ],
+     [
+      39.7,
+      17.3,
+      44.4
+     ],
+     [
+      3.75,
+      3.39,
+      270.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Hidden mid-cascade raise (MKK x5) to constrain J1 and J2 parameters (V2, KK2, k3, KK3), which the first two runs leave weakly determined.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 60.7,
+    "chi2_per_point": 0.6525,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.9,
+      9.65,
+      10.6
+     ],
+     [
+      21.8,
+      8.28,
+      10.2
+     ],
+     [
+      29.1,
+      8.4,
+      7.72
+     ],
+     [
+      42.7,
+      9.98,
+      8.42
+     ],
+     [
+      89.2,
+      43.6,
+      14.2
+     ],
+     [
+      76.4,
+      137.0,
+      141.0
+     ],
+     [
+      38.7,
+      298.0,
+      301.0
+     ],
+     [
+      3.91,
+      164.0,
+      330.0
+     ],
+     [
+      54.4,
+      23.6,
+      33.3
+     ],
+     [
+      4.74,
+      1.35,
+      192.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Hidden downstream raise (MAPK x5) targets J8 and J9 (V9, KK9, V10, KK10), which remain weakly constrained after the first three runs. Budget allows three more runs of 35 each.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 11.32,
+    "chi2_per_point": 0.7147,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.4,
+      9.81,
+      10.3
+     ],
+     [
+      19.0,
+      8.77,
+      9.12
+     ],
+     [
+      25.6,
+      8.78,
+      8.48
+     ],
+     [
+      42.3,
+      13.0,
+      6.27
+     ],
+     [
+      87.8,
+      39.2,
+      13.3
+     ],
+     [
+      82.0,
+      150.0,
+      143.0
+     ],
+     [
+      45.6,
+      266.0,
+      1540.0
+     ],
+     [
+      0.472,
+      45.8,
+      1270.0
+     ],
+     [
+      0.727,
+      0.0089,
+      1010.0
+     ],
+     [
+      44.0,
+      52.3,
+      113.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_P",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "The fit after the MAPK raise still has max relative change 11.3, and the J3 (k4, KK4) and J4 (V5, KK5) parameters are not yet probed by any run. A hidden MKK_P raise (x5) targets that middle section, and the budget covers two more runs of 35.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 0.6346,
+    "chi2_per_point": 0.7992,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.0,
+      8.59,
+      8.98
+     ],
+     [
+      19.4,
+      9.52,
+      8.84
+     ],
+     [
+      23.0,
+      11.4,
+      6.89
+     ],
+     [
+      47.3,
+      18.8,
+      8.05
+     ],
+     [
+      71.2,
+      55.5,
+      21.2
+     ],
+     [
+      79.0,
+      134.0,
+      194.0
+     ],
+     [
+      42.4,
+      269.0,
+      333.0
+     ],
+     [
+      3.12,
+      111.0,
+      324.0
+     ],
+     [
+      59.8,
+      83.6,
+      161.0
+     ],
+     [
+      6.45,
+      0.886,
+      101.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK_P",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Budget covers exactly one more run (35). The MAPK_P raise is the only untested hidden intermediate, and it probes the J5-J7 section (V6, KK6, k7, KK7, k8, KK8) that no run has excited yet.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 1.909,
+    "chi2_per_point": 0.835,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      12.7,
+      8.99,
+      9.31
+     ],
+     [
+      21.8,
+      7.93,
+      10.4
+     ],
+     [
+      28.1,
+      10.5,
+      9.55
+     ],
+     [
+      46.0,
+      13.7,
+      11.6
+     ],
+     [
+      72.2,
+      37.2,
+      18.3
+     ],
+     [
+      70.8,
+      124.0,
+      163.0
+     ],
+     [
+      46.3,
+      239.0,
+      300.0
+     ],
+     [
+      2.99,
+      72.2,
+      363.0
+     ],
+     [
+      56.0,
+      89.7,
+      125.0
+     ],
+     [
+      4.52,
+      0.329,
+      182.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006922,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1822,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2619,
+    "usd": 0.001239
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2470,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 35568,
+    "usd": 0.005683
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1822,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2619,
+    "usd": 0.0012388,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

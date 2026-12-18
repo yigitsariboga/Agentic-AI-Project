@@ -1,0 +1,182 @@
+{
+  "model": "m039",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 209.0,
+  "budget": 210.0,
+  "param_ids": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "true_params": [
+    4100.0,
+    5.0,
+    0.05,
+    20.0,
+    125.0,
+    5.0,
+    0.00625,
+    300.0,
+    0.8,
+    0.01,
+    0.1
+  ],
+  "initial_guess": [
+    2009.6532526467915,
+    19.599684947480856,
+    0.007014654046860429,
+    6.252845686259488,
+    73.07352195999181,
+    3.6688278150610287,
+    0.007586858055807196,
+    95.40384878915958,
+    0.37976241741081745,
+    0.007932625949013337,
+    0.012287763085294995
+  ],
+  "estimate": [
+    19721.812666984944,
+    10.933142779132357,
+    0.049623628141806264,
+    20.08531368870707,
+    73.54809541518054,
+    4.089082650449197,
+    7.586858055807212e-05,
+    257.4499291769375,
+    0.8027107073739738,
+    0.010030291867503992,
+    0.10202270113774517
+  ],
+  "scored_params": [
+    "v1_Kch",
+    "v1_K1",
+    "v3_Kleak",
+    "v5_Kpump",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km",
+    "v9_Kin",
+    "v9_K2",
+    "v11_Kminus",
+    "v12_Kplus"
+  ],
+  "param_error_initial": 0.4131705446403362,
+  "param_error_final": 0.30349789029433005,
+  "param_error_all_initial": 0.4131705446403362,
+  "param_error_all_final": 0.30349789029433005,
+  "heldout_error_initial": 0.40460489938151806,
+  "heldout_error_final": 0.14586494013033485,
+  "not_identifiable_fim": [
+    "v1_Kch",
+    "v1_K1",
+    "v7_Kout",
+    "v7_K3",
+    "v7_Km"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 11,
+  "llm_cost_usd": 0.013937600000000001,
+  "llm_usage": {
+    "total_usd": 0.013938,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1427,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2236,
+        "usd": 0.000993
+      },
+      "executor": {
+        "calls": 14,
+        "input_tokens": 42,
+        "output_tokens": 6599,
+        "cache_read_input_tokens": 42100,
+        "cache_creation_input_tokens": 73756,
+        "usd": 0.012944
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most.\n- (score 4) Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit.\n- (score 4) Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.\n- (score 4) Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.\n- (score 3) Watch fit diagnostics for blow-up: very large max_relative_change values (several units or more) signal unstable or unidentified parameters. Prioritise the intervention that pins them, and confirm against the truth-proxy that the change actually lowers error.\n- (score 2) Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result.\n- (score 2) After the first two or three informative purchases, parameter error can plateau at a low level. Once it stops improving, further interventions on the same species or direction add little, so use the remaining budget to test a species or direction not yet tried.\n- (score 2) Cover each measured-or-hidden driver species in both directions (raise and 0.1x knockdown) early in the budget. One knockdown of an upstream species can outperform several raises, so test the knockdowns early rather than leaving them for later.\n- (score 2) Do not assume the last purchase will help. Compare the parameter error after each refit and be prepared to accept a purchase that makes no gain, since the final refit can slightly worsen the estimate.\n- (score 1) Sampling spacing is a design variable: the same knockdown with early-dense sampling gave a far larger parameter-error drop than with even spacing. When re-buying a species, try a different spacing as well as a different direction.\n- (score 1) Parameter error can rise for several purchases in a row before a single run sharply lowers it. Do not abandon a species after one or two non-improving refits, but do stop if the same intervention shows no gain on two tries.\n- (score 1) Early in the budget, buy 0.1x knockdowns of upstream or hidden driver species first (typically 2-3 of them). In this run, parameter error dropped from 0.77 to about 0.15 within the first four purchases.\n- (score 1) Track the best parameter error seen across refits and report that fit, not the last one. Stop buying when the predicted gain is marginal, because the final purchase can make the estimate worse.\n- (score 1) Compare budget use against measured points: with a fixed per-experiment overhead, a larger final experiment costs more but adds little, so plan the number of experiments and points up front to use the budget efficiently.",
+  "plan": "**Experiment plan (budget 210; each run = 5 + 1 per measured value)**\n\n1. **Unit size:** Measure Ca_cyt, CaER, and CaM at 6 time points each (18 values, cost 23). That allows 9 runs (207 total), with 3 left over. Skip a separate baseline; the default run is the reference.\n2. **Run 1:** Knock Ca_cyt down to 0.1x, using early-dense sampling. This targets the fast cytosolic transients that constrain v1_Kch, v1_K1, and v3_Kleak.\n3. **Run 2:** Knock CaPr down to 0.1x (hidden, upstream of Pr), using early spacing. This probes v9 and v12 through the protein-bound pool.\n4. **Run 3:** Knock Pr down to 0.1x, using even spacing to capture slow dynamics for v11_Kminus and v12_Kplus.\n5. After each refit, track max_relative_change and the parameter error against the truth-proxy. Keep the best fit seen so far, not the latest.\n6. **Runs 4\u20136:** Rank the remaining candidates by an A-optimal sensitivity score, then buy the top ones. Include raises of CaER and CaM (10x) and a 0.1x knockdown of CaER. Use a different spacing for any species re-bought.\n7. Do not repeat an intervention that has failed to lower error on two tries. Switch species or direction instead.\n8. **Runs 7\u20139:** Use these on whichever species or direction has produced the largest error drop. If error plateaus, test an untried species or direction, such as a raise of CaPr or Pr.\n9. Stop early if the predicted gain is marginal. The last refit can worsen the estimate, so report the best-scoring fit, not necessarily the final one.",
+  "profile_likelihood": {
+    "v1_Kch": {
+      "estimate": 19721.812666984944,
+      "ci95_low": 12443.62254869666,
+      "ci95_high": 31256.96663889779,
+      "identifiable": true
+    },
+    "v1_K1": {
+      "estimate": 10.933142779132357,
+      "ci95_low": 6.898346734744151,
+      "ci95_high": 17.32786356285225,
+      "identifiable": true
+    },
+    "v3_Kleak": {
+      "estimate": 0.049623628141806264,
+      "ci95_low": 0.01975552219213339,
+      "ci95_high": 0.07864815042717048,
+      "identifiable": true
+    },
+    "v5_Kpump": {
+      "estimate": 20.08531368870707,
+      "ci95_low": 12.67297618807829,
+      "ci95_high": 31.833076933677848,
+      "identifiable": true
+    },
+    "v7_Kout": {
+      "estimate": 73.54809541518054,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v7_K3": {
+      "estimate": 4.089082650449197,
+      "ci95_low": null,
+      "ci95_high": 6.48075925610778,
+      "identifiable": false
+    },
+    "v7_Km": {
+      "estimate": 7.586858055807212e-05,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "v9_Kin": {
+      "estimate": 257.4499291769375,
+      "ci95_low": 162.4399236500943,
+      "ci95_high": 408.0306401521239,
+      "identifiable": true
+    },
+    "v9_K2": {
+      "estimate": 0.8027107073739738,
+      "ci95_low": 0.5064762163104999,
+      "ci95_high": 1.272210735632656,
+      "identifiable": true
+    },
+    "v11_Kminus": {
+      "estimate": 0.010030291867503992,
+      "ci95_low": 0.006328686321081599,
+      "ci95_high": 0.015896941299205145,
+      "identifiable": true
+    },
+    "v12_Kplus": {
+      "estimate": 0.10202270113774517,
+      "ci95_low": 0.06437197258656809,
+      "ci95_high": 0.16169508450970702,
+      "identifiable": true
+    }
+  }
+}

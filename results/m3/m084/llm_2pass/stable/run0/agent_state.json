@@ -1,0 +1,576 @@
+{
+ "plan": "1. **Baseline (run 1):** default amounts, 10 points, early spacing, measure x1p, x2p, x3p. Cost 5 + 30 = 35. Use it for the first fit and to check the scale of each observable.\n2. **Refit and rank:** after run 1, compute the A-optimal ranking over all 16 parameters. Note that Rin starts at 0 by default, so any Rin raise must use an explicit nonzero value (reference 0.499), not a factor.\n3. **Reference-level run (run 2):** start from `reference_amounts` (nonzero x1p, x2p, x3p, Rin), 10 points, even spacing. Cost 35. This probes the system at a different operating point, so it separates rate terms that the default start cannot.\n4. **Targeted perturbations (runs 3 to 5):** each run knocks down (0.3x first) or moderately raises (3x, not 10x) the species that feeds the currently least-identified parameter's rate. Include hidden species (R, Rin, x1, x2, x3) through their starting amounts. Each run costs 35, with 10 points.\n5. **Refit after every run:** re-run the A-optimal ranking before each purchase instead of following a fixed sequence. If a refit shows max relative change above about 100 or chi2 far from 1, treat it as unstable and confirm with a follow-up run before trusting it.\n6. **Budget split:** 210 allows exactly six 10-point runs (6 \u00d7 35). Plan on baseline + reference + three or four targeted perturbations, keeping one run in reserve only if the last gain is uncertain.\n7. **Stopping rule:** stop when the top A-optimal score is no longer clearly ahead of the rest and the well-identified parameters have small relative uncertainty. Unspent budget is acceptable; do not buy runs just to use it.\n8. **Spacing:** early spacing for the baseline (captures fast initial decay); even spacing for the reference and perturbation runs that drive species to new levels.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to get a first fit and check observable scales.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.66,
+    "chi2_per_point": 0.4619,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0169,
+      0.000305,
+      4.62e-06
+     ],
+     [
+      0.0437,
+      0.00146,
+      3.34e-05
+     ],
+     [
+      0.0708,
+      0.00618,
+      0.000324
+     ],
+     [
+      0.135,
+      0.0263,
+      0.00265
+     ],
+     [
+      0.147,
+      0.0629,
+      0.0208
+     ],
+     [
+      0.0956,
+      0.138,
+      0.108
+     ],
+     [
+      0.0561,
+      0.195,
+      0.388
+     ],
+     [
+      0.0168,
+      0.139,
+      0.482
+     ],
+     [
+      0.00338,
+      0.0245,
+      0.228
+     ],
+     [
+      0.00241,
+      0.00871,
+      0.0295
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 3
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking: raising R 3x gives the largest A-optimal improvement (4.1e9 to 1.6e4) among feasible perturbations, and R has nonzero default start so the factor works; moderate factor avoids instability.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 6089.0,
+    "chi2_per_point": 0.4355,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.513,
+      1.07,
+      0.922
+     ],
+     [
+      0.234,
+      0.959,
+      1.14
+     ],
+     [
+      0.0796,
+      0.689,
+      0.902
+     ],
+     [
+      0.0307,
+      0.375,
+      0.995
+     ],
+     [
+      0.0118,
+      0.207,
+      0.842
+     ],
+     [
+      0.00533,
+      0.0954,
+      0.784
+     ],
+     [
+      0.00295,
+      0.0386,
+      0.46
+     ],
+     [
+      0.0027,
+      0.0195,
+      0.261
+     ],
+     [
+      0.00299,
+      0.0122,
+      0.127
+     ],
+     [
+      0.00265,
+      0.0102,
+      0.0689
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 0.3
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Among feasible perturbations, lowering x1 to 0.3x gives the largest A-optimal improvement (5260 to 1300) and avoids the zero-start Rin problem.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 83.64,
+    "chi2_per_point": 0.7214,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0454,
+      0.158,
+      0.287
+     ],
+     [
+      0.0187,
+      0.102,
+      0.457
+     ],
+     [
+      0.00654,
+      0.0537,
+      0.326
+     ],
+     [
+      0.00296,
+      0.0204,
+      0.259
+     ],
+     [
+      0.00271,
+      0.0138,
+      0.116
+     ],
+     [
+      0.00205,
+      0.00819,
+      0.0556
+     ],
+     [
+      0.00174,
+      0.00716,
+      0.0373
+     ],
+     [
+      0.00216,
+      0.00588,
+      0.0292
+     ],
+     [
+      0.00256,
+      0.00606,
+      0.0191
+     ],
+     [
+      0.00215,
+      0.00725,
+      0.0212
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x2"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Knocking down x2 gives the largest A-optimal improvement (4.91 to 2.91) and informs the poorly identified v5 and v2/v6 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 0.6624,
+    "chi2_per_point": 0.7499,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0575,
+      0.114,
+      0.196
+     ],
+     [
+      0.0214,
+      0.0758,
+      0.281
+     ],
+     [
+      0.00748,
+      0.0392,
+      0.235
+     ],
+     [
+      0.0037,
+      0.0186,
+      0.122
+     ],
+     [
+      0.00329,
+      0.00874,
+      0.0682
+     ],
+     [
+      0.00269,
+      0.00627,
+      0.036
+     ],
+     [
+      0.00276,
+      0.00506,
+      0.0325
+     ],
+     [
+      0.0024,
+      0.00467,
+      0.0155
+     ],
+     [
+      0.00253,
+      0.00466,
+      0.0157
+     ],
+     [
+      0.00229,
+      0.00321,
+      0.0128
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 0.3
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows x3 at 0.3x gives the largest A-optimal gain (2.94 to 1.48) and is the only candidate that constrains v7_Km7, the least identified parameter.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 1.098,
+    "chi2_per_point": 0.7738,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0558,
+      0.178,
+      0.205
+     ],
+     [
+      0.0219,
+      0.143,
+      0.234
+     ],
+     [
+      0.00674,
+      0.0783,
+      0.166
+     ],
+     [
+      0.00423,
+      0.0368,
+      0.139
+     ],
+     [
+      0.00286,
+      0.0197,
+      0.0921
+     ],
+     [
+      0.0028,
+      0.0104,
+      0.0585
+     ],
+     [
+      0.0026,
+      0.00935,
+      0.0372
+     ],
+     [
+      0.00233,
+      0.00952,
+      0.0275
+     ],
+     [
+      0.00312,
+      0.00716,
+      0.0209
+     ],
+     [
+      0.00206,
+      0.00857,
+      0.0175
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x1"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Last affordable run (35 left). Among candidates, x1 knockdown gives the largest A-optimal gain (1.64 to 1.51), mainly on v1/v4 and v2 parameters that are still poorly identified.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2052,
+    "chi2_per_point": 0.7662,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.029,
+      0.102,
+      0.168
+     ],
+     [
+      0.013,
+      0.0658,
+      0.289
+     ],
+     [
+      0.00443,
+      0.0449,
+      0.22
+     ],
+     [
+      0.0023,
+      0.0195,
+      0.164
+     ],
+     [
+      0.00163,
+      0.00908,
+      0.0686
+     ],
+     [
+      0.00136,
+      0.00582,
+      0.0431
+     ],
+     [
+      0.00156,
+      0.00491,
+      0.0205
+     ],
+     [
+      0.00149,
+      0.00508,
+      0.0185
+     ],
+     [
+      0.00155,
+      0.00468,
+      0.0134
+     ],
+     [
+      0.00136,
+      0.00426,
+      0.0135
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.013564,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1284,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2538,
+    "usd": 0.00096
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 5091,
+    "cache_read_input_tokens": 43413,
+    "cache_creation_input_tokens": 76972,
+    "usd": 0.012605
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1284,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2538,
+    "usd": 0.0009596,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,157 @@
+{
+  "model": "m098",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 90.0,
+  "budget": 90.0,
+  "param_ids": [
+    "v0",
+    "v1",
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "true_params": [
+    1.0,
+    7.3,
+    65.0,
+    1.0,
+    500.0,
+    2.0,
+    0.9,
+    1.0,
+    10.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    13.991997962663111,
+    21.796545288472373,
+    0.19378633621701918,
+    281.4270616234036,
+    1.0253488549757401,
+    0.14766537811214253,
+    0.43299024908387873,
+    1.9697116406313713
+  ],
+  "estimate": [
+    0.4479938101898568,
+    21.410803795157417,
+    10.819213695244038,
+    0.25230431525021785,
+    103.88440760705929,
+    0.7733496485056068,
+    0.8548029571220903,
+    0.0974962598900156,
+    14.394633295339698
+  ],
+  "scored_params": [
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "param_error_initial": 0.5115782990702186,
+  "param_error_final": 0.5233508375252119,
+  "param_error_all_initial": 0.5248220673263684,
+  "param_error_all_final": 0.497721551193685,
+  "heldout_error_initial": 0.7028888680007989,
+  "heldout_error_final": 0.11702009954733736,
+  "not_identifiable_fim": [
+    "v0",
+    "v1",
+    "Vm2",
+    "Kr"
+  ],
+  "n_identifiable_learned": 5,
+  "n_params": 9,
+  "llm_cost_usd": 0.0052353,
+  "llm_usage": {
+    "total_usd": 0.005235,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1061,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1719,
+        "usd": 0.000746
+      },
+      "executor": {
+        "calls": 6,
+        "input_tokens": 24,
+        "output_tokens": 2091,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 27533,
+        "usd": 0.00449
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every measurable species.\n- (score 4) Track the per-step parameter error and the fit's max relative change after each run. When successive runs stop reducing them substantially (about 3-4 diverse interventions here), use a remaining run at a different intervention level as a nonlinearity check.\n- (score 3) Start with one baseline run at reference amounts, then add interventions that each excite a different pathway. Raise and knock down measured species (about 10x or 0.1x) early, since they give large, measurable responses. Hidden-species interventions gave smaller gains in the runs so far, so try them after the measured-species interventions.\n- (score 3) Keep a per-run record of parameter error and max relative change. Stop buying only when the error and max relative change have plateaued across several runs. Choose the final run from the least-explored species or pathway, but check that it is likely to help before buying.\n- (score 3) Plan about six runs of equal cost and spend the full budget unless the error has fully plateaued. Late runs may give little gain.\n- (score 3) A knockdown or raise can temporarily worsen the fit because it exposes structural misfit. Do not judge an intervention by one step; check whether later runs recover the error.\n- (score 2) Interventions that move a measured species into a new regime (a 10x raise into saturation or a 0.1x knockdown) gave large single-step error drops. Prioritize these when saturation constants are uncertain.\n- (score 2) Keep spending the full budget while per-run error is still falling sharply. Stopping early risks leaving parameters unresolved, as the last runs here still cut error by about half.\n- (score 2) For each measured species, try both a raise (about 10x) and a knockdown (about 0.1x) so that both sides of saturation and the low-level regime are constrained.\n- (score 1) Max relative change near 0.001 after a run means the fit has converged, not that parameters are accurate. Use the remaining budget on a new intervention type to test identifiability, not on repeats of the same type.\n- (score 1) Prediction error on new experiments can drop to near zero while parameter error stays around 0.07. Judge progress by parameter error where the true values are known, not by the prediction fit alone.\n- (score 1) When a late run worsens the parameter error, consider a different intervention type next time instead of repeating a similar one, since the last-run choice did not improve the fit here.\n- (score 1) Use measured-species interventions first, since they gave the largest early drops. Save hidden-species interventions for later runs, and expect them to add smaller gains.",
+  "plan": "**Experiment plan (budget 90; only Z is measured, so each run costs 5 + 10 points = 15)**\n\n1. **Run 1, baseline:** Z = 0.15, Y = 1.6 (reference), measure Z at 10 points with early spacing over 0\u20135 to capture the fast initial transient, then sparser late. Record parameter error and max relative change.\n2. **Run 2, Z raised 10x (Z = 1.5):** pushes Z into the saturation regime of the Vm2/K2 and Vm3/Kr terms, where the saturation constants are weakly constrained. Expected to give the largest single-step error drop.\n3. **Run 3, Z knocked down 0.1x (Z = 0.015):** probes the low-Z regime, which constrains v0 and the low-level kinetics of the Ka and kf pathways.\n4. **Run 4, Y raised 10x (Y = 16):** a hidden-species intervention that tests the Y-dependent pathway (k, kf). Expect a smaller gain, so it follows the measured-species runs.\n5. **Run 5, Y knocked down 0.1x (Y = 0.16):** completes the two-sided test on Y and checks whether Y-driven terms are identifiable.\n6. **Run 6, final nonlinearity check at an intermediate level** (for example Z \u2248 3x or a combined Z/Y change), chosen only if error is still falling after Runs 2\u20135. If error has plateaued, spend it on whichever intervention type gave the least change.\n\n**Rules during the plan:**\n- Use 10 points per run so all six runs fit the budget exactly. Do not switch to 20-point runs, which would allow only three experiments.\n- After each run, track parameter error and max relative change. Do not judge an intervention from one step, since a knockdown or raise can temporarily worsen the fit before later runs recover it.\n- Use max relative change near 0.001 only as a convergence signal, not as evidence of accuracy.",
+  "profile_likelihood": {
+    "v0": {
+      "estimate": 0.4479938101898568,
+      "ci95_low": 0.28266498482095576,
+      "ci95_high": 0.7100223400346203,
+      "identifiable": true
+    },
+    "v1": {
+      "estimate": 21.410803795157417,
+      "ci95_low": 8.523794518166198,
+      "ci95_high": 33.93383718006556,
+      "identifiable": true
+    },
+    "Vm2": {
+      "estimate": 10.819213695244038,
+      "ci95_low": 6.826462342514917,
+      "ci95_high": 17.147298133374324,
+      "identifiable": true
+    },
+    "K2": {
+      "estimate": 0.25230431525021785,
+      "ci95_low": 0.15919326075117096,
+      "ci95_high": 0.399875391668633,
+      "identifiable": true
+    },
+    "Vm3": {
+      "estimate": 103.88440760705929,
+      "ci95_low": 65.54662995664813,
+      "ci95_high": 164.64569041928377,
+      "identifiable": true
+    },
+    "Kr": {
+      "estimate": 0.7733496485056068,
+      "ci95_low": 0.30787604041510874,
+      "ci95_high": 1.9425664888939371,
+      "identifiable": true
+    },
+    "Ka": {
+      "estimate": 0.8548029571220903,
+      "ci95_low": 0.5393442038795706,
+      "ci95_high": 1.3547713876384302,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 0.0974962598900156,
+      "ci95_low": 0.038813960164362525,
+      "ci95_high": 0.15452115859010526,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 14.394633295339698,
+      "ci95_low": 9.08239959879371,
+      "ci95_high": 22.81395631775797,
+      "identifiable": true
+    }
+  }
+}

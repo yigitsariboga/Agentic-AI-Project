@@ -1,0 +1,43 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Spend early budget on intervention experiments (10x raise or 10x knockdown of a starting species), not on repeated baseline runs. In this run the baseline alone left parameter error high (0.83), and the single most useful experiment was a 10x raise of a measured-adjacent species, which dropped parameter error to about 0.21.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 2,
+   "text": "Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not only by chi2 per point or prediction error. Here prediction error fell to about 0.10 and chi2 looked good, yet parameter error rose from 0.21 back to 0.43 after the last two experiments, so a good-looking fit can hide poorly constrained parameters.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 3,
+   "text": "Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit: the top-ranked intervention may stop helping once the parameters it targets are already pinned. Keep a final slot for whichever parameters still have the widest intervals, and avoid spending it on a species already well sampled.",
+   "score": 1,
+   "added": "m184"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [],
+  "new_lessons": [
+   "Spend early budget on intervention experiments (10x raise or 10x knockdown of a starting species), not on repeated baseline runs. In this run the baseline alone left parameter error high (0.83), and the single most useful experiment was a 10x raise of a measured-adjacent species, which dropped parameter error to about 0.21.",
+   "Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not only by chi2 per point or prediction error. Here prediction error fell to about 0.10 and chi2 looked good, yet parameter error rose from 0.21 back to 0.43 after the last two experiments, so a good-looking fit can hide poorly constrained parameters.",
+   "Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit: the top-ranked intervention may stop helping once the parameters it targets are already pinned. Keep a final slot for whichever parameters still have the widest intervals, and avoid spending it on a species already well sampled."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.000875,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 923,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3304,
+    "usd": 0.000875
+   }
+  }
+ }
+}

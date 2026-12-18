@@ -1,0 +1,577 @@
+{
+ "plan": "**Budget:** 210 total. Each run costs 5 + (3 measured species \u00d7 time points). With 12 points, a run costs 41, so five runs fit (205).\n\n1. **Run 1 (baseline, plain):** Measure MKKK_P, MKK_PP, MAPK_PP, 12 time points, even spacing over 0\u20134000. Cost 41. This anchors the fit and shows the transient and steady-state timescales.\n2. **Run 2 (knockdown of the upstream driver):** Set MKKK to 0.1x (9.0), same 12-point even design. Cost 41. This tests the strategy that the upstream input often gives the largest gain. Refit and check that error falls.\n3. **Run 3 (hidden-intermediate raise):** Raise MKK_P to about 5x (50), with early spacing to catch the fast MKK_PP response. Cost 41. This probes J1/J2 kinetics, which the plain runs constrain poorly. Judge it by refit error, not by sensitivity score.\n4. **Run 4 (second intervention type):** Knock down MAPK_P or raise MKK_PP, depending on which parameters (J4\u2013J9 Michaelis constants or V's) remain widest after refit. 12 points, cost 41.\n5. **Run 5 (final, smaller):** Repeat the intervention that most reduced error, or target the widest remaining parameter, using 7 points (cost 26).\n6. **Run 6 (only if budget remains):** Use the leftover 20 on a 5-point run (cost 20) to exactly exhaust the budget, only if error is still falling.\n\n**Rules:** Refit after every run. If error does not fall after a run, change the parameter target before buying another run of that type. Stop early if two refits in a row show no gain and error is already \u22640.05. Do not repeat a plain run once the fit has stopped moving.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline plain run anchors the fit and shows transient and steady-state timescales across the cascade.",
+   "cost": 41.0,
+   "remaining_budget": 169.0,
+   "fit": {
+    "max_relative_change": 62.58,
+    "chi2_per_point": 0.4459,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      59.2,
+      216.0,
+      341.0
+     ],
+     [
+      13.9,
+      185.0,
+      335.0
+     ],
+     [
+      3.4,
+      26.1,
+      320.0
+     ],
+     [
+      5.53,
+      0.443,
+      163.0
+     ],
+     [
+      34.6,
+      12.9,
+      34.0
+     ],
+     [
+      30.2,
+      116.0,
+      273.0
+     ],
+     [
+      4.41,
+      17.2,
+      276.0
+     ],
+     [
+      6.65,
+      0.471,
+      139.0
+     ],
+     [
+      40.1,
+      19.8,
+      36.3
+     ],
+     [
+      22.9,
+      116.0,
+      353.0
+     ],
+     [
+      4.39,
+      8.02,
+      233.0
+     ],
+     [
+      7.76,
+      0.718,
+      133.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Knocking down the upstream input MKKK tests whether it reveals the upstream J0 and downstream kinetics; the baseline fit has large remaining uncertainty (max relative change 62).",
+   "cost": 41.0,
+   "remaining_budget": 128.0,
+   "fit": {
+    "max_relative_change": 426.4,
+    "chi2_per_point": 0.7294,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      43.5,
+      165.0,
+      290.0
+     ],
+     [
+      3.35,
+      85.5,
+      303.0
+     ],
+     [
+      1.76,
+      0.302,
+      159.0
+     ],
+     [
+      8.95,
+      0.651,
+      50.2
+     ],
+     [
+      51.7,
+      89.5,
+      104.0
+     ],
+     [
+      5.53,
+      43.0,
+      280.0
+     ],
+     [
+      2.36,
+      0.115,
+      156.0
+     ],
+     [
+      12.2,
+      1.5,
+      27.9
+     ],
+     [
+      46.5,
+      120.0,
+      165.0
+     ],
+     [
+      3.23,
+      28.3,
+      252.0
+     ],
+     [
+      2.83,
+      0.0953,
+      192.0
+     ],
+     [
+      22.0,
+      4.17,
+      21.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 3
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity says raising the hidden MAPK starting amount gives the largest predicted reduction in the overall score (246000 to 38100), better than raising MKK or knocking down MKKK_P.",
+   "cost": 41.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 16.52,
+    "chi2_per_point": 0.8218,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      44.8,
+      215.0,
+      684.0
+     ],
+     [
+      4.53,
+      154.0,
+      799.0
+     ],
+     [
+      0.844,
+      1.88,
+      957.0
+     ],
+     [
+      0.886,
+      0.0179,
+      672.0
+     ],
+     [
+      1.85,
+      0.0263,
+      601.0
+     ],
+     [
+      2.34,
+      0.0873,
+      310.0
+     ],
+     [
+      4.99,
+      0.287,
+      194.0
+     ],
+     [
+      29.4,
+      8.68,
+      47.3
+     ],
+     [
+      39.4,
+      84.4,
+      326.0
+     ],
+     [
+      1.59,
+      10.0,
+      702.0
+     ],
+     [
+      1.4,
+      0.0244,
+      486.0
+     ],
+     [
+      2.4,
+      0.0712,
+      353.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 3
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising the hidden MKK starting amount highest (predicted score 5.58 to 2.68), and it probes the J1/J2 kinetics that remain uncertain. Cost 29.",
+   "cost": 29.0,
+   "remaining_budget": 58.0,
+   "fit": {
+    "max_relative_change": 49.7,
+    "chi2_per_point": 0.8477,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.0,
+      11.4,
+      8.67
+     ],
+     [
+      21.4,
+      8.19,
+      9.31
+     ],
+     [
+      41.3,
+      9.9,
+      7.23
+     ],
+     [
+      89.7,
+      37.4,
+      11.0
+     ],
+     [
+      72.7,
+      186.0,
+      178.0
+     ],
+     [
+      29.2,
+      265.0,
+      256.0
+     ],
+     [
+      6.02,
+      1.25,
+      149.0
+     ],
+     [
+      4.45,
+      1.16,
+      182.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_PP",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity predicts raising the hidden MKK_PP start gives the largest score reduction (20300 to 9560) among remaining options, and it targets J9 and J4 parameters that remain poorly determined.",
+   "cost": 29.0,
+   "remaining_budget": 29.0,
+   "fit": {
+    "max_relative_change": 48.32,
+    "chi2_per_point": 0.8611,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.1,
+      55.5,
+      10.7
+     ],
+     [
+      20.8,
+      45.8,
+      11.2
+     ],
+     [
+      35.6,
+      38.5,
+      20.0
+     ],
+     [
+      41.4,
+      41.4,
+      35.4
+     ],
+     [
+      43.2,
+      100.0,
+      142.0
+     ],
+     [
+      8.5,
+      56.2,
+      335.0
+     ],
+     [
+      50.2,
+      103.0,
+      177.0
+     ],
+     [
+      52.3,
+      57.5,
+      72.6
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK_P",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a raise of hidden MKKK_P gives the largest predicted reduction in the overall score (2.56 to 1.64) and targets J1/J2 and J7 parameters. Cost 29 uses the exact remaining budget.",
+   "cost": 29.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.5297,
+    "chi2_per_point": 0.8489,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     10.7,
+     28.8,
+     77.2,
+     207.0,
+     556.0,
+     1490.0,
+     4000.0
+    ],
+    "values": [
+     [
+      52.6,
+      9.28,
+      8.97
+     ],
+     [
+      50.9,
+      14.3,
+      10.1
+     ],
+     [
+      74.2,
+      21.2,
+      9.08
+     ],
+     [
+      103.0,
+      80.5,
+      31.0
+     ],
+     [
+      97.9,
+      221.0,
+      287.0
+     ],
+     [
+      33.9,
+      293.0,
+      296.0
+     ],
+     [
+      9.17,
+      0.893,
+      103.0
+     ],
+     [
+      4.29,
+      0.742,
+      179.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.012648,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1141,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2500,
+    "usd": 0.000883
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 4468,
+    "cache_read_input_tokens": 26426,
+    "cache_creation_input_tokens": 74106,
+    "usd": 0.011765
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1141,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2500,
+    "usd": 0.0008834,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

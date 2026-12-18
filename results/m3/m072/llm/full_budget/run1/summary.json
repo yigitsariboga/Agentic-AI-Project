@@ -1,0 +1,145 @@
+{
+  "model": "m072",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    1.6273289753139872e-18,
+    0.039199369894961714,
+    0.5611723237488343,
+    0.00012505691372518977,
+    0.5845881756799345,
+    7.337655630122058e-06,
+    0.004855589155716605,
+    0.03498141122269185
+  ],
+  "estimate": [
+    3.3961234388946456e-18,
+    0.0068482518988592705,
+    3.9675151683003818,
+    0.00049108198677336,
+    0.017111124123849974,
+    1.0261265369524082e-05,
+    0.004069405059918918,
+    0.11121516472532214
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4120142558118253,
+  "param_error_final": 0.03354170421204996,
+  "param_error_all_initial": 0.4012734741144404,
+  "param_error_all_final": 0.25713321205938044,
+  "heldout_error_initial": 0.47390176655273525,
+  "heldout_error_final": 0.009236171701676954,
+  "not_identifiable_fim": [
+    "reaction_0_k2",
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 5,
+  "n_params": 8,
+  "llm_cost_usd": 0.011436449999999999,
+  "llm_usage": {
+    "total_usd": 0.011436,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1597,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1633,
+        "usd": 0.001003
+      },
+      "executor": {
+        "calls": 12,
+        "input_tokens": 36,
+        "output_tokens": 5221,
+        "cache_read_input_tokens": 31695,
+        "cache_creation_input_tokens": 60019,
+        "usd": 0.010433
+      }
+    }
+  },
+  "strategy_used": "- (score 2) Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit.\n- (score 2) Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most.\n- (score 2) Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result.\n- (score 1) Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.\n- (score 1) Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.\n- (score 1) Keep the final budget slot for the run that best reduces the widest remaining parameter intervals, even if its chi2 looks worse. The final purchase here raised chi2 per point to 10.6 yet gave the lowest parameter error of the run.",
+  "plan": "1. **Budget:** 150 total. Each experiment measures RL and Ga (the only measurable species) at 10 time points, costing 5 + 2\u00d710 = 25. That gives 6 experiments exactly.\n2. **Exp 1 (reference):** default initial amounts, `early` spacing over t = 0\u20131300. Fast L+R\u2192RL binding (k1\u00b7L \u2248 1 per unit time) needs dense early samples, and this run anchors the baseline.\n3. **Exp 2 (sensitivity-ranked):** raise Ga 10x, `even` spacing. Ga is measurable, so this directly exposes its decay and downstream rates (reaction_4\u20136), which are the least constrained by the baseline.\n4. **Exp 3:** knock Gbg down to 0.1x, `even` spacing. Tests the G-protein cycle (reaction_2/3) through the measured Ga output.\n5. **Exp 4:** raise R 10x, `early` spacing. Increases RL formation and probes the k2 unbinding rate and reaction_1_v.\n6. **Refit after each run.** Judge each purchase by parameter error against the truth-proxy, not chi2. Do not repeat any intervention that failed to reduce error.\n7. **Exp 5:** choose between a knockdown of the hidden species that the refit still leaves poorly constrained (e.g., Gd or Gbg at 0.1x) and a knockdown of RL, based on the A-optimal ranking re-run after Exp 4. Vary species or direction rather than repeating a failed one.\n8. **Exp 6 (final slot):** pick the run that best shrinks the widest remaining parameter interval, even if its chi2 per point rises.\n9. **Stop rule:** if an intervention shows no parameter-error drop, switch to a different species or direction rather than spending the remaining budget on it.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.3961234388946456e-18,
+      "ci95_low": 2.1428090265319115e-18,
+      "ci95_high": 1.352021093108762e-17,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.0068482518988592705,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 3.9675151683003818,
+      "ci95_low": 2.5033328347756956,
+      "ci95_high": 6.288087781225484,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.00049108198677336,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.017111124123849974,
+      "ci95_low": 0.002711930413924695,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 1.0261265369524082e-05,
+      "ci95_low": 6.474420748561484e-06,
+      "ci95_high": 1.626300963019569e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.004069405059918918,
+      "ci95_low": 0.0016200593342404056,
+      "ci95_high": 0.006449572376832301,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.11121516472532214,
+      "ci95_low": 0.07017202500101653,
+      "ci95_high": 0.17626415747160443,
+      "identifiable": true
+    }
+  }
+}

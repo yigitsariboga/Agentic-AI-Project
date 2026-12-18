@@ -1,0 +1,708 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Budget cost is 5 + (number of measured values), so measuring 2 species at 10 points costs 25, not 21. Recompute costs from n_points x species before committing to a plan.",
+   "score": 9,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The cost formula (5 + measured values x points) matched the 37-per-experiment cost, and the budget check showed four experiments fit in 150."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Cost was 25 per experiment with 2 species at 10 points, exactly matching 5 + measured values, so the plan fit the 150 budget with no waste."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The cost formula was correct (5 + 2 species x 10 points = 25) and the plan fit exactly six experiments into the 150 budget."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Cost formula 5 + measured values was used correctly to plan 41- and 44-cost runs and the budget was spent to 208 of 210."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The cost formula matched: 2 species x 10 points gave 25 per experiment, and the plan was budgeted from it."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Cost formula 5 + 2n was used correctly; the plan fit 149 of 150 exactly."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Cost formula 5 + measured values (points x species) matched every run's reported cost, and the plan closed at 149 of 150."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Cost formula 5 + measured species x points was used correctly (29 per 12-point run, 33 for 14 points) and the budget was almost exactly spent."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Start with one plain baseline run to get the overall dynamics, then use interventions (raise a starting amount about 10x, or knock one down to about 0.1x) to isolate parameters that plain runs leave poorly determined. Hidden species' initial amounts are especially valuable to perturb because they expose parameters no measured trajectory reveals.",
+   "score": 9,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Plain baseline first, then interventions on initial amounts, including a hidden species (G knockdown), gave the largest parameter-error drops (1.16 to 0.157 after the R raise, to 0.147 at the end)."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline first, then interventions on hidden and measured species. Parameter error fell from 0.678 after the baseline to 0.043 at the end, with the largest drops coming from interventions."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "A plain baseline followed by interventions on measured and hidden species was the run's structure. The Y raise and knockdowns gave the largest gains, though the Rho intervention temporarily worsened error."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Plain baseline gave worse parameter error (0.415 to 1.08), and the intervention runs that followed drove error down to 0.041. The advice to use interventions after one baseline held."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "A baseline run followed by interventions on hidden and measured species worked; parameter error fell from 0.306 to 0.009."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Baseline followed by interventions on hidden species (G, Gd) and a measured-but-bound species (R) cut parameter error from 1.01 to 0.168."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline first, then interventions including a hidden-species raise and measured-species knockdowns, drove parameter error from 0.479 to 0.034."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Baseline first, then interventions on Y, Rho, and Z, gave the dynamics and the sensitivity-driven perturbations the fit needed; parameter error fell from 0.336 to 0.164."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Refit after every experiment and track the max relative parameter change and per-parameter uncertainty. Always spend the full budget; if changes have not settled, keep using interventions rather than stopping. Use early spacing after interventions to catch fast transients and even spacing for slow behaviour.",
+   "score": 9,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Refitting after every experiment and using the full budget worked (148 of 150 used). However, max relative change never settled to a few percent (29.5% at the end), so the stopping rule was not reached; the refit-and-continue part still helped."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Refitting after each run, spending the full budget, and using early spacing after perturbations all followed. Error kept falling through the last experiment."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after every experiment and spending the full budget was followed. Error kept falling from 0.455 to 0.167 across later slots."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Refitting after every run, spending the full budget, and using early spacing for fast responses worked; error fell at every refit and the run stopped only at budget."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Refitting after every experiment and spending the full 150 budget gave steady improvement across all six fits."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Refit after every run, full budget spent, early spacing used for all intervention runs."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Refitting after every run and spending the full budget ended at 149 of 150 with error still falling; max change was not used to stop."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Refitting after every run, spending the full budget (149 of 150), and using early spacing for interventions matched what happened. Parameter error was tracked at each step."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Before each intervention, score the candidate perturbations (raise or knock down each species, measured or hidden) by predicted uncertainty reduction under the current fit, and pick the best one. In this run, sensitivity-ranked choices (raising a hidden species, then knocking one down) cut the predicted uncertainty score each time.",
+   "score": 8,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Sensitivity-ranked choices were used at each step after the first few. Predicted scores fell as the planner expected, and the chosen perturbations improved the fit."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Sensitivity-ranked candidate selection was used each slot. Predicted scores dropped each time, and the final prediction error fell from 0.531 to 0.117."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Sensitivity-ranked picks (raise R, raise x2, raise x3, knock down x1) each reduced predicted uncertainty and parameter error in sequence."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Sensitivity-ranked picks (y0 raise, x raise, y0 knockdown, y raise, y knockdown) each reduced predicted uncertainty and tracked the error drops."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Sensitivity-ranked choices were used each step and the predicted uncertainty score fell each time."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Sensitivity-ranked choices were executed each step. The ranking was useful overall, though the first Y knockdown raised error before later steps fixed it."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Ranking candidates by predicted uncertainty reduction chose the Y raise, Rho raise, Z raise, and Z knockdown, and the candidate choices were recorded at each step."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "A plain baseline run is useful for getting overall dynamics, but it may leave some parameters poorly determined. Plan for several interventions (at least four) rather than relying on plain runs.",
+   "score": 6,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The baseline fit made parameter error worse (0.479 to 0.678). The first intervention (raise hidden Z) gave the biggest improvement (to 0.318)."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The baseline fit did worsen parameter error (0.336 to 0.37), and the first intervention did not immediately help, so interventions early were needed. Reworded to reflect that the first intervention was not automatically the biggest gain."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The baseline fit made parameter error worse, exactly as warned, and the next interventions recovered it. Planning several early interventions was right."
+    },
+    {
+     "after": "m159",
+     "vote": -1,
+     "why": "The baseline did not make parameter error worse here; it fell from 0.306 to 0.087. The claim does not hold in this run."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "One baseline plus four interventions was run, and this set produced the best outcome."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Four interventions after one baseline gave the steady improvement seen in this run."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Four interventions after one baseline were run, and the final error was far below the start, so the advice to plan several interventions held."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Do not treat a large max relative parameter change after an early fit as a failure. Early fits on poorly identified parameters swing widely (here over 3000x), so judge progress by the change in mean log-error and predicted-prediction error across experiments, not by one fit's max change.",
+   "score": 8,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Max relative change was large early (39x) and shrank steadily to under 1x. Judging by mean log-error gave a correct read of progress."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Early max relative changes of 24 to 42 occurred and then settled to under 0.1 by the end. Judging progress by error trends rather than one fit's max change was correct."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Max relative change was 99x, 2350x, then 2.94x, 1.3x, 0.76x. Judging by log-error and prediction error instead of the max change gave the correct picture of progress."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The first fit's max relative change was 6.14, yet the error kept falling, so judging by mean error across experiments was the right call."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Max relative change swung to 4970 and 5430 after early fits, yet parameter error kept falling. Judging by error was correct."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Max relative change swung from 13 to 214 across fits, yet final error fell. Judging by mean log-error was the right call."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Max relative change swung widely (86.8, 30, 1.22, 0.374, 7.03). Judging by mean log-error and prediction error gave the right picture, since the error fell overall."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Avoid repeating the same kind of perturbation on the same species; diversify targets across the species the ranking flags. Here no repeat was made, and the last knockdown gave only a small drop (0.047 to 0.041), so the 'large final drop' claim did not show.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Diversifying targets helped: after the Y probes, the Z knockdown and Z raise gave smaller but steady improvements. Repeating the Rho and Y types was less useful than switching species."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Run did not repeat a perturbation and diversified, but the final switch gave only a small improvement, so the evidence for a large drop is absent."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The run varied the perturbation type on the same species (raise and knockdown on y0 and y) rather than repeating one kind, so the lesson neither applied nor was contradicted."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Gd was perturbed twice (raise, then knockdown), so the no-repeat advice was not followed and its outcome is unclear here."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "No same-species same-type repeat was made, but the X knockdown produced a large drop (0.284 to 0.029), contradicting the claim that later knockdowns give only small drops."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Z was raised and then knocked down, which is a different kind of perturbation on the same species. The lesson neither clearly helped nor hurt here."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Late interventions can give diminishing returns: when error plateaus, switch to a different species or perturbation type rather than repeating the same kind. Still spend the full budget.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Error plateaued near 0.17-0.18 for the last four interventions and never got below 0.1, so the claimed late drop from 0.1 to 0.04 did not occur here. Do not assume late interventions will keep cutting error; keep spending budget, but expect diminishing returns."
+    }
+   ],
+   "removed": "m043",
+   "why": "Error plateaued near 0.17-0.18 for the last four interventions and never got below 0.1, so the claimed late drop from 0.1 to 0.04 did not occur here. Do not assume late interventions will keep cutting error; keep spending budget, but expect diminishing returns."
+  },
+  {
+   "id": 9,
+   "text": "Compute the experiment count from the cost formula before starting (budget divided by per-experiment cost), and plan which interventions go in each slot, keeping the last slot for the top-ranked candidate after refitting.",
+   "score": 7,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The count was computed from the cost formula and the last slot went to the top-ranked candidate after refitting, as planned."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Computing experiment count from budget and cost before starting, and keeping the last slot for the top-ranked candidate after refitting, matched what was done."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Computing the slot count from budget divided by per-experiment cost (6 slots at 25) set up the plan correctly."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Experiment count was computed from the cost formula up front and the final slot went to the top-ranked candidate after refit."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Computing run count from cost before starting (4 runs of 29 plus one of 33) worked and left the last slot for the top-ranked candidate."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The experiment count was computed from the cost before starting, and the last slot was sized (14 points) to use the remaining budget."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "A hidden species at default 0 makes a knockdown a no-op and a 10x raise may not be informative enough; set it to a nonzero reference value instead when a sensitivity ranking points to it.",
+   "score": 4,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No hidden-species knockdown was run, so the no-op issue did not come up. The reference-value advice was not tested."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Using a nonzero reference for a hidden species made the y0 intervention informative and it produced the largest early gain."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The hidden species G was set to a nonzero reference before the raise, so the perturbation was informative."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The hidden species started at a nonzero value here, and raising it 10x was a usable intervention. The advice to avoid knockdowns of near-zero hidden species is consistent with the run."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Rho started at 0 and was raised 10x; the planner expected a no-op, but the raise changed the dynamics and the fit. The advice is only partly tested by this run."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Track chi2 per point after each intervention as a fit-quality check. Here it rose gradually (0.37 to 0.77) rather than jumping, so a large single jump is not guaranteed; judge by parameter and prediction error too.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The claimed jump of about 8 did not occur in this run; chi2 rose slowly and parameters still converged."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Chi2 per point fell from 0.867 to 0.574 and then rose slightly to 0.626; it neither clearly confirmed nor contradicted the lesson."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Chi2 went 0.74 to 0.87 then back to 0.81, not a steady rise. It gave no clear guidance this run."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "chi2 per point rose and then fell (0.459 to 0.81 to 0.691). It was not a single jump, and parameter error was the more useful signal."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Chi2 per point rose steadily (0.68 to 4.95, then 3.85) and did not track parameter error, so it was a weak signal here. Keep it only as a secondary check."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Pick interventions by sensitivity ranking over all species, measured or hidden; hidden-species raises were the top picks and gave the largest error drops in this run.",
+   "score": 0,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m084",
+     "vote": -1,
+     "why": "The largest early drops came from raising hidden species (R, x2, x3) that the ranking chose, not from measured species, so the measured-species preference misled the rule."
+    }
+   ],
+   "removed": "m084",
+   "why": "The largest early drops came from raising hidden species (R, x2, x3) that the ranking chose, not from measured species, so the measured-species preference misled the rule."
+  },
+  {
+   "id": 13,
+   "text": "Budget for about four or five interventions out of five to six total experiments: parameter error fell steadily across several sequential interventions (0.415 start to 0.041 end) while the baseline alone was worse than the start.",
+   "score": 5,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Five interventions out of six experiments drove parameter error steadily down to 0.009 with the baseline the only plain run."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Four interventions in five total runs, with error falling overall from 1.01 to 0.168."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Five total experiments with four interventions reduced error from 0.479 to 0.034, which supports this budget split."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Four interventions out of five total runs were used, and parameter error ended at 0.164 from 0.336. The error path was not monotone, but the overall trend supports the advice."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "Fixed overhead per experiment is large relative to each measured point, so measuring all observable species in each run and using 12 to 13 points is efficient; fewer, richer experiments beat many sparse ones.",
+   "score": 5,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Measuring both observable species in every 10-point run was efficient and gave clean fits."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Both observable species were measured in every run with 12 to 13 points, which fit the budget well."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Measuring both observable species at 12 to 14 points per run was efficient and matched the cost plan."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Measuring both observable species at 12 to 14 points in each run was efficient, and the fixed overhead was spent on informative data."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "Expect diminishing returns: after the first intervention the parameter error dropped most (0.087 to 0.014), and later interventions gave smaller steps (about 0.005 each). Use this to judge when remaining budget is best spent on the top-ranked candidate rather than assuming every step helps equally.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The largest error drop came from the first intervention (0.546 after the first, from 1.01 baseline), with smaller later gains."
+    },
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "In this run the first intervention raised error (0.232 to 0.459). The largest gain came from the fourth intervention, so the diminishing-returns pattern did not hold."
+    },
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The biggest drop came after the first intervention, but the Rho raise increased error (0.173 to 0.267), so the diminishing-returns pattern was not clean."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "Use early spacing for every intervention run, since it captures fast transients that the perturbation exposes; the plain baseline is the only run where even spacing should be used.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Early spacing was used for all interventions and even spacing for the baseline, as advised."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Early spacing was used for all interventions and the run ended well, but the run gives no direct test of spacing choice."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Early spacing was used for every intervention and even spacing for the baseline, as the lesson says."
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "If a ranking calls for a hidden species with default 0, first confirm a nonzero reference value; otherwise a knockdown or raise tells you nothing, so set the reference before scoring.",
+   "score": 0,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "Duplicates lesson 10; the nonzero-reference point is folded into the reworded lesson 10."
+    }
+   ],
+   "removed": "m072",
+   "why": "Duplicates lesson 10; the nonzero-reference point is folded into the reworded lesson 10."
+  },
+  {
+   "id": 18,
+   "text": "Watch for plan-to-execution drift: the written plan said to knock down RL, but the executed run knocked down Gd. Pick the experiment from the latest ranking and record that choice explicitly so the plan and the run match.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Plan and execution matched this time because each run's choice was written down before it was executed."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The executed order differed from the written plan (Y raise ran before Rho raise, and the planned Z knockdown was run last), so recording the choice explicitly is needed."
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "text": "A single intervention can make the fit worse (parameter error rose from 0.148 to 0.221 after one knockdown). Do not assume every step helps; compare error after each refit and keep the next choice driven by the ranking.",
+   "score": 1,
+   "added": "m072",
+   "removed": "m072",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 20,
+   "text": "Use prediction error on held-out perturbations as a validation check: here it fell from 0.929 to 0.012 as interventions accumulated, which showed the fit generalises beyond the data used to fit it.",
+   "score": 1,
+   "added": "m072",
+   "removed": "m072",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 21,
+   "text": "An intervention can temporarily worsen the fit (error rose after the first two interventions here) before a later one gives a large drop. Do not abandon the sensitivity-ranked plan after one worse fit; keep refitting and judge by the trend over all runs.",
+   "score": 1,
+   "added": "m184",
+   "removed": "m184",
+   "why": "over the lesson limit (lowest score)"
+  },
+  {
+   "id": 22,
+   "text": "When the sensitivity ranking is close between candidates, prefer the one that targets a different species from the previous run. Measured-species knockdowns to about 0.1x produced some of the largest error reductions, so include at least one per plan.",
+   "score": 1,
+   "added": "m184",
+   "removed": "m184",
+   "why": "over the lesson limit (lowest score)"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Cost formula 5 + measured species x points was used correctly (29 per 12-point run, 33 for 14 points) and the budget was almost exactly spent."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Baseline first, then interventions on Y, Rho, and Z, gave the dynamics and the sensitivity-driven perturbations the fit needed; parameter error fell from 0.336 to 0.164."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Refitting after every run, spending the full budget (149 of 150), and using early spacing for interventions matched what happened. Parameter error was tracked at each step."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "Ranking candidates by predicted uncertainty reduction chose the Y raise, Rho raise, Z raise, and Z knockdown, and the candidate choices were recorded at each step."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Four interventions after one baseline were run, and the final error was far below the start, so the advice to plan several interventions held."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Max relative change swung widely (86.8, 30, 1.22, 0.374, 7.03). Judging by mean log-error and prediction error gave the right picture, since the error fell overall."
+   },
+   {
+    "id": 7,
+    "vote": 0,
+    "why": "Z was raised and then knocked down, which is a different kind of perturbation on the same species. The lesson neither clearly helped nor hurt here."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "The experiment count was computed from the cost before starting, and the last slot was sized (14 points) to use the remaining budget."
+   },
+   {
+    "id": 10,
+    "vote": 0,
+    "why": "Rho started at 0 and was raised 10x; the planner expected a no-op, but the raise changed the dynamics and the fit. The advice is only partly tested by this run."
+   },
+   {
+    "id": 11,
+    "vote": 0,
+    "why": "Chi2 per point rose steadily (0.68 to 4.95, then 3.85) and did not track parameter error, so it was a weak signal here. Keep it only as a secondary check."
+   },
+   {
+    "id": 13,
+    "vote": 1,
+    "why": "Four interventions out of five total runs were used, and parameter error ended at 0.164 from 0.336. The error path was not monotone, but the overall trend supports the advice."
+   },
+   {
+    "id": 14,
+    "vote": 1,
+    "why": "Measuring both observable species at 12 to 14 points in each run was efficient, and the fixed overhead was spent on informative data."
+   },
+   {
+    "id": 15,
+    "vote": 0,
+    "why": "The biggest drop came after the first intervention, but the Rho raise increased error (0.173 to 0.267), so the diminishing-returns pattern was not clean."
+   },
+   {
+    "id": 16,
+    "vote": 1,
+    "why": "Early spacing was used for every intervention and even spacing for the baseline, as the lesson says."
+   },
+   {
+    "id": 18,
+    "vote": 1,
+    "why": "The executed order differed from the written plan (Y raise ran before Rho raise, and the planned Z knockdown was run last), so recording the choice explicitly is needed."
+   }
+  ]
+ },
+ "usage": {
+  "total_usd": 0.002119,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 3000,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4952,
+    "usd": 0.002119
+   }
+  }
+ }
+}

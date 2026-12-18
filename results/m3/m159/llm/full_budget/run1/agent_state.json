@@ -1,0 +1,513 @@
+{
+ "plan": "1. Budget: 150 total. With 10 time points on both measured species (x, y), each run costs 5 + 20 = 25, so plan for six runs total.\n2. Run 1 (reference): default-amount-free baseline at reference amounts, early-dense spacing, 10 points on x and y. Use it only as a reference for fitting.\n3. Run 2 (main lever): knock y0 down to 0.1x, early-dense spacing, 10 points on x and y. Since y0 likely feeds y through alpha_0, this should separate alpha_0 and alpha_y.\n4. Run 3: raise x 10x (to about 9.2), even spacing. The larger x drive should expose alpha_xy and beta_x. Check the fit diagnostics for blow-up after this run.\n5. Run 4: knock y down to 0.1x, early-dense spacing. This isolates the y decay term beta_y and tests whether a low-start y pins it.\n6. After each refit, compare parameter error against the truth-proxy and rank the remaining interventions by A-optimal sensitivity. Do not repeat any intervention that failed to lower error.\n7. Runs 5 and 6: choose the next interventions from the ranking, varying species and direction (raise vs. 0.1x knockdown) and alternating spacing. Do not buy a 10x raise of a species already raised without gain.\n8. Keep the final purchase for whichever run most reduces the widest remaining parameter interval, even if chi2 per point rises.\n9. Stop early only if two consecutive purchases on the same intervention show no gain; otherwise spend the full 150.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising x 10x gives the best A-optimal score among candidates (1.16 vs 2.35 for a baseline run), and it drives alpha_xy and beta_x which are currently unidentified.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.617,
+    "chi2_per_point": 0.5632,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0595,
+      1.75
+     ],
+     [
+      0.0364,
+      2.6
+     ],
+     [
+      0.0382,
+      2.03
+     ],
+     [
+      0.0555,
+      1.58
+     ],
+     [
+      0.0696,
+      1.38
+     ],
+     [
+      0.0952,
+      1.21
+     ],
+     [
+      0.118,
+      0.766
+     ],
+     [
+      0.16,
+      0.721
+     ],
+     [
+      0.179,
+      0.581
+     ],
+     [
+      0.171,
+      0.525
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking y0 down has the lowest projected A-optimal score (0.010 vs 0.027 for raising y), and y0 mainly controls alpha_0, which is the least constrained parameter after the x raise.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.8608,
+    "chi2_per_point": 0.6445,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0166,
+      0.000773
+     ],
+     [
+      0.0328,
+      0.0013
+     ],
+     [
+      0.0786,
+      0.00354
+     ],
+     [
+      0.166,
+      0.00682
+     ],
+     [
+      0.354,
+      0.0144
+     ],
+     [
+      0.83,
+      0.0245
+     ],
+     [
+      1.1,
+      0.0525
+     ],
+     [
+      1.13,
+      0.0966
+     ],
+     [
+      0.886,
+      0.131
+     ],
+     [
+      0.771,
+      0.123
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising y 10x gives the lowest projected A-optimal score (0.0087) among candidates, mainly sharpening alpha_y and beta_y, and it is a different species/direction from prior runs.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.0198,
+    "chi2_per_point": 0.6333,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.00795,
+      7.6
+     ],
+     [
+      0.0109,
+      7.64
+     ],
+     [
+      0.0134,
+      6.78
+     ],
+     [
+      0.0107,
+      6.6
+     ],
+     [
+      0.0132,
+      7.32
+     ],
+     [
+      0.0154,
+      6.51
+     ],
+     [
+      0.019,
+      4.9
+     ],
+     [
+      0.0364,
+      2.82
+     ],
+     [
+      0.106,
+      0.732
+     ],
+     [
+      0.144,
+      0.671
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 0.1
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Lowering x to 0.1x gives the lowest projected A-optimal score (0.0058) among candidates, and it tightens beta_y and alpha_0, which remain the widest intervals.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.06212,
+    "chi2_per_point": 0.7025,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.115,
+      6.72e-06
+     ],
+     [
+      0.107,
+      2.92e-05
+     ],
+     [
+      0.162,
+      0.000139
+     ],
+     [
+      0.243,
+      0.000835
+     ],
+     [
+      0.47,
+      0.00651
+     ],
+     [
+      0.683,
+      0.0437
+     ],
+     [
+      0.614,
+      0.241
+     ],
+     [
+      0.131,
+      0.702
+     ],
+     [
+      0.0933,
+      0.76
+     ],
+     [
+      0.132,
+      0.683
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising y0 10x is the top-ranked candidate, giving the largest projected drop in alpha_0 error (0.0285 to 0.0224) and a different direction from the earlier y0 knockdown.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.01573,
+    "chi2_per_point": 0.7234,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0162,
+      0.0685
+     ],
+     [
+      0.0348,
+      0.152
+     ],
+     [
+      0.0696,
+      0.27
+     ],
+     [
+      0.0988,
+      0.677
+     ],
+     [
+      0.0946,
+      1.38
+     ],
+     [
+      0.034,
+      2.27
+     ],
+     [
+      0.0239,
+      4.02
+     ],
+     [
+      0.0187,
+      4.03
+     ],
+     [
+      0.0376,
+      2.82
+     ],
+     [
+      0.156,
+      0.495
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Final budget slot (25 left). Sensitivity ranks an early-dense 10x raise of x as lowest post-purchase A-optimal score (0.0032 vs 0.0041 for y knockdown), and early spacing differs from the first x raise.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.005135,
+    "chi2_per_point": 0.635,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      9.51,
+      0.000517
+     ],
+     [
+      9.51,
+      0.00289
+     ],
+     [
+      9.97,
+      0.0111
+     ],
+     [
+      10.9,
+      0.0532
+     ],
+     [
+      6.5,
+      0.265
+     ],
+     [
+      0.839,
+      0.879
+     ],
+     [
+      0.0487,
+      1.81
+     ],
+     [
+      0.0374,
+      2.13
+     ],
+     [
+      0.0532,
+      1.28
+     ],
+     [
+      0.149,
+      0.566
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008616,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1327,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1584,
+    "usd": 0.000862
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4594,
+    "cache_read_input_tokens": 30131,
+    "cache_creation_input_tokens": 41215,
+    "usd": 0.007754
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1327,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1584,
+    "usd": 0.0008619,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,596 @@
+{
+ "plan": "**Experiment plan (budget 210; each 8-point run costs 29, so about 7 runs fit)**\n\n1. **Run 1, baseline:** default amounts, 8 points on x1p, x2p, x3p, early spacing (dense early, sparse to t=40). Cost 29. Refit to get initial estimates and check which parameters are poorly constrained.\n2. **Run 2, raise hidden R to ~10x (about 5.0):** targets the unexplained R consumption/production terms, which the baseline cannot see. Refit and compare error.\n3. **Run 3, raise Rin to ~10x (about 5.0):** Rin starts at 0 in the default, so this probes the v1 input-side kinetics (Vm1, Km1) that the baseline barely excites. Refit.\n4. **Run 4, raise hidden x2 or x1 to ~10x:** constrains the v2 and v3 kinetics. Pick whichever is more poorly constrained after the refit of Run 3.\n5. **Run 5, raise hidden x3 to ~10x (or the other of x1/x2):** covers the remaining hidden-species couplings. Use the same time spacing.\n6. **Run 6, low-level start (about 0.1\u20130.2x) of one hidden species:** only if the error is still falling. Pick the species whose parameters remain the least constrained.\n7. **Stopping rule:** refit after every run. If the parameter error is flat for two consecutive runs, stop and bank the rest of the budget. Do not spend on knockdowns of measured inputs, since they can worsen the fit before a refit recovers it.\n8. **Reserve:** keep about 0\u201330 units in reserve only if the fit is still unstable after Run 5. Otherwise, spend the remainder on one more high-start run of the most informative hidden species.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with dense early sampling to see the fast transient on the measured outputs and get initial parameter estimates.",
+   "cost": 29.0,
+   "remaining_budget": 181.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.2837,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0169,
+      0.000305,
+      4.62e-06
+     ],
+     [
+      0.0532,
+      0.00222,
+      6.36e-05
+     ],
+     [
+      0.0978,
+      0.0136,
+      0.00113
+     ],
+     [
+      0.158,
+      0.07,
+      0.0145
+     ],
+     [
+      0.108,
+      0.138,
+      0.125
+     ],
+     [
+      0.0353,
+      0.177,
+      0.468
+     ],
+     [
+      0.00461,
+      0.0424,
+      0.425
+     ],
+     [
+      0.00248,
+      0.00818,
+      0.0219
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Baseline alone is unstable; raising hidden R about 10x probes its production/consumption couplings to the measured chain, as the plan recommends.",
+   "cost": 29.0,
+   "remaining_budget": 152.0,
+   "fit": {
+    "max_relative_change": 559.0,
+    "chi2_per_point": 0.3944,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.164,
+      0.0036,
+      3.71e-05
+     ],
+     [
+      0.46,
+      0.0241,
+      0.000866
+     ],
+     [
+      0.916,
+      0.138,
+      0.0121
+     ],
+     [
+      1.05,
+      0.443,
+      0.158
+     ],
+     [
+      1.07,
+      0.934,
+      0.835
+     ],
+     [
+      0.905,
+      1.02,
+      1.07
+     ],
+     [
+      0.101,
+      0.802,
+      0.963
+     ],
+     [
+      0.00269,
+      0.0133,
+      0.139
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising hidden x2 10x gives the largest drop in a-optimal score (8.9 vs 15.8 now), and it constrains the poorly known v2 and v6 kinetics.",
+   "cost": 29.0,
+   "remaining_budget": 123.0,
+   "fit": {
+    "max_relative_change": 1.138,
+    "chi2_per_point": 0.5359,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0177,
+      0.000362,
+      4.69e-06
+     ],
+     [
+      0.0529,
+      0.00225,
+      8.71e-05
+     ],
+     [
+      0.102,
+      0.0144,
+      0.00126
+     ],
+     [
+      0.121,
+      0.0533,
+      0.0215
+     ],
+     [
+      0.108,
+      0.174,
+      0.139
+     ],
+     [
+      0.0358,
+      0.191,
+      0.462
+     ],
+     [
+      0.00394,
+      0.0479,
+      0.432
+     ],
+     [
+      0.00261,
+      0.00747,
+      0.0311
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising hidden x3 10x gives the lowest a-optimal score (4.0 vs 5.9 now), constraining v3 and v7/v8 kinetics that remain uncertain; Rin raises barely move anything.",
+   "cost": 29.0,
+   "remaining_budget": 94.0,
+   "fit": {
+    "max_relative_change": 0.5942,
+    "chi2_per_point": 0.5471,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0171,
+      0.000338,
+      4.57e-06
+     ],
+     [
+      0.0461,
+      0.00218,
+      7.83e-05
+     ],
+     [
+      0.0898,
+      0.0138,
+      0.00138
+     ],
+     [
+      0.12,
+      0.0644,
+      0.016
+     ],
+     [
+      0.106,
+      0.145,
+      0.131
+     ],
+     [
+      0.0384,
+      0.192,
+      0.489
+     ],
+     [
+      0.00513,
+      0.0447,
+      0.651
+     ],
+     [
+      0.00238,
+      0.00813,
+      0.0253
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 0.1
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks low-level hidden x2 start as the best next run (a-optimal score 4.04 -> 2.81), and it is the only option that constrains v2_Km2, which is still unidentified.",
+   "cost": 29.0,
+   "remaining_budget": 65.0,
+   "fit": {
+    "max_relative_change": 0.256,
+    "chi2_per_point": 0.5399,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.0166,
+      0.000156,
+      2.01e-06
+     ],
+     [
+      0.0472,
+      0.00117,
+      3.81e-05
+     ],
+     [
+      0.0809,
+      0.00761,
+      0.000546
+     ],
+     [
+      0.137,
+      0.0324,
+      0.00845
+     ],
+     [
+      0.0924,
+      0.0675,
+      0.0604
+     ],
+     [
+      0.04,
+      0.0523,
+      0.173
+     ],
+     [
+      0.00484,
+      0.0162,
+      0.106
+     ],
+     [
+      0.00231,
+      0.00485,
+      0.0144
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 0.1
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a low-level R start gives the largest drop in the a-optimal score (3.06 to 1.41) and constrains v1 and v2, which remain the least certain parameters.",
+   "cost": 29.0,
+   "remaining_budget": 36.0,
+   "fit": {
+    "max_relative_change": 0.1732,
+    "chi2_per_point": 0.5203,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.00146,
+      2.9e-05,
+      3.48e-07
+     ],
+     [
+      0.0041,
+      0.000166,
+      6.71e-06
+     ],
+     [
+      0.00528,
+      0.00108,
+      8.91e-05
+     ],
+     [
+      0.00494,
+      0.00315,
+      0.00106
+     ],
+     [
+      0.00354,
+      0.00585,
+      0.00504
+     ],
+     [
+      0.00177,
+      0.00671,
+      0.0179
+     ],
+     [
+      0.00116,
+      0.00379,
+      0.0124
+     ],
+     [
+      0.00106,
+      0.00348,
+      0.0102
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising hidden x1 10x is the best remaining option (a-optimal score 1.29 -> 0.55), and it constrains v1/v3/v4 couplings; 10 points x 3 species costs 35, which fits the remaining 36.",
+   "cost": 35.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.6432,
+    "chi2_per_point": 0.5934,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0193,
+      0.000342,
+      4.66e-06
+     ],
+     [
+      0.0363,
+      0.00171,
+      3.82e-05
+     ],
+     [
+      0.0685,
+      0.0073,
+      0.000327
+     ],
+     [
+      0.139,
+      0.0312,
+      0.00246
+     ],
+     [
+      0.144,
+      0.0886,
+      0.0239
+     ],
+     [
+      0.112,
+      0.144,
+      0.12
+     ],
+     [
+      0.0712,
+      0.24,
+      0.382
+     ],
+     [
+      0.0172,
+      0.142,
+      0.718
+     ],
+     [
+      0.00411,
+      0.0247,
+      0.24
+     ],
+     [
+      0.00302,
+      0.0085,
+      0.0319
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.014015,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1316,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2022,
+    "usd": 0.000911
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 38,
+    "output_tokens": 5154,
+    "cache_read_input_tokens": 30547,
+    "cache_creation_input_tokens": 81743,
+    "usd": 0.013104
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1316,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2022,
+    "usd": 0.0009112,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

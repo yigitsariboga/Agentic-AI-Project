@@ -1,0 +1,443 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not rely on a plain baseline run alone. Perturbation experiments (raising a species 10x or knocking it down to about 0.1x) expose parameters the reference trajectory cannot. Check parameter error after each run: a perturbation can also destabilise the fit, so keep it only if the refit stays consistent.",
+   "score": 5,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Perturbations helped early (error fell from 0.44 to 0.16 over the first five steps), but the final 10x raise made parameter error worse (0.16 to 0.47). Perturbations help only when the refit stays stable, so the lesson is mixed rather than clearly followed."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Baseline-only fit reached 0.183 error; the first perturbation (R knockdown) dropped it to 0.026, the largest single gain in the run."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Baseline then perturbations cut parameter error from 0.038 to 0.006; the reference run alone could not separate parameters."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Knockdowns of hidden species exposed parameters the baseline could not; parameter error fell from 0.52 to 0.14 across the runs, so perturbations were the main source of gain."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline anchored the fit, and perturbation runs (Z and X knockdowns) cut error from 0.36 to 0.04. Error was checked after each run."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Include at least one intervention on a hidden (unmeasured) species. Its effect shows up only through measured species, and it was the main handle on the parameters that were otherwise unidentifiable.",
+   "score": 6,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Knocking down the hidden species gave the largest single drop in parameter error (0.33 to 0.16), the clearest success in this run. The hidden-species handle was the main way to identify otherwise weak parameters."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Knockdowns of hidden species (G, Gd, Gbg) kept lowering parameter error, and the hidden-species intervention was the main handle on the poorly identified parameters."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The hidden-species knockdown (y0) was the biggest single gain, and the hidden-species raise also helped identify the weakest parameters."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Knockdowns of hidden x2 and x3 gave the largest error reductions (0.40 to 0.24 to 0.15). Hidden-species interventions were the key handle here."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The hidden-species knockdown (Z) gave the largest early drop (0.36 to 0.13), and the best fit came from a knockdown run."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Before each run, refit all parameters and use a sensitivity or uncertainty estimate to rank candidate interventions. Treat the predicted gain as a guess: verify it against the refit afterward, and if a run worsens the fit, do not repeat that kind of intervention. Keep about 10 points per measured species per run and mix early and even spacing.",
+   "score": 5,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "Following the sensitivity ranking produced good early gains but did not guarantee improvement: the last run was chosen by predicted a-optimal score and yet raised parameter error. The 10-points-per-species and mixed-spacing parts were applied without visible effect either way."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Refitting before each run and ranking candidates by a sensitivity score worked; each run's predicted gain was roughly borne out by the refit. Ten points per measured species per run was used throughout."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Refitting and ranking candidates by a-optimal score worked for choosing runs, though predicted gains were only rough guides."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Refitting and ranking by sensitivity was used before each run. The ranking was only partly right: the top-ranked Rin and R knockdowns did not reduce error, so the predicted gain was treated as a guess and checked afterward, as the lesson says."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Refitting and ranking by sensitivity worked for the X and Z knockdowns. The Z 5x raise and Y knockdown increased error, which is the 'verify after each run' warning in action."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Watch the fit quality after each run. A chi2 per point well above 1 (here 4 to 9) signals model misfit or a stuck optimizer, so refit from several starting points before choosing the next experiment.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Chi2 per point stayed at 0.69-0.79 throughout, so no misfit or stuck optimizer appeared and the refit-from-multiple-starts step never triggered."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Chi2 per point stayed between 0.67 and 0.81 throughout, so the high-misfit warning never applied."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Chi2 stayed between 0.54 and 0.71 throughout, so the high-chi2 trigger never applied."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Chi2 per point stayed between 0.54 and 0.77 throughout, so no misfit signal occurred."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Prefer knockdowns of hidden species that feed measured ones over large raises of measured species. In this run, the hidden-species knockdown gave the biggest improvement while the 10x raises of measured species mostly increased error.",
+   "score": 5,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Hidden-species knockdowns gave the biggest improvements. Measured-species raises were not tested here, so the claim about them is untested in this run."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Knocking down the hidden feeder y0 gave the largest improvement. No measured-species raise was tried here, so only the knockdown half was tested."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "No measured-species raises were run. The hidden-species knockdowns of x1, x2, x3 improved the fit, while the Rin and R knockdowns did not."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Hidden-species knockdowns helped (Z, then X). Measured-species knockdown (Y) and hidden-species raises (Z 5x, 3x) did not. The lesson holds mainly for knockdowns."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Reserve budget for verification: if the final planned run is predicted to help but the fit after it degrades, the last spend is wasted. Consider a smaller final run or a repeat of the best earlier intervention instead of a new one.",
+   "score": 4,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The last run was spent on a new intervention with no verification left, and final error rose slightly (0.010 to 0.012). Holding back a verification run would have been the safer choice."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The final repeat runs raised parameter error from 0.006 to 0.01, so the late spend did not help. Keeping the best earlier fit would have been the safer choice."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No verification reserve was kept and the last run was a new intervention. It still improved error, so the warning did not trigger."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The final planned spend on a small run was not a clean verification: error rose from 0.041 to 0.086 over the late runs, so the final spends were wasted."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Once parameter error is already small (here about 0.03 after the first two or three perturbations), later runs bring only marginal gains. Spend the last run on a verification or a repeat of the best intervention rather than a new type.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Error was already about 0.006 after the first two perturbations, and later runs gave no gain or a small loss."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Error was 0.24 before the last run, not already small, so this did not apply."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Error reached about 0.04 after three runs. Later runs gave no gain and some loss, consistent with marginal returns once error is small."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Chi2 per point near 0.7-0.8 with about 10% noise means the model fits within noise. Use it as a sanity check, not as a trigger for extra refits, unless it rises well above 1.",
+   "score": 4,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Chi2 near 0.7-0.8 matched the 10% noise level and needed no extra refits."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Chi2 per point of 0.54 to 0.71 with about 10% noise matched the expected fit quality. Used as a sanity check only."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Chi2 per point of 0.7-0.8 coincided with the model fitting within noise. It was used only as a sanity check."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Start with one baseline run to anchor the fit. Then try knockdowns of hidden species that feed measured outputs, but expect that some will not help; judge each by the refit error, not by the predicted gain.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "A baseline anchor followed by a knockdown of the hidden feeder gave the largest error drop, from 0.038 to 0.006."
+    },
+    {
+     "after": "m084",
+     "vote": -1,
+     "why": "The first perturbation, a knockdown of Rin, did not reduce error (it rose slightly). The large gains came from later hidden-species knockdowns, so the single-first-knockdown advice was misleading."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline first, then hidden-species knockdown was a good start. Some later candidates (Y knockdown, Z raises) did not help, as predicted."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Track parameter error (or a proxy such as refit spread) after every run and report the best fit seen, not the last one. Late runs can nudge the estimate away from the truth once error is already near 0.01.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Tracking error after every run and reporting the best fit matters here. The final fit was also the best, but intermediate runs worsened error, so the best-seen check is useful."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Best error was 0.041 after run 3, but the final was 0.086. Reporting the best fit seen (not the last) matters, and late runs pushed the estimate away from truth."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Pair a knockdown and a moderate raise of the same hidden species that feeds measured outputs. Together they constrain its production and decay terms better than either alone.",
+   "score": 0,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No raise of the same hidden species was paired with its knockdown, so this did not apply."
+    },
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "The paired knockdown-plus-raise on Z did not help. The 5x and 3x raises of Z both increased error after the Z knockdown had already helped."
+    }
+   ],
+   "removed": "m184",
+   "why": "The paired knockdown-plus-raise on Z did not help. The 5x and 3x raises of Z both increased error after the Z knockdown had already helped."
+  },
+  {
+   "id": 12,
+   "text": "Use early-spaced time points for knockdown runs, where the fast transient is informative, and even spacing for raises. Keep the total runs to about 10 points per measured species.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Early-spaced points were used for all knockdown runs, each with 10 points, and the fit stayed consistent with the data."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Early spacing for knockdowns gave useful transients (Z and X knockdowns both reduced error). Even spacing for raises did not give gains."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Rank candidate knockdowns by the refit error reduction you actually observe, not only by predicted a-optimal scores. In this run the top-ranked knockdowns of two hidden species raised error, while lower-ranked ones lowered it.",
+   "score": 2,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Observed error reduction matched the best sensitivity-ranked intervention (X knockdown) and was preferred over predicted gains for others."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "If an intervention on a hidden species does not reduce parameter error, move on to a different hidden species rather than repeating or raising the same one. Hidden-species knockdowns that sit next to saturating (Km-type) terms were the most informative here.",
+   "score": 1,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The Z raise did not reduce error, yet the agent repeated Z at a different magnitude. The lesson's advice to move on was not clearly followed, so it neither helped nor clearly misled."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "When every run is an intervention, keep one budget slot for a repeat of the best-performing intervention only if the last run's refit worsened error. If the final run improved error, spend the whole budget on new information.",
+   "score": 1,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "The last run improved error only slightly (0.091 to 0.086), so the repeat-or-not rule was only marginally relevant."
+    }
+   ]
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Baseline anchored the fit, and perturbation runs (Z and X knockdowns) cut error from 0.36 to 0.04. Error was checked after each run."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "The hidden-species knockdown (Z) gave the largest early drop (0.36 to 0.13), and the best fit came from a knockdown run."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Refitting and ranking by sensitivity worked for the X and Z knockdowns. The Z 5x raise and Y knockdown increased error, which is the 'verify after each run' warning in action."
+   },
+   {
+    "id": 4,
+    "vote": 0,
+    "why": "Chi2 per point stayed between 0.54 and 0.77 throughout, so no misfit signal occurred."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Hidden-species knockdowns helped (Z, then X). Measured-species knockdown (Y) and hidden-species raises (Z 5x, 3x) did not. The lesson holds mainly for knockdowns."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "The final planned spend on a small run was not a clean verification: error rose from 0.041 to 0.086 over the late runs, so the final spends were wasted."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "Error reached about 0.04 after three runs. Later runs gave no gain and some loss, consistent with marginal returns once error is small."
+   },
+   {
+    "id": 8,
+    "vote": 1,
+    "why": "Chi2 per point of 0.7-0.8 coincided with the model fitting within noise. It was used only as a sanity check."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "Baseline first, then hidden-species knockdown was a good start. Some later candidates (Y knockdown, Z raises) did not help, as predicted."
+   },
+   {
+    "id": 10,
+    "vote": 1,
+    "why": "Best error was 0.041 after run 3, but the final was 0.086. Reporting the best fit seen (not the last) matters, and late runs pushed the estimate away from truth."
+   },
+   {
+    "id": 11,
+    "vote": -1,
+    "why": "The paired knockdown-plus-raise on Z did not help. The 5x and 3x raises of Z both increased error after the Z knockdown had already helped."
+   },
+   {
+    "id": 12,
+    "vote": 1,
+    "why": "Early spacing for knockdowns gave useful transients (Z and X knockdowns both reduced error). Even spacing for raises did not give gains."
+   },
+   {
+    "id": 13,
+    "vote": 1,
+    "why": "Observed error reduction matched the best sensitivity-ranked intervention (X knockdown) and was preferred over predicted gains for others."
+   },
+   {
+    "id": 14,
+    "vote": 0,
+    "why": "The Z raise did not reduce error, yet the agent repeated Z at a different magnitude. The lesson's advice to move on was not clearly followed, so it neither helped nor clearly misled."
+   },
+   {
+    "id": 15,
+    "vote": 0,
+    "why": "The last run improved error only slightly (0.091 to 0.086), so the repeat-or-not rule was only marginally relevant."
+   }
+  ]
+ },
+ "usage": {
+  "total_usd": 0.002152,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 3000,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5211,
+    "usd": 0.002152
+   }
+  }
+ }
+}

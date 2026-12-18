@@ -1,0 +1,446 @@
+{
+ "plan": "1. **Run 1 (baseline, cost 15):** Default start (sp1=0.15, sp2=1.6), measure sp1 at 10 evenly spaced points over t=0\u20135. The default state is not idle, so this run is informative. Refit all 9 parameters and record chi-squared per point.\n2. **Run 2 (sp1 raised 3x, cost 15):** Start sp1 at about 0.45, 10 points with early spacing to capture the fast transient. This constrains sp1 production and decay.\n3. **Run 3 (sp2 knockdown to 0.1x, cost 15):** Start sp2 at about 0.16, measure sp1 at 10 evenly spaced points. This exposes the sp2-dependent terms, which a plain trajectory cannot separate.\n4. **Run 4 (sp2 raised about 3x, cost 15):** Start sp2 at about 4.8, measure sp1 with 10 points. Refit after each run.\n5. **Run 5 (adaptive, cost 15):** Compute a sensitivity or A-optimal ranking of the candidate interventions (sp1 knockdown to 0.1x, sp1 at 2\u20133x with different spacing, sp2 at other levels) and pick the one that targets the least-constrained parameter. Use early spacing if the transient is fast, even spacing if the approach is slow.\n6. **Reserve (cost 15, do not skip):** Keep this as a held-out check on a new condition not used for fitting. Predict its trajectory before the run, then compare. If the prediction is within about 10% noise, stop.\n7. **Budget split:** 6 runs \u00d7 15 = 90. Any run beyond these is unaffordable, so use fewer points per run if the adaptive choice needs room.\n8. **Stopping rule:** If the parameters change very little after a refit, switch perturbation type rather than repeating the same kind of run. If chi-squared per point rises well above 1, check for a local minimum with multiple starts before buying more data.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from default reference state (sp1=0.15, sp2=1.6) is not idle, so it gives an unperturbed trajectory to anchor the fit.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 88.76,
+    "chi2_per_point": 17.07,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.261
+     ],
+     [
+      0.253
+     ],
+     [
+      1.46
+     ],
+     [
+      0.224
+     ],
+     [
+      0.225
+     ],
+     [
+      0.326
+     ],
+     [
+      0.451
+     ],
+     [
+      0.188
+     ],
+     [
+      0.277
+     ],
+     [
+      0.267
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 3
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline fit is poor (chi2/pt 17, starts disagree). A 3x sp1 start with early spacing gives a sharp transient that constrains sp1 production and decay.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 121.7,
+    "chi2_per_point": 16.06,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.434
+     ],
+     [
+      0.477
+     ],
+     [
+      0.463
+     ],
+     [
+      0.57
+     ],
+     [
+      1.06
+     ],
+     [
+      0.285
+     ],
+     [
+      0.197
+     ],
+     [
+      0.324
+     ],
+     [
+      0.211
+     ],
+     [
+      0.249
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 3
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking: sp2 raised 3x gives a much larger reduction in A-optimal score (6e4) than the sp2 knockdown (5e6), and sp2 drives most parameters.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 282.6,
+    "chi2_per_point": 11.63,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.169
+     ],
+     [
+      0.205
+     ],
+     [
+      0.245
+     ],
+     [
+      0.331
+     ],
+     [
+      0.199
+     ],
+     [
+      0.219
+     ],
+     [
+      0.26
+     ],
+     [
+      0.312
+     ],
+     [
+      0.398
+     ],
+     [
+      0.186
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 3
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 3x sp1 start with early spacing as the largest A-optimal reduction (13600 -> 9690); sp1 knockdown gives no information.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 0.2546,
+    "chi2_per_point": 9.995,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.464
+     ],
+     [
+      0.563
+     ],
+     [
+      0.429
+     ],
+     [
+      0.578
+     ],
+     [
+      0.91
+     ],
+     [
+      0.288
+     ],
+     [
+      0.242
+     ],
+     [
+      0.253
+     ],
+     [
+      0.241
+     ],
+     [
+      0.277
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 10
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows sp2 raised 10x with even spacing gives the largest A-optimal reduction (12300 -> 8100), targeting the poorly constrained par1, par4, par5, par6, par8 block.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 81.2,
+    "chi2_per_point": 3.585,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.23
+     ],
+     [
+      0.268
+     ],
+     [
+      0.252
+     ],
+     [
+      0.342
+     ],
+     [
+      0.497
+     ],
+     [
+      0.188
+     ],
+     [
+      0.316
+     ],
+     [
+      0.277
+     ],
+     [
+      1.08
+     ],
+     [
+      0.207
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 10
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows sp2 raised 10x with early spacing cuts the A-optimal score from 25.3 to 1.3 and tightens par1, par5 and par6, the least-constrained parameters. Budget allows only this one run, so it is the best use of the remaining 15.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 20.25,
+    "chi2_per_point": 1.019,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.226
+     ],
+     [
+      0.274
+     ],
+     [
+      1.31
+     ],
+     [
+      9.22
+     ],
+     [
+      8.51
+     ],
+     [
+      2.81
+     ],
+     [
+      0.235
+     ],
+     [
+      0.21
+     ],
+     [
+      0.391
+     ],
+     [
+      0.231
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007738,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1158,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1657,
+    "usd": 0.000787
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 3991,
+    "cache_read_input_tokens": 21727,
+    "cache_creation_input_tokens": 37885,
+    "usd": 0.006952
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1158,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1657,
+    "usd": 0.0007865,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

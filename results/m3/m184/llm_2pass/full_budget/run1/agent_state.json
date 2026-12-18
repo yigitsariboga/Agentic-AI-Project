@@ -1,0 +1,522 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 1 per measured value; X and Y measurable, max 20 points per run)**\n\n1. **Run 1, baseline:** X and Y at the reference amounts, 10 even points over t = 0\u2013460. Cost 25 (125 left). This anchors the fit and gives the chi2 sanity check.\n2. **Run 2, hidden-species knockdown:** Z to 0.1x, 8 early-spaced points for X and Y. Cost 21 (104 left). Z is hidden, so its effect reaches the parameters only through X and Y, and the fast transient is informative.\n3. **Refit and check:** keep Run 2 only if parameter error falls and chi2/point stays near 1. If error rises, do not repeat a Z knockdown.\n4. **Run 3, paired moderate raise:** Z at about 3x, 10 even points. Cost 25 (79 left). Together with Run 2 this constrains Z's production and decay terms.\n5. **Run 4, second hidden-species knockdown:** X to 0.1x, 8 early points. Cost 21 (58 left). Choose X if its Km-type term looks saturating in the refit; otherwise prefer whichever hidden species gives the larger observed error drop.\n6. **Run 5, rank by observed gain:** one more run of about 10 points (cost 25, 33 left). Pick the candidate whose predicted gain was confirmed by the refit, preferring hidden-species knockdowns over 10x raises of X or Y.\n7. **Run 6, final verification (cost about 17):** repeat the best-performing intervention with 6 points per species. Spend the rest of the budget on new information only if Run 5 improved error.\n8. **Stopping rule:** once parameter error is near 0.03 or less, later runs give marginal gains. Stop spending and report the best fit seen across all refits, not necessarily the last.\n9. **Fit checks after every run:** track parameter error or refit spread. If chi2/point rises well above 1 (4\u20139 signals misfit), refit from several starting points before choosing the next experiment.\n10. **Budget split:** about 25% baseline and early-spaced knockdowns, 50% on interventions targeting hidden species, and about 15% reserved for verification. Total spend is about 134 of 150.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference amounts to anchor the fit and provide a chi2 sanity check.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 15.35,
+    "chi2_per_point": 0.5421,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0275,
+      0.996
+     ],
+     [
+      0.0288,
+      3.02
+     ],
+     [
+      0.0377,
+      3.95
+     ],
+     [
+      0.288,
+      0.757
+     ],
+     [
+      0.0239,
+      1.1
+     ],
+     [
+      0.0326,
+      3.33
+     ],
+     [
+      0.0434,
+      4.09
+     ],
+     [
+      0.308,
+      0.852
+     ],
+     [
+      0.028,
+      1.03
+     ],
+     [
+      0.0346,
+      2.45
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Z is hidden and feeds measured species; the Z knockdown had the best predicted a-optimal score (37.8 vs 48.8 for X knockdown, 120 for Z 10x raise).",
+   "cost": 21.0,
+   "remaining_budget": 104.0,
+   "fit": {
+    "max_relative_change": 10.16,
+    "chi2_per_point": 0.6455,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0248,
+      1.73
+     ],
+     [
+      0.023,
+      1.38
+     ],
+     [
+      0.0262,
+      1.84
+     ],
+     [
+      0.0273,
+      1.87
+     ],
+     [
+      0.0316,
+      2.41
+     ],
+     [
+      0.0473,
+      3.1
+     ],
+     [
+      0.0548,
+      6.09
+     ],
+     [
+      0.0849,
+      10.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the X knockdown highest (a-optimal score 12.1 after vs 91.6 now, and 14.4 for the Z knockdown); X is measured, but the knockdown still probes the saturating terms. Early spacing captures the fast transient.",
+   "cost": 21.0,
+   "remaining_budget": 83.0,
+   "fit": {
+    "max_relative_change": 1.296,
+    "chi2_per_point": 0.5471,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00901,
+      1.03
+     ],
+     [
+      0.0098,
+      0.642
+     ],
+     [
+      0.0113,
+      0.258
+     ],
+     [
+      0.00878,
+      0.209
+     ],
+     [
+      0.0101,
+      0.304
+     ],
+     [
+      0.0103,
+      0.319
+     ],
+     [
+      0.00951,
+      0.323
+     ],
+     [
+      0.0098,
+      0.347
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Hidden Z has the largest predicted a-optimal gain (score 8.9 to 1.18 with a 5x raise, vs 7.3 for a Z knockdown); raising Z constrains its production and decay, which are still poorly identified.",
+   "cost": 25.0,
+   "remaining_budget": 58.0,
+   "fit": {
+    "max_relative_change": 0.238,
+    "chi2_per_point": 0.7162,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0329,
+      0.881
+     ],
+     [
+      0.0256,
+      2.49
+     ],
+     [
+      0.0403,
+      3.63
+     ],
+     [
+      0.42,
+      1.44
+     ],
+     [
+      0.0318,
+      0.935
+     ],
+     [
+      0.0263,
+      2.78
+     ],
+     [
+      0.0387,
+      3.81
+     ],
+     [
+      0.409,
+      1.39
+     ],
+     [
+      0.022,
+      0.823
+     ],
+     [
+      0.0264,
+      2.82
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks the Y knockdown best (a-optimal score 1.49 after vs 2.13 now), and it reduces relative uncertainty of vM2, k2, kp and vM3 more than the Z knockdown or the X raise.",
+   "cost": 21.0,
+   "remaining_budget": 37.0,
+   "fit": {
+    "max_relative_change": 2.683,
+    "chi2_per_point": 0.723,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     1.23,
+     3.31,
+     8.88,
+     23.8,
+     63.9,
+     171.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0104,
+      0.145
+     ],
+     [
+      0.0103,
+      0.15
+     ],
+     [
+      0.00993,
+      0.126
+     ],
+     [
+      0.00823,
+      0.15
+     ],
+     [
+      0.00981,
+      0.151
+     ],
+     [
+      0.00792,
+      0.132
+     ],
+     [
+      0.00926,
+      0.146
+     ],
+     [
+      0.00836,
+      0.127
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 3
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Among remaining options, a 3x Z raise has the lowest predicted a-optimal score after (6.58 vs 7.75 and 7.54), and Z is hidden so it constrains the poorly identified kinetic terms. Costs 25, leaving 12 for a small final check.",
+   "cost": 25.0,
+   "remaining_budget": 12.0,
+   "fit": {
+    "max_relative_change": 0.04904,
+    "chi2_per_point": 0.738,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0278,
+      0.826
+     ],
+     [
+      0.0324,
+      2.89
+     ],
+     [
+      0.0463,
+      3.77
+     ],
+     [
+      0.435,
+      1.09
+     ],
+     [
+      0.0243,
+      1.03
+     ],
+     [
+      0.031,
+      2.77
+     ],
+     [
+      0.0387,
+      4.12
+     ],
+     [
+      0.318,
+      0.958
+     ],
+     [
+      0.0212,
+      0.838
+     ],
+     [
+      0.0294,
+      2.53
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 3,
+    "spacing": "early"
+   },
+   "reason": "Cheapest remaining run (cost 11 of 12) with the largest predicted gain (a-optimal 6.15 to 5.69); X knockdown was previously the best-performing intervention on the fit.",
+   "cost": 11.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.1264,
+    "chi2_per_point": 0.7727,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     14.5,
+     460.0
+    ],
+    "values": [
+     [
+      0.00986,
+      1.27
+     ],
+     [
+      0.0119,
+      0.281
+     ],
+     [
+      0.0107,
+      0.368
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010794,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1496,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2107,
+    "usd": 0.001012
+   },
+   "executor": {
+    "calls": 13,
+    "input_tokens": 40,
+    "output_tokens": 4813,
+    "cache_read_input_tokens": 36528,
+    "cache_creation_input_tokens": 56051,
+    "usd": 0.009782
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1496,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2107,
+    "usd": 0.0010118,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

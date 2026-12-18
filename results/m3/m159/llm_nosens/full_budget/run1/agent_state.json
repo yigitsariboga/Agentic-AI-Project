@@ -1,0 +1,511 @@
+{
+ "plan": "1. Run 1 (strongest first move): raise measured x tenfold (x0 = 9.19, y0 = 0), measure x and y at 10 evenly spaced times over 0\u201355. Cost 25. This excites beta_x and the x-to-y coupling alpha_xy, the parameter most likely to be far off (12.5 may be up to 10x too high).\n2. Refit and check the per-step error and the max relative parameter change. Don't trust a large jump without a targeted run.\n3. Run 2: raise hidden y0 tenfold (y0 = 13), measure x and y at 10 early-spaced times (dense at start, sparse later). Cost 25. This isolates alpha_0, since y0 is hidden and only reachable through intervention.\n4. Run 3: raise measured y tenfold (y0 = 8.07), early spacing, 10 points. Cost 25. This targets beta_y and alpha_y, which the default trajectory excites weakly.\n5. After each run, refit and compare error across runs, not just the first refit (early fits can get worse). A run that leaves the error flat means switching species or intervention type.\n6. Run 4: choose from the refit, targeting whichever parameter is widest. Likely a knockdown of y0 to 0.1x (0.13) if alpha_0 is still uncertain, or a reference-level run with a different x start if beta_x is still poor. Avoid repeating a perturbation already used. Cost 25.\n7. Run 5: a second distinct intervention on the next-widest parameter (e.g., knock down measured x to 0.1x to check beta_x and feedback). Cost 25.\n8. Keep Run 6 in reserve for the last poorly constrained parameter (spend it only if one remains uncertain after Run 5). Cost 25.\n9. Budget split: 6 runs \u00d7 (5 + 2 species \u00d7 10 points) = 150, exactly the budget. If a refit shows a parameter already tight, shift to 8 points per run to keep a spare run.\n10. Stop early if predictions of a new run already match the data to within noise, since such a run adds little information.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Strongest first move: a tenfold raise of measured x excites beta_x and the x-to-y coupling alpha_xy, which is the most likely parameter to be far off.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.617,
+    "chi2_per_point": 0.5632,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0595,
+      1.75
+     ],
+     [
+      0.0364,
+      2.6
+     ],
+     [
+      0.0382,
+      2.03
+     ],
+     [
+      0.0555,
+      1.58
+     ],
+     [
+      0.0696,
+      1.38
+     ],
+     [
+      0.0952,
+      1.21
+     ],
+     [
+      0.118,
+      0.766
+     ],
+     [
+      0.16,
+      0.721
+     ],
+     [
+      0.179,
+      0.581
+     ],
+     [
+      0.171,
+      0.525
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "y0 is hidden and only reachable by intervention; a tenfold raise should expose alpha_0 and its feedback into y and x, which the first run did not excite.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.7855,
+    "chi2_per_point": 0.7166,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0165,
+      0.0771
+     ],
+     [
+      0.0322,
+      0.129
+     ],
+     [
+      0.0721,
+      0.349
+     ],
+     [
+      0.113,
+      0.664
+     ],
+     [
+      0.0869,
+      1.36
+     ],
+     [
+      0.0446,
+      2.16
+     ],
+     [
+      0.0211,
+      3.96
+     ],
+     [
+      0.0188,
+      5.1
+     ],
+     [
+      0.0383,
+      2.91
+     ],
+     [
+      0.164,
+      0.572
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising measured y tenfold excites beta_y and alpha_y, which the default trajectory excites only weakly; the y0 raise did not pin them down.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.01366,
+    "chi2_per_point": 0.7134,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.00795,
+      7.6
+     ],
+     [
+      0.0109,
+      7.64
+     ],
+     [
+      0.0134,
+      6.78
+     ],
+     [
+      0.0107,
+      6.6
+     ],
+     [
+      0.0132,
+      7.32
+     ],
+     [
+      0.0154,
+      6.51
+     ],
+     [
+      0.019,
+      4.9
+     ],
+     [
+      0.0364,
+      2.82
+     ],
+     [
+      0.106,
+      0.732
+     ],
+     [
+      0.144,
+      0.671
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "alpha_0 and the y0 feedback are still uncertain after the y0 raise; a knockdown of hidden y0 to 0.1x changes the production term in a different direction and tests it against the default trajectory.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.03266,
+    "chi2_per_point": 0.7648,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      1.25,
+      0.0628
+     ],
+     [
+      1.03,
+      0.0875
+     ],
+     [
+      0.96,
+      0.0971
+     ],
+     [
+      0.812,
+      0.112
+     ],
+     [
+      0.838,
+      0.143
+     ],
+     [
+      0.651,
+      0.14
+     ],
+     [
+      0.684,
+      0.123
+     ],
+     [
+      0.704,
+      0.128
+     ],
+     [
+      0.549,
+      0.13
+     ],
+     [
+      0.62,
+      0.146
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "No experiment yet has held x low; a measured-x knockdown to 0.1x tests beta_x and the x-to-y coupling alpha_xy from a direction the raise runs did not cover.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.03233,
+    "chi2_per_point": 0.7113,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0907,
+      5.34e-06
+     ],
+     [
+      0.0917,
+      2.56e-05
+     ],
+     [
+      0.0911,
+      9.86e-05
+     ],
+     [
+      0.0808,
+      0.000537
+     ],
+     [
+      0.101,
+      0.0024
+     ],
+     [
+      0.0824,
+      0.00893
+     ],
+     [
+      0.0962,
+      0.0377
+     ],
+     [
+      0.087,
+      0.104
+     ],
+     [
+      0.0985,
+      0.282
+     ],
+     [
+      0.0929,
+      0.294
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Last affordable run (25 of 25). Measured y has been raised but never held low; a y knockdown to 0.1x tests the y-to-x feedback and beta_y/alpha_y from a new direction.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.02166,
+    "chi2_per_point": 0.7301,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.91,
+      0.0753
+     ],
+     [
+      1.13,
+      0.091
+     ],
+     [
+      1.24,
+      0.0759
+     ],
+     [
+      1.4,
+      0.0799
+     ],
+     [
+      1.07,
+      0.0913
+     ],
+     [
+      1.14,
+      0.0863
+     ],
+     [
+      1.04,
+      0.0825
+     ],
+     [
+      1.07,
+      0.0745
+     ],
+     [
+      0.949,
+      0.0727
+     ],
+     [
+      1.08,
+      0.0782
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005947,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1547,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1573,
+    "usd": 0.000971
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 26,
+    "output_tokens": 2852,
+    "cache_read_input_tokens": 5197,
+    "cache_creation_input_tokens": 27971,
+    "usd": 0.004977
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1547,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1573,
+    "usd": 0.0009705,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

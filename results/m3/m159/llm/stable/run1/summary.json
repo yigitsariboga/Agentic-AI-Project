@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "stable",
+  "n_experiments": 4,
+  "budget_used": 104.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.14704779897415546,
+    12.543798366387747,
+    0.05611723237488343,
+    0.03126422843129744,
+    0.058458817567993454
+  ],
+  "estimate": [
+    0.2933404074338076,
+    3.1408074822308785,
+    0.40472384247482107,
+    0.09673704228766294,
+    0.09775383907821182
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.4988015635511574,
+  "param_error_final": 0.00944603928301327,
+  "param_error_all_initial": 0.4988015635511574,
+  "param_error_all_final": 0.00944603928301327,
+  "heldout_error_initial": 0.6484187510356415,
+  "heldout_error_final": 0.009390192818002744,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.0050814499999999995,
+  "llm_usage": {
+    "total_usd": 0.005081,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1231,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1628,
+        "usd": 0.000819
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 22,
+        "output_tokens": 2160,
+        "cache_read_input_tokens": 15510,
+        "cache_creation_input_tokens": 24198,
+        "usd": 0.004262
+      }
+    }
+  },
+  "strategy_used": "- (score 3) A fit that reports small parameter change between refits does not guarantee accuracy. After each run, compare the new fit against earlier runs and re-check parameters that moved. Avoid spending the last budget on a run that only confirms a stable-looking fit. Keep a small reserve for a final run aimed at the worst-determined parameters, and cap points so total cost stays within budget (cost = 5 + 1 per measured value).\n- (score 2) Before spending budget, rank candidate interventions by predicted reduction in the parameter-covariance score (e.g. A-optimal) and pick the top one. Treat predicted gains as rough: check the realized error change after each run, since some high-ranked moves gave little.\n- (score 2) Interventions that raise a hidden species' starting amount (even one that defaults to zero) can be the most informative, since they expose couplings that baseline runs cannot. Prefer them over knocking down species when poorly determined parameters link to hidden pathways.\n- (score 1) Start with one baseline run that measures the observable species densely (about 12 points, early-weighted spacing so more than half the points fall in the fast-transient window), then use one perturbation per run. Judge each candidate perturbation by its realized error change, since a large predicted gain on a species that couples weakly can barely move the fit.\n- (score 1) Interventions on hidden species are valuable, but knockdowns were not reliably helpful. In this run raising a hidden species' starting amount beat knocking it down. Try raising first when a hidden species couples to poorly determined parameters.\n- (score 1) A large jump in chi2 per point after an intervention (e.g. above 3) can signal model mismatch or a poorly constrained parameter rather than better precision. Inspect residuals and compare the fit to earlier runs before trusting it.\n- (score 1) chi2 per point can stay flat (below about 1) while parameter error rises after an intervention, so chi2 alone is not a reliable stopping or acceptance signal. Track parameter-level change against earlier fits.\n- (score 1) Check how strongly a candidate intervention's species couples to the measured output before buying it. A species that enters only through a very small rate or binding constant can show a big predicted covariance gain but barely move the fit when raised.\n- (score 1) Spend the final reserve on the single worst-determined parameter group, with sampling windows matched to that group's sensitivity. Do not keep spending on the same pathway once it has been constrained.",
+  "plan": "**Experiment plan (budget 150; cost = 5 + measured values, so a 2-species run with n points costs 5 + 2n)**\n\n1. **Baseline (cost 29):** Measure x and y at 12 points over 0\u201355, early-weighted so about 7 points fall in the fast-transient window (roughly 0\u201310). This pins the overall time scales of beta_x, beta_y and alpha_y.\n2. **Refit and check:** Compare the fit with the initial guesses. Note which parameters moved most, since alpha_xy (guess 12.5, up to 10x off) is the likeliest to be poorly determined.\n3. **Run 2, raise hidden y0 (cost about 25):** Set y0 to its reference level (1.3) instead of its default 0, and measure x and y at 10 early-weighted points. Raising a hidden source is more informative than knocking it down, and this run should expose alpha_0 and its coupling into y.\n4. **Refit and check the realized error change:** Confirm that alpha_0 moved toward a stable value before choosing the next run.\n5. **Run 3, raise y (cost about 25):** Start y at its reference level (0.807) with x at default, using 10 early-weighted points. This isolates beta_y and alpha_y, which act on y directly. Skip this run if run 2 already constrained them.\n6. **Run 4, raise x (cost about 25):** Start x at its reference level (0.919) to constrain beta_x and the alpha_xy coupling. Because alpha_xy is the least certain value and may be small in effect, check that x's coupling to y is strong enough to move the fit before buying.\n7. **Refit after each run:** Track each parameter against earlier fits. Watch for chi2 per point above about 3 (possible model mismatch) and for parameters that drift even when chi2 looks flat.\n8. **Final reserve (about 21\u201325):** Spend the remainder on one targeted run (for example, y0 raised to 10x its reference, or a 12-point x/y run) aimed at whichever parameter has the largest remaining uncertainty. Do not spend the reserve on a run that only confirms a stable fit.\n9. **Cap:** Keep total spend at or below 150 and points at or below 20 per run.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.2933404074338076,
+      "ci95_low": 0.1850852845031732,
+      "ci95_high": 0.46491321481561115,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.1408074822308785,
+      "ci95_low": 1.9817155485119167,
+      "ci95_high": 4.977844397418649,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.40472384247482107,
+      "ci95_low": 0.25536348089573313,
+      "ci95_high": 0.641444062765048,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09673704228766294,
+      "ci95_low": 0.06103694731469198,
+      "ci95_high": 0.15331787978053987,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.09775383907821182,
+      "ci95_low": 0.06167850271753268,
+      "ci95_high": 0.1549293940919971,
+      "identifiable": true
+    }
+  }
+}

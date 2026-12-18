@@ -1,0 +1,511 @@
+{
+ "plan": "**Plan: six identical runs, 10 time points x 2 measured species (Z, Y), 25 budget units each, totaling exactly 150.**\n\n1. **Run 1, baseline:** reference starting amounts, even spacing over t = 0 to 5. This sets the common anchor for the fit.\n2. **Run 2, knock down Z to 0.1, early spacing:** isolates Z's own decay and the production it drives, and gives the fast response that early spacing captures.\n3. **Run 3, knock down Rho to 0.1, early spacing:** Rho is intervenable but not measurable, so this pins its parameters through the Z and Y outputs. Rho is also a likely upstream source for hidden pools.\n4. **Run 4, raise Y 10x (3.6), even spacing:** tests Y's production and decay in a regime the baseline cannot reach.\n5. **Run 5, knock down Y to 0.1 (about 0.036), early spacing, or raise Z 10x if Z's intervals are still widest:** choose whichever has the larger confidence-interval (CI) shrinkage in the refit.\n6. **Run 6, targeted check:** refit after run 5, then spend the last run on the intervention with the largest predicted design score or widest remaining CI, with the same 10 x 2 format so the cost stays exactly 25.\n\n**Rules during the plan:**\n- Refit after every run and rank candidates by how much they shrink the widest CIs, not by the fit's jump size or chi2.\n- Do not repeat the same intervention on the same species back to back. If fit error stalls over two runs, switch intervention type.\n- Use early spacing for knockdowns and fast decay, and even spacing for slow or saturating responses.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference conditions gives a common anchor for the fit across both measurable species.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 14.66,
+    "chi2_per_point": 0.4741,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.096,
+      0.776
+     ],
+     [
+      0.3,
+      0.587
+     ],
+     [
+      0.212,
+      0.451
+     ],
+     [
+      0.236,
+      0.266
+     ],
+     [
+      0.105,
+      0.854
+     ],
+     [
+      0.242,
+      0.625
+     ],
+     [
+      0.221,
+      0.349
+     ],
+     [
+      0.205,
+      0.291
+     ],
+     [
+      0.0933,
+      0.835
+     ],
+     [
+      0.274,
+      0.599
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Predicted design score drops from 7.8M to 48, the largest reduction among Z knockdown, Rho knockdown and Y raise; it probes Y production and decay in a regime the baseline cannot reach.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 157.7,
+    "chi2_per_point": 4.985,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.291,
+      3.01
+     ],
+     [
+      0.287,
+      2.55
+     ],
+     [
+      0.317,
+      2.03
+     ],
+     [
+      0.251,
+      2.01
+     ],
+     [
+      0.228,
+      1.26
+     ],
+     [
+      0.227,
+      0.985
+     ],
+     [
+      0.258,
+      0.632
+     ],
+     [
+      0.211,
+      0.447
+     ],
+     [
+      0.189,
+      0.304
+     ],
+     [
+      0.217,
+      0.281
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Rho"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Rho knockdown gives the lowest predicted design score (1570 vs 3480 now) among candidates, isolating Rho's production and decay through measured Z and Y.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 88.88,
+    "chi2_per_point": 2.402,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.00907,
+      0.306
+     ],
+     [
+      0.0205,
+      0.367
+     ],
+     [
+      0.0365,
+      0.336
+     ],
+     [
+      0.0545,
+      0.385
+     ],
+     [
+      0.0734,
+      0.372
+     ],
+     [
+      0.0649,
+      0.646
+     ],
+     [
+      0.0902,
+      0.759
+     ],
+     [
+      0.109,
+      1.64
+     ],
+     [
+      0.135,
+      2.64
+     ],
+     [
+      0.209,
+      2.93
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 10x Z raise gives the largest design-score drop (19500 to 1400) among candidates, targeting the poorly constrained vin, v2 and Z-driven parameters.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 333.9,
+    "chi2_per_point": 6.077,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.279,
+      1.56
+     ],
+     [
+      0.238,
+      1.01
+     ],
+     [
+      0.24,
+      0.684
+     ],
+     [
+      0.264,
+      0.441
+     ],
+     [
+      0.208,
+      0.379
+     ],
+     [
+      0.214,
+      0.278
+     ],
+     [
+      0.185,
+      0.298
+     ],
+     [
+      0.162,
+      0.315
+     ],
+     [
+      0.0936,
+      0.335
+     ],
+     [
+      0.421,
+      0.56
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Rho raise with early spacing gives the largest design-score drop (38500 to 193), targeting the poorly identified vin_v0, vin_v1 and v3_Ky parameters.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 463.1,
+    "chi2_per_point": 5.534,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.011,
+      0.413
+     ],
+     [
+      0.0218,
+      0.396
+     ],
+     [
+      0.0424,
+      0.296
+     ],
+     [
+      0.129,
+      0.307
+     ],
+     [
+      0.238,
+      0.128
+     ],
+     [
+      0.0614,
+      0.371
+     ],
+     [
+      0.0736,
+      0.829
+     ],
+     [
+      0.192,
+      0.728
+     ],
+     [
+      0.0854,
+      0.603
+     ],
+     [
+      0.278,
+      0.703
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Final affordable run (25 units). Sensitivity shows a 10x Z raise with even spacing gives the lowest predicted design score (0.688, vs about 1.26 for the alternatives) and mainly pins vin_v0, the least-identified parameter.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1172,
+    "chi2_per_point": 6.247,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.269,
+      1.07
+     ],
+     [
+      0.246,
+      0.809
+     ],
+     [
+      0.271,
+      0.722
+     ],
+     [
+      0.236,
+      0.39
+     ],
+     [
+      0.205,
+      0.337
+     ],
+     [
+      0.218,
+      0.279
+     ],
+     [
+      0.219,
+      0.253
+     ],
+     [
+      0.192,
+      0.264
+     ],
+     [
+      0.125,
+      0.389
+     ],
+     [
+      0.476,
+      0.612
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.010539,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1023,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2154,
+    "usd": 0.000781
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4664,
+    "cache_read_input_tokens": 35710,
+    "cache_creation_input_tokens": 56521,
+    "usd": 0.009758
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1023,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2154,
+    "usd": 0.0007811,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

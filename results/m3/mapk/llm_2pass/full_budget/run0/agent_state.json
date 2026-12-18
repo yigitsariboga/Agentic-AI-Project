@@ -1,0 +1,553 @@
+{
+ "plan": "1. **Costs:** 3 measured species \u00d7 12 points + 5 overhead = 41 per experiment. Five experiments cost 205 of the 210 budget. Raising one run to 13 points (cost 44) brings the total to 208, so use that for the final slot.\n2. **Experiment 1 (baseline):** plain run, all three measurable species (MKKK_P, MKK_PP, MAPK_PP), 12 points, even spacing over 0\u20134000. Cost 41, leaving 169.\n3. **Refit after the baseline.** Score every candidate perturbation (raise to about 10x or knock down to 0.1x, for each of the 8 species, hidden ones included) by predicted uncertainty reduction. Log the chosen perturbation explicitly before running it.\n4. **Experiments 2\u20134 (interventions):** each one is the top-ranked candidate from the latest fit. Expect hidden-species raises (MKKK, MKK, MAPK) and knockdowns on the upstream chain to rank highly. Use 12 points, early spacing, all three measured species, cost 41 each. Do not repeat the same species and perturbation type back-to-back unless the ranking still puts it first.\n5. **Refit after each intervention.** Track the change in mean log-error and prediction error across experiments, plus per-parameter uncertainty. Do not judge by the max relative parameter change of a single early fit, which can swing by thousands of times.\n6. **Experiment 5 (final slot):** the top-ranked candidate after the fourth refit, with 13 points, early spacing. Cost 44, total 208.\n7. **Stopping rule:** spend the full budget. If error is still falling, keep choosing interventions from the ranking rather than stopping early.\n8. **Final fit:** use all five experiments together, check chi2 per point (expected to rise gradually, not jump), and report the parameter uncertainties.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Plain baseline run over 0-4000 on all three measurable species gives overall dynamics before choosing perturbations (cost 41).",
+   "cost": 41.0,
+   "remaining_budget": 169.0,
+   "fit": {
+    "max_relative_change": 92.71,
+    "chi2_per_point": 0.6167,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     333.0,
+     667.0,
+     1000.0,
+     1330.0,
+     1670.0,
+     2000.0,
+     2330.0,
+     2670.0,
+     3000.0,
+     3330.0,
+     3670.0,
+     4000.0
+    ],
+    "values": [
+     [
+      56.7,
+      242.0,
+      353.0
+     ],
+     [
+      16.8,
+      211.0,
+      263.0
+     ],
+     [
+      3.15,
+      30.2,
+      262.0
+     ],
+     [
+      6.85,
+      0.539,
+      132.0
+     ],
+     [
+      40.7,
+      13.0,
+      34.6
+     ],
+     [
+      28.9,
+      108.0,
+      297.0
+     ],
+     [
+      4.12,
+      16.1,
+      317.0
+     ],
+     [
+      6.48,
+      0.637,
+      117.0
+     ],
+     [
+      45.3,
+      25.1,
+      37.4
+     ],
+     [
+      25.6,
+      128.0,
+      343.0
+     ],
+     [
+      3.97,
+      9.78,
+      305.0
+     ],
+     [
+      7.87,
+      0.774,
+      135.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising hidden MKK 10x as the top candidate (predicted uncertainty score 282, lowest of those tested).",
+   "cost": 41.0,
+   "remaining_budget": 128.0,
+   "fit": {
+    "max_relative_change": 5196.0,
+    "chi2_per_point": 0.614,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.5,
+     14.0,
+     26.3,
+     49.3,
+     92.4,
+     173.0,
+     324.0,
+     608.0,
+     1140.0,
+     2130.0,
+     4000.0
+    ],
+    "values": [
+     [
+      12.6,
+      10.3,
+      9.02
+     ],
+     [
+      16.9,
+      9.42,
+      10.8
+     ],
+     [
+      21.7,
+      8.17,
+      7.99
+     ],
+     [
+      36.6,
+      7.99,
+      8.0
+     ],
+     [
+      61.2,
+      16.1,
+      6.9
+     ],
+     [
+      83.2,
+      52.1,
+      19.1
+     ],
+     [
+      68.4,
+      139.0,
+      127.0
+     ],
+     [
+      51.8,
+      278.0,
+      312.0
+     ],
+     [
+      19.7,
+      314.0,
+      310.0
+     ],
+     [
+      2.73,
+      31.4,
+      310.0
+     ],
+     [
+      31.2,
+      106.0,
+      271.0
+     ],
+     [
+      4.92,
+      1.13,
+      200.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising hidden MKKK 10x lowest predicted post-experiment uncertainty (5570 vs 6690 for MAPK); cost 41, leaving 87.",
+   "cost": 41.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 17.22,
+    "chi2_per_point": 0.7667,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.5,
+     14.0,
+     26.3,
+     49.3,
+     92.4,
+     173.0,
+     324.0,
+     608.0,
+     1140.0,
+     2130.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.3,
+      9.66,
+      10.6
+     ],
+     [
+      21.5,
+      8.4,
+      10.3
+     ],
+     [
+      26.3,
+      8.4,
+      8.09
+     ],
+     [
+      33.9,
+      7.61,
+      9.07
+     ],
+     [
+      70.5,
+      18.6,
+      7.36
+     ],
+     [
+      93.9,
+      54.6,
+      18.8
+     ],
+     [
+      88.5,
+      178.0,
+      176.0
+     ],
+     [
+      87.4,
+      254.0,
+      331.0
+     ],
+     [
+      52.7,
+      255.0,
+      257.0
+     ],
+     [
+      3.71,
+      65.3,
+      300.0
+     ],
+     [
+      41.8,
+      113.0,
+      281.0
+     ],
+     [
+      4.11,
+      4.06,
+      244.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKK_PP"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks knocking down MKK_PP to 0.1x as the best candidate (predicted score 2810 vs 4410 for MAPK raise); it targets the poorly identified J9 phosphatase and J6 parameters. Cost 41, leaving 46.",
+   "cost": 41.0,
+   "remaining_budget": 46.0,
+   "fit": {
+    "max_relative_change": 49.58,
+    "chi2_per_point": 0.6887,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.5,
+     14.0,
+     26.3,
+     49.3,
+     92.4,
+     173.0,
+     324.0,
+     608.0,
+     1140.0,
+     2130.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.4,
+      1.05,
+      9.95
+     ],
+     [
+      18.0,
+      0.999,
+      8.62
+     ],
+     [
+      22.1,
+      1.02,
+      7.76
+     ],
+     [
+      32.2,
+      1.02,
+      5.08
+     ],
+     [
+      68.5,
+      0.911,
+      3.09
+     ],
+     [
+      97.5,
+      1.01,
+      1.03
+     ],
+     [
+      105.0,
+      1.02,
+      0.237
+     ],
+     [
+      92.4,
+      1.04,
+      0.035
+     ],
+     [
+      97.9,
+      1.07,
+      0.0384
+     ],
+     [
+      88.9,
+      0.747,
+      0.0334
+     ],
+     [
+      96.7,
+      0.822,
+      0.0369
+     ],
+     [
+      116.0,
+      1.07,
+      0.037
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x MAPK raise best (predicted score 3.57 after vs 14.5 now); final slot, 13 points costs 44 of the 46 remaining.",
+   "cost": 44.0,
+   "remaining_budget": 2.0,
+   "fit": {
+    "max_relative_change": 0.5951,
+    "chi2_per_point": 0.7209,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.11,
+     12.6,
+     22.5,
+     40.0,
+     71.1,
+     126.0,
+     225.0,
+     400.0,
+     711.0,
+     1260.0,
+     2250.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.0,
+      8.23,
+      8.97
+     ],
+     [
+      17.9,
+      8.71,
+      8.94
+     ],
+     [
+      18.4,
+      8.88,
+      7.15
+     ],
+     [
+      31.3,
+      9.18,
+      7.77
+     ],
+     [
+      44.9,
+      13.7,
+      7.58
+     ],
+     [
+      76.5,
+      27.1,
+      11.3
+     ],
+     [
+      87.8,
+      86.7,
+      50.8
+     ],
+     [
+      69.1,
+      214.0,
+      307.0
+     ],
+     [
+      52.5,
+      235.0,
+      1090.0
+     ],
+     [
+      0.91,
+      149.0,
+      2200.0
+     ],
+     [
+      0.237,
+      0.00113,
+      2350.0
+     ],
+     [
+      0.359,
+      0.00182,
+      1520.0
+     ],
+     [
+      0.544,
+      0.00492,
+      1310.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.012558,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1440,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2733,
+    "usd": 0.001062
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 28,
+    "output_tokens": 4544,
+    "cache_read_input_tokens": 26580,
+    "cache_creation_input_tokens": 71643,
+    "usd": 0.011496
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1440,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2733,
+    "usd": 0.001062,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

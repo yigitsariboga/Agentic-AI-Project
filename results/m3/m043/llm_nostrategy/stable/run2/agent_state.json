@@ -1,0 +1,275 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25)**\n\n1. **Baseline (default ICs, Z and Y, 10 even points on [0, 5], cost 25):** Gives the reference trajectory and shows the overall timescale.\n2. **Raise Z to 0.438 (reference level, Z and Y, 10 early-spaced points, cost 25):** Z feeds the v2 and v3 terms (K2, Ky, Vm3), so this separates them from the baseline's Z-driven dynamics.\n3. **Raise Rho to 0.891 (Z and Y, 10 even points, cost 25):** Rho is the only handle on the v7 (Kr) and v6 (Kd) pathways. Kd = 50000 is far from the data range, so this run may show it is unidentifiable. If it is, fix it and say so.\n4. **Knock Y down to 0.1\u00d7 (0.036) with Z and Y measured, 10 early points (cost 25):** Isolates the Y-dependent v3 saturation (Vm3, Ky) and the vin terms, since Y is near-saturating at its default.\n5. **Knock Z down to 0.1\u00d7 (knockdown_level) with Z and Y measured, 10 early points (cost 25):** Probes the Z-production and Z-loss terms (vin_v0, vin_v1, a) at low Z, where Vm2 and K2 are most distinct.\n6. **Reserve (cost 25):** After fitting runs 1\u20135, pick the intervention that the fit's covariance shows is weakest (likely a high-Y run at 10\u00d7 3.6 to test v5 K and the v4 Kf step, or a second Rho level).\n\n**Spacing:** Use \"early\" for knockdowns and high-Y runs, where fast transients in the first ~0.5 time units carry most of the information on rate constants. Use \"even\" for the baseline, to see late-time steady-state behavior.\n\n**Budget split:** Five runs at 25 each = 125, leaving 25 for one adaptive run. Do not exceed 20 points per experiment; 10 points per species is the sweet spot here.\n\n**Fitting:** Refit all 11 parameters after each run. Fix v6_Kd if it stays unidentifiable after run 3, and spend the reserve only if the parameter uncertainties remain large.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference trajectory of Z and Y under default initial conditions, to see the timescale before any intervention.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 14.66,
+    "chi2_per_point": 0.4741,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.096,
+      0.776
+     ],
+     [
+      0.3,
+      0.587
+     ],
+     [
+      0.212,
+      0.451
+     ],
+     [
+      0.236,
+      0.266
+     ],
+     [
+      0.105,
+      0.854
+     ],
+     [
+      0.242,
+      0.625
+     ],
+     [
+      0.221,
+      0.349
+     ],
+     [
+      0.205,
+      0.291
+     ],
+     [
+      0.0933,
+      0.835
+     ],
+     [
+      0.274,
+      0.599
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Z (factor 10 is the max, giving Z\u22480 default so the factor applies to 0 start; instead test Z-driven v2/v3 terms) with early sampling to catch fast transients that separate K2, Ky, and Vm3.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.02075,
+    "chi2_per_point": 1.497,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      3.97,
+      0.405
+     ],
+     [
+      3.79,
+      0.449
+     ],
+     [
+      3.75,
+      0.515
+     ],
+     [
+      2.26,
+      0.842
+     ],
+     [
+      1.05,
+      1.03
+     ],
+     [
+      0.226,
+      1.63
+     ],
+     [
+      0.281,
+      1.31
+     ],
+     [
+      0.237,
+      0.97
+     ],
+     [
+      0.198,
+      0.342
+     ],
+     [
+      0.242,
+      0.814
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity analysis shows a Rho-raised run cuts the uncertainty score most (19.4 to 3.6), constraining v7_Kr, v6_Kd, v5_K and Vm3/Ky.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.0004595,
+    "chi2_per_point": 1.713,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0629,
+      0.628
+     ],
+     [
+      0.233,
+      0.659
+     ],
+     [
+      0.227,
+      0.413
+     ],
+     [
+      0.194,
+      0.352
+     ],
+     [
+      0.0912,
+      0.607
+     ],
+     [
+      0.248,
+      0.688
+     ],
+     [
+      0.304,
+      0.353
+     ],
+     [
+      0.253,
+      0.347
+     ],
+     [
+      0.0846,
+      0.698
+     ],
+     [
+      0.261,
+      0.563
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.003598,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1502,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1071,
+    "usd": 0.000885
+   },
+   "executor": {
+    "calls": 4,
+    "input_tokens": 14,
+    "output_tokens": 1402,
+    "cache_read_input_tokens": 4720,
+    "cache_creation_input_tokens": 15703,
+    "usd": 0.002712
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1502,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1071,
+    "usd": 0.0008853,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm_2pass",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "stable",
+  "n_experiments": 4,
+  "budget_used": 100.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.20066091719813428,
+    0.32238169489544394,
+    0.31223827932965875,
+    0.13322801331752332,
+    0.13442839985860125
+  ],
+  "estimate": [
+    0.29623269170124783,
+    3.2756695229005452,
+    0.37920484735846616,
+    0.09829371662052087,
+    0.10375150904070043
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.3064196986084825,
+  "param_error_final": 0.012458629637326916,
+  "param_error_all_initial": 0.3064196986084825,
+  "param_error_all_final": 0.012458629637326916,
+  "heldout_error_initial": 0.4218449242746847,
+  "heldout_error_final": 0.011542639914173381,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.006784895,
+  "llm_usage": {
+    "total_usd": 0.006785,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1473,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1923,
+        "usd": 0.000977
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 28,
+        "output_tokens": 4048,
+        "cache_read_input_tokens": 32732,
+        "cache_creation_input_tokens": 27628,
+        "usd": 0.005808
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Start with a baseline run at default amounts (measure all observable species, about 10 points, early spacing) to get a first fit and check the scale of each species.\n- (score 4) Follow the baseline with intervention runs that knock down or raise each species in turn (including hidden ones, via their starting amounts). Each perturbation exposes different rate terms that a plain run cannot separate, and this reduced parameter error from about 0.3 to about 0.01 in four runs.\n- (score 3) Rank candidate interventions by an expected-information or A-optimal score computed from the current fit, and target the least-identified parameter. Knocking down the species that feeds that parameter's rate gave the biggest gain in this run (error 0.435 to 0.063).\n- (score 3) A low chi2 per point does not mean parameters are identified. In this run chi2 stayed near 0.6-0.8 while parameter error still moved a lot, so judge progress by parameter uncertainty and the A-optimal score, not by fit quality alone.\n- (score 2) Plan the budget as a baseline plus about four to six targeted perturbations at 10 points each. Keep a reserve only if the last run's gain is uncertain, and check after each run whether the most uncertain parameter's uncertainty dropped.\n- (score 2) Before a raise intervention, check that the species' starting amount is nonzero. A factor multiplies the starting value, so a species at zero stays at zero. Set an explicit nonzero value instead, such as a reference level from the model.\n- (score 2) Prefer moderate perturbations (about 3x or 0.3x) before extreme ones (10x or 0.1x), and refit after each. In this run a 10x raise of an observed species gave a max relative change near 1000 and pushed the fit far from the truth, which made later refits less reliable.\n- (score 1) Refit after every run. Stop when the well-identified estimates stop moving, judging by parameters whose uncertainty is already small; a few poorly identified parameters with large relative changes should not block stopping. Do not buy runs just to spend the budget.\n- (score 1) Do not stop just because the max relative change of the last refit looks small. The final raise of an observed species to 10x gave the biggest late improvement, so keep buying targeted runs while the top-ranked score is still large relative to the others.\n- (score 1) Do not stop while mean parameter error or prediction error on new experiments is still rising or unstable. Use the remaining budget on the top-ranked uncertain parameter, or run a check that separates the fit from the uncertainty before stopping.\n- (score 1) When a fit after a perturbation shows a huge max relative change (above about 100), treat the fit as unstable: check whether chi2 is still near 1 and whether parameter error fell, and avoid trusting that refit's large moves until a follow-up run confirms them.\n- (score 1) Knocking down an observed or hidden species (e.g. to 0.3x) is a cheap way to separate the rate terms that consume or feed it; pick the knockdown whose species appears in the least-identified parameter's rate, as this run's x2 and x3 knockdowns did.\n- (score 1) Spend a budget that exactly matches the run cost without leaving the final run unscored: plan the last run so it is the most informative targeted perturbation, and confirm its gain with a refit before declaring the budget used.",
+  "plan": "1. Do not run the default amounts. x, y, and y0 all start at 0, so every species stays at zero and the run carries no information. Use the reference amounts (x=0.919, y=0.807, y0=1.3) as the baseline.\n2. Buy run 1 as the baseline: x=0.919, y=0.807, y0=1.3, measure x and y at 10 points with \"early\" spacing, which captures the fast initial decay. Cost is 5 + 2\u00d710 = 25.\n3. Refit after run 1 and check the scale of each parameter's uncertainty before choosing the next run.\n4. Run 2: knock y0 (hidden source) to 0.1x with x and y at reference levels, 10 points, even spacing. This isolates alpha_0 and the y0-to-y production term, which the baseline cannot separate. Cost 25.\n5. Run 3: raise x to 3x (about 2.76) with y and y0 at reference, 10 points. This separates beta_x from alpha_xy. Use 3x rather than 10x to avoid an unstable fit.\n6. Run 4: knock y down to 0.3x (about 0.24), 10 points. This separates beta_y and alpha_y, since y appears in both its own decay and its production terms.\n7. Refit after each run. Pick the next run by the least-identified parameter: a y0 raise at 3x if alpha_0 is still uncertain, or an x knockdown at 0.3x if beta_x or alpha_xy is still weak.\n8. Run 5 (targeted, 10 points, cost 25): whichever perturbation the refit ranks highest. Stop early if the well-identified estimates no longer move.\n9. Run 6 (final, cost 25): a confirmation or remaining-uncertainty run, then a final refit. Total 6 \u00d7 25 = 150, exactly the budget. Stop if a refit's max relative change exceeds about 100 (unstable) and buy a confirming run before trusting it.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.29623269170124783,
+      "ci95_low": 0.1869101925040391,
+      "ci95_high": 0.4694971764617395,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.2756695229005452,
+      "ci95_low": 2.0668077435640293,
+      "ci95_high": 5.191586327597418,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.37920484735846616,
+      "ci95_low": 0.23926208350331482,
+      "ci95_high": 0.6009991811266887,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09829371662052087,
+      "ci95_low": 0.062019142417972496,
+      "ci95_high": 0.15578504233356535,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.10375150904070043,
+      "ci95_low": 0.06546277663013311,
+      "ci95_high": 0.1644350603861738,
+      "identifiable": true
+    }
+  }
+}

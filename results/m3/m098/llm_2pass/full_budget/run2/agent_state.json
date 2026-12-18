@@ -1,0 +1,444 @@
+{
+ "plan": "**Budget:** 90. Only Z is measurable, so each run costs 5 + (number of Z points). Ten points per run costs 15, which gives exactly 6 runs (90 total). Keep this fixed format so the final purchase is affordable.\n\n1. **Run 1, baseline:** reference amounts (Z 0.15, Y 1.6), Z measured at 10 even time points over t = 0 to 5. This is the common anchor for all later fits. Cost 15, remaining 75.\n2. **Run 2, knock down Y to 0.1:** early spacing (dense near t = 0, sparse later) to catch the fast Y-driven response. This isolates Y's production and decay, which Y-hidden-state parameters depend on. Cost 15, remaining 60.\n3. **Run 3, knock down Z to 0.1:** early spacing. This isolates Z's own decay and the production it drives (v0, v1, k). Cost 15, remaining 45.\n4. **Refit after Runs 1 to 3.** Check which parameter confidence intervals are widest.\n5. **Run 4, raise Y 10x (to 16):** even spacing to pin the Y-driven production and saturation terms (Vm2, K2, Vm3, Kr). Cost 15, remaining 30.\n6. **Run 5, raise Z 10x (to 1.5) or repeat a knockdown, chosen by the widest remaining CI:** prefer a different species from the last intervention. Cost 15, remaining 15.\n7. **Run 6, final targeted check:** choose the candidate with the lowest predicted design score after a refit (for example, a Z knockdown or Y raise with early spacing to pin kf, Ka). Cost 15, remaining 0.\n8. **Stopping rule:** if the fit error stops improving over two consecutive runs, switch intervention type rather than repeating the same kind of run.\n9. **Refit after every run,** and let the largest remaining CI pick the next intervention.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference amounts to anchor all later fits; Z is the only measurable species.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 88.76,
+    "chi2_per_point": 17.07,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.261
+     ],
+     [
+      0.253
+     ],
+     [
+      1.46
+     ],
+     [
+      0.224
+     ],
+     [
+      0.225
+     ],
+     [
+      0.326
+     ],
+     [
+      0.451
+     ],
+     [
+      0.188
+     ],
+     [
+      0.277
+     ],
+     [
+      0.267
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking Y down to 0.1 isolates Y's production and decay, which the Y-driven parameters (Vm2, K2, Vm3, Kr) depend on. Early spacing catches the fast response.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 131.3,
+    "chi2_per_point": 4.383,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.145
+     ],
+     [
+      0.159
+     ],
+     [
+      0.153
+     ],
+     [
+      0.17
+     ],
+     [
+      0.182
+     ],
+     [
+      0.169
+     ],
+     [
+      0.149
+     ],
+     [
+      0.21
+     ],
+     [
+      0.139
+     ],
+     [
+      0.172
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking Z down to 0.1 isolates Z's own decay and the production it drives (v0, v1, k), which the current fit leaves poorly constrained.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 7.548,
+    "chi2_per_point": 3.3,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.012
+     ],
+     [
+      0.0128
+     ],
+     [
+      0.0134
+     ],
+     [
+      0.0154
+     ],
+     [
+      0.0135
+     ],
+     [
+      0.014
+     ],
+     [
+      0.0146
+     ],
+     [
+      0.015
+     ],
+     [
+      0.0177
+     ],
+     [
+      0.0121
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a Y 10x raise gives the lowest predicted A-optimal score (714k vs 1.08M for a Z raise), and it pins the Y-driven terms Vm2, K2, Vm3, Kr, Ka.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 26.01,
+    "chi2_per_point": 6.505,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.242
+     ],
+     [
+      0.285
+     ],
+     [
+      0.24
+     ],
+     [
+      0.33
+     ],
+     [
+      0.469
+     ],
+     [
+      0.238
+     ],
+     [
+      0.289
+     ],
+     [
+      0.3
+     ],
+     [
+      1.03
+     ],
+     [
+      0.259
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a Z 10x raise with early spacing cuts the A-optimal score from 31100 to 10000, the largest gain among candidates; it pins v1, Vm3, Kr, and Ka.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 0.241,
+    "chi2_per_point": 5.624,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.85
+     ],
+     [
+      2.36
+     ],
+     [
+      1.89
+     ],
+     [
+      1.82
+     ],
+     [
+      1.07
+     ],
+     [
+      0.234
+     ],
+     [
+      0.264
+     ],
+     [
+      0.234
+     ],
+     [
+      0.264
+     ],
+     [
+      0.22
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Among the candidates, a 10x Y raise with early spacing gives the lowest predicted A-optimal score (12100 vs 13600 now), and it shrinks the Vm2, K2, Vm3, Kr uncertainties. This is the final affordable run (15 of 15 remaining).",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 3.749,
+    "chi2_per_point": 6.235,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.226
+     ],
+     [
+      0.274
+     ],
+     [
+      1.31
+     ],
+     [
+      9.22
+     ],
+     [
+      8.51
+     ],
+     [
+      2.81
+     ],
+     [
+      0.235
+     ],
+     [
+      0.21
+     ],
+     [
+      0.391
+     ],
+     [
+      0.231
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006961,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1069,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1905,
+    "usd": 0.000773
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 30,
+    "output_tokens": 2840,
+    "cache_read_input_tokens": 17293,
+    "cache_creation_input_tokens": 36736,
+    "usd": 0.006188
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1069,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1905,
+    "usd": 0.000773,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

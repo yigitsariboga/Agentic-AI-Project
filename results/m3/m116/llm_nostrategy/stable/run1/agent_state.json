@@ -1,0 +1,509 @@
+{
+ "plan": "**Experiment plan (budget 150; each experiment costs 5 + 1 per measured value)**\n\n1. **Baseline first:** Run default initial amounts with t_end = 20, measuring species_2 and species_5 at 10 evenly spaced points (cost 25). This gives the reference trajectory and a first fit.\n2. **Knock down one hidden driver at a time:** Set species_0 to 0.1\u00d7 (knockdown_level), measure species_2 and species_5 at 10 points (cost 25). Then repeat for species_1 and species_4 (cost 25 each). Each knockdown isolates the parameters that species controls, which a plain run cannot separate.\n3. **Raise starting amounts to expose nonlinearity:** Run species_5 at about 3\u201310\u00d7 its default, and species_2 at about 3\u00d7 (cost 25 each). Higher amounts reveal saturation and binding terms (e.g., Michaelis-type or mass-action terms) that the baseline cannot.\n4. **Adapt after each fit:** Refit after every experiment. Check which parameters still have wide confidence intervals or are poorly correlated. Spend the last experiment on the knockdown (or raise) that targets those parameters, e.g., species_3 if its parameters remain unresolved.\n5. **Spacing:** Use \"even\" spacing for baseline and late-time behavior. Switch to \"early\" spacing for any run where the early transient is fast or where the fit suggests a fast reaction, since it catches changes that even spacing misses.\n6. **Budget split:** Six experiments of 10 points each use 150 exactly. If a fit becomes stable early, keep the last experiment unspent rather than reaching for low-value data. Prefer 6 smaller experiments over 3 large ones, since variety in interventions is worth more than extra points per run.\n7. **Stop rule:** Stop when parameter estimates change by less than about 5% between the last two fits, or when the budget is spent.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference trajectory with default initial amounts to anchor the fit.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.99,
+    "chi2_per_point": 0.4695,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.88,
+      9.19
+     ],
+     [
+      5.62,
+      10.5
+     ],
+     [
+      5.39,
+      8.98
+     ],
+     [
+      6.33,
+      8.71
+     ],
+     [
+      6.08,
+      9.94
+     ],
+     [
+      6.34,
+      11.5
+     ],
+     [
+      6.16,
+      9.26
+     ],
+     [
+      7.06,
+      10.3
+     ],
+     [
+      7.18,
+      9.07
+     ],
+     [
+      6.7,
+      8.38
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_0"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline fit is poorly constrained (parameters span wide ranges). Knocking down species_0 to 0.1x isolates the parameters that species_0 controls, which the baseline run cannot separate.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 9828.0,
+    "chi2_per_point": 0.5919,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      0.116,
+      10.9
+     ],
+     [
+      0.104,
+      8.48
+     ],
+     [
+      0.116,
+      10.8
+     ],
+     [
+      0.114,
+      9.82
+     ],
+     [
+      0.115,
+      9.93
+     ],
+     [
+      0.133,
+      8.37
+     ],
+     [
+      0.104,
+      9.56
+     ],
+     [
+      0.107,
+      10.7
+     ],
+     [
+      0.123,
+      11.0
+     ],
+     [
+      0.12,
+      9.5
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_1"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Following the plan, knock down species_1 to isolate the parameters it controls, since the baseline and species_0 knockdown leave many parameters poorly constrained.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 135.0,
+    "chi2_per_point": 0.6076,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      0.241,
+      9.45
+     ],
+     [
+      0.261,
+      9.55
+     ],
+     [
+      0.3,
+      8.6
+     ],
+     [
+      0.234,
+      8.63
+     ],
+     [
+      0.27,
+      10.2
+     ],
+     [
+      0.274,
+      10.4
+     ],
+     [
+      0.253,
+      10.5
+     ],
+     [
+      0.261,
+      11.3
+     ],
+     [
+      0.236,
+      9.58
+     ],
+     [
+      0.246,
+      11.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_5",
+     "factor": 5
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising species_5 5x gives the largest predicted reduction in parameter uncertainty among the candidates checked, and exposes nonlinear terms in species_5.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 2949.0,
+    "chi2_per_point": 0.6645,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      5.6,
+      10.9
+     ],
+     [
+      4.52,
+      9.58
+     ],
+     [
+      5.31,
+      8.75
+     ],
+     [
+      5.31,
+      9.15
+     ],
+     [
+      6.02,
+      11.1
+     ],
+     [
+      4.94,
+      10.5
+     ],
+     [
+      5.36,
+      9.08
+     ],
+     [
+      5.63,
+      9.34
+     ],
+     [
+      4.46,
+      9.48
+     ],
+     [
+      5.08,
+      10.6
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_2",
+     "factor": 3
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity analysis shows raising species_2 3x gives the largest reduction in the A-optimal score among candidates (953k vs 1.74M for species_4 knockdown), so it is the most informative next experiment.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 465.8,
+    "chi2_per_point": 0.6707,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      8.84,
+      8.33
+     ],
+     [
+      8.84,
+      8.32
+     ],
+     [
+      8.79,
+      6.71
+     ],
+     [
+      7.85,
+      7.67
+     ],
+     [
+      9.99,
+      7.29
+     ],
+     [
+      8.23,
+      5.96
+     ],
+     [
+      9.74,
+      6.01
+     ],
+     [
+      8.9,
+      4.77
+     ],
+     [
+      10.2,
+      5.39
+     ],
+     [
+      9.65,
+      3.81
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_3"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Among the remaining candidates, knocking down species_3 gives the largest A-optimal score reduction (916k to 615k), and it is the last affordable experiment with the remaining 25 budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 518.2,
+    "chi2_per_point": 0.7165,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      7.15,
+      7.12
+     ],
+     [
+      9.9,
+      1.94
+     ],
+     [
+      10.8,
+      0.425
+     ],
+     [
+      12.0,
+      0.447
+     ],
+     [
+      9.19,
+      0.511
+     ],
+     [
+      9.79,
+      0.483
+     ],
+     [
+      8.96,
+      0.462
+     ],
+     [
+      9.15,
+      0.417
+     ],
+     [
+      8.13,
+      0.407
+     ],
+     [
+      9.24,
+      0.438
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008371,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1408,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1234,
+    "usd": 0.000859
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 30,
+    "output_tokens": 3275,
+    "cache_read_input_tokens": 15822,
+    "cache_creation_input_tokens": 45710,
+    "usd": 0.007512
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1408,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1234,
+    "usd": 0.0008586,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

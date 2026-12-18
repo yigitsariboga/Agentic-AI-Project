@@ -1,0 +1,578 @@
+{
+ "plan": "**Budget:** 210. Each experiment costs 5 + (3 measured species \u00d7 10 points) = 35, so 6 experiments use the full budget exactly (210). Measure Ca_cyt, CaER and CaM in every run.\n\n1. **Exp 1 (baseline):** plain run, default initial amounts, 10 points, even spacing over 0\u201330. Cost 35, remaining 175.\n2. **Refit** all 11 parameters. Record chi2, max relative parameter change, and per-parameter uncertainty.\n3. **Exp 2:** score every candidate perturbation (raise or knock down each of the 5 species, to 10x or 0.1x) by predicted uncertainty reduction. Run the top-ranked one with early spacing, 10 points. Likely a hidden species such as CaPr or Pr, since they carry the v9 and v12 parameters that plain runs leave poorly determined.\n4. **Refit**, then **Exp 3:** the next top-ranked candidate, early spacing, 10 points. Use a nonzero reference value if the target is hidden and a knockdown would be a no-op.\n5. **Exp 4:** CaER raised 10x (0.76 \u2192 7.6), early spacing, to probe the v7 pump and release parameters (v7_Kout, v7_K3, v7_Km), unless the ranking points elsewhere.\n6. **Exp 5:** CaM or Ca_cyt perturbed (CaM knocked to 0.1x or Ca_cyt raised 10x), early spacing, to probe the v1 and v3 parameters (v1_Kch, v1_K1, v3_Kleak), again following the ranking.\n7. **Exp 6 (last slot):** the top-ranked candidate after the Exp 5 refit, early spacing. Do not stop early; keep spending on the top candidate while error still falls.\n8. **Spacing:** early spacing for every intervention run; even spacing only for the baseline.\n9. **Judging progress:** use the change in mean log-error and prediction error across experiments, not any single fit's max parameter change. Early fits can swing by thousands of times, and chi2 may rise gradually rather than jump.\n10. **Diversify targets:** do not repeat the same perturbation on the same species.\n11. **Record choices:** write down each chosen species, direction and factor before running it, and confirm the executed run matches the plan.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Plain baseline run with default initial amounts gives overall dynamics and a first fit; cost 35, leaving 175.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.97,
+    "chi2_per_point": 9.788,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     3.0,
+     6.0,
+     9.0,
+     12.0,
+     15.0,
+     18.0,
+     21.0,
+     24.0,
+     27.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.0693,
+      0.989,
+      0.352
+     ],
+     [
+      0.376,
+      0.728,
+      0.429
+     ],
+     [
+      0.242,
+      0.733,
+      0.375
+     ],
+     [
+      0.0668,
+      0.983,
+      0.317
+     ],
+     [
+      0.291,
+      0.619,
+      0.552
+     ],
+     [
+      0.264,
+      0.662,
+      0.473
+     ],
+     [
+      0.248,
+      0.706,
+      0.448
+     ],
+     [
+      0.26,
+      0.743,
+      0.292
+     ],
+     [
+      0.49,
+      1.07,
+      0.333
+     ],
+     [
+      0.258,
+      0.791,
+      0.565
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity output did not differentiate candidates, but the simulated CaER 10x raise gives a large transient in all three measured species, and v7 parameters (worst determined) only act when CaER is high. Cost 35, leaving 140.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 1623.0,
+    "chi2_per_point": 7.848,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      4.27,
+      5.3,
+      1.79
+     ],
+     [
+      3.33,
+      3.72,
+      3.97
+     ],
+     [
+      0.619,
+      1.35,
+      5.63
+     ],
+     [
+      0.572,
+      0.719,
+      6.91
+     ],
+     [
+      0.551,
+      0.719,
+      6.3
+     ],
+     [
+      0.505,
+      0.777,
+      7.12
+     ],
+     [
+      0.41,
+      0.745,
+      6.15
+     ],
+     [
+      0.433,
+      0.764,
+      5.98
+     ],
+     [
+      0.494,
+      0.742,
+      5.13
+     ],
+     [
+      0.435,
+      0.752,
+      4.51
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Pr",
+     "factor": 10
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 10x raise of hidden Pr lowest a-optimal score (4590 vs 26400 now), so it best reduces uncertainty; cost 35, leaving 105.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 143.5,
+    "chi2_per_point": 4.206,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.14,
+      0.787,
+      0.32
+     ],
+     [
+      0.0532,
+      0.723,
+      0.321
+     ],
+     [
+      0.0189,
+      0.751,
+      0.271
+     ],
+     [
+      0.0152,
+      0.604,
+      0.341
+     ],
+     [
+      0.0188,
+      0.799,
+      0.281
+     ],
+     [
+      0.016,
+      0.767,
+      0.256
+     ],
+     [
+      0.0141,
+      0.932,
+      0.29
+     ],
+     [
+      0.0179,
+      1.02,
+      0.317
+     ],
+     [
+      0.0219,
+      1.47,
+      0.242
+     ],
+     [
+      0.0194,
+      2.53,
+      0.28
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Pr",
+     "factor": 0.1
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 0.1x reduction of hidden Pr as the best candidate (a-optimal score 13.0 after vs 16.9 now, lower than the other options at 15.9 to 16.7). Cost 35, leaving 70.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 4.397e-08,
+    "chi2_per_point": 3.512,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.385,
+      0.792,
+      0.316
+     ],
+     [
+      0.439,
+      0.741,
+      0.302
+     ],
+     [
+      0.39,
+      0.742,
+      0.338
+     ],
+     [
+      0.356,
+      0.728,
+      0.328
+     ],
+     [
+      0.427,
+      0.644,
+      0.408
+     ],
+     [
+      0.395,
+      0.713,
+      0.521
+     ],
+     [
+      0.429,
+      0.723,
+      1.13
+     ],
+     [
+      0.39,
+      0.737,
+      1.17
+     ],
+     [
+      0.43,
+      0.769,
+      2.21
+     ],
+     [
+      0.406,
+      0.54,
+      2.71
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 0.1
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 0.1x reduction of CaER as the best remaining candidate (a-optimal score 8.57 after vs 9.15 now), targeting the poorly determined v7 parameters. Cost 35, leaving 35.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 89.02,
+    "chi2_per_point": 4.377,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.156,
+      0.109,
+      0.271
+     ],
+     [
+      0.102,
+      0.141,
+      0.278
+     ],
+     [
+      0.0413,
+      0.174,
+      0.236
+     ],
+     [
+      0.0389,
+      0.204,
+      0.283
+     ],
+     [
+      0.0366,
+      0.28,
+      0.305
+     ],
+     [
+      0.0423,
+      0.353,
+      0.327
+     ],
+     [
+      0.0456,
+      0.685,
+      0.319
+     ],
+     [
+      0.42,
+      0.963,
+      0.512
+     ],
+     [
+      0.0738,
+      0.952,
+      0.7
+     ],
+     [
+      0.246,
+      0.773,
+      0.775
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaPr",
+     "factor": 0.1
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 0.1x reduction of hidden CaPr as the top candidate (a-optimal score 2060 after vs 3750 now), and it exactly uses the remaining 35 budget.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 91.72,
+    "chi2_per_point": 2.683,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.03,
+     0.0646,
+     0.139,
+     0.3,
+     0.646,
+     1.39,
+     3.0,
+     6.46,
+     13.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.319,
+      0.726,
+      0.273
+     ],
+     [
+      0.407,
+      0.672,
+      0.311
+     ],
+     [
+      0.315,
+      0.896,
+      0.295
+     ],
+     [
+      0.171,
+      0.823,
+      0.36
+     ],
+     [
+      0.00587,
+      0.758,
+      0.281
+     ],
+     [
+      0.00522,
+      0.754,
+      0.33
+     ],
+     [
+      0.00621,
+      0.816,
+      0.257
+     ],
+     [
+      0.00604,
+      0.989,
+      0.313
+     ],
+     [
+      0.00639,
+      1.07,
+      0.262
+     ],
+     [
+      0.00579,
+      1.21,
+      0.274
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.013423,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1754,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2336,
+    "usd": 0.001169
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 44,
+    "output_tokens": 6674,
+    "cache_read_input_tokens": 64745,
+    "cache_creation_input_tokens": 66115,
+    "usd": 0.012253
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1754,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2336,
+    "usd": 0.0011694,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

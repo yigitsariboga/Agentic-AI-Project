@@ -1,0 +1,512 @@
+{
+ "plan": "**Experiment plan (budget 150; each run = 5 + 10 time points \u00d7 2 measured species = 25, so six runs total)**\n\n1. **Run 1 (hidden raise):** Raise y0 by 10x (0.1 \u2192 1.0), with \"early\" spacing over 0\u201317.5 and 10 points. Measure x and y. y0 is hidden, so only an intervention can expose its feedback parameters (alpha_0, and likely k/alpha_k).\n2. **Refit and check** per-parameter uncertainty and the error. Don't judge the run by this first fit alone (early fits can rise).\n3. **Run 2 (measured raise):** Raise x to the reference 0.977 (default is 0, so this is the strong raise available). Use \"early\" spacing, 10 points, measuring x and y. This targets beta_y and the x-driven production terms.\n4. **Run 3 (measured raise):** Raise y by 10x (0.8 \u2192 8.0). Measure x and y. This probes alpha_y and whether the k/alpha_k term saturates at high y.\n5. **Refit** and rank parameters by relative uncertainty and error change. Stop buying a run type if the error changes by less than about 0.01 across consecutive refits.\n6. **Run 4 (knockdown of the widest-uncertainty input):** Most likely y0 or y at 0.1x (knockdown level). Use this only if the widest parameter sits in a saturating reaction, to move it off saturation. Otherwise choose a distinct species.\n7. **Run 5 (targeted at the remaining widest parameter):** Choose whichever of beta_x, beta_y, alpha_0, or k/alpha_k is still widest after the refit. Do not repeat a previous perturbation.\n8. **Run 6 (reserve):** Hold for the last poorly constrained parameter after the final refit. If the error still drops by more than about 0.05 per run, spend it; otherwise leave it unspent.\n9. **Spacing and points:** Use early spacing for the raise runs (fast transients) and even spacing for the knockdown. Always measure both x and y at all points, and keep to 10 points per run so the budget divides evenly.\n10. **Blow-up rule:** If a fit shows a max relative parameter change in the thousands, respond with a targeted run on that parameter's species rather than trusting the jump.\n11. **Stopping rule:** Stop early only if several consecutive refits change by less than about 0.01 and predictions of the next run already match the data.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Hidden species y0 has never been perturbed; a 10x raise is the strongest early probe of alpha_0 and the k/alpha_k feedback.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.083,
+    "chi2_per_point": 0.3965,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000213,
+      0.792
+     ],
+     [
+      0.000172,
+      0.909
+     ],
+     [
+      0.000162,
+      0.781
+     ],
+     [
+      0.000186,
+      0.764
+     ],
+     [
+      0.00018,
+      0.87
+     ],
+     [
+      0.000235,
+      0.936
+     ],
+     [
+      0.00228,
+      0.54
+     ],
+     [
+      0.635,
+      0.327
+     ],
+     [
+      0.0005,
+      0.633
+     ],
+     [
+      0.641,
+      0.271
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "x starts at 0 by default, so a large raise of the measured species x probes beta_x and the x-driven production of y that the y0 run did not excite.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.2569,
+    "chi2_per_point": 0.5041,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      9.8,
+      0.86
+     ],
+     [
+      9.0,
+      0.667
+     ],
+     [
+      10.0,
+      0.848
+     ],
+     [
+      9.76,
+      0.813
+     ],
+     [
+      9.69,
+      1.11
+     ],
+     [
+      10.2,
+      1.9
+     ],
+     [
+      3.35,
+      4.77
+     ],
+     [
+      1.6e-05,
+      3.95
+     ],
+     [
+      0.22,
+      0.334
+     ],
+     [
+      0.919,
+      0.574
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "y has never been raised; a 10x raise of measured y probes alpha_y and the k/alpha_k saturation term, which the x and y0 runs did not excite.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.4493,
+    "chi2_per_point": 0.4727,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      6.48e-06,
+      7.47
+     ],
+     [
+      7.17e-06,
+      7.44
+     ],
+     [
+      8.57e-06,
+      6.47
+     ],
+     [
+      7.22e-06,
+      6.02
+     ],
+     [
+      9.91e-06,
+      6.06
+     ],
+     [
+      1.48e-05,
+      4.38
+     ],
+     [
+      3.41e-05,
+      2.11
+     ],
+     [
+      0.0411,
+      0.46
+     ],
+     [
+      0.31,
+      0.876
+     ],
+     [
+      0.0664,
+      0.447
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "y0 is hidden and has only been raised once; a knockdown to 0.1x tests the y0-driven production and feedback (alpha_0, k, alpha_k) from a different direction than the raise.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.149,
+    "chi2_per_point": 0.6623,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000215,
+      0.903
+     ],
+     [
+      0.000179,
+      0.786
+     ],
+     [
+      0.00023,
+      0.695
+     ],
+     [
+      0.000297,
+      0.677
+     ],
+     [
+      0.000821,
+      0.701
+     ],
+     [
+      0.0281,
+      0.473
+     ],
+     [
+      0.367,
+      0.198
+     ],
+     [
+      1.77,
+      0.0485
+     ],
+     [
+      4.23,
+      0.0113
+     ],
+     [
+      11.8,
+      0.0113
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Experiments so far never knocked down y; y feeds the alpha_y and k/alpha_k terms, so a knockdown to 0.1x tests them from the opposite direction of the y raise. This is the only remaining intervention type not yet tried on a measured species.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.06175,
+    "chi2_per_point": 0.6697,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.0133,
+      0.0772
+     ],
+     [
+      0.0288,
+      0.08
+     ],
+     [
+      0.0617,
+      0.067
+     ],
+     [
+      0.118,
+      0.0802
+     ],
+     [
+      0.318,
+      0.0805
+     ],
+     [
+      0.557,
+      0.0706
+     ],
+     [
+      1.4,
+      0.0776
+     ],
+     [
+      2.73,
+      0.068
+     ],
+     [
+      6.66,
+      0.085
+     ],
+     [
+      13.5,
+      0.0658
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 3
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Last affordable run (25 budget left). A 3x y0 raise differs in magnitude from the earlier 10x raise and probes the alpha_0 and k/alpha_k nonlinearity, which is still poorly constrained.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.0611,
+    "chi2_per_point": 0.656,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.213,
+      0.292
+     ],
+     [
+      0.898,
+      0.463
+     ],
+     [
+      0.608,
+      0.775
+     ],
+     [
+      0.000486,
+      0.654
+     ],
+     [
+      0.247,
+      0.348
+     ],
+     [
+      0.847,
+      0.483
+     ],
+     [
+      0.431,
+      0.839
+     ],
+     [
+      0.00058,
+      0.565
+     ],
+     [
+      0.276,
+      0.266
+     ],
+     [
+      0.813,
+      0.479
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006875,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1682,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1890,
+    "usd": 0.001078
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 26,
+    "output_tokens": 3600,
+    "cache_read_input_tokens": 5658,
+    "cache_creation_input_tokens": 31504,
+    "usd": 0.005797
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1682,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1890,
+    "usd": 0.0010777,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

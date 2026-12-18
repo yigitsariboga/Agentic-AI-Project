@@ -1,0 +1,169 @@
+{
+  "model": "m036",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "stable",
+  "n_experiments": 4,
+  "budget_used": 84.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    0.19167120496798784,
+    67.06629319529961,
+    0.09689316810850959,
+    0.05628541232468072,
+    0.05126744274878701,
+    1.6407264234682504,
+    0.01298970747251636,
+    0.009848558203156858,
+    1998.581668312114
+  ],
+  "estimate": [
+    0.980818457171605,
+    0.11219049290938565,
+    1075.5451478263708,
+    0.5387947658886588,
+    0.10539814169070992,
+    0.10012610126512465,
+    5.948092088412247,
+    0.0005775455356418464,
+    0.04536103002099695,
+    55.55531597230506
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.5831738686024273,
+  "param_error_final": 0.2948833177692462,
+  "param_error_all_initial": 0.5723090509866015,
+  "param_error_all_final": 0.33845485096106365,
+  "heldout_error_initial": 0.7072960446811727,
+  "heldout_error_final": 0.09154718654898841,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.004519235,
+  "llm_usage": {
+    "total_usd": 0.004519,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1461,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1766,
+        "usd": 0.000952
+      },
+      "executor": {
+        "calls": 5,
+        "input_tokens": 18,
+        "output_tokens": 1495,
+        "cache_read_input_tokens": 5491,
+        "cache_creation_input_tokens": 22107,
+        "usd": 0.003568
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Raise or knock down starting amounts (about 10x up, or near zero for knockdown) of the species that drive the unidentified parameters. Plain default-start runs often leave rate constants flat and unidentifiable, while these interventions moved parameter error the most.\n- (score 5) Refit after every experiment and pick the next intervention from the parameter with the largest remaining relative uncertainty or the largest predicted drop in a sensitivity-based score. Stop early only when refits no longer move the estimates and the score is low; otherwise spend the budget.\n- (score 5) Use about 8 points per run and cost-efficient settings: early-weighted spacing for fast transients, even spacing for slow trends. Measure only the species that the target parameter affects when possible, because each measured value adds cost.\n- (score 4) Before running, compute cost per run (points x measured species) and divide the budget to get the number of runs; plan a sequence only loosely and let the refit ranking choose each intervention.\n- (score 2) Prefer raising the species that feeds the most reactions first: in this run the species with the broadest downstream role gave the largest error drop, while raising a species with only one or two reactions added little.\n- (score 2) A single refit can get worse after a run (error rose from 0.203 to 0.273 after one raise). Do not stop or drop an intervention type on one bad refit; check whether the next run of a different type recovers it.\n- (score 2) Alternate intervention types across runs (raise one species, knock another down, raise a third) rather than repeating the same type. Mixing types excited different parameters and gave the largest combined error drop.\n- (score 1) When error stops changing across two or three consecutive refits, spend one more run on a new intervention type (a different species raised) as a prediction check before stopping; a flat fit can hide a parameter that no run has yet excited.\n- (score 1) Treat the planned run count as a ceiling. Stop early only if estimates stop moving; if error is still falling near the end, spend the remaining budget.\n- (score 1) Each measured species doubles cost at fixed points per run. When budget is tight, measure only the species the next intervention is meant to constrain.\n- (score 1) Large starting-amount changes (about 10x) can blow up the fit: relative changes reached several thousand after one raise. Refit after each run and check that the estimates stay sane before trusting them.\n- (score 1) A final run as a prediction check on a new intervention type cut prediction error for new experiments from about 0.52 to 0.01. Reserve budget for one such check before stopping.",
+  "plan": "**Experiment plan (budget 150; cost = 5 + points \u00d7 measured species)**\n\n1. **Baseline run:** default starts (M=1, P=1), t_end=60, 8 points, even spacing, measure both M and P. Cost 21, leaving 129. This gives the reference trajectory and a first fit.\n2. **Raise P 10x** (P\u2080=10), both species measured, early spacing to catch fast transients. Cost 21, leaving 108. P feeds the most reactions (repression, degradation, and DBT-type terms), so this should excite the TC_Pcrit/TC_Keq and ProteinD_D group.\n3. **Knock M down to 0.1**, both species, even spacing. Cost 21, leaving 87. This tests the M-driven transcription and translation terms (TC_Vm, TL_V, mRNAD_D).\n4. **Raise M 10x**, both species, early spacing. Cost 21, leaving 66. Alternates type and separates M-side from P-side effects.\n5. **Knock P down to 0.1**, both species, even spacing. Cost 21, leaving 45. Isolates the DBT parameters (DBT_k1, DBT_k2, DBT_J, DBT_Keq), which are the least identifiable.\n6. **Refit-chosen run:** after each refit, pick the raise or knockdown that targets the parameter with the largest relative uncertainty. Use both species, 8 points. Cost 21, leaving 24.\n7. **Final prediction check:** a new intervention type on the weakest parameter group, measuring only the species that group affects (8 points, one species, cost 13). Leftover 11 can fund a short 5-point single-species run (cost 10) if the refit still moves.\n8. Refit after every run. Check that estimates stay sane, since 10x changes can push values to extreme relative shifts. Do not drop an intervention type after one worse fit; a later run of a different type often recovers it.\n9. Stop early only if estimates stop moving across two or three refits and the final check predicts well. Otherwise spend the full budget.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.980818457171605,
+      "ci95_low": 0.618854609154156,
+      "ci95_high": 1.554492495811489,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.11219049290938565,
+      "ci95_low": 0.07078741548202994,
+      "ci95_high": 0.17780994847094217,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 1075.5451478263708,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.5387947658886588,
+      "ci95_low": 0.3399565147049356,
+      "ci95_high": 0.8539321565906147,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.10539814169070992,
+      "ci95_low": 0.06650173159431749,
+      "ci95_high": 0.16704479726365806,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.10012610126512465,
+      "ci95_low": 0.06317529896739799,
+      "ci95_high": 0.15868917628276816,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 5.948092088412247,
+      "ci95_low": 2.367978111509442,
+      "ci95_high": 9.427090659056379,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.0005775455356418464,
+      "ci95_low": null,
+      "ci95_high": 0.005775455356418465,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.04536103002099695,
+      "ci95_low": 0.018058551315051345,
+      "ci95_high": 0.07189238768330225,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 55.55531597230506,
+      "ci95_low": 22.116969650939875,
+      "ci95_high": 88.04924208953244,
+      "identifiable": true
+    }
+  }
+}

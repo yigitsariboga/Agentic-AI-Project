@@ -1,0 +1,5 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 1] Start with a baseline run at reference amounts, then immediately try a knockdown (to about 0.1x) of the upstream source species that feeds the measured species. In this run, the baseline alone left parameter error at 0.29, and the single source knockdown dropped it to 0.018, the largest gain of the whole budget.
+- [id 2, score 1] Interventions on hidden or unmeasured species are worth buying even when they cannot be measured directly. Knockdowns and 10x raises of hidden sources reveal production and coupling terms that a plain trajectory confounds. Check a sensitivity or identifiability estimate for each candidate intervention before buying.
+- [id 3, score 1] After the first two or three informative experiments, returns diminish quickly (error went from 0.018 to 0.016 over the last five runs). Refit after each run and spend the remaining budget on the one intervention that most reduces the widest-uncertainty parameter, rather than following a fixed pre-written schedule of experiments. Use early, dense sampling for fast transients and even spacing for slow dynamics.

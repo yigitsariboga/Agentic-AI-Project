@@ -1,0 +1,350 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run that measures the observable species densely (about 12 points, early-weighted spacing so more than half the points fall in the fast-transient window), then use one perturbation per run. Judge each candidate perturbation by its realized error change, since a large predicted gain on a species that couples weakly can barely move the fit.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The dense early-spaced baseline was reasonable, but the 8x raise of measured Y made parameter error worse (0.433 to 0.471) before any later run recovered it. Its value was unclear here, so it neither clearly helped nor clearly misled."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The baseline dense early-weighted run was a sound start, but the claim that raising a measured species was most informative did not hold here. Raising R (not directly measured, enters through a tiny binding constant) gave almost no gain (0.26 to 0.249). The useful early move was raising G."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The dense early-weighted baseline gave a usable first fit and set up the later perturbation comparisons, though it left a 0.215 error that one intervention then closed."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Dense early-weighted baseline (12 points) gave usable standard errors, and the per-run judgement by realized error change worked: the first hidden-species raise cut mean error from 0.626 to 0.469."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Interventions on hidden species are valuable, but knockdowns were not reliably helpful. In this run raising a hidden species' starting amount beat knocking it down. Try raising first when a hidden species couples to poorly determined parameters.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The biggest single gain came from the hidden-species intervention (raising hidden Rho, error 0.471 to 0.293). The knockdown of measured Y barely helped (0.293 to 0.280), so the advice to prefer hidden-species interventions held up."
+    },
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "Knocking down Gd (hidden) raised parameter error from 0.094 to 0.176. The hidden-species knockdown did not help in this run; the best hidden-species move was raising G 8x."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Raising a hidden species' starting amount was the decisive move here. No knockdown was tried, so the raise-over-knockdown preference was not tested directly, but it did not mislead."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "All interventions this run were raises of hidden species (Rin, R, x3, x1, x2). None were knockdowns, and the raises steadily reduced parameter error from 0.626 to about 0.11."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "A fit that reports small parameter change between refits does not guarantee accuracy. After each run, compare the new fit against earlier runs and re-check parameters that moved. Avoid spending the last budget on a run that only confirms a stable-looking fit. Keep a small reserve for a final run aimed at the worst-determined parameters, and cap points so total cost stays within budget (cost = 5 + 1 per measured value).",
+   "score": 4,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The run followed this closely. Error rose after the Y-start run and a later run (Z start) raised chi2 per point to 5.36, yet error fell to 0.18 at the end. Comparing against earlier fits and keeping the last run targeted at poorly determined parameters paid off."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Error rose after the Gd knockdown while the reported change stayed moderate, so comparing each refit against earlier runs was needed. The cost cap and the reserve for the final run were followed, and the budget was used fully (149 of 150)."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Comparing each refit with earlier ones showed the fit had settled. The agent stopped on a stable fit with 46 budget units unused and reached a final parameter error of 0.009, so avoiding confirmation runs paid off."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The run spent the whole budget with no reserve and no stopping, so the reserve and stopping parts did not apply. The idea that a stable-looking fit is not proof of accuracy was not really tested."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Before spending budget, rank candidate interventions by predicted reduction in the parameter-covariance score (e.g. A-optimal) and pick the top one. Treat predicted gains as rough: check the realized error change after each run, since some high-ranked moves gave little.",
+   "score": 4,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The A-optimal ranking pointed to Ga and G interventions, and the top-ranked G raise gave the largest realized gain (0.249 to 0.094). The predicted R gain was much larger than what was realized, so the ranking is a guide, not a guarantee."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The A-optimal ranking picked the y0 raise, which gave the largest realized error drop (0.215 to 0.008). The later x and y raises were ranked high but changed the fit very little, which matches the advice to check realized gains."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Ranking candidates by predicted A-optimal gain picked Rin first, and it produced the largest realized drop in error. The ranking was useful as a starting point."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "A large jump in chi2 per point after an intervention (e.g. above 3) can signal model mismatch or a poorly constrained parameter rather than better precision. Inspect residuals and compare the fit to earlier runs before trusting it.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Chi2 per point stayed below about 1 in every run, so the chi2 jump warning never applied. The max_relative_change jumps did not track real error."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No intervention pushed chi2 per point above about 3; values stayed between 0.42 and 0.58."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "chi2 per point stayed between 0.39 and 0.69 throughout, so the large-jump warning never triggered."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Interventions that raise a hidden species' starting amount (even one that defaults to zero) can be the most informative, since they expose couplings that baseline runs cannot. Prefer them over knocking down species when poorly determined parameters link to hidden pathways.",
+   "score": 4,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Raising the starting amount of a hidden species (G 8x) was the most informative run, cutting error from 0.176 to 0.094 after the baseline and R runs had changed little. Raising a species that is not itself measured can expose couplings baseline runs cannot."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Raising the hidden y0 by 10x was the most informative intervention in this run, exposing a parameter the baseline could not determine."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Raising hidden species' starting amounts was the most informative move here. Raising Rin and R produced the biggest early improvements."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "chi2 per point can stay flat (below about 1) while parameter error rises after an intervention, so chi2 alone is not a reliable stopping or acceptance signal. Track parameter-level change against earlier fits.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "chi2 per point stayed low and did not conflict with parameter error here, so this lesson did not apply."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "chi2 stayed low while error fell, so this run did not show chi2 flat with error rising. Not applicable."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Check how strongly a candidate intervention's species couples to the measured output before buying it. A species that enters only through a very small rate or binding constant can show a big predicted covariance gain but barely move the fit when raised.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The coupling check was not clearly tested; the x raise gave a small realized change, but that was not traced to a weak coupling."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The coupling check was not clearly tested. The x2 raise had a large predicted gain but gave a slight realized worsening, which is only weakly related to this lesson."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Spend the final reserve on the single worst-determined parameter group, with sampling windows matched to that group's sensitivity. Do not keep spending on the same pathway once it has been constrained.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "No final reserve was spent because the fit stabilised early, so this lesson was not exercised."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "No reserve was kept, so the final targeted run was never bought. Not tested."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Once a hidden-species raise has collapsed the largest parameter error, check whether two or three more refits still move. If they do not, stop early and keep the unspent budget rather than buying runs to confirm the fit.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "The run never reached a stop point. Budget ran out while error was still moving, so the early-stop rule was not used."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "When raising a hidden species' starting amount, a 10x increase over its default (or a reference level) gave a strong signal. Ten early-weighted points per run was enough to fit it.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "A 10x raise with 10 early-weighted points gave a strong, usable signal in every raise run (chi2 stayed low and fits converged)."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Rank candidates by predicted covariance gain, but run the top candidate first and judge the next one by realized error change. Predicted gains for species already well measured tend to overstate the realized improvement.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The last raise (x2) had a predicted gain of about 30% but gave a slight realized worsening in mean error (0.110 to 0.119). Judging by realized change was the right call."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Compute the per-run cost from the number of measured species before planning (cost = 5 + n_species x points). Then set the number of runs so that at least one run (about 20% of budget) stays unspent for a final targeted run.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 14,
+   "text": "Diminishing returns set in after the first two or three hidden-species raises. When the last realized change is near zero or negative, stop buying the next candidate, because the final run only helps if it targets the one group still poorly determined.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 15,
+   "text": "Try hidden-species raises first and spread them across different hidden species, then refit after each. Each raise tends to fix a different parameter group, so the error drops more steadily than when the same pathway is repeated.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Dense early-weighted baseline (12 points) gave usable standard errors, and the per-run judgement by realized error change worked: the first hidden-species raise cut mean error from 0.626 to 0.469."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "All interventions this run were raises of hidden species (Rin, R, x3, x1, x2). None were knockdowns, and the raises steadily reduced parameter error from 0.626 to about 0.11."
+   },
+   {
+    "id": 3,
+    "vote": 0,
+    "why": "The run spent the whole budget with no reserve and no stopping, so the reserve and stopping parts did not apply. The idea that a stable-looking fit is not proof of accuracy was not really tested."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "Ranking candidates by predicted A-optimal gain picked Rin first, and it produced the largest realized drop in error. The ranking was useful as a starting point."
+   },
+   {
+    "id": 5,
+    "vote": 0,
+    "why": "chi2 per point stayed between 0.39 and 0.69 throughout, so the large-jump warning never triggered."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Raising hidden species' starting amounts was the most informative move here. Raising Rin and R produced the biggest early improvements."
+   },
+   {
+    "id": 7,
+    "vote": 0,
+    "why": "chi2 stayed low while error fell, so this run did not show chi2 flat with error rising. Not applicable."
+   },
+   {
+    "id": 8,
+    "vote": 0,
+    "why": "The coupling check was not clearly tested. The x2 raise had a large predicted gain but gave a slight realized worsening, which is only weakly related to this lesson."
+   },
+   {
+    "id": 9,
+    "vote": 0,
+    "why": "No reserve was kept, so the final targeted run was never bought. Not tested."
+   },
+   {
+    "id": 10,
+    "vote": 0,
+    "why": "The run never reached a stop point. Budget ran out while error was still moving, so the early-stop rule was not used."
+   },
+   {
+    "id": 11,
+    "vote": 1,
+    "why": "A 10x raise with 10 early-weighted points gave a strong, usable signal in every raise run (chi2 stayed low and fits converged)."
+   },
+   {
+    "id": 12,
+    "vote": 1,
+    "why": "The last raise (x2) had a predicted gain of about 30% but gave a slight realized worsening in mean error (0.110 to 0.119). Judging by realized change was the right call."
+   }
+  ],
+  "new_lessons": [
+   "Compute the per-run cost from the number of measured species before planning (cost = 5 + n_species x points). Then set the number of runs so that at least one run (about 20% of budget) stays unspent for a final targeted run.",
+   "Diminishing returns set in after the first two or three hidden-species raises. When the last realized change is near zero or negative, stop buying the next candidate, because the final run only helps if it targets the one group still poorly determined.",
+   "Try hidden-species raises first and spread them across different hidden species, then refit after each. Each raise tends to fix a different parameter group, so the error drops more steadily than when the same pathway is repeated."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001721,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2230,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4846,
+    "usd": 0.001721
+   }
+  }
+ }
+}

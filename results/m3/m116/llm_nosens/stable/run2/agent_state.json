@@ -1,0 +1,493 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 + 2 measured species \u00d7 points)**\n\n1. **Run 1, baseline:** no intervention, measure species_2 and species_5, 12 evenly spaced points over 0\u201320 (cost 29). This is the reference fit.\n2. **Refit from several starting points** and record the parameter error. Judge by error, not chi2 alone.\n3. **Run 2, early-spaced raise of species_5 (about 10x):** 12 points, dense in 0\u20135 to catch fast transients (cost 29). species_5 is measured and likely feeds the complex the loosely constrained parameters act on.\n4. **Refit and compare error drop.** If the gain is above about 0.01, keep going with the same logic on the next weakest group.\n5. **Run 3, early-spaced raise of species_2 (about 5\u201310x):** 12 points (cost 29). Use it if parameter_0/1/2/3 group (the species_2 side) is still poorly constrained after Run 2.\n6. **Run 4, raise of a hidden driver of decay terms (species_0 or species_1, 5\u201310x):** only if a clear gap remains in the decay-related parameters after Runs 1\u20133. Hidden-species interventions are risky, so refit from several starts and confirm error falls before keeping it.\n7. **Run 5, final intervention on the weakest group:** choose the run type that gave the largest error drop so far, applied to the least-identified parameters. Avoid unperturbed repeat runs.\n8. **Budget split:** 5 runs at 12 points each = 145 total, leaving 5 as a margin. Alternatively, use 6 runs at 10 points each (150) if more interventions look more useful than resolution.\n9. **Stopping rule:** stop when the error drop per run falls below about 0.01, or when chi2 per point stays near 1 with no further gain. Ignore max relative change if it is above 1, since that can reflect poorly identified parameters.\n10. **Watch for regression:** if a run raises chi2 per point well above 1 (2\u20134) or increases parameter error, refit and re-examine before buying more runs of that type.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline unperturbed run over full time range to serve as reference for fitting and later intervention comparisons.",
+   "cost": 29.0,
+   "remaining_budget": 121.0,
+   "fit": {
+    "max_relative_change": 97.69,
+    "chi2_per_point": 0.6457,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     1.67,
+     3.33,
+     5.0,
+     6.67,
+     8.33,
+     10.0,
+     11.7,
+     13.3,
+     15.0,
+     16.7,
+     18.3,
+     20.0
+    ],
+    "values": [
+     [
+      6.34,
+      7.91
+     ],
+     [
+      7.16,
+      9.39
+     ],
+     [
+      5.58,
+      10.5
+     ],
+     [
+      6.92,
+      8.05
+     ],
+     [
+      7.01,
+      8.76
+     ],
+     [
+      5.69,
+      10.0
+     ],
+     [
+      5.83,
+      8.04
+     ],
+     [
+      5.9,
+      8.91
+     ],
+     [
+      6.25,
+      8.58
+     ],
+     [
+      6.4,
+      9.6
+     ],
+     [
+      6.25,
+      9.27
+     ],
+     [
+      4.84,
+      9.5
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_5",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline fit is poorly constrained; raising species_5 (measured, feeds the decay/complex terms) 10x with early sampling should reveal fast transients and constrain its parameters.",
+   "cost": 29.0,
+   "remaining_budget": 92.0,
+   "fit": {
+    "max_relative_change": 39.13,
+    "chi2_per_point": 0.5799,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0375,
+     0.0702,
+     0.132,
+     0.247,
+     0.462,
+     0.866,
+     1.62,
+     3.04,
+     5.7,
+     10.7,
+     20.0
+    ],
+    "values": [
+     [
+      4.84,
+      69.1
+     ],
+     [
+      4.42,
+      35.7
+     ],
+     [
+      4.85,
+      13.4
+     ],
+     [
+      4.03,
+      13.7
+     ],
+     [
+      3.87,
+      10.4
+     ],
+     [
+      4.1,
+      10.7
+     ],
+     [
+      4.95,
+      9.89
+     ],
+     [
+      4.44,
+      10.4
+     ],
+     [
+      4.48,
+      9.17
+     ],
+     [
+      5.64,
+      9.29
+     ],
+     [
+      5.23,
+      8.9
+     ],
+     [
+      5.82,
+      8.84
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_2",
+     "factor": 5
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Run 2 (species_5 raise) cut chi2 but parameters are still poorly constrained on the species_2 side; a 5x raise of measured species_2 with early sampling should probe its production and decay terms.",
+   "cost": 29.0,
+   "remaining_budget": 63.0,
+   "fit": {
+    "max_relative_change": 246.3,
+    "chi2_per_point": 0.7284,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0375,
+     0.0702,
+     0.132,
+     0.247,
+     0.462,
+     0.866,
+     1.62,
+     3.04,
+     5.7,
+     10.7,
+     20.0
+    ],
+    "values": [
+     [
+      24.0,
+      7.61
+     ],
+     [
+      25.5,
+      8.85
+     ],
+     [
+      22.2,
+      7.69
+     ],
+     [
+      15.9,
+      8.04
+     ],
+     [
+      12.3,
+      6.7
+     ],
+     [
+      9.27,
+      8.89
+     ],
+     [
+      11.3,
+      6.81
+     ],
+     [
+      11.3,
+      8.53
+     ],
+     [
+      9.97,
+      7.84
+     ],
+     [
+      8.93,
+      6.67
+     ],
+     [
+      10.4,
+      7.03
+     ],
+     [
+      10.7,
+      4.67
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_1",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Runs 2 and 3 left the species_2 side and decay terms poorly identified; raising hidden species_1 10x probes its feed into the decay terms while still measuring both observable species. Cost 29 leaves budget for one more run.",
+   "cost": 29.0,
+   "remaining_budget": 34.0,
+   "fit": {
+    "max_relative_change": 32.12,
+    "chi2_per_point": 0.8464,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0375,
+     0.0702,
+     0.132,
+     0.247,
+     0.462,
+     0.866,
+     1.62,
+     3.04,
+     5.7,
+     10.7,
+     20.0
+    ],
+    "values": [
+     [
+      7.55,
+      11.4
+     ],
+     [
+      7.25,
+      9.93
+     ],
+     [
+      8.25,
+      9.61
+     ],
+     [
+      10.2,
+      9.14
+     ],
+     [
+      8.95,
+      10.5
+     ],
+     [
+      9.61,
+      8.59
+     ],
+     [
+      8.37,
+      9.49
+     ],
+     [
+      7.34,
+      9.96
+     ],
+     [
+      7.39,
+      7.33
+     ],
+     [
+      8.63,
+      7.74
+     ],
+     [
+      9.23,
+      6.89
+     ],
+     [
+      9.64,
+      4.59
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_0",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 14,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (34) allows one final run. Parameter error is still poorly constrained in the decay terms; raising hidden species_0 10x with early sampling probes its feed into those terms, using all measured species.",
+   "cost": 33.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.6111,
+    "chi2_per_point": 0.9076,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.034,
+     0.0579,
+     0.0985,
+     0.168,
+     0.285,
+     0.485,
+     0.825,
+     1.4,
+     2.39,
+     4.06,
+     6.91,
+     11.8,
+     20.0
+    ],
+    "values": [
+     [
+      6.13,
+      10.7
+     ],
+     [
+      6.06,
+      10.3
+     ],
+     [
+      6.58,
+      7.68
+     ],
+     [
+      8.36,
+      8.59
+     ],
+     [
+      7.43,
+      8.57
+     ],
+     [
+      7.28,
+      8.51
+     ],
+     [
+      7.92,
+      10.3
+     ],
+     [
+      7.98,
+      9.66
+     ],
+     [
+      9.66,
+      10.3
+     ],
+     [
+      9.03,
+      9.48
+     ],
+     [
+      8.23,
+      8.44
+     ],
+     [
+      8.41,
+      8.31
+     ],
+     [
+      8.51,
+      8.96
+     ],
+     [
+      10.4,
+      6.28
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005163,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1291,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2216,
+    "usd": 0.000923
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 20,
+    "output_tokens": 1918,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 26230,
+    "usd": 0.00424
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1291,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2216,
+    "usd": 0.0009229,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,145 @@
+{
+  "model": "m072",
+  "agent": "llm",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 5,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    1.6273289753139872e-18,
+    0.039199369894961714,
+    0.5611723237488343,
+    0.00012505691372518977,
+    0.5845881756799345,
+    7.337655630122058e-06,
+    0.004855589155716605,
+    0.03498141122269185
+  ],
+  "estimate": [
+    3.3782804311623313e-18,
+    0.04993694971820525,
+    4.0634479279260605,
+    0.0018561266018667917,
+    13.945206852785429,
+    1.0238627120135314e-05,
+    0.004062598684018405,
+    0.11065648980159247
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4120142558118253,
+  "param_error_final": 0.12206403259340624,
+  "param_error_all_initial": 0.4012734741144404,
+  "param_error_all_final": 0.31791959499280964,
+  "heldout_error_initial": 0.47390176655273525,
+  "heldout_error_final": 0.006020939517211299,
+  "not_identifiable_fim": [
+    "reaction_0_k2",
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 5,
+  "n_params": 8,
+  "llm_cost_usd": 0.00948538,
+  "llm_usage": {
+    "total_usd": 0.009485,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1634,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1753,
+        "usd": 0.001037
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 32,
+        "output_tokens": 4017,
+        "cache_read_input_tokens": 33178,
+        "cache_creation_input_tokens": 48843,
+        "usd": 0.008449
+      }
+    }
+  },
+  "strategy_used": "- (score 2) Knocking down a hidden species (e.g. to about 0.1x its default) was the most useful perturbation for constraining parameters coupled to it, even though the species itself cannot be measured. Prefer interventions on hidden species when the fit still has poorly determined parameters.\n- (score 2) A fit that reports small parameter change between refits does not guarantee accuracy: one knockdown run lowered the true error and a later run raised it, even though the reported change stayed small. After each run, compare the new fit against earlier runs and re-check parameters that moved, and avoid spending the last budget on a run whose only purpose is to confirm a fit that already looks stable. Keep a small reserve for a final run aimed at the worst-determined parameters, and cap the point count so the total cost stays within budget (cost = 5 + 1 per measured value).\n- (score 1) Start with one baseline run that measures the observable species densely (about 12 points, early-weighted spacing so that more than half the points fall in the fast-transient window), then use one perturbation per run. Changing a starting amount of a measured species (e.g. raising it about 8x) was the single most informative move early on, cutting parameter error sharply.\n- (score 1) Before spending budget, rank candidate interventions by predicted reduction in the parameter-covariance score (e.g. A-optimal) and pick the top one; in this run the ranking matched the largest realized gains, though the predicted gains were not always realized.\n- (score 1) A large jump in chi2 per point after an intervention (e.g. above 3) can signal model mismatch or a poorly constrained parameter rather than better precision. Inspect residuals and compare the fit to earlier runs before trusting it.\n- (score 1) Interventions that raise a hidden species' starting amount (even one that defaults to zero) can be the most informative, since they expose couplings that baseline runs cannot. Prefer them over knocking down measured species when the poorly determined parameters link to hidden pathways.",
+  "plan": "1. **Baseline (cost 29):** Measure RL and Ga at 12 time points over 0 to 1300 with early spacing, so more than half the points fall in the fast transient. This sets the reference fit for the observable pathway.\n2. **Run 2, raise R 8x (cost 29):** Set R to about 80,000 and measure RL and Ga with the same spacing. This targets reaction_0 (L+R\u2192RL binding, with the tiny k1 scaled by L\u22486e17) and reaction_1, which the baseline cannot separate. Raising a measured-path amount was the strongest early move in earlier models.\n3. **Run 3, knock down Gbg to 0.1x (cost 29):** Probes the hidden G-cycle coupling (reaction_2 and reaction_3, where Gbg and Gd govern G-protein recombination and Ga release). Choose this over other hidden-species moves only if the Run 2 covariance ranking still shows reaction_2/3 as poorly determined.\n4. **Run 4, rank before choosing (cost 29):** Before buying, rank the remaining candidates (Ga raised about 8x for reaction_5/6 deactivation, G raised for reaction_4, Gd knockdown) by predicted A-optimal covariance reduction. Buy the top one, using the same 12-point early-weighted design.\n5. **After each run:** Refit all parameters on all data. Compare against earlier fits and recheck any parameter that moved, because small reported changes have not guaranteed accuracy. Inspect residuals if chi2 per point jumps above about 3.\n6. **Budget check:** Four runs at 29 each use 116, leaving 34.\n7. **Final run (cost \u226434):** Spend the reserve on the single worst-determined parameter, not on confirming a stable fit. Use up to 14 points per measured species (5 + 2\u00d714 = 33) with spacing chosen to match that parameter's sensitivity window.\n8. **Point cap:** Keep every run within max_points = 20 and never exceed the 150 total.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.3782804311623313e-18,
+      "ci95_low": 2.1315508497555907e-18,
+      "ci95_high": 5.354213657573764e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.04993694971820525,
+      "ci95_low": null,
+      "ci95_high": 0.19880257758386952,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 4.0634479279260605,
+      "ci95_low": 2.5638623140377703,
+      "ci95_high": 6.44013095889023,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.0018561266018667917,
+      "ci95_low": null,
+      "ci95_high": 0.007389373096582665,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 13.945206852785429,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 1.0238627120135314e-05,
+      "ci95_low": 6.460136978843467e-06,
+      "ci95_high": 1.6227130422850192e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.004062598684018405,
+      "ci95_low": 0.0016173496671889292,
+      "ci95_high": 0.006438784998002248,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.11065648980159247,
+      "ci95_low": 0.06981952495471237,
+      "ci95_high": 0.17537871738818656,
+      "identifiable": true
+    }
+  }
+}

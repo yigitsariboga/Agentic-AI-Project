@@ -1,0 +1,5 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 1] Start with one baseline run (no intervention, both measurable species, evenly spaced over the full time range), then refit before choosing anything else. The baseline alone rarely pins every parameter, so use it only as the reference for later interventions.
+- [id 2, score 1] Use initial-amount interventions, both raises (about 10x) and knockdowns (about 0.1x), on each species that drives a production or decay term. A 10x raise of a species makes its decay rate dominate early transients, and a knockdown removes an input so its production term shows up as a clear change from baseline. Between these, one run per parameter group usually gives a large drop in parameter error.
+- [id 3, score 1] Concentrate sampling early (early spacing) for intervention runs to catch fast transients, and stop once the refit's max relative change is small (under about 0.1) and chi2 per point is near 1. Stopping early on a stable fit left budget unused and still reached a low parameter error, so extra runs are only worth buying when a parameter is still poorly constrained.

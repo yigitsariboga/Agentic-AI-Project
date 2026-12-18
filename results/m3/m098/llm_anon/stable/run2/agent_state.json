@@ -1,0 +1,444 @@
+{
+ "plan": "1. **Run 1, baseline:** Start from the reference amounts (sp1=0.15, sp2=1.6), measure sp1 only, 10 even points over 0 to 5. Cost is 5 + 10 = 15.\n2. **Run 2, early-dense schedule:** Same start and measured species, but with 10 points concentrated in roughly 0 to 1.5 and sparser afterward. Cost 15. Keep this schedule if it lowers overall parameter error after refit, since fast initial rates are likely poorly identified.\n3. **Run 3, upstream hidden-species elevation:** Raise sp2 to about 3x its reference (4.8) with the better schedule, measuring sp1 at 10 points. Cost 15. sp2 is the only hidden species, so this is the first test of whether an intervention separates the rates that a plain run cannot.\n4. **Refit after each run:** Check that overall parameter error and chi2 per point both fall. If a run worsens either, do not repeat that intervention type.\n5. **Run 4, second intervention:** If run 3 helped, try a moderate sp1 elevation (about 3x, to 0.45) to probe the sp1-driven terms. If run 3 did not help, try sp2 knockdown to 0.1x as a contrast, and keep it only if the refit confirms the drop.\n6. **Avoid large factors:** Use about 3x rather than 5x or 10x to limit fit swings and high chi2. Verify that new data agree with earlier data before trusting the estimates.\n7. **Run 5, targeted final run:** Identify the parameter group with the largest remaining uncertainty after the refit (likely the slow-rate or saturation parameters) and buy one run aimed at it, using the schedule and intervention that worked best so far. Cost about 15.\n8. **Budget split:** Baseline 15, early-dense 15, two intervention runs 30, targeted final run 15. That totals 75, leaving about 15 in reserve.\n9. **Stopping rule:** Stop when overall parameter error and prediction error stop falling after a refit. Do not spend the reserve on an intervention type that has already worsened the fit.\n10. **Measurement choice:** Only sp1 is measurable, so every run measures sp1 only. Keep to 10 points per run to stay within the cost of about 15, and never exceed 20 points.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from reference amounts measuring sp1 at 10 even points over 0-5, as planned.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 88.76,
+    "chi2_per_point": 17.07,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.261
+     ],
+     [
+      0.253
+     ],
+     [
+      1.46
+     ],
+     [
+      0.224
+     ],
+     [
+      0.225
+     ],
+     [
+      0.326
+     ],
+     [
+      0.451
+     ],
+     [
+      0.188
+     ],
+     [
+      0.277
+     ],
+     [
+      0.267
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline fit has chi2 per point 17 and a single spike near t=1.5; an early-dense schedule from the same reference start should better resolve fast initial rates at equal cost.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 257.4,
+    "chi2_per_point": 5.439,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.152
+     ],
+     [
+      0.175
+     ],
+     [
+      0.181
+     ],
+     [
+      0.219
+     ],
+     [
+      0.252
+     ],
+     [
+      0.248
+     ],
+     [
+      0.233
+     ],
+     [
+      0.39
+     ],
+     [
+      0.204
+     ],
+     [
+      0.296
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 3
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows sp2 elevation (3x) gives the largest reduction in the A-optimal score; early spacing kept since it helped before.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 1693.0,
+    "chi2_per_point": 2.197,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.14
+     ],
+     [
+      0.173
+     ],
+     [
+      0.229
+     ],
+     [
+      0.424
+     ],
+     [
+      2.65
+     ],
+     [
+      1.03
+     ],
+     [
+      0.206
+     ],
+     [
+      0.244
+     ],
+     [
+      1.2
+     ],
+     [
+      0.186
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 3
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "The sp2 3x elevation reduced chi2 from 5.4 to 2.2, so the plan's next step is a moderate sp1 elevation (3x) to probe the sp1-driven terms; sensitivity also ranks it near the top.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 144.2,
+    "chi2_per_point": 1.984,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.464
+     ],
+     [
+      0.563
+     ],
+     [
+      0.429
+     ],
+     [
+      0.578
+     ],
+     [
+      0.91
+     ],
+     [
+      0.288
+     ],
+     [
+      0.242
+     ],
+     [
+      0.253
+     ],
+     [
+      0.241
+     ],
+     [
+      0.277
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 3
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity says a 3x sp2 elevation gives the largest predicted gain (A-score 151000 to 92600, with par1/par2 the worst-identified); a even-spaced run gives different time coverage than the earlier early-dense sp2 run.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 1.018,
+    "chi2_per_point": 1.266,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.205
+     ],
+     [
+      0.276
+     ],
+     [
+      0.259
+     ],
+     [
+      0.358
+     ],
+     [
+      0.221
+     ],
+     [
+      0.194
+     ],
+     [
+      0.325
+     ],
+     [
+      0.288
+     ],
+     [
+      0.339
+     ],
+     [
+      0.213
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 0.3
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Lowering sp2 to 0.3x is predicted to cut uncertainty in par3, par4, par9 more than any other candidate (A-score 597 to 579); this uses the last affordable run (cost 15 of 15 left).",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 17.59,
+    "chi2_per_point": 1.184,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.151
+     ],
+     [
+      0.133
+     ],
+     [
+      0.152
+     ],
+     [
+      0.147
+     ],
+     [
+      0.191
+     ],
+     [
+      0.205
+     ],
+     [
+      0.199
+     ],
+     [
+      0.207
+     ],
+     [
+      0.342
+     ],
+     [
+      0.227
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008085,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1184,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1985,
+    "usd": 0.000841
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3807,
+    "cache_read_input_tokens": 30425,
+    "cache_creation_input_tokens": 40265,
+    "usd": 0.007244
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1184,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1985,
+    "usd": 0.0008405,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

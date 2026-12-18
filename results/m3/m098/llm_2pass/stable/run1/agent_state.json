@@ -1,0 +1,443 @@
+{
+ "plan": "**Experiment plan (budget 90; each 10-point run on Z costs 15, so 6 runs fit exactly)**\n\n1. **Run 1, baseline:** Default amounts (Z=0.15, Y=1.6), even spacing, 10 points on Z over t=0\u20135. Cost 15. This anchors the fit and shows the default trajectory.\n2. **Run 2, early-dense baseline:** Same start, 10 Z points clustered at small t (roughly 0.05\u20131.5) with a sparse tail. Cost 15. This catches fast transients that the even grid misses.\n3. **Refit after runs 1\u20132** in log-space and compute predicted errors on candidate experiments. Rank candidates by A-optimal score, but check each one's predicted gain after refitting.\n4. **Run 3, knock Y down to 0.1\u00d7 (Y=0.16), keep Z at 0.15:** Cost 15. This isolates Y's outflow and the Vm3/Kr/Ka/kf/k group, which the baselines barely excite because Y is hidden.\n5. **Run 4, knock Z down or raise Z (intervene on Z, measure Z):** Choose the direction and level (0.1\u00d7 or 10\u00d7) that targets the parameter with the largest remaining predicted error after refit 3. Cost 15. Avoid raising Z by itself if it is already well identified, since that adds little.\n6. **Run 5, raise Y 10\u00d7 (Y=16):** Cost 15, if the refit still shows large error in the Y-driven terms (v0, v1, Vm3). Otherwise use this slot on the next-worst parameter.\n7. **Run 6, last run on the worst-identified parameter group:** Cost 15. Use the candidate with the best predicted reduction for that group, not the best overall score.\n8. **Refit after every purchase.** Track held-out prediction error on candidates and the mean |log10 error| per parameter, plus chi-squared per point (investigate residuals if it is well above 1).\n9. **Stop early** if the parameter change between refits is small and predicted errors on candidates are near zero. Unspent budget is not a loss.\n10. **Keep 10 points per run** on Z (the only measurable species), spread even or early as above, and never use the same spacing for every run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default amounts to anchor the fit; sensitivity shows all parameters unidentified with no data.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 45.32,
+    "chi2_per_point": 11.2,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.283
+     ],
+     [
+      0.294
+     ],
+     [
+      1.15
+     ],
+     [
+      0.251
+     ],
+     [
+      0.217
+     ],
+     [
+      0.28
+     ],
+     [
+      0.412
+     ],
+     [
+      0.204
+     ],
+     [
+      0.24
+     ],
+     [
+      0.303
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Early-dense baseline to catch fast transients missed by the even grid, which had a chi2/point of 11.2 and a spike near t=1.5.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 25.48,
+    "chi2_per_point": 5.975,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.16
+     ],
+     [
+      0.184
+     ],
+     [
+      0.171
+     ],
+     [
+      0.176
+     ],
+     [
+      0.234
+     ],
+     [
+      0.26
+     ],
+     [
+      0.26
+     ],
+     [
+      0.3
+     ],
+     [
+      0.245
+     ],
+     [
+      0.282
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Y knockdown gives the largest A-optimal reduction (1e12 -> 3.5e6) and isolates Y's outflow parameters that baselines do not excite.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 839.5,
+    "chi2_per_point": 1.107,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.148
+     ],
+     [
+      0.156
+     ],
+     [
+      0.161
+     ],
+     [
+      0.158
+     ],
+     [
+      0.186
+     ],
+     [
+      0.142
+     ],
+     [
+      0.144
+     ],
+     [
+      0.142
+     ],
+     [
+      0.167
+     ],
+     [
+      0.168
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising hidden Y 10x has the largest predicted A-optimal reduction (1.8e5 to 1.25e4) and excites the Y-driven v0, v1, Vm3 terms that remain unidentified.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 0.2833,
+    "chi2_per_point": 1.003,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.251
+     ],
+     [
+      0.267
+     ],
+     [
+      0.222
+     ],
+     [
+      0.312
+     ],
+     [
+      0.476
+     ],
+     [
+      0.212
+     ],
+     [
+      0.246
+     ],
+     [
+      0.291
+     ],
+     [
+      1.14
+     ],
+     [
+      0.264
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Z raise with early sampling gives the largest A-optimal gain (13300 to 2670) and constrains v0, v1, K2, Vm3 that are still unidentified.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 0.6429,
+    "chi2_per_point": 1.003,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.88
+     ],
+     [
+      1.98
+     ],
+     [
+      1.99
+     ],
+     [
+      1.64
+     ],
+     [
+      1.06
+     ],
+     [
+      0.237
+     ],
+     [
+      0.191
+     ],
+     [
+      0.254
+     ],
+     [
+      0.291
+     ],
+     [
+      0.24
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x Y raise with early sampling gives the largest A-optimal gain (1170 to 314) on the poorly identified v0, v1, K2 terms, and uses the remaining 15 budget exactly.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 18.62,
+    "chi2_per_point": 1.354,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.238
+     ],
+     [
+      0.302
+     ],
+     [
+      1.46
+     ],
+     [
+      12.1
+     ],
+     [
+      8.61
+     ],
+     [
+      2.4
+     ],
+     [
+      0.286
+     ],
+     [
+      0.235
+     ],
+     [
+      0.382
+     ],
+     [
+      0.253
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008546,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1129,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2085,
+    "usd": 0.000826
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 3763,
+    "cache_read_input_tokens": 36603,
+    "cache_creation_input_tokens": 43753,
+    "usd": 0.00772
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1129,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2085,
+    "usd": 0.0008255,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

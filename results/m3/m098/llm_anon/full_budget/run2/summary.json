@@ -1,0 +1,155 @@
+{
+  "model": "m098",
+  "agent": "llm_anon",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 90.0,
+  "budget": 90.0,
+  "param_ids": [
+    "v0",
+    "v1",
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "true_params": [
+    1.0,
+    7.3,
+    65.0,
+    1.0,
+    500.0,
+    2.0,
+    0.9,
+    1.0,
+    10.0
+  ],
+  "initial_guess": [
+    0.13810403279843209,
+    13.991997962663111,
+    21.796545288472373,
+    0.19378633621701918,
+    281.4270616234036,
+    1.0253488549757401,
+    0.14766537811214253,
+    0.43299024908387873,
+    1.9697116406313713
+  ],
+  "estimate": [
+    0.6307670778927713,
+    8.63640552942738,
+    38.01626650119402,
+    0.729866886064806,
+    386.6086208078762,
+    2.0515417327604686,
+    0.8407850130235852,
+    1.0059292736735923,
+    10.208548204294102
+  ],
+  "scored_params": [
+    "Vm2",
+    "K2",
+    "Vm3",
+    "Kr",
+    "Ka",
+    "kf",
+    "k"
+  ],
+  "param_error_initial": 0.5115782990702186,
+  "param_error_final": 0.07621972026202294,
+  "param_error_all_initial": 0.5248220673263684,
+  "param_error_all_final": 0.08963102119101657,
+  "heldout_error_initial": 0.7028888680007989,
+  "heldout_error_final": 0.013409240348513912,
+  "not_identifiable_fim": [
+    "v0",
+    "v1"
+  ],
+  "n_identifiable_learned": 7,
+  "n_params": 9,
+  "llm_cost_usd": 0.00773812,
+  "llm_usage": {
+    "total_usd": 0.007738,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1158,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1657,
+        "usd": 0.000787
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 32,
+        "output_tokens": 3991,
+        "cache_read_input_tokens": 21727,
+        "cache_creation_input_tokens": 37885,
+        "usd": 0.006952
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Interventions that change the system work better than repeated plain runs. Knock down each species (to about 0.1x) and raise each species' starting amount (about 2-3x), measuring the observable species. Each intervention exposes parameters that a single trajectory cannot separate, and this cut parameter error from about 0.5 to under 0.02 in one run.\n- (score 4) Refit after every experiment and aim the next run at the least-constrained parameter, chosen from a sensitivity or uncertainty ranking rather than a fixed list. Use early spacing for fast transients (it helped after a large starting-amount change) and even spacing for slow approach to steady state. Keep a real reserve (at least one run's cost) for a final confirmation run; do not spend it on extra exploration, and stop once the fit stabilizes within noise.\n- (score 3) Before spending budget, consider whether a plain run from default starts is informative. If the default state is near zero or idle, start from reference-like amounts instead, since a quiet system reveals little about rate constants.\n- (score 2) Interventions on measured species (a 3x raised start or a 0.1x knockdown) gave the largest and most reliable error drops. Prefer them over interventions on hidden species unless a sensitivity ranking clearly favors the hidden one.\n- (score 2) Make the last run a held-out check on a new condition, not extra fitting data. Predict it before the run and compare afterwards; if the prediction is within noise, stop.\n- (score 1) Track chi-squared per point after each refit. If it rises well above 1 as data accumulates, the model may be mismatched or the fit may be stuck in a local minimum. Check with multiple starts or a sensitivity check before buying more runs of the same type.\n- (score 1) Once a run leaves the parameter estimates almost unchanged, further runs of the same kind add little. Switch to a different perturbation type, or stop early and keep the budget.\n- (score 1) Use a sensitivity or A-optimal score over candidate interventions to choose each next run. In this run it picked informative knockdowns and raised starts that a single plain trajectory could not separate.\n- (score 1) Raising a measured species' start by about 3x with early spacing gives a sharp transient that constrains its production and decay rates. It was among the best single runs in this case.\n- (score 1) Plan the budget so a true reserve run remains (at least one run's cost). Spending every run on fitting leaves no independent check of the fit, and the final error can't be confirmed.",
+  "plan": "1. **Run 1 (baseline, cost 15):** Default start (sp1=0.15, sp2=1.6), measure sp1 at 10 evenly spaced points over t=0\u20135. The default state is not idle, so this run is informative. Refit all 9 parameters and record chi-squared per point.\n2. **Run 2 (sp1 raised 3x, cost 15):** Start sp1 at about 0.45, 10 points with early spacing to capture the fast transient. This constrains sp1 production and decay.\n3. **Run 3 (sp2 knockdown to 0.1x, cost 15):** Start sp2 at about 0.16, measure sp1 at 10 evenly spaced points. This exposes the sp2-dependent terms, which a plain trajectory cannot separate.\n4. **Run 4 (sp2 raised about 3x, cost 15):** Start sp2 at about 4.8, measure sp1 with 10 points. Refit after each run.\n5. **Run 5 (adaptive, cost 15):** Compute a sensitivity or A-optimal ranking of the candidate interventions (sp1 knockdown to 0.1x, sp1 at 2\u20133x with different spacing, sp2 at other levels) and pick the one that targets the least-constrained parameter. Use early spacing if the transient is fast, even spacing if the approach is slow.\n6. **Reserve (cost 15, do not skip):** Keep this as a held-out check on a new condition not used for fitting. Predict its trajectory before the run, then compare. If the prediction is within about 10% noise, stop.\n7. **Budget split:** 6 runs \u00d7 15 = 90. Any run beyond these is unaffordable, so use fewer points per run if the adaptive choice needs room.\n8. **Stopping rule:** If the parameters change very little after a refit, switch perturbation type rather than repeating the same kind of run. If chi-squared per point rises well above 1, check for a local minimum with multiple starts before buying more data.",
+  "profile_likelihood": {
+    "v0": {
+      "estimate": 0.6307670778927713,
+      "ci95_low": 0.2511128966581886,
+      "ci95_high": 1.5844152644017988,
+      "identifiable": true
+    },
+    "v1": {
+      "estimate": 8.63640552942738,
+      "ci95_low": 5.449203498701556,
+      "ci95_high": 13.68778033092297,
+      "identifiable": true
+    },
+    "Vm2": {
+      "estimate": 38.01626650119402,
+      "ci95_low": 23.98664255864471,
+      "ci95_high": 95.49254400100146,
+      "identifiable": true
+    },
+    "K2": {
+      "estimate": 0.729866886064806,
+      "ci95_low": 0.4605148722554777,
+      "ci95_high": 1.1567610591269022,
+      "identifiable": true
+    },
+    "Vm3": {
+      "estimate": 386.6086208078762,
+      "ci95_low": 243.93354873808758,
+      "ci95_high": 612.7333712651829,
+      "identifiable": true
+    },
+    "Kr": {
+      "estimate": 2.0515417327604686,
+      "ci95_low": 1.2944353237928394,
+      "ci95_high": 3.2514745263019433,
+      "identifiable": true
+    },
+    "Ka": {
+      "estimate": 0.8407850130235852,
+      "ci95_low": 0.5304994790961061,
+      "ci95_high": 1.332554443464409,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 1.0059292736735923,
+      "ci95_low": 0.6346984632519793,
+      "ci95_high": 1.594290457942629,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 10.208548204294102,
+      "ci95_low": 6.441158465979452,
+      "ci95_high": 16.179458553896847,
+      "identifiable": true
+    }
+  }
+}

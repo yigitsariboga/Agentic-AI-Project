@@ -1,0 +1,355 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one baseline run (no intervention, all measurable species, evenly spaced over the full time range), then refit. A baseline refit can look worse than the starting guess, so judge it by error rather than chi2 and treat it only as a reference for later interventions.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The even-spaced baseline over the full range gave a usable reference, and the refit after it was the starting point for every later decision. Parameter error went from 0.497 at start to 0.613 after this first refit, then fell to 0.039 once the interventions were added."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The even-spaced baseline dropped parameter error from 0.587 to 0.396, a useful reference, though it did not pin everything."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Baseline run was used as the reference and refit worked; error fell from 0.526 to 0.427 after it."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The baseline refit raised parameter error (0.509 to 1.14), so it was not a useful reference by itself, though it did no harm. Reworded to say so."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Use initial-amount raises (about 10x or 5x) on species that drive decay terms; they gave the largest gains among interventions. Knockdowns of a species whose input is weak or already constrained can give no gain, so check the baseline fit before spending on one.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Initial-amount raises and knockdowns on R, x1, x2 and x3 were the largest source of improvement. Parameter error dropped from 0.252 to 0.139 after the R raise and from 0.139 to 0.085 after the x1 raise. The x2 raise was the step that brought the fit to a stable state."
+    },
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "Y raise helped a little, but the Y knockdown gave zero gain and the Z knockdown made error worse. Raises and knockdowns do not reliably give large drops, so the 'large drop per group' claim overstated it."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Initial raises on measured species (Y 10x, then X 10x) were the interventions that reduced error; the Y raise gave a clear drop and the final X raise gave the largest drop (0.352 to 0.159)."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The 10x raise of R, a species driving formation, produced the biggest single gain (1.14 to 0.17). The 5x Ga raise also helped (0.14 to 0.096)."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use early spacing for intervention runs to catch fast transients. Keep buying runs while the max relative change in parameters is still above about 0.1 or chi2 per point is well away from 1.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Early spacing for intervention runs seemed to work, but the stopping rule was never tested. The max relative change stayed above 0.1 (0.261 and 0.473 after the last two runs), so the agent kept buying runs and used 203 of 210. Spacing advice and stopping advice should be kept separate."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Switching to early spacing for the unperturbed run gave the biggest single gain (0.33 to 0.15), so early sampling of fast transients was valuable."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Early spacing was used for all interventions and the fits improved overall; the max-relative-change stopping threshold never came into play because it stayed far above 0.1."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Early-spaced intervention runs gave the largest error drops (R raise 0.17 and Ga raise 0.096 from early sampling)."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "If a production input is zero by default, you cannot raise it by a multiplier. Instead, raise or knock down the species that input feeds, or set the input to a fixed nonzero value, and use the response to constrain its term.",
+   "score": 1,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The zero-default input situation came up, but the agent handled it by running a Z knockdown and a plain run instead, so this lesson was not directly tested."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "No production input was zero by default in this run, so the advice did not apply."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "No production input was zero by default in this run, so it did not apply."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Track the drop in parameter error per run. Once a run gives only a small gain (about 0.01 or less in this run's terms), further runs of the same kind are low value. Spend the remaining budget on a species or group that is still poorly constrained rather than repeating a run type.",
+   "score": 3,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Gains per run were 0.07, 0, 0, 0.18, 0.006; tracking per-run gain showed when runs of the same type stopped helping."
+    },
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Error drop per run was not small; it rose after the Z run (0.352 to 0.717) and then dropped sharply, so the diminishing-returns rule was not really tested."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Tracking error drop per run correctly flagged the G knockdown (error rose) and the final untargeted run (error rose slightly), which pointed to stopping."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Measuring all measurable species in every run costs little extra (1 per value) and each run then constrains several parameter groups at once. Prefer full measurement over narrow measurement when the budget is limited.",
+   "score": 4,
+   "added": "m084",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Both species were measured in every run at the same cost, which kept each run informative for several parameter groups."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Measuring both X and Y in every run was cheap and used throughout; no evidence against it."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Measuring both species in every run was cheap and every run contributed information; no run was wasted on missing data."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "When an even-spaced baseline leaves the fit poor, repeat an unperturbed run with early spacing; early sampling of fast transients can give a bigger gain than another intervention.",
+   "score": 0,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Repeating an unperturbed early-spaced baseline was not tried, so no evidence either way."
+    },
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "The unperturbed early repeat at the end made error slightly worse (0.14 to 0.151). Repeating an unperturbed run gave no new information once the baseline existed."
+    }
+   ],
+   "removed": "m072",
+   "why": "The unperturbed early repeat at the end made error slightly worse (0.14 to 0.151). Repeating an unperturbed run gave no new information once the baseline existed."
+  },
+  {
+   "id": 8,
+   "text": "Check chi2 per point after each run. Values rising well above 1 (e.g. 2 to 4) after an intervention signal model misfit or unstable fitting, so refit or re-examine the data before buying more runs of the same type.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Chi2 per point stayed near 1 (1.02 to 1.19) even after the Z run that worsened parameter error, so the chi2 warning never fired."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "chi2 per point stayed near 1 (0.84 to 1.01) throughout, so the misfit signal never triggered. Neutral here."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Do not trust a 'max relative change' that is very large (above 1) as a stopping signal; it can reflect poorly identified parameters rather than real progress. Use the drop in parameter error per run instead.",
+   "score": 2,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 0,
+     "why": "Max relative change was always large (2 to 81) and the agent did not use it as a stopping signal; it neither helped nor misled here."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Max relative change was huge (9500, 104, 99) even on runs that improved the fit, so it was not a useful stopping signal. Error drop was the better measure."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "A perturbation can make parameter error worse even when chi2 per point stays near 1 (here error rose from 0.352 to 0.717 after a hidden-species raise). After each run, compare parameter error or refit from several starting points, and do not assume a new run type will help.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The G knockdown kept chi2 near 1 (0.965) while parameter error rose from 0.096 to 0.14, confirming that chi2 alone can hide worse parameters."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Small targeted runs are worth buying late: a 5-point run on the most loosely constrained measured species gave the biggest error drop of the whole task, so a cheap final run aimed at the weakest group can beat a full-size repeat.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "The small final run was an unperturbed 3-point sample, not a targeted run, and it worsened error. Small runs help only when aimed at the weakest parameter group with an intervention."
+    }
+   ],
+   "removed": "m072",
+   "why": "The small final run was an unperturbed 3-point sample, not a targeted run, and it worsened error. Small runs help only when aimed at the weakest parameter group with an intervention."
+  },
+  {
+   "id": 12,
+   "text": "Raising a hidden species is risky when its effects are unknown; prefer raising measured species that feed the poorly constrained terms, and try a hidden-species intervention only if the earlier runs leave a clearly identified gap.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The knockdown of a hidden species (G) made error worse, so hidden-species interventions carried real risk here. Caution was warranted."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Raise the measured species that forms or feeds the complex the loosely constrained parameters act on (early-spaced, 5-10x). It usually gives the largest error drop in one run.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 14,
+   "text": "Do not spend a tail run on an unperturbed sample once the baseline exists; it adds little. Spend the last budget on one intervention aimed at the weakest parameter group.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 15,
+   "text": "A hidden-species knockdown can raise parameter error even with chi2 per point near 1. After any intervention, refit from several starts and compare error before keeping it.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 0,
+    "why": "The baseline refit raised parameter error (0.509 to 1.14), so it was not a useful reference by itself, though it did no harm. Reworded to say so.",
+    "new_text": "Start with one baseline run (no intervention, all measurable species, evenly spaced over the full time range), then refit. A baseline refit can look worse than the starting guess, so judge it by error rather than chi2 and treat it only as a reference for later interventions."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Early-spaced intervention runs gave the largest error drops (R raise 0.17 and Ga raise 0.096 from early sampling)."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Measuring both species in every run was cheap and every run contributed information; no run was wasted on missing data."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "The 10x raise of R, a species driving formation, produced the biggest single gain (1.14 to 0.17). The 5x Ga raise also helped (0.14 to 0.096)."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "Tracking error drop per run correctly flagged the G knockdown (error rose) and the final untargeted run (error rose slightly), which pointed to stopping."
+   },
+   {
+    "id": 4,
+    "vote": 0,
+    "why": "No production input was zero by default in this run, so it did not apply."
+   },
+   {
+    "id": 7,
+    "vote": -1,
+    "why": "The unperturbed early repeat at the end made error slightly worse (0.14 to 0.151). Repeating an unperturbed run gave no new information once the baseline existed."
+   },
+   {
+    "id": 8,
+    "vote": 0,
+    "why": "chi2 per point stayed near 1 (0.84 to 1.01) throughout, so the misfit signal never triggered. Neutral here."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "Max relative change was huge (9500, 104, 99) even on runs that improved the fit, so it was not a useful stopping signal. Error drop was the better measure."
+   },
+   {
+    "id": 10,
+    "vote": 1,
+    "why": "The G knockdown kept chi2 near 1 (0.965) while parameter error rose from 0.096 to 0.14, confirming that chi2 alone can hide worse parameters."
+   },
+   {
+    "id": 11,
+    "vote": -1,
+    "why": "The small final run was an unperturbed 3-point sample, not a targeted run, and it worsened error. Small runs help only when aimed at the weakest parameter group with an intervention."
+   },
+   {
+    "id": 12,
+    "vote": 1,
+    "why": "The knockdown of a hidden species (G) made error worse, so hidden-species interventions carried real risk here. Caution was warranted."
+   }
+  ],
+  "new_lessons": [
+   "Raise the measured species that forms or feeds the complex the loosely constrained parameters act on (early-spaced, 5-10x). It usually gives the largest error drop in one run.",
+   "Do not spend a tail run on an unperturbed sample once the baseline exists; it adds little. Spend the last budget on one intervention aimed at the weakest parameter group.",
+   "A hidden-species knockdown can raise parameter error even with chi2 per point near 1. After any intervention, refit from several starts and compare error before keeping it."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001645,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2224,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4264,
+    "usd": 0.001645
+   }
+  }
+ }
+}

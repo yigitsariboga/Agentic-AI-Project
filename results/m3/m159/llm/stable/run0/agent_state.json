@@ -1,0 +1,340 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point run measuring x and y costs 25, so 6 runs fit exactly)**\n\n1. **Reference baseline** (x=0.919, y=0.807, y0=1.3), 10 points, \"early\" spacing, t up to 55. This gives a first estimate of all rates and catches fast early changes. Cost 25.\n2. **y0 knockdown** (y0 at 0.1\u00d7reference, x and y at reference), 10 points, even spacing. Production of y from y0 should fall away, which isolates alpha_0. Cost 25.\n3. **y0 boosted** (y0 at about 10\u00d7, or the max factor allowed), x and y at reference, 10 points, early spacing. This amplifies the alpha_0 signal and tests whether y0 acts as a constant source. Cost 25.\n4. **y-only start** (y raised to about 5\u201310\u00d7, x and y0 at reference or zero), 10 points, early spacing. Fast y decay gives beta_y, and the y-driven x production gives alpha_xy. Cost 25.\n5. **x-only start** (x raised to about 5\u201310\u00d7, y at 0.1\u00d7, y0 at reference), 10 points, early spacing. This isolates beta_x, since x decays without feeding back from y. Cost 25.\n6. **Adaptive final run** (remaining 25): repeat whichever parameter is still least certain after refitting, most likely alpha_y (y self-term), using a knockdown or boost of y to separate it from beta_y.\n\nSpacing: use \"early\" for runs 1, 3, 4, and 5 to resolve fast transients, and \"even\" for run 2 to capture the slow late-time drift. Measure only x and y, since y0 is intervenable but not measurable. Refit after each run and spend the last slot where the parameter confidence is weakest.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at reference amounts gives a first estimate of all rates and captures fast early transients.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 9.967,
+    "chi2_per_point": 0.4705,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.016,
+      3.17e-07
+     ],
+     [
+      0.0421,
+      4.03e-06
+     ],
+     [
+      0.0778,
+      2.9e-05
+     ],
+     [
+      0.168,
+      0.000325
+     ],
+     [
+      0.325,
+      0.00365
+     ],
+     [
+      0.806,
+      0.0253
+     ],
+     [
+      0.798,
+      0.192
+     ],
+     [
+      0.134,
+      0.633
+     ],
+     [
+      0.115,
+      0.754
+     ],
+     [
+      0.148,
+      0.586
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows boosting y0 10x is the most informative for alpha_0 (largest reduction in the A-optimal score), and it also constrains the other rates.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.4813,
+    "chi2_per_point": 0.5208,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0151,
+      0.0784
+     ],
+     [
+      0.0328,
+      0.151
+     ],
+     [
+      0.0744,
+      0.377
+     ],
+     [
+      0.105,
+      0.646
+     ],
+     [
+      0.0792,
+      1.44
+     ],
+     [
+      0.032,
+      2.68
+     ],
+     [
+      0.0246,
+      3.94
+     ],
+     [
+      0.0187,
+      4.73
+     ],
+     [
+      0.0363,
+      2.9
+     ],
+     [
+      0.126,
+      0.599
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows an x boost gives the largest reduction in the A-optimal score among the candidates, mainly sharpening beta_x and alpha_xy.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.06805,
+    "chi2_per_point": 0.5488,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      9.32,
+      0.000574
+     ],
+     [
+      10.2,
+      0.00311
+     ],
+     [
+      8.7,
+      0.0131
+     ],
+     [
+      9.63,
+      0.0522
+     ],
+     [
+      6.6,
+      0.208
+     ],
+     [
+      0.657,
+      0.967
+     ],
+     [
+      0.0594,
+      1.75
+     ],
+     [
+      0.0395,
+      2.14
+     ],
+     [
+      0.0583,
+      1.26
+     ],
+     [
+      0.131,
+      0.567
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows the y0 knockdown gives the largest reduction in the A-optimal score (0.0074 to 0.0046) and tightens alpha_0 most.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.06192,
+    "chi2_per_point": 0.5506,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      1.16,
+      0.0578
+     ],
+     [
+      1.32,
+      0.0913
+     ],
+     [
+      0.998,
+      0.104
+     ],
+     [
+      0.805,
+      0.117
+     ],
+     [
+      0.815,
+      0.107
+     ],
+     [
+      0.774,
+      0.109
+     ],
+     [
+      0.801,
+      0.116
+     ],
+     [
+      0.673,
+      0.127
+     ],
+     [
+      0.738,
+      0.117
+     ],
+     [
+      0.771,
+      0.132
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.004637,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1345,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 818,
+    "usd": 0.000775
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 22,
+    "output_tokens": 2387,
+    "cache_read_input_tokens": 12579,
+    "cache_creation_input_tokens": 20319,
+    "usd": 0.003861
+   }
+  }
+ }
+}

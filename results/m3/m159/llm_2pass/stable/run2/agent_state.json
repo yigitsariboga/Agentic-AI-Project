@@ -1,0 +1,354 @@
+{
+ "plan": "**Budget:** 150 total. With 2 measured species, a 10-point run costs 5 + 20 = 25, so six runs use the full budget exactly. Keep every run at 10 points and measure both x and y.\n\n1. **Run 1 (baseline, 25):** Reference amounts (x 0.919, y 0.807, y0 1.3), 10 points, early spacing over 0\u201355. alpha_xy \u2248 6 suggests a fast transient near the start, and early spacing captures it. Refit all five parameters.\n2. **Run 2 (raise upstream, 25):** Raise y0 to 10x (about 13) to probe the alpha_0 source pathway, which the baseline cannot separate. Use even spacing to capture the slow response. Refit.\n3. **Run 3 (knockdown of a different branch, 25):** Knock y down to 0.1x and keep x at reference, targeting beta_y and alpha_y, which the raises do not constrain. Refit and record per-parameter uncertainty.\n4. **Run 4 (refit-chosen, 25):** Pick the intervention that most shrinks the uncertainty of the least-identified parameter. If beta_x or alpha_xy is weakest, raise x 10x; if the weakest is in the y0 pathway, use a y0 knockdown to 0.1x.\n5. **Run 5 (refit-chosen, 25):** Choose a species or factor not yet perturbed, or a different factor on an already-perturbed species. Do not repeat an intervention that moved mean error by less than about 0.01.\n6. **Run 6 (reserved, 25):** Spend the final run on the intervention the refit ranks highest for the remaining weak parameters. Do not spend it on a plain baseline with different spacing.\n7. **Stopping check:** After each refit, track mean parameter error and per-parameter uncertainty. Stop early only if the least-identified parameters have stopped moving across two runs.\n8. **Split:** About 25% of the budget goes to baseline and raise runs on upstream species, 25% to knockdowns on mid-network species, and the final ~50% to refit-driven choices.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Reference baseline at default amounts with early spacing to capture the fast transient governed by alpha_xy; needed to anchor all five parameters before perturbing.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.404,
+    "chi2_per_point": 0.4739,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0167,
+      2.82e-07
+     ],
+     [
+      0.0406,
+      3.34e-06
+     ],
+     [
+      0.0681,
+      3.69e-05
+     ],
+     [
+      0.182,
+      0.00028
+     ],
+     [
+      0.396,
+      0.00295
+     ],
+     [
+      0.662,
+      0.0313
+     ],
+     [
+      0.679,
+      0.191
+     ],
+     [
+      0.132,
+      0.662
+     ],
+     [
+      0.123,
+      0.695
+     ],
+     [
+      0.158,
+      0.624
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 10x y0 raise is by far the most informative candidate (score 0.97 -> 0.016), mainly constraining alpha_0 and beta_y.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.2875,
+    "chi2_per_point": 0.5257,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0218,
+      4.29
+     ],
+     [
+      0.019,
+      5.06
+     ],
+     [
+      0.0248,
+      4.29
+     ],
+     [
+      0.0261,
+      4.13
+     ],
+     [
+      0.0332,
+      2.47
+     ],
+     [
+      0.0479,
+      1.87
+     ],
+     [
+      0.0795,
+      1.23
+     ],
+     [
+      0.095,
+      0.948
+     ],
+     [
+      0.118,
+      0.664
+     ],
+     [
+      0.165,
+      0.59
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a 10x raise of x gives the largest drop in a-optimal score (0.0137 to 0.0088), shrinking the uncertainty of alpha_xy, beta_x and beta_y more than the y knockdown does.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.06725,
+    "chi2_per_point": 0.6753,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      7.34,
+      0.000473
+     ],
+     [
+      8.26,
+      0.00263
+     ],
+     [
+      8.34,
+      0.011
+     ],
+     [
+      8.8,
+      0.0537
+     ],
+     [
+      8.31,
+      0.189
+     ],
+     [
+      0.84,
+      0.849
+     ],
+     [
+      0.067,
+      1.39
+     ],
+     [
+      0.0501,
+      2.29
+     ],
+     [
+      0.0716,
+      1.35
+     ],
+     [
+      0.159,
+      0.502
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 10x raise of y gives the largest a-optimal improvement (0.0103 to 0.0065), mainly constraining alpha_0 and alpha_y, the least-identified parameters.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.07193,
+    "chi2_per_point": 0.8228,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0204,
+      5.71
+     ],
+     [
+      0.0309,
+      2.9
+     ],
+     [
+      0.0545,
+      1.67
+     ],
+     [
+      0.103,
+      0.988
+     ],
+     [
+      0.129,
+      0.786
+     ],
+     [
+      0.175,
+      0.529
+     ],
+     [
+      0.162,
+      0.566
+     ],
+     [
+      0.138,
+      0.629
+     ],
+     [
+      0.133,
+      0.5
+     ],
+     [
+      0.151,
+      0.575
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.005607,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1598,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1899,
+    "usd": 0.001037
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 22,
+    "output_tokens": 2343,
+    "cache_read_input_tokens": 16226,
+    "cache_creation_input_tokens": 25873,
+    "usd": 0.00457
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1598,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1899,
+    "usd": 0.0010368,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

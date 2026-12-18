@@ -1,0 +1,578 @@
+{
+ "plan": "**Experiment plan (budget 210; cost per run = 5 + 3 \u00d7 points, since x1p, x2p, x3p are the only measured species)**\n\n1. **Baseline (about 41):** Run the default initial conditions with 12 points on x1p, x2p, x3p, early-spaced so at least 7 points fall in the fast-transient window (roughly t = 0 to 5 of 40). Fit all 16 parameters and record per-parameter standard errors.\n2. **Rank candidates:** Compute the A-optimal covariance gain for each intervention, but treat the ranking as provisional. Check how strongly each species couples to x1p, x2p, x3p through the model before buying.\n3. **Run 2, raise the hidden Rin (about 35):** Set Rin to about 5 (10x its reference of 0.499, since its default is 0). Use 10 early-weighted points. This is the top candidate because Rin feeds R and the hidden pathway, which the baseline cannot expose.\n4. **Refit and compare:** Check the realized error change against the baseline. Flag any parameter that moved more than its standard error, and inspect residuals if chi2 per point exceeds about 3.\n5. **Run 3, raise or knock down the next worst-determined hidden species (about 35):** Choose among R, x1, x2 and x3 by which parameter group still has the largest relative error. Prefer raising to knocking down (knockdown level 0.1 has been unreliable). Use 10 early-weighted points.\n6. **Run 4, one more perturbation if still needed (about 35):** Only if a parameter group remains poorly determined after step 5. Judge it by realized error change, not predicted gain.\n7. **Reserve (about 60 left):** Hold it for one final run aimed at the single worst-determined parameter group, with sampling windows matched to that group's sensitivity (about 8 to 10 points).\n8. **Stopping rule:** If two or three successive refits move no parameter by more than its standard error, stop and keep the unspent budget. Do not buy runs just to confirm a stable fit.\n9. **Acceptance check:** Compare final parameters against all earlier fits. Do not trust a small change between refits or a flat chi2 alone as evidence of accuracy.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default initial conditions with early-weighted sampling to fix the observable dynamics and get standard errors for all 16 parameters.",
+   "cost": 41.0,
+   "remaining_budget": 169.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.3902,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.075,
+     0.14,
+     0.263,
+     0.493,
+     0.924,
+     1.73,
+     3.24,
+     6.08,
+     11.4,
+     21.3,
+     40.0
+    ],
+    "values": [
+     [
+      0.0192,
+      0.000316,
+      3.5e-06
+     ],
+     [
+      0.0356,
+      0.000941,
+      2.42e-05
+     ],
+     [
+      0.0557,
+      0.00341,
+      0.000153
+     ],
+     [
+      0.0962,
+      0.0117,
+      0.00118
+     ],
+     [
+      0.125,
+      0.0332,
+      0.00602
+     ],
+     [
+      0.147,
+      0.0902,
+      0.0249
+     ],
+     [
+      0.115,
+      0.127,
+      0.092
+     ],
+     [
+      0.0679,
+      0.203,
+      0.293
+     ],
+     [
+      0.033,
+      0.181,
+      0.549
+     ],
+     [
+      0.00852,
+      0.0961,
+      0.428
+     ],
+     [
+      0.00282,
+      0.0154,
+      0.141
+     ],
+     [
+      0.00245,
+      0.00719,
+      0.0212
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rin",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Rin raise gave the lowest predicted A-optimal score (8.3e6 vs 9.5e6 for x1 and 1.65e8 for x3), and the plan puts Rin first; it exposes the hidden R-supply pathway that baseline runs cannot reach.",
+   "cost": 35.0,
+   "remaining_budget": 134.0,
+   "fit": {
+    "max_relative_change": 405.7,
+    "chi2_per_point": 0.5204,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0175,
+      0.000348,
+      3.6e-06
+     ],
+     [
+      0.0305,
+      0.00148,
+      4.1e-05
+     ],
+     [
+      0.07,
+      0.00605,
+      0.00036
+     ],
+     [
+      0.116,
+      0.0281,
+      0.00256
+     ],
+     [
+      0.125,
+      0.0697,
+      0.0207
+     ],
+     [
+      0.113,
+      0.163,
+      0.119
+     ],
+     [
+      0.0631,
+      0.192,
+      0.348
+     ],
+     [
+      0.0156,
+      0.136,
+      0.515
+     ],
+     [
+      0.00408,
+      0.0239,
+      0.2
+     ],
+     [
+      0.00267,
+      0.00833,
+      0.0292
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising R (10x, to 5) as the best A-optimal gain (score 4650 vs ~7100 for x1 and ~7e7 for x2/x3), and R feeds v1 and v2, which are poorly determined.",
+   "cost": 35.0,
+   "remaining_budget": 99.0,
+   "fit": {
+    "max_relative_change": 208.2,
+    "chi2_per_point": 0.5182,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.161,
+      0.00308,
+      3.87e-05
+     ],
+     [
+      0.36,
+      0.0167,
+      0.000334
+     ],
+     [
+      0.661,
+      0.0564,
+      0.00376
+     ],
+     [
+      1.02,
+      0.245,
+      0.033
+     ],
+     [
+      0.947,
+      0.619,
+      0.189
+     ],
+     [
+      1.12,
+      0.864,
+      0.751
+     ],
+     [
+      0.913,
+      1.09,
+      1.06
+     ],
+     [
+      0.592,
+      0.818,
+      1.21
+     ],
+     [
+      0.0444,
+      0.541,
+      0.977
+     ],
+     [
+      0.00294,
+      0.0138,
+      0.114
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising hidden x3 (10x) as the largest A-optimal gain (46.8 -> 10.3), covering v3, v4, v5, v8 and v1 poorly determined parameters that the earlier runs leave loose.",
+   "cost": 35.0,
+   "remaining_budget": 64.0,
+   "fit": {
+    "max_relative_change": 7.87,
+    "chi2_per_point": 0.6334,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0185,
+      0.000367,
+      3.56e-06
+     ],
+     [
+      0.0363,
+      0.00138,
+      3.82e-05
+     ],
+     [
+      0.0656,
+      0.00597,
+      0.000408
+     ],
+     [
+      0.137,
+      0.0204,
+      0.00372
+     ],
+     [
+      0.124,
+      0.0701,
+      0.0227
+     ],
+     [
+      0.104,
+      0.112,
+      0.119
+     ],
+     [
+      0.0501,
+      0.227,
+      0.342
+     ],
+     [
+      0.0166,
+      0.142,
+      0.624
+     ],
+     [
+      0.00345,
+      0.0198,
+      0.308
+     ],
+     [
+      0.0028,
+      0.00908,
+      0.0263
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity gives the largest predicted A-optimal gain for raising hidden x1 (4.6 to 3.24), better than R (3.36) or x2 (4.13); it targets the poorly determined v1/v2/v3 Km group.",
+   "cost": 35.0,
+   "remaining_budget": 29.0,
+   "fit": {
+    "max_relative_change": 0.7705,
+    "chi2_per_point": 0.6683,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0188,
+      0.000337,
+      4.24e-06
+     ],
+     [
+      0.0391,
+      0.00155,
+      3.46e-05
+     ],
+     [
+      0.0667,
+      0.00673,
+      0.000427
+     ],
+     [
+      0.128,
+      0.0234,
+      0.00295
+     ],
+     [
+      0.155,
+      0.0772,
+      0.0226
+     ],
+     [
+      0.0979,
+      0.176,
+      0.126
+     ],
+     [
+      0.0659,
+      0.183,
+      0.411
+     ],
+     [
+      0.0235,
+      0.121,
+      0.624
+     ],
+     [
+      0.00348,
+      0.0237,
+      0.28
+     ],
+     [
+      0.00243,
+      0.00784,
+      0.0291
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising hidden x2 gives the largest predicted A-optimal gain (3.73 to 2.64) among affordable options, targeting v2/v6 and v4 Km group; 8 points exactly exhausts the remaining 29 budget.",
+   "cost": 29.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 1.16,
+    "chi2_per_point": 0.6875,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.107,
+     0.288,
+     0.772,
+     2.07,
+     5.56,
+     14.9,
+     40.0
+    ],
+    "values": [
+     [
+      0.018,
+      0.000325,
+      4.39e-06
+     ],
+     [
+      0.0492,
+      0.00257,
+      7.38e-05
+     ],
+     [
+      0.116,
+      0.0147,
+      0.00124
+     ],
+     [
+      0.154,
+      0.0681,
+      0.0195
+     ],
+     [
+      0.0888,
+      0.18,
+      0.132
+     ],
+     [
+      0.0357,
+      0.174,
+      0.47
+     ],
+     [
+      0.00449,
+      0.0478,
+      0.42
+     ],
+     [
+      0.00264,
+      0.00903,
+      0.0352
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.014188,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1397,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2328,
+    "usd": 0.00099
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 5755,
+    "cache_read_input_tokens": 41000,
+    "cache_creation_input_tokens": 79256,
+    "usd": 0.013198
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1397,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2328,
+    "usd": 0.0009899,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

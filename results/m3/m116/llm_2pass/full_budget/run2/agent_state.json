@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; every run uses 10 points x 2 measured species = 25 cost, so 6 runs total, with the last one bought exactly)**\n\n1. **Run 1, baseline:** reference starting amounts, even spacing over t=0\u201320, 10 points, measure species_2 and species_5. This gives a common anchor for the fit. Cost 25, remaining 125.\n2. **Run 2, knockdown of species_0 to 0.1:** early spacing (dense near t=0, sparse later). Species_0 is likely an upstream source, so this isolates its production and decay and pins parameters through species_2 and species_5. Refit. Cost 25, remaining 100.\n3. **Run 3, knockdown of species_4 to 0.1:** early spacing. Hidden or upstream knockdowns gave the largest early error drops in earlier models. Refit. Cost 25, remaining 75.\n4. **Run 4, 10x raise of species_1 (2.15 to 21.5):** even spacing. This tests a key starting amount that the baseline cannot separate from its production and decay. Refit. Cost 25, remaining 50.\n5. **Run 5, 10x raise or knockdown of whichever species has the most uncertain driving parameters after the refit.** Prefer a different species from runs 2\u20134 to avoid repeating an intervention on the same species. Use early spacing if the response is fast, even if slow. Refit. Cost 25, remaining 25.\n6. **Run 6, final purchase:** pick the candidate with the lowest predicted design score after the refit, which is most often the intervention that shrinks the widest remaining confidence interval. Use the same 10x2 format so the cost is exactly 25.\n\n**Rules during execution:**\n- Refit after every run. Judge each run by how much it shrinks the widest confidence intervals, not by whether the fit looks smoother.\n- If the error stops improving over two consecutive runs, switch intervention type (knockdown to raise, or a different species).\n- Do not repeat the same intervention on the same species back to back.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference amounts to anchor the fit, as planned.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.98,
+    "chi2_per_point": 0.636,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.34,
+      7.91
+     ],
+     [
+      7.16,
+      9.39
+     ],
+     [
+      5.58,
+      10.5
+     ],
+     [
+      6.92,
+      8.05
+     ],
+     [
+      7.01,
+      8.76
+     ],
+     [
+      5.69,
+      10.0
+     ],
+     [
+      5.83,
+      8.04
+     ],
+     [
+      5.9,
+      8.91
+     ],
+     [
+      6.25,
+      8.58
+     ],
+     [
+      6.4,
+      9.6
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_0"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking down the likely upstream source species_0 isolates its production and decay, pinning parameters that the baseline mixes together.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 2224.0,
+    "chi2_per_point": 0.5766,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.99,
+      9.65
+     ],
+     [
+      6.09,
+      9.83
+     ],
+     [
+      6.84,
+      9.59
+     ],
+     [
+      5.32,
+      11.9
+     ],
+     [
+      4.11,
+      9.82
+     ],
+     [
+      1.8,
+      10.8
+     ],
+     [
+      0.119,
+      10.3
+     ],
+     [
+      0.102,
+      10.8
+     ],
+     [
+      0.0998,
+      9.62
+     ],
+     [
+      0.12,
+      9.79
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_4"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Planned run 3: knockdown of species_4 with early spacing to isolate its production and decay through the measured outputs, since the species_0 knockdown moved species_2 strongly.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 105.3,
+    "chi2_per_point": 0.768,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.01,
+      7.87
+     ],
+     [
+      5.63,
+      9.33
+     ],
+     [
+      5.68,
+      8.25
+     ],
+     [
+      6.16,
+      8.37
+     ],
+     [
+      7.73,
+      6.03
+     ],
+     [
+      7.19,
+      6.05
+     ],
+     [
+      11.2,
+      2.71
+     ],
+     [
+      12.1,
+      2.06
+     ],
+     [
+      10.8,
+      1.91
+     ],
+     [
+      9.72,
+      1.74
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_1",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Planned 10x raise of species_1; the sensitivity check shows it cuts the design score by about 4x and it is a different species from the earlier knockdowns.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 329.2,
+    "chi2_per_point": 0.9979,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      9.22,
+      10.7
+     ],
+     [
+      8.05,
+      9.01
+     ],
+     [
+      8.41,
+      8.42
+     ],
+     [
+      9.9,
+      7.74
+     ],
+     [
+      8.66,
+      8.51
+     ],
+     [
+      9.55,
+      6.58
+     ],
+     [
+      8.52,
+      6.73
+     ],
+     [
+      7.61,
+      6.5
+     ],
+     [
+      7.8,
+      4.43
+     ],
+     [
+      9.26,
+      4.48
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_5",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity check shows a 10x raise of species_5 cuts the design score most (3.55M to 0.975M), the largest reduction among candidates, and species_5 has not been raised yet.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 3.849,
+    "chi2_per_point": 0.9945,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      4.81,
+      11.0
+     ],
+     [
+      4.89,
+      10.5
+     ],
+     [
+      5.33,
+      7.82
+     ],
+     [
+      6.61,
+      8.73
+     ],
+     [
+      5.57,
+      8.73
+     ],
+     [
+      5.13,
+      8.72
+     ],
+     [
+      5.35,
+      10.6
+     ],
+     [
+      5.34,
+      10.1
+     ],
+     [
+      6.54,
+      10.8
+     ],
+     [
+      6.22,
+      10.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_0",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Lowest predicted a-optimal score after candidate refit (8.14M vs 8.7M for species_1 knockdown, 9.06M for species_3 raise, 9.39M for species_5 knockdown); exactly affordable at 25 cost, leaving 0 budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 25.77,
+    "chi2_per_point": 0.9399,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      8.46,
+      7.49
+     ],
+     [
+      7.91,
+      7.44
+     ],
+     [
+      9.06,
+      9.34
+     ],
+     [
+      8.45,
+      7.36
+     ],
+     [
+      8.14,
+      8.37
+     ],
+     [
+      9.28,
+      7.6
+     ],
+     [
+      9.69,
+      6.85
+     ],
+     [
+      8.69,
+      6.83
+     ],
+     [
+      10.1,
+      6.63
+     ],
+     [
+      10.2,
+      6.36
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00948,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1214,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2301,
+    "usd": 0.000895
+   },
+   "executor": {
+    "calls": 9,
+    "input_tokens": 30,
+    "output_tokens": 3330,
+    "cache_read_input_tokens": 19057,
+    "cache_creation_input_tokens": 53812,
+    "usd": 0.008585
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1214,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2301,
+    "usd": 0.000895,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

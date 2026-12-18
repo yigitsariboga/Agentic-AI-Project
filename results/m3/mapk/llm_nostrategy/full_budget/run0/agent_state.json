@@ -1,0 +1,574 @@
+{
+ "plan": "**Experiment plan (budget 210; each run with 3 measured species \u00d7 10 points costs 35, so six runs fit exactly)**\n\n1. **E1, baseline:** Run the default state, measure MKKK_P, MKK_PP, and MAPK_PP at 10 evenly spaced points over 0\u20134000 (cost 35). This anchors the overall cascade timing and amplitudes.\n2. **E2, early-dense baseline:** Repeat with \"early\" spacing so most points fall in the first few hundred time units (cost 35). This captures fast transients from the J0 activation (V1, Ki, K1) that the even run smears out.\n3. **E3, MKKK knockdown to 0.1\u00d7:** Reduce MKKK to 10% (cost 35). The response of MKKK_P and downstream MAPK_PP shows how strongly J0 saturation and feedback terms depend on substrate level.\n4. **E4, MKK_PP raised (about 5\u201310\u00d7):** Start with high MKK_PP (cost 35). This loads the J9 dephosphorylation (V10, KK10) and the J8 coupling (V9, KK9), which are otherwise hard to see from baseline.\n5. **E5, MAPK raised (about 3\u201310\u00d7):** Increase total MAPK (cost 35). This tests MAPK saturation in J8 (KK9) and the MAPK_PP production rate after the fit from E4 is in.\n6. **E6, targeted reserve:** After refitting, pick the run that most reduces uncertainty in the worst-determined parameters. Likely a high MAPK_P or MKK_P start to probe J4/J5 (V5, KK5, V6, KK6) and J6/J7 (k7, KK7, k8, KK8) (cost 35).\n\n**Rules:** Use 10 points per run so the budget is exactly spent, with no slack for a seventh run. Refit after every experiment, and use the parameter-uncertainty estimates to decide which of the reserve interventions to buy.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run anchors overall cascade timing and amplitudes at all three measurable species.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.89,
+    "chi2_per_point": 0.372,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      46.6,
+      253.0,
+      353.0
+     ],
+     [
+      6.52,
+      141.0,
+      262.0
+     ],
+     [
+      4.05,
+      0.954,
+      194.0
+     ],
+     [
+      27.8,
+      6.55,
+      41.2
+     ],
+     [
+      34.5,
+      101.0,
+      284.0
+     ],
+     [
+      3.42,
+      3.66,
+      255.0
+     ],
+     [
+      12.0,
+      1.74,
+      92.4
+     ],
+     [
+      44.0,
+      107.0,
+      185.0
+     ],
+     [
+      5.15,
+      30.2,
+      288.0
+     ],
+     [
+      7.21,
+      0.83,
+      141.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline with early-dense sampling to capture fast transients from J0 activation that the even baseline missed.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 49.32,
+    "chi2_per_point": 0.5238,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      12.6,
+      10.3,
+      9.02
+     ],
+     [
+      17.9,
+      9.31,
+      10.7
+     ],
+     [
+      25.7,
+      8.25,
+      7.63
+     ],
+     [
+      50.5,
+      10.8,
+      7.44
+     ],
+     [
+      88.1,
+      41.0,
+      13.6
+     ],
+     [
+      82.6,
+      154.0,
+      168.0
+     ],
+     [
+      39.1,
+      265.0,
+      294.0
+     ],
+     [
+      3.39,
+      106.0,
+      310.0
+     ],
+     [
+      51.0,
+      88.4,
+      155.0
+     ],
+     [
+      6.99,
+      0.765,
+      132.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows MKKK knockdown gives the largest reduction in the worst-determined score (389 vs 2330 now), better than MKK_PP or MAPK raises.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 4.697,
+    "chi2_per_point": 0.6974,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      34.4,
+      175.0,
+      329.0
+     ],
+     [
+      1.78,
+      11.7,
+      306.0
+     ],
+     [
+      4.09,
+      0.177,
+      92.6
+     ],
+     [
+      49.9,
+      43.8,
+      54.6
+     ],
+     [
+      5.58,
+      48.1,
+      283.0
+     ],
+     [
+      2.53,
+      0.0927,
+      121.0
+     ],
+     [
+      37.3,
+      18.3,
+      12.9
+     ],
+     [
+      13.4,
+      74.8,
+      327.0
+     ],
+     [
+      2.56,
+      0.141,
+      151.0
+     ],
+     [
+      21.2,
+      3.98,
+      18.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_PP",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising MKK_PP 5x best reduces the worst-determined score (271 vs 486 for MAPK raise), targeting J9 and J7 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 5.807,
+    "chi2_per_point": 0.754,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      21.5,
+      106.0,
+      318.0
+     ],
+     [
+      4.26,
+      1.43,
+      216.0
+     ],
+     [
+      20.5,
+      5.17,
+      52.2
+     ],
+     [
+      29.0,
+      119.0,
+      260.0
+     ],
+     [
+      4.06,
+      4.7,
+      238.0
+     ],
+     [
+      11.6,
+      1.6,
+      78.1
+     ],
+     [
+      49.5,
+      101.0,
+      267.0
+     ],
+     [
+      5.02,
+      34.5,
+      258.0
+     ],
+     [
+      7.15,
+      0.743,
+      137.0
+     ],
+     [
+      48.3,
+      43.4,
+      68.7
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising MAPK 5x gives the largest drop in the worst-case uncertainty score (25.7 vs 61.1 now), best of the candidates tested.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 4.49,
+    "chi2_per_point": 0.7612,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      40.8,
+      230.0,
+      1060.0
+     ],
+     [
+      0.627,
+      78.7,
+      1360.0
+     ],
+     [
+      0.455,
+      0.00626,
+      1030.0
+     ],
+     [
+      0.647,
+      0.00658,
+      1050.0
+     ],
+     [
+      0.747,
+      0.0105,
+      924.0
+     ],
+     [
+      1.09,
+      0.0149,
+      769.0
+     ],
+     [
+      1.52,
+      0.035,
+      539.0
+     ],
+     [
+      2.44,
+      0.119,
+      318.0
+     ],
+     [
+      10.7,
+      0.839,
+      105.0
+     ],
+     [
+      39.5,
+      76.5,
+      104.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MKKK"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity says a second MKKK knockdown (early-dense sampling) lowers the worst-case uncertainty score most (38.9 vs 58.9 for MKK_P raise and 65.7 for MAPK_P raise), and it fits the remaining 35 budget exactly.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 1.483,
+    "chi2_per_point": 0.7785,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      10.8,
+      8.96,
+      8.99
+     ],
+     [
+      16.7,
+      7.77,
+      9.7
+     ],
+     [
+      19.0,
+      9.43,
+      8.23
+     ],
+     [
+      28.7,
+      9.18,
+      8.08
+     ],
+     [
+      50.2,
+      19.2,
+      6.62
+     ],
+     [
+      62.6,
+      79.1,
+      66.9
+     ],
+     [
+      37.1,
+      169.0,
+      264.0
+     ],
+     [
+      1.57,
+      2.18,
+      274.0
+     ],
+     [
+      22.8,
+      110.0,
+      273.0
+     ],
+     [
+      20.2,
+      3.51,
+      17.4
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011549,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1942,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1512,
+    "usd": 0.00116
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 4108,
+    "cache_read_input_tokens": 22409,
+    "cache_creation_input_tokens": 64861,
+    "usd": 0.010389
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1942,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1512,
+    "usd": 0.0011604,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

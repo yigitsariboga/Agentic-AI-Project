@@ -1,0 +1,508 @@
+{
+ "plan": "**Plan: 6 experiments at 25 budget units each (5 overhead + 10 time points \u00d7 2 measured species = 25; 6 \u00d7 25 = 150)**\n\n1. **Baseline (reference start, even spacing):** x=0.919, y=0.807, y0=1.3, 10 points over 0\u201355. This gives the overall trajectory and a first fit.\n2. **y0 knockdown (y0 = 0.1, even spacing):** Removes most of the y0 source, so the x and y responses expose alpha_0 and the y0-driven part of alpha_y, which the baseline confounds.\n3. **x elevated (x = 3 \u00d7 reference, early spacing):** Dense early points capture the fast x decay, which isolates beta_x. The y rise then constrains alpha_xy.\n4. **y elevated (y = 3 \u00d7 reference, early spacing):** Isolates beta_y and the self-term alpha_y, since y decays without a large x-driven input.\n5. **Strong y0 boost (y0 = 3 \u00d7 reference or the 10\u00d7 max, even spacing):** Tests whether alpha_0 is still identifiable at higher source levels and checks the y0 effect on x.\n6. **Reserve (final experiment, even or early spacing):** After refitting, choose the intervention (x, y, or y0 changed) aimed at the parameter with the widest confidence interval, and use it to tighten that estimate.\n\n**Rules:** Refit after each experiment. Use \"early\" spacing for the perturbation runs with fast transients and \"even\" for the slower, source-driven runs. Keep measurements to x and y, since y0 is only used as an intervention target. Do not spend more than 25 per run, so the full budget covers six runs.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline trajectory at reference amounts gives the overall dynamics and a first fit of all five parameters.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.145,
+    "chi2_per_point": 0.8669,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.708,
+      0.211
+     ],
+     [
+      0.178,
+      0.795
+     ],
+     [
+      0.12,
+      0.705
+     ],
+     [
+      0.121,
+      0.794
+     ],
+     [
+      0.117,
+      0.852
+     ],
+     [
+      0.153,
+      0.585
+     ],
+     [
+      0.161,
+      0.548
+     ],
+     [
+      0.146,
+      0.56
+     ],
+     [
+      0.144,
+      0.605
+     ],
+     [
+      0.148,
+      0.586
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows the y0 knockdown is the only candidate that makes beta_y, alpha_y and alpha_0 identifiable (score drops from 1.3e8 to 0.03).",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.2385,
+    "chi2_per_point": 0.7333,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      1.09,
+      0.0607
+     ],
+     [
+      1.15,
+      0.0861
+     ],
+     [
+      1.06,
+      0.122
+     ],
+     [
+      0.807,
+      0.11
+     ],
+     [
+      0.734,
+      0.128
+     ],
+     [
+      0.641,
+      0.13
+     ],
+     [
+      0.803,
+      0.121
+     ],
+     [
+      0.695,
+      0.128
+     ],
+     [
+      0.756,
+      0.14
+     ],
+     [
+      0.591,
+      0.129
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity says an early-spaced baseline run gives the largest drop in the A-optimal score (0.0355 to 0.0081) of the candidates tested, and it is cheap at 25 units.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.1087,
+    "chi2_per_point": 0.8257,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0167,
+      3.44e-07
+     ],
+     [
+      0.0392,
+      4.01e-06
+     ],
+     [
+      0.0722,
+      3.65e-05
+     ],
+     [
+      0.175,
+      0.000315
+     ],
+     [
+      0.332,
+      0.00279
+     ],
+     [
+      0.562,
+      0.0342
+     ],
+     [
+      0.8,
+      0.219
+     ],
+     [
+      0.136,
+      0.641
+     ],
+     [
+      0.111,
+      0.668
+     ],
+     [
+      0.126,
+      0.588
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 5
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 5x y0 start gives the largest reduction in the A-optimal score, mainly for alpha_0 and alpha_y.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.01084,
+    "chi2_per_point": 0.6839,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0442,
+      2.21
+     ],
+     [
+      0.0409,
+      2.6
+     ],
+     [
+      0.043,
+      2.16
+     ],
+     [
+      0.0508,
+      1.74
+     ],
+     [
+      0.0734,
+      1.14
+     ],
+     [
+      0.0961,
+      0.856
+     ],
+     [
+      0.13,
+      0.698
+     ],
+     [
+      0.131,
+      0.642
+     ],
+     [
+      0.159,
+      0.54
+     ],
+     [
+      0.171,
+      0.595
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 3
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows an elevated-x early run gives the largest drop in the A-optimal score among candidates, mainly for beta_x and alpha_xy.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.01385,
+    "chi2_per_point": 0.6747,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      2.63,
+      0.000147
+     ],
+     [
+      2.61,
+      0.000833
+     ],
+     [
+      2.76,
+      0.00343
+     ],
+     [
+      2.44,
+      0.017
+     ],
+     [
+      2.31,
+      0.0743
+     ],
+     [
+      1.6,
+      0.296
+     ],
+     [
+      0.121,
+      0.891
+     ],
+     [
+      0.0808,
+      1.28
+     ],
+     [
+      0.0917,
+      1.03
+     ],
+     [
+      0.157,
+      0.612
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a y0 knockdown with early spacing gives the largest A-optimal improvement for the last affordable run (0.00467 to 0.00339), mainly for alpha_0 and alpha_y.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.01819,
+    "chi2_per_point": 0.6688,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0153,
+      0.000687
+     ],
+     [
+      0.0333,
+      0.00187
+     ],
+     [
+      0.0692,
+      0.00347
+     ],
+     [
+      0.173,
+      0.00848
+     ],
+     [
+      0.351,
+      0.0148
+     ],
+     [
+      0.787,
+      0.0361
+     ],
+     [
+      1.16,
+      0.0537
+     ],
+     [
+      1.15,
+      0.0829
+     ],
+     [
+      0.777,
+      0.136
+     ],
+     [
+      0.793,
+      0.129
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006742,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1279,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 818,
+    "usd": 0.000742
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3403,
+    "cache_read_input_tokens": 21926,
+    "cache_creation_input_tokens": 32604,
+    "usd": 0.006
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1279,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 818,
+    "usd": 0.0007422,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

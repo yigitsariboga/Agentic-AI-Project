@@ -1,0 +1,523 @@
+{
+ "plan": "1. **Baseline (M, P at 1.0), 8 points, even spacing, t 0\u201360.** Cost 21 (5 + 2\u00d78). Anchors the slow dynamics and gives the first fit. Confirm the cost from this run before planning the rest.\n2. **Raise P to 10\u00d7 (8 points, early spacing).** Cost 21. P is in the binding step (DBT) and in its own decay, so this separates DBT_k1, DBT_J and DBT_Keq from ProteinD_D.\n3. **Knock down M to 0.1\u00d7 (8 points, early spacing).** Cost 21. M feeds translation, so this isolates TL_V and gives a clean view of ProteinD_D without P feedback.\n4. **Knock down P to 0.1\u00d7 (8 points, early spacing).** Cost 21. P is a feeder of the binding step, so this is high-value for DBT_k2 and DBT_Keq, which a raise cannot reveal.\n5. **Raise M to 10\u00d7 (8 points, early spacing).** Cost 21. Starts above zero, so it is informative. Probes TC_Vm, TC_Pcrit and TC_Keq through the repression loop, and mRNAD_D through M decay.\n6. **Refit all 10 parameters and check max_relative_change.** Do not treat a small change as convergence. Also check error on a held-out intervention (for example, a 0.1\u00d7 knockdown of M combined with a raised P, if affordable) to confirm prediction accuracy.\n7. **Spending so far: 105. Remaining: 45.** Hold back about 20\u201325 for a post-refit targeted run.\n8. **Targeted run A (the most uncertain parameter group, named after the refit), 10 points, early or even spacing as the dynamics dictate.** Cost 25. Running total 130.\n9. **Final targeted run B, 7 points, aimed at the one parameter still poorly constrained after run A.** Cost 19. Total 149 of 150.\n10. **Stop early if refit parameter error and held-out prediction error are both low.** Otherwise, spend the remaining budget on the parameter still flagged as uncertain. Avoid coverage runs for species already tested.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor run with no intervention to confirm cost and get the first fit on slow dynamics.",
+   "cost": 21.0,
+   "remaining_budget": 129.0,
+   "fit": {
+    "max_relative_change": 2.713,
+    "chi2_per_point": 0.5162,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     7.5,
+     15.0,
+     22.5,
+     30.0,
+     37.5,
+     45.0,
+     52.5,
+     60.0
+    ],
+    "values": [
+     [
+      2.79,
+      0.838
+     ],
+     [
+      1.12,
+      3.66
+     ],
+     [
+      0.533,
+      2.0
+     ],
+     [
+      2.28,
+      0.0514
+     ],
+     [
+      1.43,
+      3.36
+     ],
+     [
+      0.728,
+      3.08
+     ],
+     [
+      0.828,
+      0.0598
+     ],
+     [
+      1.95,
+      3.13
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "Raising P 10x probes the DBT binding and P decay parameters (DBT_k1, DBT_J, DBT_Keq) that the baseline cannot separate. Cost confirmed at 21 for 8 points with 2 species.",
+   "cost": 21.0,
+   "remaining_budget": 108.0,
+   "fit": {
+    "max_relative_change": 14.73,
+    "chi2_per_point": 0.7187,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.998,
+      10.8
+     ],
+     [
+      0.908,
+      8.4
+     ],
+     [
+      0.985,
+      10.5
+     ],
+     [
+      0.897,
+      9.06
+     ],
+     [
+      0.746,
+      7.9
+     ],
+     [
+      0.517,
+      4.13
+     ],
+     [
+      2.32,
+      0.933
+     ],
+     [
+      0.665,
+      2.59
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "M feeds translation (TL_V) and the repression loop; a 0.1x knockdown isolates TL_V and ProteinD_D without P feedback. Cost is 21 for 8 points.",
+   "cost": 21.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 1.531,
+    "chi2_per_point": 0.5864,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      0.0901,
+      0.916
+     ],
+     [
+      0.098,
+      0.873
+     ],
+     [
+      0.113,
+      0.654
+     ],
+     [
+      0.0878,
+      0.251
+     ],
+     [
+      0.101,
+      0.000281
+     ],
+     [
+      0.103,
+      0.000287
+     ],
+     [
+      0.0951,
+      0.00029
+     ],
+     [
+      0.098,
+      0.000311
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "P feeds the DBT binding step, so a 0.1x knockdown should isolate DBT_k2 and DBT_Keq, which the raises cannot reveal. Cost is 21, leaving 66.",
+   "cost": 21.0,
+   "remaining_budget": 66.0,
+   "fit": {
+    "max_relative_change": 0.7756,
+    "chi2_per_point": 0.6023,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      1.1,
+      0.114
+     ],
+     [
+      0.936,
+      0.101
+     ],
+     [
+      1.26,
+      0.0926
+     ],
+     [
+      1.72,
+      0.0971
+     ],
+     [
+      3.16,
+      0.118
+     ],
+     [
+      4.47,
+      0.112
+     ],
+     [
+      7.05,
+      0.0967
+     ],
+     [
+      8.08,
+      0.0995
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 8,
+    "spacing": "early"
+   },
+   "reason": "M has not been raised yet; a 10x raise of M probes the repression loop (TC_Vm, TC_Pcrit, TC_Keq) and mRNA decay (mRNAD_D), which the remaining runs do not cover.",
+   "cost": 21.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 805.5,
+    "chi2_per_point": 0.6264,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.161,
+     0.432,
+     1.16,
+     3.11,
+     8.34,
+     22.4,
+     60.0
+    ],
+    "values": [
+     [
+      9.81,
+      1.22
+     ],
+     [
+      9.82,
+      1.71
+     ],
+     [
+      9.5,
+      2.4
+     ],
+     [
+      7.84,
+      5.73
+     ],
+     [
+      8.1,
+      11.6
+     ],
+     [
+      3.9,
+      15.5
+     ],
+     [
+      1.12,
+      10.3
+     ],
+     [
+      0.603,
+      1.83
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 3
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "The 10x M raise made the fit jump (max change 805), so the repression-loop parameters (TC_Vm, TC_Pcrit, TC_Keq) are poorly pinned. A 3x raise gives an intermediate-amplitude view of that loop without the extreme shift, and 10 points costs 25 of the 45 remaining.",
+   "cost": 25.0,
+   "remaining_budget": 20.0,
+   "fit": {
+    "max_relative_change": 0.04168,
+    "chi2_per_point": 0.6767,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      3.08,
+      0.983
+     ],
+     [
+      3.06,
+      1.26
+     ],
+     [
+      3.16,
+      1.18
+     ],
+     [
+      3.43,
+      1.52
+     ],
+     [
+      2.45,
+      2.37
+     ],
+     [
+      2.26,
+      3.27
+     ],
+     [
+      1.51,
+      4.22
+     ],
+     [
+      0.782,
+      3.35
+     ],
+     [
+      1.97,
+      1.13
+     ],
+     [
+      1.04,
+      3.11
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 7,
+    "spacing": "even"
+   },
+   "reason": "With 20 budget left, a 7-point run (cost 19) on the P knockdown with even spacing covers the late-time dynamics that the early-spaced P knockdown missed, helping constrain the slow DBT_k2 and DBT_Keq terms.",
+   "cost": 19.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 25.61,
+    "chi2_per_point": 0.7371,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     8.57,
+     17.1,
+     25.7,
+     34.3,
+     42.9,
+     51.4,
+     60.0
+    ],
+    "values": [
+     [
+      5.22,
+      0.117
+     ],
+     [
+      8.47,
+      0.103
+     ],
+     [
+      8.43,
+      0.12
+     ],
+     [
+      8.22,
+      0.0906
+     ],
+     [
+      6.78,
+      0.101
+     ],
+     [
+      7.89,
+      0.0886
+     ],
+     [
+      8.69,
+      0.0946
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007055,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1623,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1931,
+    "usd": 0.001053
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 28,
+    "output_tokens": 3084,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 35654,
+    "usd": 0.006002
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1623,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1931,
+    "usd": 0.0010533,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

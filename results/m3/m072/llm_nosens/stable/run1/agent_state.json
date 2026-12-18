@@ -1,0 +1,543 @@
+{
+ "plan": "1. **Baseline (default amounts), measure RL and Ga, 7 points, even spacing (cost 19).** This anchors the timescale. Pair it with the R-raised run before refitting, since a baseline alone can worsen the fit.\n2. **Raise R 5x (50,000), measure RL and Ga, 7 points, early spacing (cost 19).** R feeds the L-binding step (reaction_0), so this tests the pseudo-first-order binding and unbinding constants (k1, k2).\n3. **Raise G 5x (35,000), measure RL and Ga, 7 points, even spacing (cost 19).** This targets the G activation step (reaction_2) and the reaction_1 coupling.\n4. **Raise Gbg 5x (15,000), measure RL and Ga, 7 points, even (cost 19).** This tests the Gbg-dependent reassociation (reaction_3), which the baseline cannot reveal.\n5. **Raise Ga 5x (about 22,700), measure RL and Ga, 7 points, even (cost 19).** This constrains the Ga decay/feedback term (reaction_5 and reaction_6) directly, since Ga is measurable.\n6. **Knock RL down to 0.1x, measure RL and Ga, 6 points, early spacing (cost 17).** This isolates the RL dissociation and reaction_1 terms. Refit after this run.\n7. **Refit after every run and track held-out prediction error, not just the max_relative_change.** Pick the parameter with the largest remaining uncertainty (likely reaction_0_k1, which has a tiny initial guess).\n8. **Final targeted run on the most uncertain parameter, 6 points, cost 17.** Choose the intervention that best isolates that parameter, typically a raise or knockdown of the species that feeds its term.\n9. **Last run of 8 points on the most promising intervention, cost 21.** This uses the remaining budget exactly.\n10. **Budget split:** 5 interventions at 19 each (95), one knockdown at 17, one targeted run at 17, one final run at 21. Total 150, with no leftover.\n11. **Reserve logic:** the 17 and 21 runs at the end are the reserve. Do not spend them on repeat baselines.\n12. **Raise every species not yet raised at least once** (R, G, Gbg, Ga all covered above) before repeating any intervention.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 7,
+    "spacing": "even"
+   },
+   "reason": "Baseline at default amounts anchors the timescale of RL and Ga; it is the starting point before perturbing species.",
+   "cost": 19.0,
+   "remaining_budget": 131.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.5102,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     186.0,
+     371.0,
+     557.0,
+     743.0,
+     929.0,
+     1110.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5800.0,
+      3240.0
+     ],
+     [
+      2730.0,
+      2480.0
+     ],
+     [
+      1700.0,
+      1490.0
+     ],
+     [
+      1480.0,
+      1110.0
+     ],
+     [
+      1180.0,
+      1070.0
+     ],
+     [
+      1120.0,
+      1130.0
+     ],
+     [
+      1030.0,
+      868.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 5
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 7,
+    "spacing": "early"
+   },
+   "reason": "Raising R 5x tests the pseudo-first-order binding and unbinding constants (reaction_0 k1, k2), which the baseline cannot separate.",
+   "cost": 19.0,
+   "remaining_budget": 112.0,
+   "fit": {
+    "max_relative_change": 4475.0,
+    "chi2_per_point": 0.7122,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     4.11,
+     13.0,
+     41.1,
+     130.0,
+     411.0,
+     1300.0
+    ],
+    "values": [
+     [
+      46100.0,
+      3520.0
+     ],
+     [
+      45300.0,
+      6150.0
+     ],
+     [
+      48700.0,
+      8790.0
+     ],
+     [
+      42800.0,
+      7820.0
+     ],
+     [
+      30600.0,
+      7300.0
+     ],
+     [
+      12300.0,
+      4130.0
+     ],
+     [
+      1180.0,
+      1000.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "G",
+     "factor": 5
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 7,
+    "spacing": "even"
+   },
+   "reason": "Raising G 5x probes the G activation step (reaction_2) and the reaction_1 coupling, which the baseline and R raise do not isolate.",
+   "cost": 19.0,
+   "remaining_budget": 93.0,
+   "fit": {
+    "max_relative_change": 43.31,
+    "chi2_per_point": 0.6909,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     186.0,
+     371.0,
+     557.0,
+     743.0,
+     929.0,
+     1110.0,
+     1300.0
+    ],
+    "values": [
+     [
+      4760.0,
+      11800.0
+     ],
+     [
+      2980.0,
+      8000.0
+     ],
+     [
+      2230.0,
+      5050.0
+     ],
+     [
+      1290.0,
+      3900.0
+     ],
+     [
+      1240.0,
+      3900.0
+     ],
+     [
+      1140.0,
+      3620.0
+     ],
+     [
+      998.0,
+      3490.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gbg",
+     "factor": 5
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 7,
+    "spacing": "even"
+   },
+   "reason": "Raising Gbg 5x tests the Gbg-dependent reassociation (reaction_3), which is the parameter with the largest fitted change and is not yet probed.",
+   "cost": 19.0,
+   "remaining_budget": 74.0,
+   "fit": {
+    "max_relative_change": 1963.0,
+    "chi2_per_point": 0.7312,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     186.0,
+     371.0,
+     557.0,
+     743.0,
+     929.0,
+     1110.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5580.0,
+      3760.0
+     ],
+     [
+      2540.0,
+      2230.0
+     ],
+     [
+      1900.0,
+      1430.0
+     ],
+     [
+      1380.0,
+      1150.0
+     ],
+     [
+      1290.0,
+      1190.0
+     ],
+     [
+      946.0,
+      1020.0
+     ],
+     [
+      966.0,
+      844.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ga",
+     "factor": 5
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 7,
+    "spacing": "even"
+   },
+   "reason": "Ga has not been raised yet; raising it probes the Ga decay and feedback terms (reaction_5, reaction_6), which are measurable directly.",
+   "cost": 19.0,
+   "remaining_budget": 55.0,
+   "fit": {
+    "max_relative_change": 10.8,
+    "chi2_per_point": 0.7034,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     186.0,
+     371.0,
+     557.0,
+     743.0,
+     929.0,
+     1110.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5210.0,
+      4770.0
+     ],
+     [
+      3040.0,
+      2830.0
+     ],
+     [
+      1960.0,
+      1530.0
+     ],
+     [
+      1290.0,
+      1350.0
+     ],
+     [
+      1350.0,
+      1130.0
+     ],
+     [
+      991.0,
+      890.0
+     ],
+     [
+      1100.0,
+      928.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "RL"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 6,
+    "spacing": "early"
+   },
+   "reason": "RL knockdown to 0.1x isolates RL dissociation (reaction_1) and the downstream Ga production terms, which none of the raises have probed. Remaining budget of 55 leaves room for this 17-cost run plus two more.",
+   "cost": 17.0,
+   "remaining_budget": 38.0,
+   "fit": {
+    "max_relative_change": 4746.0,
+    "chi2_per_point": 0.715,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     5.18,
+     20.6,
+     82.0,
+     327.0,
+     1300.0
+    ],
+    "values": [
+     [
+      1020.0,
+      110.0
+     ],
+     [
+      1010.0,
+      428.0
+     ],
+     [
+      1060.0,
+      706.0
+     ],
+     [
+      1190.0,
+      812.0
+     ],
+     [
+      907.0,
+      928.0
+     ],
+     [
+      967.0,
+      878.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 7,
+    "spacing": "early"
+   },
+   "reason": "R knockdown probes the R-dependent binding term (reaction_0) that is still poorly constrained; R has not been knocked down, and the remaining 38 budget fits two 7-point runs.",
+   "cost": 19.0,
+   "remaining_budget": 19.0,
+   "fit": {
+    "max_relative_change": 18.85,
+    "chi2_per_point": 0.7041,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     4.11,
+     13.0,
+     41.1,
+     130.0,
+     411.0,
+     1300.0
+    ],
+    "values": [
+     [
+      2540.0,
+      186.0
+     ],
+     [
+      9510.0,
+      1370.0
+     ],
+     [
+      25400.0,
+      7050.0
+     ],
+     [
+      62500.0,
+      7670.0
+     ],
+     [
+      97100.0,
+      9250.0
+     ],
+     [
+      133000.0,
+      8230.0
+     ],
+     [
+      147000.0,
+      8780.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gd",
+     "factor": 5
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 7,
+    "spacing": "even"
+   },
+   "reason": "Gd has not been raised yet, and the remaining budget of 19 buys exactly one 7-point, 2-species run. Gd is the only intervenable species not yet perturbed, so this probes the Gd-dependent terms.",
+   "cost": 19.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 33.96,
+    "chi2_per_point": 0.6963,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     186.0,
+     371.0,
+     557.0,
+     743.0,
+     929.0,
+     1110.0,
+     1300.0
+    ],
+    "values": [
+     [
+      5240.0,
+      4990.0
+     ],
+     [
+      3250.0,
+      3130.0
+     ],
+     [
+      1970.0,
+      1880.0
+     ],
+     [
+      1390.0,
+      1390.0
+     ],
+     [
+      1270.0,
+      1100.0
+     ],
+     [
+      943.0,
+      1250.0
+     ],
+     [
+      1110.0,
+      983.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008406,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1738,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1531,
+    "usd": 0.001061
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 36,
+    "output_tokens": 4377,
+    "cache_read_input_tokens": 11145,
+    "cache_creation_input_tokens": 40331,
+    "usd": 0.007345
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1738,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1531,
+    "usd": 0.0010608,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

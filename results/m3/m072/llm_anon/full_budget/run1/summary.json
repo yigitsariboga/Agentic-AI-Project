@@ -1,0 +1,144 @@
+{
+  "model": "m072",
+  "agent": "llm_anon",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    1.6273289753139872e-18,
+    0.039199369894961714,
+    0.5611723237488343,
+    0.00012505691372518977,
+    0.5845881756799345,
+    7.337655630122058e-06,
+    0.004855589155716605,
+    0.03498141122269185
+  ],
+  "estimate": [
+    3.25581077518048e-18,
+    0.009463917803234157,
+    4.00027164537259,
+    1.256843983535664e-06,
+    49.278260872444655,
+    9.928959403397986e-06,
+    0.004078425172523567,
+    0.11181617656796945
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4120142558118253,
+  "param_error_final": 0.008513030922153143,
+  "param_error_all_initial": 0.4012734741144404,
+  "param_error_all_final": 0.5308140223304976,
+  "heldout_error_initial": 0.47390176655273525,
+  "heldout_error_final": 0.015112180607055135,
+  "not_identifiable_fim": [
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 8,
+  "llm_cost_usd": 0.011971489999999998,
+  "llm_usage": {
+    "total_usd": 0.011971,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1921,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1545,
+        "usd": 0.001154
+      },
+      "executor": {
+        "calls": 14,
+        "input_tokens": 42,
+        "output_tokens": 6947,
+        "cache_read_input_tokens": 52364,
+        "cache_creation_input_tokens": 54529,
+        "usd": 0.010817
+      }
+    }
+  },
+  "strategy_used": "- (score 2) Perturbation experiments beat extra baseline points: after one reference-condition run, each intervention (raising a starting amount ~3-10x, or knocking a species down) cut parameter error far more than another plain run. Plan for a baseline plus several varied interventions rather than repeated baselines.\n- (score 2) Pick each next intervention from a sensitivity or identifiability ranking of the still-uncertain parameters, not by intuition. Knockdowns of the most abundant or dominant measured species and of hidden species (sampled through measured ones) were the most informative; re-rank after every refit.\n- (score 2) Do not trust one refit as final: after a new experiment the parameter error can rise before it falls. Keep buying informative perturbations while refits still move parameters substantially (more than about 0.1 in log10). Stop early once the last two refits barely change the estimates and the ranking points only at a single hard-to-identify parameter.\n- (score 1) If a species has default starting amount 0, a multiplicative factor does nothing; set an absolute nonzero starting amount (e.g. ~1) for that intervention instead.\n- (score 1) Do not repeat the same intervention type to chase one stubborn parameter. Repeating the sp3 raise gave only a small gain (error 0.317 vs 0.323), so pick a different species or a knockdown of a different measured species instead.\n- (score 1) Use early-spaced sampling after a perturbation to resolve fast transients, and even spacing for the baseline. Early spacing gave the largest information gains in this run.",
+  "plan": "1. **Budget math:** each run with 2 measured species and 10 time points costs 5 + 2\u00d710 = 25. Six such runs use exactly 150, so plan 1 baseline plus 5 interventions, all at 10 points.\n2. **E1 (baseline):** default amounts, measure sp6 and sp7 at 10 points using early spacing. sp6 and sp7 start at 0, so their early rise carries the information on the kinetic rate constants.\n3. **Refit after E1** and rank parameters by sensitivity or identifiability, especially par1 and par4/par6, which are far off in scale.\n4. **E2 (knockdown sp2 to 0.1 \u00d7 default, i.e. 1000):** sp2 is abundant and feeds the measured species indirectly. Use early spacing to catch the transient.\n5. **E3 (raise sp6 to its reference value of 4540):** sp6 is measured, so this gives a direct readout of its consumption and the rates that drain it. Use early spacing.\n6. **E4 (knockdown sp4 to 300, i.e. 0.1 \u00d7):** sample sp6 and sp7 at even spacing to see how the hidden-species pathway responds.\n7. **E5 (raise sp5 \u00d710, to 30000):** use even spacing to check the sp5 pathway, which has not been probed yet.\n8. **E6 (reserve, 10 points):** choose by the latest ranking. Default candidates are a knockdown of sp3 to 0.1 \u00d7 or an absolute raise of sp7 to ~1000 (sp7 starts at 0, so a factor does nothing). Do not repeat the sp3 raise.\n9. **Refit after every experiment.** If any parameter still moves more than ~0.1 in log10, keep buying the top-ranked informative perturbation.\n10. **Stop early** only when the last two refits barely change the estimates and the ranking points to a single hard-to-identify parameter.\n11. **Check for error rebound:** if error rises after a new experiment, do not stop. Continue with the next-ranked intervention.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.25581077518048e-18,
+      "ci95_low": 2.0542777208378792e-18,
+      "ci95_high": 5.160112333525074e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.009463917803234157,
+      "ci95_low": 0.005971328445507448,
+      "ci95_high": 0.014999298900357349,
+      "identifiable": true
+    },
+    "reaction_1_v": {
+      "estimate": 4.00027164537259,
+      "ci95_low": 2.524000774563702,
+      "ci95_high": 6.340003298746235,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 1.256843983535664e-06,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 49.278260872444655,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 9.928959403397986e-06,
+      "ci95_low": 6.264749858619638e-06,
+      "ci95_high": 1.5736340166668223e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.004078425172523567,
+      "ci95_low": 0.002573312316516644,
+      "ci95_high": 0.0064638682918946415,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.11181617656796945,
+      "ci95_low": 0.07055123783725442,
+      "ci95_high": 0.17721669704960466,
+      "identifiable": true
+    }
+  }
+}

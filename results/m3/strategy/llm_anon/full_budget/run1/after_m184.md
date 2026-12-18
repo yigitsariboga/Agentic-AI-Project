@@ -1,0 +1,5 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 1] Perturbation experiments beat extra baseline points: after one reference-condition run, each intervention (raising a starting amount ~3-10x, or knocking a species down) cut parameter error far more than another plain run. Plan for a baseline plus several varied interventions rather than repeated baselines.
+- [id 2, score 1] Pick each next intervention from a sensitivity or identifiability ranking of the still-uncertain parameters, not by intuition. Knockdowns of the most abundant or dominant measured species and of hidden species (sampled through measured ones) were the most informative; re-rank after every refit.
+- [id 3, score 1] Do not trust one refit as final: after a new experiment the parameter error can rise (e.g. a hidden-species knockdown made it worse before the next run fixed it). Keep buying informative perturbations while refits still move parameters substantially, and use the full budget only if the refits are still changing.

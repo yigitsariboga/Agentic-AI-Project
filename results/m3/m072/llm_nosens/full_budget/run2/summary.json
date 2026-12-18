@@ -1,0 +1,145 @@
+{
+  "model": "m072",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    4.5850538889079455e-19,
+    0.019167120496798785,
+    1.3413258639059922,
+    7.751453448680768e-05,
+    0.5628541232468072,
+    5.126744274878701e-06,
+    0.0006562905693873001,
+    0.04762892739922666
+  ],
+  "estimate": [
+    3.1839177334138276e-18,
+    0.004512089701770878,
+    4.216758084786238,
+    0.00015163440250869298,
+    0.00562854164403267,
+    9.647622836568349e-06,
+    0.004100949377957075,
+    0.10600186799227092
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.5092533768761246,
+  "param_error_final": 0.07153341377224105,
+  "param_error_all_initial": 0.5022251571818435,
+  "param_error_all_final": 0.38750835574550957,
+  "heldout_error_initial": 0.5193059191116749,
+  "heldout_error_final": 0.007632109355202231,
+  "not_identifiable_fim": [
+    "reaction_0_k2",
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 5,
+  "n_params": 8,
+  "llm_cost_usd": 0.005794675,
+  "llm_usage": {
+    "total_usd": 0.005795,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1554,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1895,
+        "usd": 0.001014
+      },
+      "executor": {
+        "calls": 6,
+        "input_tokens": 24,
+        "output_tokens": 2179,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 29508,
+        "usd": 0.00478
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Start with one baseline run at reference amounts, then add interventions that each excite a different pathway. Raise and knock down measured species (about 10x or 0.1x) early, since they give large, measurable responses. Raising an unmeasured species is worth trying: in this run, raising a hidden species was the final run and gave the largest late error drop.\n- (score 4) Use early spacing for fast transients (first ~10 time units) and even spacing for slow or late behavior. Keep about 10 points per two-species run, measuring every measurable species.\n- (score 3) Track the per-step parameter error and the fit's max relative change after each run. When successive runs stop reducing them substantially (about 3-4 diverse interventions here), use a remaining run at a different intervention level as a nonlinearity check.\n- (score 2) Keep a per-run record of parameter error and max relative change. Stop buying only when the error and max relative change have plateaued across several runs. Reserve the final run for the least-explored species or pathway.\n- (score 2) Plan about six runs of equal cost and spend the full budget unless the error has fully plateaued. Late runs may give little gain.\n- (score 2) A knockdown of a measured species can temporarily worsen the fit (error rose from 0.386 to 0.483) because it exposes structural misfit. Do not judge an intervention by one step; check whether later runs recover the error.\n- (score 1) Interventions that move a measured species into a new regime (a 10x raise into saturation or a 0.1x knockdown) gave large single-step error drops. Prioritize these when saturation constants are uncertain.\n- (score 1) Max relative change near 0.001 after a run means the fit has converged, not that parameters are accurate. Use the remaining budget on a new intervention type to test identifiability, not on repeats of the same type.\n- (score 1) Make sure every species class (measured and unmeasured) has been perturbed at least once before the budget ends. Raising a hidden species late can give a big error drop even when its effect is only seen through measured species.\n- (score 1) Keep spending the full budget while per-run error is still falling sharply. Stopping early risks leaving parameters unresolved, as the last runs here still cut error by about half.\n- (score 1) For each measured species, try both a raise (about 10x) and a knockdown (about 0.1x) so that both sides of saturation and the low-level regime are constrained.",
+  "plan": "**Experiment plan (budget 150; each run with 2 measured species \u00d7 10 points costs 5 + 20 = 25, so 6 runs exactly)**\n\n1. **Run 1, baseline:** default amounts, measure RL and Ga at 10 points, \"early\" spacing for the first ~10 time units, then sparse out to t = 1300. This fixes the fast binding transient (reaction_0) and the slow Ga decay.\n2. **Run 2, R raised 10x (R = 100000):** R is the limiting partner for L binding, so this mainly constrains reaction_0_k1 and k2 through the RL rise rate and saturation.\n3. **Run 3, RL knocked down 0.1x:** RL is measured, so this strongly exposes the RL dissociation and the Ga generation path (reaction_1, reaction_2) without relying on binding.\n4. **Run 4, G knocked down 0.1x:** tests how much Ga production depends on G availability (reaction_2_k1, reaction_3_k1). Use even spacing if the early transient is already well covered.\n5. **Run 5, Gd raised 10x (hidden species, intervened):** targets the Gd/Gbg reassociation step (reaction_4_k1, reaction_5_k1). Its effect shows up only through Ga, so check the Ga fit carefully. This is the least-explored pathway, so it is prioritized.\n6. **Run 6, nonlinearity check at a different level:** Ga knocked down 0.1x (or R at 0.1x if Ga already fits well). Use it to test whether parameters from the 10x runs hold at low amounts.\n\n**Spacing and measurement:** Use 10 points per run, early spacing for runs 1\u20133 (fast RL transients) and even spacing for runs 4\u20136. Measure both RL and Ga in every run.\n\n**Tracking:** After each run, record the per-step parameter error and the max relative change. Do not judge an intervention by one step; a knockdown can temporarily raise error, so check whether later runs recover it. Do not stop early while error is still falling, and avoid repeating the same intervention type.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.1839177334138276e-18,
+      "ci95_low": 2.0089162781181885e-18,
+      "ci95_high": 7.997639753604956e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.004512089701770878,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_1_v": {
+      "estimate": 4.216758084786238,
+      "ci95_low": 2.66059448349211,
+      "ci95_high": 6.6831111828330725,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 0.00015163440250869298,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.00562854164403267,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 9.647622836568349e-06,
+      "ci95_low": 6.087238485507635e-06,
+      "ci95_high": 1.529045175710955e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.004100949377957075,
+      "ci95_low": 0.001632617353441616,
+      "ci95_high": 0.006499566751751805,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.10600186799227092,
+      "ci95_low": 0.06688265713834327,
+      "ci95_high": 0.1680016389691118,
+      "identifiable": true
+    }
+  }
+}

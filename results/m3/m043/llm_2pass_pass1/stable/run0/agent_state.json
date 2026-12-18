@@ -1,0 +1,499 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point run to t_end=5 costs 25, so about 6 runs max)**\n\n1. **Baseline (default amounts, early spacing, 10 points, measure Z and Y):** cost 25. Gives the first fit and the scale of Z and Y. Early spacing catches the fast initial production of Z from the vin terms.\n2. **Rho raised (intervention on Rho, even spacing, 10 points):** cost 25. Rho defaults to 0, so a 10x factor does nothing; set Rho to its reference value of 0.891 (or higher). This exposes the Rho-dependent rate terms that the baseline cannot separate.\n3. **Y knockdown to 0.1x (0.036, early spacing):** cost 25. Y is measurable and feeds the v3 (Vm3, Ky) and downstream terms, so this should separate those parameters.\n4. **Z raised to 10x (about 4.38, even spacing):** cost 25. Z is measurable and drives the saturating v2 and a-related terms, including the large-valued a and v6_Kd, which are the least identified.\n5. **Z knockdown to 0.1x, or a Y raise to 10x, chosen by A-optimal score:** cost 25. Rank the candidates from the refit and target the parameter with the largest uncertainty, such as v7_Kr or v2_K2.\n6. **Reserve (optional, at most one run):** cost 25 if needed. Buy only if the last run's gain is still large relative to the others.\n\n**Stopping rule:** refit after each run. Stop when the well-identified parameters stop moving and their uncertainties are already small. Poorly identified parameters with large relative changes should not block stopping. Do not buy runs just to spend the budget.\n\n**Budget split:** baseline 25, four perturbations 100, reserve 25, total 150. Runs can use fewer than 10 points if the budget is tight.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to get the first fit and the scale of Z and Y.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 84.78,
+    "chi2_per_point": 0.9475,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.011,
+      0.341
+     ],
+     [
+      0.027,
+      0.435
+     ],
+     [
+      0.041,
+      0.318
+     ],
+     [
+      0.0574,
+      0.387
+     ],
+     [
+      0.0583,
+      0.534
+     ],
+     [
+      0.0778,
+      0.535
+     ],
+     [
+      0.104,
+      0.791
+     ],
+     [
+      0.224,
+      0.531
+     ],
+     [
+      0.0703,
+      0.717
+     ],
+     [
+      0.256,
+      0.563
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising Z to 10x gives the largest A-optimal improvement (score falls from ~4.6e11 to ~6e3), far more than Y knockdown or Rho raise.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 981.6,
+    "chi2_per_point": 3.743,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.251,
+      1.41
+     ],
+     [
+      0.248,
+      0.938
+     ],
+     [
+      0.269,
+      0.767
+     ],
+     [
+      0.223,
+      0.421
+     ],
+     [
+      0.2,
+      0.344
+     ],
+     [
+      0.173,
+      0.302
+     ],
+     [
+      0.217,
+      0.266
+     ],
+     [
+      0.189,
+      0.277
+     ],
+     [
+      0.118,
+      0.427
+     ],
+     [
+      0.352,
+      0.587
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Rho",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows Rho raised 10x is by far the best A-optimal candidate (score 81.8 -> 1.5), mainly tightening vin_v0 and vin_v1, which are the least identified.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 283.1,
+    "chi2_per_point": 6.55,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.0798,
+      0.762
+     ],
+     [
+      0.287,
+      0.778
+     ],
+     [
+      0.237,
+      0.492
+     ],
+     [
+      0.212,
+      0.342
+     ],
+     [
+      0.0724,
+      0.667
+     ],
+     [
+      0.194,
+      0.783
+     ],
+     [
+      0.27,
+      0.445
+     ],
+     [
+      0.2,
+      0.323
+     ],
+     [
+      0.069,
+      0.654
+     ],
+     [
+      0.214,
+      0.637
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks Y knockdown as the largest A-optimal gain (score 95.7 to 52.5), and it helps vin_v0, v3 and v4 which are poorly identified.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 4.543,
+    "chi2_per_point": 5.062,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0096,
+      0.038
+     ],
+     [
+      0.0213,
+      0.038
+     ],
+     [
+      0.0355,
+      0.0359
+     ],
+     [
+      0.0466,
+      0.0366
+     ],
+     [
+      0.0558,
+      0.0317
+     ],
+     [
+      0.0556,
+      0.0315
+     ],
+     [
+      0.0589,
+      0.0328
+     ],
+     [
+      0.0501,
+      0.0358
+     ],
+     [
+      0.0552,
+      0.0327
+     ],
+     [
+      0.058,
+      0.0368
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "Remaining candidate experiments (Z knockdown, Y raise, Rho knockdown) barely reduce the A-optimal score (1290 -> 1270 at best). The Rho raise at factor 10 was a no-op because Rho defaults to 0, so Rho cannot be set to its reference value through the factor. The poorly identified vin_v0 and a have little influence on the measured species, so no affordable run would tighten them meaningfully. Stopping with 50 budget unused.",
+ "usage": {
+  "total_usd": 0.008628,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1450,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1725,
+    "usd": 0.000941
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 30,
+    "output_tokens": 3995,
+    "cache_read_input_tokens": 31515,
+    "cache_creation_input_tokens": 42971,
+    "usd": 0.007687
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1450,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1725,
+    "usd": 0.000941,
+    "stop_reason": "end_turn"
+   }
+  ]
+ },
+ "finish_step_log": {
+  "tool_calls": [
+   "sensitivity",
+   "sensitivity",
+   "sensitivity",
+   "finish"
+  ],
+  "usd": 0.0017735299999999997,
+  "conversation": [
+   {
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "text": ""
+     },
+     {
+      "type": "tool_use",
+      "name": "sensitivity",
+      "id": "toolu_0189RRH1wcsftWg2Sm9vBtJU",
+      "input": {
+       "candidate": {
+        "intervention": {
+         "type": "knockdown",
+         "species": "Z"
+        },
+        "measure": [
+         "Z",
+         "Y"
+        ],
+        "n_points": 10,
+        "spacing": "early"
+       }
+      }
+     },
+     {
+      "type": "tool_use",
+      "name": "sensitivity",
+      "id": "toolu_012Y2NKepKkWWLLK1SC6jQqb",
+      "input": {
+       "candidate": {
+        "intervention": {
+         "type": "initial",
+         "species": "Y",
+         "factor": 10
+        },
+        "measure": [
+         "Z",
+         "Y"
+        ],
+        "n_points": 10,
+        "spacing": "early"
+       }
+      }
+     },
+     {
+      "type": "tool_use",
+      "name": "sensitivity",
+      "id": "toolu_019Ny1DXD2JaACYiFV3vYoeD",
+      "input": {
+       "candidate": {
+        "intervention": {
+         "type": "knockdown",
+         "species": "Rho"
+        },
+        "measure": [
+         "Z",
+         "Y"
+        ],
+        "n_points": 10,
+        "spacing": "even"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "tool_result",
+      "id": "toolu_0189RRH1wcsftWg2Sm9vBtJU",
+      "content": "{\"relative_uncertainty\": {\"a\": 1.9, \"vin_v0\": 35.8, \"vin_v1\": 0.363, \"v2_Vm2\": 0.326, \"v2_K2\": 0.18, \"v3_Vm3\": 2.16, \"v3_Ky\": 1.06, \"v4_Kf\": 0.177, \"v5_K\": 0.0492, \"v6_Kd\": 0.589, \"v7_Kr\": 0.577}, \"not_identifiable_yet\": [\"a\", \"vin_v0\", \"v3_Vm3\", \"v3_Ky\"], \"influence\": {\"EC\": {\"a\": 0.0, \"vin_v0\": 0.0, \"vin_v1\": 0.0, \"v2_Vm2\": 0.0, \"v2_K2\": 0.0, \"v3_Vm3\": 0.0, \"v3_Ky\": 0.0, \"v4_Kf\": 0.0, \"v5_K\": 0.0, \"v6_Kd\": 0.0, \"v7_Kr\": 0.0}, \"Z\": {\"a\": 6.09, \"vin_v0\": 0.16, \"vin_v1\": 16.3, \"v2_Vm2\": 7.09, \"v2_K2\": 1.94, \"v3_Vm3\": 7.02, \"v3_Ky\": 0.132, \"v4_Kf\": 3.04, \"v5_K\": 17.5, \"v6_Kd\": 9.61, \"v7_Kr\": 9.11}, \"Rho\": {\"a\": 14.8, \"vin_v0\": 0.387, \"vin_v1\": 39.2, \"v2_Vm2\": 18.0, \"v2_K2\": 4.92, \"v3_Vm3\": 17.1, \"v3_Ky\": 0.37, \"v4_Kf\": 8.13, \"v5_K\": 43.0, \"v6_Kd\": 23.0, \"v7_Kr\": 21.7}, \"Y\": {\"a\": 5.58, \"vin_v0\": 0.095, \"vin_v1\": 9.61, \"v2_Vm2\": 6.8, \"v2_K2\": 4.04, \"v3_Vm3\": 6.14, \"v3_Ky\": 0.152, \"v4_Kf\": 2.29, \"v5_K\": 10.4, \"v6_Kd\": 6.64, \"v7_Kr\": 6.36}, \"Fraction_Inactive_Channels\": {\"a\": 0.0, \"vin_v0\": 0.0, \"vin_v1\": 0.0, \"v2_Vm2\": 0.0, \"v2_K2\": 0.0, \"v3_Vm3\": 0.0, \"v3_Ky\": 0.0, \"v4_Kf\": 0.0, \"v5_K\": 0.0, \"v6_Kd\": 0.0, \"v7_Kr\": 0.0}}, \"after_candidate\": {\"a\": 1.88, \"vin_v0\": 35.7, \"vin_v1\": 0.362, \"v2_Vm2\": 0.321, \"v2_K2\": 0.18, \"v3_Vm3\": 2.14, \"v3_Ky\": 0.916, \"v4_Kf\": 0.115, \"v5_K\": 0.0462, \"v6_Kd\": 0.515, \"v7_Kr\": 0.502}, \"a_optimal_score_now\": 1290.0, \"a_optimal_score_after\": 1290.0}"
+     },
+     {
+      "type": "tool_result",
+      "id": "toolu_012Y2NKepKkWWLLK1SC6jQqb",
+      "content": "{\"relative_uncertainty\": {\"a\": 1.9, \"vin_v0\": 35.8, \"vin_v1\": 0.363, \"v2_Vm2\": 0.326, \"v2_K2\": 0.18, \"v3_Vm3\": 2.16, \"v3_Ky\": 1.06, \"v4_Kf\": 0.177, \"v5_K\": 0.0492, \"v6_Kd\": 0.589, \"v7_Kr\": 0.577}, \"not_identifiable_yet\": [\"a\", \"vin_v0\", \"v3_Vm3\", \"v3_Ky\"], \"influence\": {\"EC\": {\"a\": 0.0, \"vin_v0\": 0.0, \"vin_v1\": 0.0, \"v2_Vm2\": 0.0, \"v2_K2\": 0.0, \"v3_Vm3\": 0.0, \"v3_Ky\": 0.0, \"v4_Kf\": 0.0, \"v5_K\": 0.0, \"v6_Kd\": 0.0, \"v7_Kr\": 0.0}, \"Z\": {\"a\": 6.09, \"vin_v0\": 0.16, \"vin_v1\": 16.3, \"v2_Vm2\": 7.09, \"v2_K2\": 1.94, \"v3_Vm3\": 7.02, \"v3_Ky\": 0.132, \"v4_Kf\": 3.04, \"v5_K\": 17.5, \"v6_Kd\": 9.61, \"v7_Kr\": 9.11}, \"Rho\": {\"a\": 14.8, \"vin_v0\": 0.387, \"vin_v1\": 39.2, \"v2_Vm2\": 18.0, \"v2_K2\": 4.92, \"v3_Vm3\": 17.1, \"v3_Ky\": 0.37, \"v4_Kf\": 8.13, \"v5_K\": 43.0, \"v6_Kd\": 23.0, \"v7_Kr\": 21.7}, \"Y\": {\"a\": 5.58, \"vin_v0\": 0.095, \"vin_v1\": 9.61, \"v2_Vm2\": 6.8, \"v2_K2\": 4.04, \"v3_Vm3\": 6.14, \"v3_Ky\": 0.152, \"v4_Kf\": 2.29, \"v5_K\": 10.4, \"v6_Kd\": 6.64, \"v7_Kr\": 6.36}, \"Fraction_Inactive_Channels\": {\"a\": 0.0, \"vin_v0\": 0.0, \"vin_v1\": 0.0, \"v2_Vm2\": 0.0, \"v2_K2\": 0.0, \"v3_Vm3\": 0.0, \"v3_Ky\": 0.0, \"v4_Kf\": 0.0, \"v5_K\": 0.0, \"v6_Kd\": 0.0, \"v7_Kr\": 0.0}}, \"after_candidate\": {\"a\": 0.491, \"vin_v0\": 35.6, \"vin_v1\": 0.361, \"v2_Vm2\": 0.118, \"v2_K2\": 0.0703, \"v3_Vm3\": 0.556, \"v3_Ky\": 0.516, \"v4_Kf\": 0.0691, \"v5_K\": 0.0411, \"v6_Kd\": 0.388, \"v7_Kr\": 0.411}, \"a_optimal_score_now\": 1290.0, \"a_optimal_score_after\": 1270.0}"
+     },
+     {
+      "type": "tool_result",
+      "id": "toolu_019Ny1DXD2JaACYiFV3vYoeD",
+      "content": "{\"relative_uncertainty\": {\"a\": 1.9, \"vin_v0\": 35.8, \"vin_v1\": 0.363, \"v2_Vm2\": 0.326, \"v2_K2\": 0.18, \"v3_Vm3\": 2.16, \"v3_Ky\": 1.06, \"v4_Kf\": 0.177, \"v5_K\": 0.0492, \"v6_Kd\": 0.589, \"v7_Kr\": 0.577}, \"not_identifiable_yet\": [\"a\", \"vin_v0\", \"v3_Vm3\", \"v3_Ky\"], \"influence\": {\"EC\": {\"a\": 0.0, \"vin_v0\": 0.0, \"vin_v1\": 0.0, \"v2_Vm2\": 0.0, \"v2_K2\": 0.0, \"v3_Vm3\": 0.0, \"v3_Ky\": 0.0, \"v4_Kf\": 0.0, \"v5_K\": 0.0, \"v6_Kd\": 0.0, \"v7_Kr\": 0.0}, \"Z\": {\"a\": 6.09, \"vin_v0\": 0.16, \"vin_v1\": 16.3, \"v2_Vm2\": 7.09, \"v2_K2\": 1.94, \"v3_Vm3\": 7.02, \"v3_Ky\": 0.132, \"v4_Kf\": 3.04, \"v5_K\": 17.5, \"v6_Kd\": 9.61, \"v7_Kr\": 9.11}, \"Rho\": {\"a\": 14.8, \"vin_v0\": 0.387, \"vin_v1\": 39.2, \"v2_Vm2\": 18.0, \"v2_K2\": 4.92, \"v3_Vm3\": 17.1, \"v3_Ky\": 0.37, \"v4_Kf\": 8.13, \"v5_K\": 43.0, \"v6_Kd\": 23.0, \"v7_Kr\": 21.7}, \"Y\": {\"a\": 5.58, \"vin_v0\": 0.095, \"vin_v1\": 9.61, \"v2_Vm2\": 6.8, \"v2_K2\": 4.04, \"v3_Vm3\": 6.14, \"v3_Ky\": 0.152, \"v4_Kf\": 2.29, \"v5_K\": 10.4, \"v6_Kd\": 6.64, \"v7_Kr\": 6.36}, \"Fraction_Inactive_Channels\": {\"a\": 0.0, \"vin_v0\": 0.0, \"vin_v1\": 0.0, \"v2_Vm2\": 0.0, \"v2_K2\": 0.0, \"v3_Vm3\": 0.0, \"v3_Ky\": 0.0, \"v4_Kf\": 0.0, \"v5_K\": 0.0, \"v6_Kd\": 0.0, \"v7_Kr\": 0.0}}, \"after_candidate\": {\"a\": 1.27, \"vin_v0\": 35.5, \"vin_v1\": 0.357, \"v2_Vm2\": 0.215, \"v2_K2\": 0.0939, \"v3_Vm3\": 1.42, \"v3_Ky\": 1.03, \"v4_Kf\": 0.148, \"v5_K\": 0.0403, \"v6_Kd\": 0.582, \"v7_Kr\": 0.56}, \"a_optimal_score_now\": 1290.0, \"a_optimal_score_after\": 1270.0}"
+     }
+    ]
+   },
+   {
+    "role": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "text": ""
+     },
+     {
+      "type": "tool_use",
+      "name": "finish",
+      "id": "toolu_01Wq4rXFPLTyPdnf7CTBbHhB",
+      "input": {
+       "reason": "Remaining candidate experiments (Z knockdown, Y raise, Rho knockdown) barely reduce the A-optimal score (1290 -> 1270 at best). The Rho raise at factor 10 was a no-op because Rho defaults to 0, so Rho cannot be set to its reference value through the factor. The poorly identified vin_v0 and a have little influence on the measured species, so no affordable run would tighten them meaningfully. Stopping with 50 budget unused."
+      }
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "tool_result",
+      "id": "toolu_01Wq4rXFPLTyPdnf7CTBbHhB",
+      "content": "{\"done\": true}"
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 342,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5718,
+    "usd": 0.0008862,
+    "stop_reason": "tool_use"
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 2,
+    "output_tokens": 729,
+    "cache_read_input_tokens": 5718,
+    "cache_creation_input_tokens": 3724,
+    "usd": 0.0008874,
+    "stop_reason": "tool_use"
+   }
+  ],
+  "finish_reason": "Remaining candidate experiments (Z knockdown, Y raise, Rho knockdown) barely reduce the A-optimal score (1290 -> 1270 at best). The Rho raise at factor 10 was a no-op because Rho defaults to 0, so Rho cannot be set to its reference value through the factor. The poorly identified vin_v0 and a have little influence on the measured species, so no affordable run would tighten them meaningfully. Stopping with 50 budget unused."
+ }
+}

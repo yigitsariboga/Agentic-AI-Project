@@ -1,0 +1,144 @@
+{
+  "model": "m072",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 8,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_2_k1",
+    "reaction_3_k1",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "true_params": [
+    3.32e-18,
+    0.01,
+    4.0,
+    0.0004,
+    1.0,
+    1e-05,
+    0.004,
+    0.11
+  ],
+  "initial_guess": [
+    1.6273289753139872e-18,
+    0.039199369894961714,
+    0.5611723237488343,
+    0.00012505691372518977,
+    0.5845881756799345,
+    7.337655630122058e-06,
+    0.004855589155716605,
+    0.03498141122269185
+  ],
+  "estimate": [
+    3.581567009995509e-18,
+    0.012371374199116202,
+    4.123607845487278,
+    1.2697242271626318e-06,
+    0.005845934504984687,
+    1.04327882221302e-05,
+    0.004134623779796318,
+    0.11127683508563303
+  ],
+  "scored_params": [
+    "reaction_0_k1",
+    "reaction_0_k2",
+    "reaction_1_v",
+    "reaction_4_k1",
+    "reaction_5_k1",
+    "reaction_6_k1"
+  ],
+  "param_error_initial": 0.4120142558118253,
+  "param_error_final": 0.029393130805094574,
+  "param_error_all_initial": 0.4012734741144404,
+  "param_error_all_final": 0.6134819280556715,
+  "heldout_error_initial": 0.47390176655273525,
+  "heldout_error_final": 0.008454355507560686,
+  "not_identifiable_fim": [
+    "reaction_2_k1",
+    "reaction_3_k1"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 8,
+  "llm_cost_usd": 0.008405700000000002,
+  "llm_usage": {
+    "total_usd": 0.008406,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1738,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1531,
+        "usd": 0.001061
+      },
+      "executor": {
+        "calls": 10,
+        "input_tokens": 36,
+        "output_tokens": 4377,
+        "cache_read_input_tokens": 11145,
+        "cache_creation_input_tokens": 40331,
+        "usd": 0.007345
+      }
+    }
+  },
+  "strategy_used": "- (score 2) Do not treat a small max_relative_change between fits as proof of convergence. Refit after every run and track parameter error or prediction error on held-out interventions, not only the fit change.\n- (score 1) Spread the budget over about 5-6 distinct interventions (baseline, each species raised, each species knocked down) with 6-8 points each. Keep a final run of about 9 points for whichever intervention is most promising, rather than always capping at 8.\n- (score 1) A baseline run with no intervention can worsen the fit (parameter error rose from 0.344 to 0.611 after the first run), since it constrains only some parameters. Do not spend a large share of the budget on the baseline alone. Pair it early with a raised-amount run.\n- (score 1) When one species feeds several saturating terms, a 5x raise of that species or of another species not yet raised can give the largest gain in both parameter and prediction error (prediction error fell from 0.784 to 0.131 on the final run). Plan at least one raise per species that has not yet been raised.\n- (score 1) Keep a small reserve (about 20-25) for a final run aimed at the parameter with the largest remaining uncertainty. Its outcome can be the biggest single improvement, so do not spend the whole budget before checking which parameter is still poorly constrained.",
+  "plan": "1. **Baseline (default amounts), measure RL and Ga, 7 points, even spacing (cost 19).** This anchors the timescale. Pair it with the R-raised run before refitting, since a baseline alone can worsen the fit.\n2. **Raise R 5x (50,000), measure RL and Ga, 7 points, early spacing (cost 19).** R feeds the L-binding step (reaction_0), so this tests the pseudo-first-order binding and unbinding constants (k1, k2).\n3. **Raise G 5x (35,000), measure RL and Ga, 7 points, even spacing (cost 19).** This targets the G activation step (reaction_2) and the reaction_1 coupling.\n4. **Raise Gbg 5x (15,000), measure RL and Ga, 7 points, even (cost 19).** This tests the Gbg-dependent reassociation (reaction_3), which the baseline cannot reveal.\n5. **Raise Ga 5x (about 22,700), measure RL and Ga, 7 points, even (cost 19).** This constrains the Ga decay/feedback term (reaction_5 and reaction_6) directly, since Ga is measurable.\n6. **Knock RL down to 0.1x, measure RL and Ga, 6 points, early spacing (cost 17).** This isolates the RL dissociation and reaction_1 terms. Refit after this run.\n7. **Refit after every run and track held-out prediction error, not just the max_relative_change.** Pick the parameter with the largest remaining uncertainty (likely reaction_0_k1, which has a tiny initial guess).\n8. **Final targeted run on the most uncertain parameter, 6 points, cost 17.** Choose the intervention that best isolates that parameter, typically a raise or knockdown of the species that feeds its term.\n9. **Last run of 8 points on the most promising intervention, cost 21.** This uses the remaining budget exactly.\n10. **Budget split:** 5 interventions at 19 each (95), one knockdown at 17, one targeted run at 17, one final run at 21. Total 150, with no leftover.\n11. **Reserve logic:** the 17 and 21 runs at the end are the reserve. Do not spend them on repeat baselines.\n12. **Raise every species not yet raised at least once** (R, G, Gbg, Ga all covered above) before repeating any intervention.",
+  "profile_likelihood": {
+    "reaction_0_k1": {
+      "estimate": 3.581567009995509e-18,
+      "ci95_low": 2.2598160097046366e-18,
+      "ci95_high": 5.676401172485176e-18,
+      "identifiable": true
+    },
+    "reaction_0_k2": {
+      "estimate": 0.012371374199116202,
+      "ci95_low": 0.007805809412245137,
+      "ci95_high": 0.019607306749568326,
+      "identifiable": true
+    },
+    "reaction_1_v": {
+      "estimate": 4.123607845487278,
+      "ci95_low": 2.601820655866344,
+      "ci95_high": 6.535478002692027,
+      "identifiable": true
+    },
+    "reaction_2_k1": {
+      "estimate": 1.2697242271626318e-06,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_3_k1": {
+      "estimate": 0.005845934504984687,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "reaction_4_k1": {
+      "estimate": 1.04327882221302e-05,
+      "ci95_low": 6.582644352159508e-06,
+      "ci95_high": 1.6534855031642634e-05,
+      "identifiable": true
+    },
+    "reaction_5_k1": {
+      "estimate": 0.004134623779796318,
+      "ci95_low": 0.0026087712405249448,
+      "ci95_high": 0.006552937081987022,
+      "identifiable": true
+    },
+    "reaction_6_k1": {
+      "estimate": 0.11127683508563303,
+      "ci95_low": 0.07021093636779142,
+      "ci95_high": 0.1763618984058378,
+      "identifiable": true
+    }
+  }
+}

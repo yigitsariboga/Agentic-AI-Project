@@ -1,0 +1,508 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point run on 2 measured species costs 25, so 6 runs total)**\n\n1. **Run 1, baseline:** Start from reference amounts (all species nonzero), even spacing over 0\u201320, 10 points, measuring species_2 and species_5. Cost 25. This anchors the fit.\n2. **Run 2, early-dense baseline:** Same start, but dense at early times and sparse later, to catch fast transients and early-phase rates. Cost 25. Refit after both baselines in log-space.\n3. **Runs 3\u20136, perturbations only:** Do not repeat plain baselines. Each run changes one starting amount, either a knockdown of a hidden species to 0.1\u00d7 reference or a raise to 10\u00d7, and measures species_2 and species_5 with 10 points.\n4. **Choosing each intervention:** After each refit, rank candidates (species_0, species_1, species_3, species_4 knockdowns; species_1 or species_3 raises; any hidden species) by A-optimal predicted error reduction on the worst-identified parameter. Prefer hidden-species knockdowns, since they isolate outflow and source rates that a plain run cannot reveal. Reject candidates with small predicted gain, and do not buy a raise of an already well-identified species (the Rho raise example).\n5. **Spacing:** Alternate even and early-dense spacing across runs so slow and fast dynamics are both sampled.\n6. **Track progress:** After each purchase, check held-out prediction error on candidate experiments and chi-squared per point. Expect possible temporary deterioration after a perturbation, so judge it only after the next refit. A chi-squared well above 1 means checking residuals for model mismatch before buying more.\n7. **Last run:** Spend it on the candidate that targets the worst-identified parameter group, so each uncertain group gets at least one run.\n8. **Stopping:** Stop early if parameter changes between refits are small and predicted errors on candidates are near zero. Leftover budget does not hurt accuracy, but do not stop while several parameters remain poorly identified.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run from reference amounts to anchor the fit on both measurable species.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.99,
+    "chi2_per_point": 0.4695,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.88,
+      9.19
+     ],
+     [
+      5.62,
+      10.5
+     ],
+     [
+      5.39,
+      8.98
+     ],
+     [
+      6.33,
+      8.71
+     ],
+     [
+      6.08,
+      9.94
+     ],
+     [
+      6.34,
+      11.5
+     ],
+     [
+      6.16,
+      9.26
+     ],
+     [
+      7.06,
+      10.3
+     ],
+     [
+      7.18,
+      9.07
+     ],
+     [
+      6.7,
+      8.38
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_4"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Species_4 knockdown has the largest predicted influence on parameter_5 and parameter_18 (the poorly identified rates) among the hidden-species candidates; sensitivity scores are similar across candidates, so pick the one that targets the most uncertain group.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 6262.0,
+    "chi2_per_point": 0.6452,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      9.11,
+      3.76
+     ],
+     [
+      9.04,
+      1.78
+     ],
+     [
+      10.1,
+      2.19
+     ],
+     [
+      9.88,
+      1.99
+     ],
+     [
+      9.96,
+      2.01
+     ],
+     [
+      11.5,
+      1.69
+     ],
+     [
+      9.08,
+      1.94
+     ],
+     [
+      9.33,
+      2.17
+     ],
+     [
+      10.7,
+      2.22
+     ],
+     [
+      10.4,
+      1.92
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_0"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Species_0 knockdown gives the largest predicted A-optimal reduction (4.8M to 0.61M) among the hidden-species candidates tested.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 17.2,
+    "chi2_per_point": 0.6439,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.64,
+      8.82
+     ],
+     [
+      6.12,
+      8.92
+     ],
+     [
+      6.97,
+      8.03
+     ],
+     [
+      5.16,
+      8.07
+     ],
+     [
+      4.93,
+      9.61
+     ],
+     [
+      2.14,
+      10.1
+     ],
+     [
+      0.11,
+      10.5
+     ],
+     [
+      0.111,
+      11.3
+     ],
+     [
+      0.0999,
+      9.59
+     ],
+     [
+      0.104,
+      11.1
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_1"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Species_1 knockdown gives the largest predicted A-optimal reduction (6.99M to 1.33M) among candidates tested, so it best targets the poorly identified parameters.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.7422,
+    "chi2_per_point": 0.6808,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      0.283,
+      11.4
+     ],
+     [
+      0.223,
+      10.1
+     ],
+     [
+      0.256,
+      9.24
+     ],
+     [
+      0.252,
+      9.69
+     ],
+     [
+      0.281,
+      11.8
+     ],
+     [
+      0.228,
+      11.2
+     ],
+     [
+      0.245,
+      9.64
+     ],
+     [
+      0.255,
+      9.93
+     ],
+     [
+      0.2,
+      10.1
+     ],
+     [
+      0.227,
+      11.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_0",
+     "factor": 10
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising species_0 10x has the largest predicted A-optimal reduction (562k to 161k) among candidates, and it targets parameter_0, parameter_1 and parameter_9, which are poorly identified.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 194.1,
+    "chi2_per_point": 0.6773,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      8.49,
+      8.56
+     ],
+     [
+      8.48,
+      8.67
+     ],
+     [
+      8.41,
+      7.12
+     ],
+     [
+      7.5,
+      8.34
+     ],
+     [
+      9.52,
+      8.17
+     ],
+     [
+      7.84,
+      6.95
+     ],
+     [
+      9.31,
+      7.35
+     ],
+     [
+      8.56,
+      6.1
+     ],
+     [
+      9.85,
+      7.1
+     ],
+     [
+      9.42,
+      5.04
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_3"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Species_3 knockdown gives the largest predicted A-optimal reduction (1.39M to 0.97M) of the remaining candidates, and uses the last 25 budget units.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 23.68,
+    "chi2_per_point": 0.7153,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      7.15,
+      7.12
+     ],
+     [
+      9.9,
+      1.94
+     ],
+     [
+      10.8,
+      0.425
+     ],
+     [
+      12.0,
+      0.447
+     ],
+     [
+      9.19,
+      0.511
+     ],
+     [
+      9.79,
+      0.483
+     ],
+     [
+      8.96,
+      0.462
+     ],
+     [
+      9.15,
+      0.417
+     ],
+     [
+      8.13,
+      0.407
+     ],
+     [
+      9.24,
+      0.438
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.012553,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1375,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2481,
+    "usd": 0.000998
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4427,
+    "cache_read_input_tokens": 42309,
+    "cache_creation_input_tokens": 71318,
+    "usd": 0.011555
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1375,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2481,
+    "usd": 0.000998,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

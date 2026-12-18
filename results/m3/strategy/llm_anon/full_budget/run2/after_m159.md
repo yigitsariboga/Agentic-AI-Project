@@ -1,0 +1,5 @@
+# Lessons (read by the planner and executor, best first)
+
+- [id 1, score 1] Before spending budget, consider whether a plain run from default starts is informative. If the default state is near zero or idle, start from reference-like amounts instead, since a quiet system reveals little about rate constants.
+- [id 2, score 1] Interventions that change the system work better than repeated plain runs. Knock down each species (to about 0.1x) and raise each species' starting amount (about 2-3x), measuring the observable species. Each intervention exposes parameters that a single trajectory cannot separate, and this cut parameter error from about 0.5 to under 0.02 in one run.
+- [id 3, score 1] Refit after every experiment and aim the next run at the least-constrained parameter, using small 5-8 point runs for late refinement. Use early time spacing for fast transients and even spacing for slow approach to steady state. Keep a small reserve for a final confirmation run, and stop once the fit stabilizes within noise.

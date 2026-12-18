@@ -1,0 +1,110 @@
+{
+  "model": "m159",
+  "agent": "llm_nosens",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "true_params": [
+    0.3,
+    3.2,
+    0.4,
+    0.1,
+    0.1
+  ],
+  "initial_guess": [
+    0.20066091719813428,
+    0.32238169489544394,
+    0.31223827932965875,
+    0.13322801331752332,
+    0.13442839985860125
+  ],
+  "estimate": [
+    0.2970552037560858,
+    3.25454689639987,
+    0.40998595390783676,
+    0.09911561558383215,
+    0.10136404157617528
+  ],
+  "scored_params": [
+    "beta_x",
+    "alpha_xy",
+    "beta_y",
+    "alpha_y",
+    "alpha_0"
+  ],
+  "param_error_initial": 0.3064196986084825,
+  "param_error_final": 0.006415093623562723,
+  "param_error_all_initial": 0.3064196986084825,
+  "param_error_all_final": 0.006415093623562723,
+  "heldout_error_initial": 0.4218449242746847,
+  "heldout_error_final": 0.009294459653999183,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 5,
+  "n_params": 5,
+  "llm_cost_usd": 0.005545675,
+  "llm_usage": {
+    "total_usd": 0.005546,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1902,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 818,
+        "usd": 0.001054
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 26,
+        "output_tokens": 2784,
+        "cache_read_input_tokens": 3830,
+        "cache_creation_input_tokens": 24473,
+        "usd": 0.004492
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "1. **Baseline (E1):** Run from the reference state (x=0.919, y=0.807, y0=1.3), measure x and y at 10 even time points over 0\u201355. Cost 25. This anchors the overall time scales.\n2. **Refit after E1**, then check which parameters remain poorly constrained.\n3. **Knock down y0 (E2):** Set y0 to 0.1 (knockdown_level), keep x and y at reference, measure x and y at 10 \"early\" points. Cost 25. This isolates the y0-driven terms (alpha_0, and the y0 contribution to y via alpha_y).\n4. **Start x high (E3):** Set x to about 5\u201310 (factor 10 max), y=0, y0=0. Measure x and y at 10 \"early\" points. Cost 25. This isolates beta_x (x decay) and alpha_xy (x\u2192y production) without y0 interference.\n5. **Start y high (E4):** Set y to about 5\u20138, x=0, y0=0. Measure y (and x if affordable) at 10 \"early\" points. Cost 25 or 15 for y only. This isolates beta_y cleanly.\n6. **Raise y0 (E5):** Set y0 to about 10 (factor ~8), x and y at reference, measure at 10 points. Cost 25. This sharpens alpha_0 and alpha_y and checks the linearity of the y0 terms.\n7. **Adaptive reserve (E6, about 25 budget):** After refitting E1\u2013E5, spend the remainder on the parameter with the largest relative uncertainty. Typically that means repeating the most informative intervention with a different time window (late points if beta values are small).\n8. **Spacing rule:** Use \"early\" spacing for any run that starts far from equilibrium or has fast transients. Use \"even\" for slow relaxation runs, so the late-time plateau is captured.\n9. **Budget split:** Five 10-point runs at 25 each use 125. Keep 25 for E6. Total 150, within budget.\n10. **Measurement choice:** Always measure both x and y when affordable, since each extra species at 10 points costs only 10 more units and gives cross-constraints on the coupling terms.\n11. **Stopping rule:** Stop when the refit parameter changes between successive fits are small relative to the 10% noise, or when the budget is exhausted.\n12. **Expected outcome:** Each parameter is tied to at least one intervention that makes it dominant. This avoids relying on the baseline run alone, where beta_x, alpha_xy, and alpha_y may be confounded.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.2970552037560858,
+      "ci95_low": 0.1874291625259626,
+      "ci95_high": 0.47080077021816935,
+      "identifiable": true
+    },
+    "alpha_xy": {
+      "estimate": 3.25454689639987,
+      "ci95_low": 2.053480267238716,
+      "ci95_high": 5.158109220649599,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 0.40998595390783676,
+      "ci95_low": 0.2586836487518676,
+      "ci95_high": 0.6497839473532063,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.09911561558383215,
+      "ci95_low": 0.0625377256052944,
+      "ci95_high": 0.15708766440540825,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.10136404157617528,
+      "ci95_low": 0.06395638649868346,
+      "ci95_high": 0.16065117945442547,
+      "identifiable": true
+    }
+  }
+}

@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each run with 10 time points for M and P costs 5 + 20 = 25, so six runs fit exactly)**\n\n1. **Run 1, baseline:** M = 1, P = 1, even spacing over 0\u201360, 10 points, measuring M and P. This anchors the fit and gives the reference trajectory. Refit all 10 parameters and record the parameter error and chi2 per point (expect about 0.7\u20131 if the model fits).\n2. **Run 2, knock down P to 0.1x** (P0 = 0.1, M0 = 1), early spacing (dense in the first ~10 time units, sparse after), 10 points. P is the likely driver of the fast transient, and its knockdown should expose the protein-side parameters (ProteinD_D, TL_V, and the DBT terms that depend on P).\n3. Refit and compare parameter error with run 1. Keep the run only if the refit stays consistent (chi2 near 1, no large jumps in parameters).\n4. **Run 3, knock down M to 0.1x** (M0 = 0.1, P0 = 1), early spacing, 10 points. This targets the mRNA-side parameters (TC_Vm, TC_Pcrit, TC_Keq, mRNAD_D) and any Km-type saturating terms near M.\n5. Refit, then rank the remaining candidates by observed error reduction, not by predicted A-optimal scores.\n6. **Run 4, raise the species that showed the weakest identifiability to 10x** (M0 = 10 or P0 = 10), even spacing, 10 points. Use it only if runs 2\u20133 left a parameter cluster poorly constrained. Drop it if error rises.\n7. **Runs 5\u20136:** Repeat the best-performing knockdown from runs 2\u20133 with a different time grid (for example, shifted early spacing), or switch to the other species' knockdown if the earlier one plateaued. Spend the last run on verification, not on a new intervention type, unless error is still falling.\n8. After every run, track parameter error (or refit spread) and report the best fit seen, not the last. Stop spending if error is already near 0.01\u20130.03, since later runs bring only marginal gains.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run to anchor the fit against the reference trajectory before any perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 17.56,
+    "chi2_per_point": 0.7544,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      2.64,
+      0.0827
+     ],
+     [
+      1.49,
+      3.3
+     ],
+     [
+      0.803,
+      2.9
+     ],
+     [
+      0.556,
+      1.56
+     ],
+     [
+      2.19,
+      0.0587
+     ],
+     [
+      1.72,
+      3.56
+     ],
+     [
+      0.937,
+      3.02
+     ],
+     [
+      0.629,
+      1.91
+     ],
+     [
+      2.42,
+      0.037
+     ],
+     [
+      1.85,
+      2.54
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising P 10x gives the largest predicted a-optimal improvement (222 vs 1520 for M knockdown and 5900 for P knockdown), and P is a hidden-free measured species that drives many parameters.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.6409,
+    "chi2_per_point": 0.7236,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.554,
+      6.74
+     ],
+     [
+      0.289,
+      2.66
+     ],
+     [
+      0.35,
+      0.407
+     ],
+     [
+      2.17,
+      1.91
+     ],
+     [
+      1.23,
+      3.22
+     ],
+     [
+      0.808,
+      1.98
+     ],
+     [
+      0.484,
+      0.523
+     ],
+     [
+      2.09,
+      1.97
+     ],
+     [
+      1.35,
+      3.56
+     ],
+     [
+      0.742,
+      2.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "P knockdown is predicted to give the largest a-optimal improvement (727 -> 180) and targets the DBT and TL parameters that are still poorly constrained.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.7746,
+    "chi2_per_point": 0.7139,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.941,
+      0.0947
+     ],
+     [
+      1.07,
+      0.0957
+     ],
+     [
+      1.36,
+      0.0862
+     ],
+     [
+      1.26,
+      0.0865
+     ],
+     [
+      1.93,
+      0.102
+     ],
+     [
+      2.9,
+      0.104
+     ],
+     [
+      4.15,
+      0.105
+     ],
+     [
+      6.28,
+      0.113
+     ],
+     [
+      7.08,
+      0.096
+     ],
+     [
+      7.81,
+      0.111
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks M knockdown highest for the poorly identified DBT and TC_Keq parameters (a-optimal 136 -> 105), and M is measured, so the signal is direct.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 2.009,
+    "chi2_per_point": 0.7698,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.106,
+      1.11
+     ],
+     [
+      0.0836,
+      0.94
+     ],
+     [
+      0.0962,
+      0.784
+     ],
+     [
+      0.0945,
+      0.641
+     ],
+     [
+      0.106,
+      0.216
+     ],
+     [
+      0.0856,
+      0.000308
+     ],
+     [
+      0.092,
+      0.000266
+     ],
+     [
+      0.0958,
+      0.000274
+     ],
+     [
+      0.0753,
+      0.000279
+     ],
+     [
+      0.0852,
+      0.000311
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "M",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 10x raise of M gives the largest predicted reduction in the remaining uncertain DBT and TC_Keq parameters (score 108 -> 78), and the M-knockdown already run did not lower error much.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.1971,
+    "chi2_per_point": 0.7457,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      5.42,
+      15.6
+     ],
+     [
+      3.01,
+      17.2
+     ],
+     [
+      1.64,
+      11.5
+     ],
+     [
+      0.801,
+      9.49
+     ],
+     [
+      0.556,
+      5.77
+     ],
+     [
+      0.26,
+      2.42
+     ],
+     [
+      0.975,
+      0.00483
+     ],
+     [
+      1.88,
+      1.99
+     ],
+     [
+      1.19,
+      3.4
+     ],
+     [
+      0.644,
+      1.77
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 0.1
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity predicts starting P at 0.1x cuts the a-optimal score from 138 to 27, the largest gain of the candidates, and it uses the last affordable run (25 budget).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.2054,
+    "chi2_per_point": 0.7822,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      2.04,
+      2.21
+     ],
+     [
+      1.14,
+      3.61
+     ],
+     [
+      0.684,
+      2.01
+     ],
+     [
+      0.976,
+      0.0841
+     ],
+     [
+      1.86,
+      2.59
+     ],
+     [
+      1.11,
+      3.43
+     ],
+     [
+      0.58,
+      2.24
+     ],
+     [
+      0.624,
+      0.188
+     ],
+     [
+      1.68,
+      1.98
+     ],
+     [
+      1.07,
+      3.12
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008868,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1105,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2119,
+    "usd": 0.000818
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 3964,
+    "cache_read_input_tokens": 29704,
+    "cache_creation_input_tokens": 46143,
+    "usd": 0.00805
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1105,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2119,
+    "usd": 0.0008178,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

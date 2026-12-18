@@ -1,0 +1,438 @@
+{
+ "plan": "1. **Budget:** Each run costs 5 + 13 measured Z values = 18, so 5 runs cost 90, exactly the budget. Only Z is measurable, so each run is one species by 13 points.\n2. **Exp 1 (baseline):** Default amounts (Z = 0.15, Y = 1.6), even spacing over t = 0 to 5, 13 points, measure Z. This gives the overall dynamics and the first fit.\n3. **Refit** all 9 parameters and record the per-parameter uncertainty, the mean log-error, and the chi2 per point.\n4. **Exp 2:** Raise hidden Y to 16 (10x), early spacing, 13 points. Y is not measured, so this probes the Y-linked parameters (v0, v1, Vm2, K2, Vm3, Kr, Ka, kf, k) through Z's response.\n5. **Refit**, then score the remaining candidates by predicted uncertainty reduction under the current fit.\n6. **Exp 3:** Raise Z to 1.5 (10x), early spacing, 13 points. This tests the Z-dependent terms that the baseline (Z = 0.15) barely excites.\n7. **Refit** and re-score the candidates.\n8. **Exp 4:** Knock down hidden Y to 0.16 (0.1x), early spacing, 13 points. Y is nonzero, so the knockdown is not a no-op. Choose this only if it ranks at or near the top; otherwise swap in the top-ranked candidate.\n9. **Refit** and check that the mean log-error and prediction error are falling across experiments. Do not judge by the max parameter change from one early fit, which can swing widely.\n10. **Exp 5 (final slot):** Run the top-ranked candidate from the latest scoring, whether a Z knockdown to 0.015 or a further Y or Z change, with early spacing and 13 points.\n11. **Final refit** using all 5 experiments. Report the final parameter values, uncertainties, and chi2 per point.\n12. **Record each choice explicitly** (experiment, species, direction, spacing) so the executed runs match this plan.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 13,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default amounts (Z=0.15, Y=1.6) to get overall dynamics and the first fit. Costs 18 of 90.",
+   "cost": 18.0,
+   "remaining_budget": 72.0,
+   "fit": {
+    "max_relative_change": 6.723,
+    "chi2_per_point": 6.98,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.385,
+     0.769,
+     1.15,
+     1.54,
+     1.92,
+     2.31,
+     2.69,
+     3.08,
+     3.46,
+     3.85,
+     4.23,
+     4.62,
+     5.0
+    ],
+    "values": [
+     [
+      0.243
+     ],
+     [
+      0.265
+     ],
+     [
+      0.372
+     ],
+     [
+      1.19
+     ],
+     [
+      0.221
+     ],
+     [
+      0.212
+     ],
+     [
+      0.272
+     ],
+     [
+      0.299
+     ],
+     [
+      0.339
+     ],
+     [
+      0.247
+     ],
+     [
+      0.255
+     ],
+     [
+      0.222
+     ],
+     [
+      0.31
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Baseline fit is poor (chi2/pt 6.98). Raising hidden Y 10x with early spacing exposes the Y-linked parameters (v0, v1, Vm2, K2, Vm3, Kr, Ka, kf, k) through Z's response. Cost 18, leaving 54.",
+   "cost": 18.0,
+   "remaining_budget": 54.0,
+   "fit": {
+    "max_relative_change": 11.93,
+    "chi2_per_point": 3.846,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00889,
+     0.0158,
+     0.0281,
+     0.05,
+     0.0889,
+     0.158,
+     0.281,
+     0.5,
+     0.889,
+     1.58,
+     2.81,
+     5.0
+    ],
+    "values": [
+     [
+      0.211
+     ],
+     [
+      0.323
+     ],
+     [
+      0.409
+     ],
+     [
+      3.42
+     ],
+     [
+      11.4
+     ],
+     [
+      11.1
+     ],
+     [
+      4.65
+     ],
+     [
+      1.64
+     ],
+     [
+      0.219
+     ],
+     [
+      0.238
+     ],
+     [
+      0.229
+     ],
+     [
+      0.227
+     ],
+     [
+      0.241
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising Z 10x as the best candidate (a-optimal score 35.4 -> 12.0), beating the Y knockdown (-> 27.2). Cost 18, leaving 36.",
+   "cost": 18.0,
+   "remaining_budget": 36.0,
+   "fit": {
+    "max_relative_change": 17.79,
+    "chi2_per_point": 2.668,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00889,
+     0.0158,
+     0.0281,
+     0.05,
+     0.0889,
+     0.158,
+     0.281,
+     0.5,
+     0.889,
+     1.58,
+     2.81,
+     5.0
+    ],
+    "values": [
+     [
+      1.93
+     ],
+     [
+      2.1
+     ],
+     [
+      2.27
+     ],
+     [
+      2.34
+     ],
+     [
+      1.54
+     ],
+     [
+      1.36
+     ],
+     [
+      0.729
+     ],
+     [
+      0.218
+     ],
+     [
+      0.204
+     ],
+     [
+      0.214
+     ],
+     [
+      0.224
+     ],
+     [
+      0.272
+     ],
+     [
+      0.261
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks lowering hidden Y to 0.1x as the best remaining candidate (a-optimal score 138 -> 88), mainly for the poorly determined v0 and v1. Cost 18, leaving 18 for one more run.",
+   "cost": 18.0,
+   "remaining_budget": 18.0,
+   "fit": {
+    "max_relative_change": 89.71,
+    "chi2_per_point": 1.76,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00889,
+     0.0158,
+     0.0281,
+     0.05,
+     0.0889,
+     0.158,
+     0.281,
+     0.5,
+     0.889,
+     1.58,
+     2.81,
+     5.0
+    ],
+    "values": [
+     [
+      0.149
+     ],
+     [
+      0.162
+     ],
+     [
+      0.167
+     ],
+     [
+      0.167
+     ],
+     [
+      0.162
+     ],
+     [
+      0.166
+     ],
+     [
+      0.16
+     ],
+     [
+      0.18
+     ],
+     [
+      0.194
+     ],
+     [
+      0.185
+     ],
+     [
+      0.257
+     ],
+     [
+      0.264
+     ],
+     [
+      0.229
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Final slot: Z raised 10x ranks top (a-optimal 0.504 -> 0.431, mainly reducing the most uncertain v1). Cost 18 of remaining 18.",
+   "cost": 18.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.002622,
+    "chi2_per_point": 1.791,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00889,
+     0.0158,
+     0.0281,
+     0.05,
+     0.0889,
+     0.158,
+     0.281,
+     0.5,
+     0.889,
+     1.58,
+     2.81,
+     5.0
+    ],
+    "values": [
+     [
+      1.81
+     ],
+     [
+      1.79
+     ],
+     [
+      1.92
+     ],
+     [
+      2.08
+     ],
+     [
+      1.6
+     ],
+     [
+      1.18
+     ],
+     [
+      0.579
+     ],
+     [
+      0.233
+     ],
+     [
+      0.177
+     ],
+     [
+      0.242
+     ],
+     [
+      0.299
+     ],
+     [
+      0.226
+     ],
+     [
+      0.223
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.007119,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1483,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2059,
+    "usd": 0.000999
+   },
+   "executor": {
+    "calls": 8,
+    "input_tokens": 26,
+    "output_tokens": 3569,
+    "cache_read_input_tokens": 17580,
+    "cache_creation_input_tokens": 33253,
+    "usd": 0.00612
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1483,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2059,
+    "usd": 0.0009993,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

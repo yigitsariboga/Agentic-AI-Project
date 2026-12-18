@@ -1,0 +1,554 @@
+{
+ "plan": "**Experiment plan (budget 210; cost = 5 + points \u00d7 measured species; only Ca_cyt, CaER, CaM are measured)**\n\n1. **Run 1, baseline at reference state:** 12 even points \u00d7 3 species = 41. Use it only to set time scales and check that the model responds, not as the main estimate source.\n2. **Run 2, first intervention:** raise CaPr or Pr 5-10x (both have nonzero starts, so the raise is not wasted). Choose the species tied to the parameters the baseline fit moves most. Use 15 even points \u00d7 3 species = 50.\n3. **Refit and compare:** record which intervention cut parameter error most and which parameter still moves most. Track parameter error, not chi2.\n4. **Run 3, targeted:** pick the next intervention from the refit. If the largest movers are the v1/v3/v5 Ca handling terms, raise Ca_cyt or CaER. If they are v9/v11/v12 (CaPr\u2013Pr binding), knock Pr or CaPr down toward 0.1x to isolate the association/dissociation terms. Use 15 even points \u00d7 3 = 50.\n5. **Run 4, the remaining big mover:** a different species or intervention type from Run 3 (avoid repeating the same raise). Use 15 points \u00d7 3 = 50.\n6. **Stopping rule:** after each refit, if error does not drop, switch species before spending more. Stop when two consecutive refits fail to reduce parameter error or when parameters move less than the noise level.\n7. **Final cheap check (leftover \u2248 19):** one run of 7 points \u00d7 2 species, or 14 points \u00d7 1 species, on the least-constrained coupling, using late-time even spacing to cover plateaus.\n8. **Spacing:** use even spacing by default; switch to \"early\" only if a fast initial transient is being missed in the first refit.\n9. **Budget split:** baseline 41, three or four intervention runs at about 50 each, final check about 19. The total stays at or under 210. Do not commit all runs up front; keep the last run for the parameter that still moves most after the previous refit.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline at reference state to set time scales and check the model responds; costs 41 of 210.",
+   "cost": 41.0,
+   "remaining_budget": 169.0,
+   "fit": {
+    "max_relative_change": 45.13,
+    "chi2_per_point": 9.961,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.5,
+     5.0,
+     7.5,
+     10.0,
+     12.5,
+     15.0,
+     17.5,
+     20.0,
+     22.5,
+     25.0,
+     27.5,
+     30.0
+    ],
+    "values": [
+     [
+      0.0597,
+      0.917,
+      0.354
+     ],
+     [
+      0.314,
+      0.728,
+      0.457
+     ],
+     [
+      0.259,
+      0.737,
+      0.408
+     ],
+     [
+      0.38,
+      0.791,
+      0.339
+     ],
+     [
+      0.0676,
+      0.841,
+      0.348
+     ],
+     [
+      0.243,
+      0.663,
+      0.576
+     ],
+     [
+      0.266,
+      0.698,
+      0.556
+     ],
+     [
+      0.272,
+      0.744,
+      0.359
+     ],
+     [
+      0.246,
+      0.782,
+      0.367
+     ],
+     [
+      0.0769,
+      0.91,
+      0.376
+     ],
+     [
+      0.357,
+      0.837,
+      0.645
+     ],
+     [
+      0.281,
+      0.738,
+      0.539
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Pr",
+     "factor": 5
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "Pr has a nonzero start, so a 5x raise isolates the CaPr/Pr binding terms (v9, v11, v12) that the baseline left poorly constrained, and it is a different lever from the baseline.",
+   "cost": 50.0,
+   "remaining_budget": 119.0,
+   "fit": {
+    "max_relative_change": 59.93,
+    "chi2_per_point": 5.977,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0,
+     22.0,
+     24.0,
+     26.0,
+     28.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.0249,
+      1.06,
+      0.271
+     ],
+     [
+      0.0278,
+      1.21,
+      0.335
+     ],
+     [
+      0.027,
+      1.26,
+      0.264
+     ],
+     [
+      0.0312,
+      1.25,
+      0.296
+     ],
+     [
+      0.0331,
+      1.55,
+      0.267
+     ],
+     [
+      0.0316,
+      1.83,
+      0.306
+     ],
+     [
+      0.0267,
+      1.88,
+      0.275
+     ],
+     [
+      0.0296,
+      2.05,
+      0.29
+     ],
+     [
+      0.0358,
+      2.11,
+      0.286
+     ],
+     [
+      0.0334,
+      2.24,
+      0.296
+     ],
+     [
+      0.0361,
+      2.08,
+      0.249
+     ],
+     [
+      0.0418,
+      2.12,
+      0.289
+     ],
+     [
+      0.0368,
+      2.58,
+      0.323
+     ],
+     [
+      0.0412,
+      2.02,
+      0.258
+     ],
+     [
+      0.0488,
+      2.04,
+      0.248
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaER",
+     "factor": 5
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 15,
+    "spacing": "even"
+   },
+   "reason": "The Pr raise gave a modest error change, and the ER store feeds the v7 and v5 Ca handling terms that remain poorly constrained. A 5x raise of the nonzero-start CaER isolates those terms and is a different lever from the Pr raise.",
+   "cost": 50.0,
+   "remaining_budget": 69.0,
+   "fit": {
+    "max_relative_change": 65.0,
+    "chi2_per_point": 4.262,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0,
+     22.0,
+     24.0,
+     26.0,
+     28.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.44,
+      0.743,
+      3.3
+     ],
+     [
+      0.519,
+      0.674,
+      3.02
+     ],
+     [
+      0.449,
+      0.693,
+      2.34
+     ],
+     [
+      0.371,
+      0.547,
+      2.71
+     ],
+     [
+      0.452,
+      0.702,
+      2.07
+     ],
+     [
+      0.379,
+      0.635,
+      1.76
+     ],
+     [
+      0.33,
+      0.687,
+      1.87
+     ],
+     [
+      0.411,
+      0.617,
+      1.94
+     ],
+     [
+      0.485,
+      0.657,
+      1.42
+     ],
+     [
+      0.406,
+      0.794,
+      1.61
+     ],
+     [
+      0.397,
+      0.644,
+      1.43
+     ],
+     [
+      0.392,
+      0.864,
+      1.41
+     ],
+     [
+      0.377,
+      0.8,
+      1.23
+     ],
+     [
+      0.365,
+      0.626,
+      1.19
+     ],
+     [
+      0.318,
+      0.719,
+      1.29
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ca_cyt",
+     "factor": 5
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 14,
+    "spacing": "even"
+   },
+   "reason": "Ca_cyt has a nonzero start and has not been raised yet; the v1, v3, v5 Ca handling terms remain poorly constrained, and a different lever from the Pr and CaER raises is needed.",
+   "cost": 47.0,
+   "remaining_budget": 22.0,
+   "fit": {
+    "max_relative_change": 39.16,
+    "chi2_per_point": 1.695,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.14,
+     4.29,
+     6.43,
+     8.57,
+     10.7,
+     12.9,
+     15.0,
+     17.1,
+     19.3,
+     21.4,
+     23.6,
+     25.7,
+     27.9,
+     30.0
+    ],
+    "values": [
+     [
+      0.29,
+      0.746,
+      0.61
+     ],
+     [
+      0.307,
+      0.709,
+      0.495
+     ],
+     [
+      0.27,
+      0.724,
+      0.45
+     ],
+     [
+      0.251,
+      0.725,
+      0.341
+     ],
+     [
+      0.304,
+      0.65,
+      0.32
+     ],
+     [
+      0.279,
+      0.723,
+      0.286
+     ],
+     [
+      0.296,
+      0.731,
+      0.392
+     ],
+     [
+      0.259,
+      0.743,
+      0.237
+     ],
+     [
+      0.274,
+      0.769,
+      0.262
+     ],
+     [
+      0.248,
+      0.536,
+      0.213
+     ],
+     [
+      0.269,
+      0.59,
+      0.221
+     ],
+     [
+      0.322,
+      0.771,
+      0.21
+     ],
+     [
+      0.285,
+      0.839,
+      0.191
+     ],
+     [
+      0.266,
+      0.642,
+      0.195
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "CaM",
+     "factor": 5
+    },
+    "measure": [
+     "Ca_cyt",
+     "CaER",
+     "CaM"
+    ],
+    "n_points": 5,
+    "spacing": "even"
+   },
+   "reason": "With 22 left, one cheap run of 5 points x 3 species (cost 20) fits. CaM has a nonzero start and has not been raised yet, so a 5x raise tests a different lever from the earlier Pr, CaER and Ca_cyt raises.",
+   "cost": 20.0,
+   "remaining_budget": 2.0,
+   "fit": {
+    "max_relative_change": 2.291e-05,
+    "chi2_per_point": 1.653,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0
+    ],
+    "values": [
+     [
+      0.328,
+      0.618,
+      0.944
+     ],
+     [
+      0.356,
+      0.683,
+      0.695
+     ],
+     [
+      0.27,
+      0.728,
+      0.449
+     ],
+     [
+      0.316,
+      0.722,
+      0.437
+     ],
+     [
+      0.291,
+      0.756,
+      0.406
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005757,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1646,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2177,
+    "usd": 0.001096
+   },
+   "executor": {
+    "calls": 5,
+    "input_tokens": 20,
+    "output_tokens": 2729,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 26361,
+    "usd": 0.004662
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1646,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2177,
+    "usd": 0.0010955,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

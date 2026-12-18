@@ -1,0 +1,255 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one plain baseline run plus one early-dense run (more points in the first part of the time window). Together they set the timescale and capture fast initial kinetics that even spacing smears out.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The two baselines together did set the timescale, but the parameter error only fell from 0.89 to 0.51. Most of the gain came from the perturbation runs, so the baselines were useful but not the main driver."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The run opened with a plain baseline that set the timescale. The early-dense spacing was only used in perturbation runs, not as a separate plain run, so the lesson is partly followed. Its core idea (baseline first, early spacing for fast kinetics) held."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Plain baseline plus early-dense baseline took max relative change from 4.4 to 0.06 and captured fast initial kinetics. Parameter error dropped from 0.153 to 0.144 after the pair."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Interventions that change starting amounts or knock a species down (roughly 5x up or 0.1-0.2x down) revealed parameters that plain runs could not, including ones tied to hidden species. Measuring the visible species under these perturbations is the main way to pin down hidden-pathway terms.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The sp2 knockdown dropped parameter error from 0.51 to 0.05, the largest single gain in the run. Perturbations that change the system were clearly the key lever, as this lesson says."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Raises of sp3 and sp1 and the sp2 knockdown revealed parameters the baseline could not. The sp2 knockdown cut parameter error from about 0.37 to 0.09, and later perturbations kept improving it."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Raises of hidden-pathway starts and the sp4 knockdown were the perturbations that moved the fit most. Prediction error on new experiments fell from 0.531 to 0.153 over the run."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "After each fit, rank candidate experiments by predicted reduction in parameter uncertainty (e.g. A-optimal score) and buy the top one. Keep runs to about 8-9 points so several experiments fit the budget, and stop once the max relative parameter change between fits is small (a few percent) and no parameter remains poorly constrained.",
+   "score": 4,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Ranking candidates by A-optimal score and buying the top one worked; final error was 0.039 and prediction error 0.008. The stop rule needs care: max relative change stayed large (1.75, 2.41) because of poorly identified parameters, so it was not a clean signal."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Ranking candidates by predicted A-optimal reduction after each fit worked well. Each purchase was the top-ranked candidate, and final parameter error fell to 0.046 with prediction error at 0.013. Points per run stayed near 8."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The agent ranked candidates by A-optimal score each step, kept runs at 8 points, and used the full budget. The stop criterion was not met, since max change stayed large (28 and 17 at some steps), so the stop-rule half needs rewording."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Do not spend two runs on unperturbed baselines. (Superseded by lesson 1: one plain baseline plus one early-dense run is acceptable, then move to perturbations.)",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "No unperturbed second baseline was bought. The mid-pathway sp2 knockdown gave the biggest error drop, as predicted, and the sp1 knockdown helped constrain the least identified parameter."
+    },
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The agent did spend two unperturbed baselines, which contradicts this lesson and lesson 1. Its advice conflicts with lesson 1, so I fold the baseline guidance into lesson 1 instead."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Plan the budget from the cost formula (fixed overhead plus cost per measured species per point) and count how many runs fit before starting. Pick points-per-run so that the planned number of runs uses nearly all of the budget, and fit the final run into any leftover budget.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The cost formula was used to plan runs, but the planned 7x21 runs left 3 unused and the 10-point baseline cost 25, so the plan drifted. The final 7-point run used the leftover budget, which is what the lesson asks for."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The plan counted 7 runs against the budget, and the actual spend was 149 of 150. Pricing the planned runs up front kept the budget used almost entirely."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Do not treat a large max-relative-parameter-change between fits as a reason to keep going forever. Poorly identified parameters keep it large. Track prediction error on candidate new experiments and the per-parameter uncertainty ranking instead, and stop when those stop improving.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The run never stopped on max relative change, which stayed large (0.5 to 0.98) through most of the budget. Parameter error and prediction error kept falling, so tracking those was the better guide."
+    },
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Max relative change stayed large (up to 28) even as prediction error fell, so it was a poor stopping metric here. Prediction error on candidate experiments tracked real improvement better."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Price runs before planning: a run with 10 points costs more than one with 8 points, so a 10-point baseline can throw off a budget plan built on 8-point runs. Use the planned point count consistently, or recompute the run count after any deviation.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The final run was 9 points (cost 23) and was sized to fit the leftover 24. Costs were recomputed before buying, so the budget did not overrun."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "When choosing between raises and knockdowns, rank them by predicted error reduction after each fit. In this run, large raises of the hidden-pathway start amounts and a knockdown of a mid-pathway visible species produced the biggest improvements, so these should be tried early.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Ranking raises and knockdowns by predicted error reduction chose sp3 and sp4 interventions, which gave the largest long-run improvement. A single fit can get worse after a perturbation (sp3 raise moved error from 0.144 to 0.381), so judge by later fits."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Size the final run to the leftover budget and place its points where earlier runs left the time window uncovered, using whichever spacing covers that gap.",
+   "score": 0,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": -1,
+     "why": "The final run was early-dense, not even-spaced, so this lesson was not followed. It is also not clearly useful here since the final run still helped."
+    }
+   ],
+   "removed": "m043",
+   "why": "The final run was early-dense, not even-spaced, so this lesson was not followed. It is also not clearly useful here since the final run still helped."
+  },
+  {
+   "id": 10,
+   "text": "A single refit after a strong perturbation can look worse (chi2 and parameter error rose after a large hidden-species raise). Judge a perturbation by the fits after the next one or two runs, not by the immediate fit.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 11,
+   "text": "Do not rely on one headline metric. Track both held-out prediction error on candidate experiments and per-parameter uncertainty, since parameter-change metrics can stay large while the fit is actually improving.",
+   "score": 1,
+   "added": "m043"
+  },
+  {
+   "id": 12,
+   "text": "Early-dense runs and large raises (about 5-10x) of starting amounts are the most informative pairs in this setup. Use them early, then fill any gaps with a final run sized to the leftover budget.",
+   "score": 1,
+   "added": "m043"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Plain baseline plus early-dense baseline took max relative change from 4.4 to 0.06 and captured fast initial kinetics. Parameter error dropped from 0.153 to 0.144 after the pair."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Raises of hidden-pathway starts and the sp4 knockdown were the perturbations that moved the fit most. Prediction error on new experiments fell from 0.531 to 0.153 over the run."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "The agent ranked candidates by A-optimal score each step, kept runs at 8 points, and used the full budget. The stop criterion was not met, since max change stayed large (28 and 17 at some steps), so the stop-rule half needs rewording."
+   },
+   {
+    "id": 4,
+    "vote": -1,
+    "why": "The agent did spend two unperturbed baselines, which contradicts this lesson and lesson 1. Its advice conflicts with lesson 1, so I fold the baseline guidance into lesson 1 instead.",
+    "new_text": "Do not spend two runs on unperturbed baselines. (Superseded by lesson 1: one plain baseline plus one early-dense run is acceptable, then move to perturbations.)"
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "The plan counted 7 runs against the budget, and the actual spend was 149 of 150. Pricing the planned runs up front kept the budget used almost entirely."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "Max relative change stayed large (up to 28) even as prediction error fell, so it was a poor stopping metric here. Prediction error on candidate experiments tracked real improvement better."
+   },
+   {
+    "id": 7,
+    "vote": 1,
+    "why": "The final run was 9 points (cost 23) and was sized to fit the leftover 24. Costs were recomputed before buying, so the budget did not overrun."
+   },
+   {
+    "id": 8,
+    "vote": 1,
+    "why": "Ranking raises and knockdowns by predicted error reduction chose sp3 and sp4 interventions, which gave the largest long-run improvement. A single fit can get worse after a perturbation (sp3 raise moved error from 0.144 to 0.381), so judge by later fits."
+   },
+   {
+    "id": 9,
+    "vote": -1,
+    "why": "The final run was early-dense, not even-spaced, so this lesson was not followed. It is also not clearly useful here since the final run still helped.",
+    "new_text": "Size the final run to the leftover budget and place its points where earlier runs left the time window uncovered, using whichever spacing covers that gap."
+   }
+  ],
+  "new_lessons": [
+   "A single refit after a strong perturbation can look worse (chi2 and parameter error rose after a large hidden-species raise). Judge a perturbation by the fits after the next one or two runs, not by the immediate fit.",
+   "Do not rely on one headline metric. Track both held-out prediction error on candidate experiments and per-parameter uncertainty, since parameter-change metrics can stay large while the fit is actually improving.",
+   "Early-dense runs and large raises (about 5-10x) of starting amounts are the most informative pairs in this setup. Use them early, then fill any gaps with a final run sized to the leftover budget."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001811,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2489,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4526,
+    "usd": 0.001811
+   }
+  }
+ }
+}

@@ -1,0 +1,577 @@
+{
+ "plan": "**Plan (budget 210; cost = 5 + 3 per time point, so 10 points per experiment = 35)**\n\n1. **E1, baseline:** default amounts, `early` spacing, 10 points over 0\u201340, measuring x1p, x2p, x3p (cost 35). Early spacing catches the fast transients that set the small Km values (Km1 \u2248 0.01, Km3 \u2248 0.017).\n2. **E2, drive the receptor pathway:** R \u00d710 (5.0), `early` spacing, 10 points (cost 35). Pushes flux into Rin and x1p, which informs v1 and the Rin-side kinetics.\n3. **E3, saturate step 2:** x1 \u00d710 (10.0), `even` spacing, 10 points (cost 35). Probes v2 and v3 saturation, which the baseline cannot separate.\n4. **E4, saturate step 3:** x2 \u00d710, `even` spacing, 10 points (cost 35). Tests v4/v5 (Km4 \u2248 0.69, Km5 \u2248 0.46), where the baseline is weakly sensitive.\n5. **Refit after E1\u2013E4.** Check which parameters still have wide confidence intervals or hit the 10\u00d7 bounds.\n6. **E5, targeted probe (cost 35):** use the weakest parameter group from the refit. Options: x3 \u00d710 or x3p \u00d710 for v6\u2013v8 (Km6 = 3.5 is poorly constrained), or a knockdown to 0.1\u00d7 (e.g., x1 at 0.1) to isolate v1 Km1 and v2 Vm2.\n7. **E6 (final, cost 35):** repeat the most informative design from the refit, or a second knockdown on the least-identified step, with a different time window if needed.\n8. Keep all raw data across experiments and refit the full 16-parameter set after each purchase.\n9. Use `even` spacing for interventions that drive species upward, and `early` for those that shift fast steps. Limit each run to 10 points so six experiments fit the budget exactly.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with early spacing captures the transient dynamics; the simulation shows all 16 parameters respond to it, so it is a useful first anchor for the fit.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.66,
+    "chi2_per_point": 0.4619,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0169,
+      0.000305,
+      4.62e-06
+     ],
+     [
+      0.0437,
+      0.00146,
+      3.34e-05
+     ],
+     [
+      0.0708,
+      0.00618,
+      0.000324
+     ],
+     [
+      0.135,
+      0.0263,
+      0.00265
+     ],
+     [
+      0.147,
+      0.0629,
+      0.0208
+     ],
+     [
+      0.0956,
+      0.138,
+      0.108
+     ],
+     [
+      0.0561,
+      0.195,
+      0.388
+     ],
+     [
+      0.0168,
+      0.139,
+      0.482
+     ],
+     [
+      0.00338,
+      0.0245,
+      0.228
+     ],
+     [
+      0.00241,
+      0.00871,
+      0.0295
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising R tenfold drives flux through the receptor and Rin side, informing v1 and the upstream kinetics that the baseline left poorly constrained.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 2818.0,
+    "chi2_per_point": 0.4017,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.164,
+      0.0036,
+      3.71e-05
+     ],
+     [
+      0.374,
+      0.0157,
+      0.000452
+     ],
+     [
+      0.707,
+      0.0624,
+      0.00343
+     ],
+     [
+      1.05,
+      0.2,
+      0.0331
+     ],
+     [
+      1.07,
+      0.56,
+      0.182
+     ],
+     [
+      0.991,
+      1.01,
+      0.853
+     ],
+     [
+      0.803,
+      0.979,
+      0.968
+     ],
+     [
+      0.464,
+      0.99,
+      1.03
+     ],
+     [
+      0.0479,
+      0.573,
+      1.0
+     ],
+     [
+      0.00282,
+      0.0133,
+      0.143
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Plan step 3: raising x1 tenfold probes v2 and v3 saturation, which the baseline and R-driven runs constrain poorly.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 3.815,
+    "chi2_per_point": 0.6693,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0659,
+      0.231,
+      0.415
+     ],
+     [
+      0.0273,
+      0.154,
+      0.691
+     ],
+     [
+      0.0094,
+      0.0828,
+      0.522
+     ],
+     [
+      0.00411,
+      0.031,
+      0.443
+     ],
+     [
+      0.00366,
+      0.0203,
+      0.204
+     ],
+     [
+      0.00274,
+      0.0115,
+      0.0959
+     ],
+     [
+      0.0023,
+      0.00974,
+      0.0598
+     ],
+     [
+      0.00286,
+      0.00788,
+      0.0432
+     ],
+     [
+      0.00339,
+      0.00806,
+      0.0267
+     ],
+     [
+      0.00285,
+      0.00963,
+      0.0287
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising x2 tenfold is the best-scoring candidate (a-optimal score 92 to 76), targeting v4/v5 and v6 which remain uncertain.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 1.345,
+    "chi2_per_point": 0.7205,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0575,
+      0.236,
+      0.405
+     ],
+     [
+      0.0214,
+      0.164,
+      0.624
+     ],
+     [
+      0.00748,
+      0.0869,
+      0.576
+     ],
+     [
+      0.0037,
+      0.041,
+      0.331
+     ],
+     [
+      0.00329,
+      0.0187,
+      0.193
+     ],
+     [
+      0.00269,
+      0.013,
+      0.0985
+     ],
+     [
+      0.00276,
+      0.0102,
+      0.0811
+     ],
+     [
+      0.0024,
+      0.00935,
+      0.0351
+     ],
+     [
+      0.00253,
+      0.00929,
+      0.0333
+     ],
+     [
+      0.00229,
+      0.00639,
+      0.0262
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows x3 x10 gives the largest a-optimal improvement (106 to 28), mainly constraining v6-v8 and v7_Km7.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 23.98,
+    "chi2_per_point": 0.7542,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0558,
+      0.178,
+      0.357
+     ],
+     [
+      0.0219,
+      0.143,
+      0.643
+     ],
+     [
+      0.00674,
+      0.0783,
+      0.505
+     ],
+     [
+      0.00423,
+      0.0368,
+      0.409
+     ],
+     [
+      0.00286,
+      0.0197,
+      0.245
+     ],
+     [
+      0.0028,
+      0.0104,
+      0.133
+     ],
+     [
+      0.0026,
+      0.00935,
+      0.0697
+     ],
+     [
+      0.00233,
+      0.00952,
+      0.0438
+     ],
+     [
+      0.00312,
+      0.00716,
+      0.0302
+     ],
+     [
+      0.00206,
+      0.00857,
+      0.0242
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x1"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity gives the lowest a-optimal score after this run (1.42 vs 1.48 for x3p x10), mainly tightening v1, v2 and v3 parameters that remain uncertain. This is the last affordable experiment (35 of 35 budget).",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1966,
+    "chi2_per_point": 0.7481,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.029,
+      0.102,
+      0.168
+     ],
+     [
+      0.013,
+      0.0658,
+      0.289
+     ],
+     [
+      0.00443,
+      0.0449,
+      0.22
+     ],
+     [
+      0.0023,
+      0.0195,
+      0.164
+     ],
+     [
+      0.00163,
+      0.00908,
+      0.0686
+     ],
+     [
+      0.00136,
+      0.00582,
+      0.0431
+     ],
+     [
+      0.00156,
+      0.00491,
+      0.0205
+     ],
+     [
+      0.00149,
+      0.00508,
+      0.0185
+     ],
+     [
+      0.00155,
+      0.00468,
+      0.0134
+     ],
+     [
+      0.00136,
+      0.00426,
+      0.0135
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009219,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1560,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1313,
+    "usd": 0.000945
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 32,
+    "output_tokens": 3455,
+    "cache_read_input_tokens": 20805,
+    "cache_creation_input_tokens": 50685,
+    "usd": 0.008274
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1560,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1313,
+    "usd": 0.0009445,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

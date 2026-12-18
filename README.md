@@ -6,9 +6,53 @@ A self-improving LLM agent for calibrating biological ODE models
 The agent buys noisy, budgeted experiments from a hidden "virtual lab" and
 uses them to correct its own copy of the model, whose parameters start wrong.
 
-**Status: milestone 3 (in progress)** — virtual lab and tools, 11 models,
-scripted agents, the three-role LLM agent (planner / executor / reflector) and
-the A-optimal baseline.
+**Status: finished.** Virtual lab and tools, 11 models, scripted agents, the
+three-role LLM agent (planner / executor / reflector), the A-optimal baseline,
+ablations, and the full experiment (561 runs, 3 repeats, total LLM cost $4.89).
+Results: [`results/m3_final/`](results/m3_final/README.md) (tables and figures)
+and [`results/m3/`](results/m3/) (every run, step by step). Paper: `paper/`.
+
+## Short demo (about 1-2 minutes)
+
+After the Quick start below (steps 1-4, plus the Claude sign-in of step 7):
+
+```powershell
+# no LLM, free: the A-optimal baseline on one model
+python run.py --config configs/m3.yaml --models m159 --agents a_optimal --runs 1 --stopping stable --tag demo
+# the LLM agent (Claude Haiku 5.5) on the same model, about $0.01
+python run.py --config configs/m3.yaml --models m159 --agents llm --runs 1 --stopping stable --tag demo
+```
+
+Each prints the experiments it bought and the parameter error before and after
+(e.g. `param error 0.31 -> 0.02`). Output goes to `results/m3_demo/` and never
+touches the saved results. To see the agent's reasons, plan and lessons step by
+step, open the viewer (see "Watching the agent") and pick the folder `m3_demo`.
+Delete `results/m3_demo` to start the demo fresh.
+
+## Results in one table
+
+Test models (never seen while learning), full budget, mean ± SD over 3 repeats;
+lower is better (log10 error; the initial guess has parameter error 0.44).
+
+| agent | parameter error | held-out prediction error |
+|---|---|---|
+| A-optimal design (no LLM) | 0.185 ± 0.110 | 0.098 ± 0.043 |
+| LLM agent without lessons | 0.194 ± 0.034 | 0.091 ± 0.023 |
+| LLM agent, two learning passes | 0.223 ± 0.092 | 0.115 ± 0.014 |
+| **LLM agent (main)** | 0.232 ± 0.064 | 0.142 ± 0.037 |
+| LLM agent, names hidden | 0.267 ± 0.117 | 0.093 ± 0.060 |
+| LLM agent without sensitivity tool | 0.304 ± 0.057 | 0.142 ± 0.011 |
+| random design | 0.358 ± 0.109 | 0.086 ± 0.009 |
+| round-robin design | 0.361 ± 0.066 | 0.163 ± 0.021 |
+
+The LLM agent beats random and round-robin design on parameter error, but the
+learned lessons gave no detectable benefit on the test models; see
+`results/m3_final/README.md` for the statistics and the stable stopping rule.
+Rebuild every table and figure from the saved runs (a few seconds, no LLM):
+
+```powershell
+python scripts/make_tables.py results/m3 --config configs/m3.yaml --out results/m3_final
+```
 
 ## Quick start (Windows, PowerShell)
 
@@ -97,6 +141,11 @@ the A-optimal baseline.
    Lessons: main agent in `results/m3/strategy/<stop>/run<k>/`, every other
    learning agent in `results/m3/strategy/<agent>/<stop>/run<k>/`.
 
+   **Re-run the whole experiment** (several hours per repeat; finished runs are
+   skipped, so this only fills in what is missing):
+   `python run.py --config configs/m3.yaml` (add `--agents llm_2pass llm_anon` for the
+   two extra agents). To recompute everything from zero, first rename `results/m3`.
+
    **Budget to reach a target error** (proposal metric):
    `python scripts/budget_to_target.py results/m3 --config configs/m3.yaml --target 0.1`
 
@@ -124,8 +173,13 @@ with `source .venv/bin/activate`.
 | `configs/m1.yaml` | Every setting (noise, budget, costs, fitter, stopping rule, ...) |
 | `configs/m2.yaml` | The 11 models: experiment length, measurable species, fixed parameters, species that cannot be changed, train/test split |
 | `models/` | `toy_gene_expression.ant` (test model), `BIOMD0000000010_mapk.xml` (Kholodenko 2000), and the 10 evaluation models `BIOMD0000000xxx.xml` (all from BioModels) |
+| `scripts/make_tables.py` | Final tables and figures from a results folder |
+| `scripts/budget_to_target.py`, `scripts/llm_cost.py` | Budget needed to reach a target error; total LLM cost |
+| `scripts/start_m3_rest.ps1` | Starts the remaining M3 work in parallel windows (used on the experiment PC) |
+| `viewer.py` | Live page to watch the agent (see below) |
 | `tests/` | Automatic checks (`python -m pytest -q`) |
-| `results/` | Output: one folder per model / agent / stopping rule / run |
+| `results/m3/` | The final experiment: one folder per model / agent / stopping rule / run, plus the lessons in `strategy/` |
+| `results/m3_final/` | Tables and figures of the paper, made by `scripts/make_tables.py` |
 
 ## The task, in short
 
@@ -150,7 +204,7 @@ with `source .venv/bin/activate`.
 * **Stopping.** `stable`: stop when no parameter changes by more than 10 % in two
   experiments in a row. `full_budget`: always spend everything (for comparison).
 * **Metrics.** Mean absolute log10 parameter error, log10 prediction error on 5
-  held-out experiments the agent never ran, budget used, LLM cost (0 for now).
+  held-out experiments the agent never ran, budget used, LLM cost.
 
 ## Output files
 

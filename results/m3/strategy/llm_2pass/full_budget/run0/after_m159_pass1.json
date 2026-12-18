@@ -1,0 +1,43 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Budget cost is 5 + (number of measured values), so measuring 2 species at 10 points costs 25, not 21. Recompute costs from n_points x species before committing to a plan.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 2,
+   "text": "Start with one plain baseline run to get the overall dynamics, then use interventions (raise a starting amount about 10x, or knock one down to about 0.1x) to isolate parameters that plain runs leave poorly determined. Hidden species' initial amounts are especially valuable to perturb because they expose parameters no measured trajectory reveals.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 3,
+   "text": "Refit after every experiment and track the max relative parameter change and the uncertainty per parameter. Once changes fall to a few percent, spend the remaining budget on the one intervention predicted to most reduce uncertainty, and use the full budget rather than stopping early. Mix even spacing for slow behaviour with early spacing after interventions to catch fast transients.",
+   "score": 1,
+   "added": "m159"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [],
+  "new_lessons": [
+   "Budget cost is 5 + (number of measured values), so measuring 2 species at 10 points costs 25, not 21. Recompute costs from n_points x species before committing to a plan.",
+   "Start with one plain baseline run to get the overall dynamics, then use interventions (raise a starting amount about 10x, or knock one down to about 0.1x) to isolate parameters that plain runs leave poorly determined. Hidden species' initial amounts are especially valuable to perturb because they expose parameters no measured trajectory reveals.",
+   "Refit after every experiment and track the max relative parameter change and the uncertainty per parameter. Once changes fall to a few percent, spend the remaining budget on the one intervention predicted to most reduce uncertainty, and use the full budget rather than stopping early. Mix even spacing for slow behaviour with early spacing after interventions to catch fast transients."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.00071,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 580,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3360,
+    "usd": 0.00071
+   }
+  }
+ }
+}

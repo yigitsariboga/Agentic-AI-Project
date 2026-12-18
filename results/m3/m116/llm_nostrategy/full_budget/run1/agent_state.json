@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; cost = 5 per experiment + 1 per measured value)**\n\n1. **Baseline (E1):** Default initial amounts, no intervention. Measure species_2 and species_5 at 10 evenly spaced points over 0\u201320. Cost 25. This sets the reference trajectories and shows the overall time scale.\n2. **Early-dense baseline (E2):** Same setup with \"early\" spacing, 10 points. Cost 25. Fast initial transients are often driven by the rate constants that the baseline misses.\n3. **Knockdown of species_0 (E3):** Set species_0 to 0.1\u00d7 its default, measure species_2 and species_5 at 10 even points. Cost 25. Shows how much of the output depends on species_0, which is hidden and only reachable through intervention.\n4. **Knockdown of species_4 (E4):** Set species_4 to 0.1\u00d7, same measurement. Cost 25. Probes the hidden coupling of species_4 to the measured species.\n5. **Elevated species_1 or species_3 (E5):** Raise one of these about 5\u00d7 (within the 10\u00d7 range) to test saturation and cross-terms. Cost 25.\n6. **Adaptive reserve (E6):** After the fit, check the parameters with the largest uncertainty or strongest correlations. Run one more knockdown or elevation aimed at them. Cost about 25, which keeps the total near 125\u2013150.\n\n**Rules:**\n- Refit after every experiment and check which parameters are still poorly constrained before choosing the next one.\n- Keep every experiment at 10 points so the total stays within budget. Use 20 points only if a fast transient is still unresolved after E2.\n- Always measure both species_2 and species_5, since they are the only observable outputs.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline trajectories at default amounts establish the reference and time scale for all later comparisons.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.99,
+    "chi2_per_point": 0.4695,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.88,
+      9.19
+     ],
+     [
+      5.62,
+      10.5
+     ],
+     [
+      5.39,
+      8.98
+     ],
+     [
+      6.33,
+      8.71
+     ],
+     [
+      6.08,
+      9.94
+     ],
+     [
+      6.34,
+      11.5
+     ],
+     [
+      6.16,
+      9.26
+     ],
+     [
+      7.06,
+      10.3
+     ],
+     [
+      7.18,
+      9.07
+     ],
+     [
+      6.7,
+      8.38
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_4"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows species_4 drives species_5 (param_5, param_18) and many parameters are poorly identified; a knockdown of species_4 probes that coupling.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 6262.0,
+    "chi2_per_point": 0.6452,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      9.11,
+      3.76
+     ],
+     [
+      9.04,
+      1.78
+     ],
+     [
+      10.1,
+      2.19
+     ],
+     [
+      9.88,
+      1.99
+     ],
+     [
+      9.96,
+      2.01
+     ],
+     [
+      11.5,
+      1.69
+     ],
+     [
+      9.08,
+      1.94
+     ],
+     [
+      9.33,
+      2.17
+     ],
+     [
+      10.7,
+      2.22
+     ],
+     [
+      10.4,
+      1.92
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_5",
+     "factor": 3
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising species_5 gives the largest drop in A-optimal score among candidates, and it probes the measured output directly.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 202.5,
+    "chi2_per_point": 0.5881,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.39,
+      23.3
+     ],
+     [
+      5.63,
+      19.8
+     ],
+     [
+      6.19,
+      12.3
+     ],
+     [
+      4.75,
+      8.97
+     ],
+     [
+      5.55,
+      9.79
+     ],
+     [
+      5.7,
+      9.87
+     ],
+     [
+      5.29,
+      9.95
+     ],
+     [
+      5.53,
+      10.7
+     ],
+     [
+      5.14,
+      9.02
+     ],
+     [
+      5.57,
+      10.4
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_1",
+     "factor": 5
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity says raising species_1 5x gives the largest drop in the A-optimal score (about 14.9M to 0.37M) among candidates tested.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 66.62,
+    "chi2_per_point": 0.7281,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      9.17,
+      10.1
+     ],
+     [
+      7.17,
+      8.73
+     ],
+     [
+      8.22,
+      7.81
+     ],
+     [
+      8.13,
+      7.99
+     ],
+     [
+      9.19,
+      9.43
+     ],
+     [
+      7.56,
+      8.63
+     ],
+     [
+      8.26,
+      7.1
+     ],
+     [
+      8.74,
+      6.86
+     ],
+     [
+      6.97,
+      6.43
+     ],
+     [
+      7.99,
+      6.52
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "species_3",
+     "factor": 5
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Among candidates, raising species_3 5x gives the largest A-optimal improvement (527k to 445k) and probes a species not yet tested; leaves budget for one more 10-point experiment.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 4.629,
+    "chi2_per_point": 0.7014,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.12,
+      9.06
+     ],
+     [
+      6.15,
+      9.35
+     ],
+     [
+      6.11,
+      7.83
+     ],
+     [
+      5.42,
+      9.36
+     ],
+     [
+      6.82,
+      9.39
+     ],
+     [
+      5.54,
+      8.23
+     ],
+     [
+      6.48,
+      9.05
+     ],
+     [
+      5.87,
+      7.92
+     ],
+     [
+      6.65,
+      9.9
+     ],
+     [
+      6.28,
+      7.67
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "species_0"
+    },
+    "measure": [
+     "species_2",
+     "species_5"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Knocking down species_0 gives the largest remaining A-optimal reduction among affordable candidates (942k to 930k), and it uses the last 25 units of budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 20.99,
+    "chi2_per_point": 0.7161,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      0.119,
+      9.31
+     ],
+     [
+      0.116,
+      11.3
+     ],
+     [
+      0.122,
+      9.39
+     ],
+     [
+      0.136,
+      9.89
+     ],
+     [
+      0.104,
+      11.3
+     ],
+     [
+      0.111,
+      10.7
+     ],
+     [
+      0.101,
+      10.2
+     ],
+     [
+      0.104,
+      9.22
+     ],
+     [
+      0.0922,
+      9.0
+     ],
+     [
+      0.105,
+      9.68
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009946,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1244,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1234,
+    "usd": 0.000777
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4263,
+    "cache_read_input_tokens": 33646,
+    "cache_creation_input_tokens": 53586,
+    "usd": 0.00917
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1244,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1234,
+    "usd": 0.0007766,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

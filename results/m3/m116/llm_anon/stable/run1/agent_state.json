@@ -1,0 +1,509 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point run with 2 measured species costs 25, so the budget covers 6 runs)**\n\n1. **Run 1, baseline:** reference conditions, both measured species (sp3, sp6), 10 evenly spaced points over t = 0\u201320 (cost 25). This anchors the fit and shows which measured trajectories have real dynamics.\n2. **Run 2, upstream raise with early sampling:** raise sp1 about 8x, sample densely early (cost 25). Early points should capture fast transients from the perturbed pool. Check the simulated change in sp3/sp6 first; skip it if the change is under about 10%.\n3. **Run 3, mid-pathway knockdown:** knock sp4 down to 0.1x, even spacing (cost 25). Notes say knockdowns of intermediates were the most informative, and this probes a different branch from run 2.\n4. **Run 4, second upstream raise:** raise sp2 about 10x, early spacing (cost 25). Use it only if the simulated sp3/sp6 change is clearly above noise; sp2 raises alone gave small gains in past runs.\n5. **Run 5, measured-species perturbation:** raise sp3 about 5\u201310x or knock down sp5 to 0.1x, chosen by which parameter groups remain poorly constrained after the refit (cost 25).\n6. **Run 6, reserve:** one final run on whichever branch is still weakest, sampled to probe the mismatch.\n7. **After each purchase:** refit all 17 parameters, record parameter error and chi\u00b2 per point. If chi\u00b2 stays well above 1 or the fit stalls, refit from several starting points before buying more.\n8. **Do not repeat** any intervention that increased parameter error after refit. Switch to an untested species or branch instead.\n9. **Stop rule:** stop once parameter error and candidate prediction error are both low and the estimates change little across two consecutive refits. Unspent budget is acceptable.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchors the fit at reference conditions and shows the measured trajectories' dynamics.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 98.99,
+    "chi2_per_point": 0.4695,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.88,
+      9.19
+     ],
+     [
+      5.62,
+      10.5
+     ],
+     [
+      5.39,
+      8.98
+     ],
+     [
+      6.33,
+      8.71
+     ],
+     [
+      6.08,
+      9.94
+     ],
+     [
+      6.34,
+      11.5
+     ],
+     [
+      6.16,
+      9.26
+     ],
+     [
+      7.06,
+      10.3
+     ],
+     [
+      7.18,
+      9.07
+     ],
+     [
+      6.7,
+      8.38
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp4"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows sp4 knockdown gives the largest drop in the D-optimal score (from ~1e12 to ~1.4e7) among candidates, and it probes a different branch than the baseline.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 210.6,
+    "chi2_per_point": 0.6191,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "values": [
+     [
+      6.94,
+      8.3
+     ],
+     [
+      8.85,
+      1.46
+     ],
+     [
+      10.2,
+      0.49
+     ],
+     [
+      10.0,
+      0.444
+     ],
+     [
+      10.1,
+      0.449
+     ],
+     [
+      11.7,
+      0.379
+     ],
+     [
+      9.21,
+      0.433
+     ],
+     [
+      9.47,
+      0.485
+     ],
+     [
+      10.9,
+      0.496
+     ],
+     [
+      10.6,
+      0.43
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp5"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "The simulated sp5 knockdown moves sp6 from about 9.3 to about 1.2 and sp3 from 6.3 to 9.9, far above the 10% noise, and it probes a branch not yet sampled. Early spacing captures the fast transient.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 30.67,
+    "chi2_per_point": 0.5913,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.65,
+      8.72
+     ],
+     [
+      6.15,
+      8.71
+     ],
+     [
+      7.1,
+      7.63
+     ],
+     [
+      5.57,
+      7.24
+     ],
+     [
+      6.65,
+      7.61
+     ],
+     [
+      7.53,
+      6.09
+     ],
+     [
+      8.62,
+      3.63
+     ],
+     [
+      9.61,
+      2.33
+     ],
+     [
+      8.68,
+      1.94
+     ],
+     [
+      9.08,
+      2.25
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp3",
+     "factor": 5
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 5x sp3 raise highest for reducing error on the most parameters (par11, par12, par16, par17 drop most), and sp3 is measured so the change is directly visible; it also uses a different branch than the sp4/sp5 runs.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 18.35,
+    "chi2_per_point": 0.6723,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      31.8,
+      10.2
+     ],
+     [
+      23.3,
+      8.65
+     ],
+     [
+      20.6,
+      7.52
+     ],
+     [
+      10.9,
+      7.93
+     ],
+     [
+      10.0,
+      10.1
+     ],
+     [
+      7.85,
+      9.7
+     ],
+     [
+      8.39,
+      8.21
+     ],
+     [
+      8.65,
+      8.0
+     ],
+     [
+      6.89,
+      6.99
+     ],
+     [
+      8.17,
+      4.84
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp2"
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "sp2 knockdown gives the largest drop in the A-optimal score among candidates (1.06e12 to 7.8e11) and probes the upstream branch not yet covered by a knockdown; sp1 raise and sp6 raise helped much less.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 5.273,
+    "chi2_per_point": 0.7339,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      6.05,
+      8.99
+     ],
+     [
+      5.95,
+      9.31
+     ],
+     [
+      5.57,
+      7.82
+     ],
+     [
+      4.29,
+      9.42
+     ],
+     [
+      3.77,
+      9.61
+     ],
+     [
+      0.949,
+      8.69
+     ],
+     [
+      0.28,
+      9.68
+     ],
+     [
+      0.252,
+      8.47
+     ],
+     [
+      0.285,
+      10.6
+     ],
+     [
+      0.269,
+      8.21
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp6",
+     "factor": 5
+    },
+    "measure": [
+     "sp3",
+     "sp6"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Simulated sp6 raise (5x, early) gives a large fast transient in sp6 (about 9.3 to 37) and a clear sp3 dip, far above the 10% noise. It is the largest measured-species signal among the remaining candidates and covers a branch not yet perturbed. Sampling early captures the transient. Cost is exactly the remaining 25.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 489.3,
+    "chi2_per_point": 0.7226,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.02,
+     0.0431,
+     0.0928,
+     0.2,
+     0.431,
+     0.928,
+     2.0,
+     4.31,
+     9.28,
+     20.0
+    ],
+    "values": [
+     [
+      5.9,
+      36.2
+     ],
+     [
+      5.45,
+      31.2
+     ],
+     [
+      5.39,
+      12.9
+     ],
+     [
+      6.06,
+      10.1
+     ],
+     [
+      4.74,
+      10.9
+     ],
+     [
+      5.14,
+      10.2
+     ],
+     [
+      4.76,
+      9.72
+     ],
+     [
+      4.99,
+      8.74
+     ],
+     [
+      4.63,
+      8.48
+     ],
+     [
+      5.53,
+      9.08
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.013053,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1374,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2258,
+    "usd": 0.00097
+   },
+   "executor": {
+    "calls": 15,
+    "input_tokens": 46,
+    "output_tokens": 6278,
+    "cache_read_input_tokens": 68378,
+    "cache_creation_input_tokens": 66050,
+    "usd": 0.012084
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1374,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2258,
+    "usd": 0.0009696,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

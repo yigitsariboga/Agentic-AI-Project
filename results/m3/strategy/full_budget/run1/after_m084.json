@@ -1,0 +1,353 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Spend most of the budget on intervention experiments (initial-amount raises or lowerings of a starting species), not on repeated baseline runs. A short baseline is fine as a reference, but do not expect a raise to help automatically: check which intervention lowers parameter error on the truth-proxy after each fit.",
+   "score": 4,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Interventions drove all the gains here (the baseline alone was 0.611 and the best steps were intervention runs). But the baseline-first plan was not the lesson's ideal, and the single raise of Z did not help, so the lesson should say which intervention is worth buying rather than that any raise works."
+    },
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Nearly all budget went to interventions, but parameter error rose over the first five purchases (0.551 to 0.736) and only the last one brought it down to 0.034. The rule is neither clearly helped nor hurt; the value of interventions depended on which one was bought."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Every purchase was an intervention, and the first two (an x raise and a y0 knockdown) took parameter error from 0.499 to about 0.008. The baseline reference run was not needed."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Eight of nine purchases were interventions and only one baseline was bought. Parameter error fell from 0.77 to 0.08 over those purchases."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Judge each experiment by parameter error against the truth-proxy (or by a sensitivity score), not by chi2 per point or prediction error. A good-looking fit can hide poorly constrained parameters, and chi2 can even rise on the run that improves parameter error most.",
+   "score": 5,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Parameter error rose after several runs (0.289 to 0.335 after the Y raise) while chi2 and prediction error looked acceptable, so chi2 alone was misleading. This supports judging runs by parameter error."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Using parameter error against the truth-proxy as the judge was the right call. It exposed that several purchases with acceptable chi2 (about 0.70-0.80) left parameter error flat or worse."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The run was judged on parameter error against the truth-proxy. Chi2 per point stayed near 0.6 to 0.7 throughout and did not track the real improvement."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The run tracked parameter error after each refit, and that metric is what showed the final purchase was worse even though max_relative_change looked fine."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Before buying, rank candidate interventions with a sensitivity (e.g. A-optimal) score, but re-check the ranking after each fit. A top-ranked intervention may not reduce parameter error, so verify each purchase by its refit result.",
+   "score": 2,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The A-optimal ranking was used before each purchase. It picked the best run (Rho lowered 0.1x, error 0.747 to 0.289), but its top choice Z raised 10x did not help, so the ranking is useful only as a guide and must be checked against refits."
+    },
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "The A-optimal ranking repeatedly picked interventions (Ga knockdown, G raise, Gd even-spaced) that did not lower parameter error at the time. The ranking was a poor guide until the final purchase. Keep re-checking, but do not treat the top rank as a strong signal."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The A-optimal ranking was re-checked after each fit, but the top-ranked y0 raise gave almost no gain. The ranking was useful for ordering but did not predict the payoff well."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "A-optimal ranking selected the x1 knockdown and Rin knockdown, both of which gave large early drops. The ranking was re-checked after each fit."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Do not repeat an intervention that has already failed to lower parameter error. In this run a 10x raise of the same species was bought twice and parameter error stayed the same, wasting budget. Vary the species or the direction (raise vs. knockdown) instead.",
+   "score": 4,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "No intervention was repeated with the same design. The Gd knockdown was retried only with early spacing, which was the one that worked."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The 10x x raise was bought twice (steps 0 and 5). The second purchase did not lower error and slightly raised it from 0.008 to 0.009, which is the repeat-without-gain failure this lesson warns about."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "No species and direction was bought twice; each intervention was a new species or direction, which avoided wasted repeats."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Consider lowering (knocking down to about 0.1x) a starting species as well as raising it. In this run the 0.1x lowering of a hidden species gave the largest single drop in parameter error, more than the raises did.",
+   "score": 4,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The 0.1x knockdown of a hidden species (Gd) gave the largest single drop in parameter error, from 0.736 to 0.034, more than any raise did."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The 0.1x knockdown of y0 (step 1) produced the largest single drop, from 0.16 to 0.008, more than any raise did."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The 0.1x knockdown of x1 produced the biggest single drop (0.77 to 0.40), larger than the raises that followed."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "On the final slot, prefer an intervention with a clear predicted gain over one that is merely untried; the last purchase can worsen the fit.",
+   "score": 0,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The final purchase had the lowest parameter error of the run despite a chi2 rise, so keeping the last slot for the run that best constrains the widest parameters paid off."
+    },
+    {
+     "after": "m159",
+     "vote": -1,
+     "why": "The final purchase (another 10x x raise) raised parameter error from 0.008 to 0.009 instead of lowering it, so the claim that the last slot gives the lowest error did not hold. Folded into the new rewording of lesson 9 and the new lessons."
+    },
+    {
+     "after": "m084",
+     "vote": -1,
+     "why": "The final slot went to an untried species (R raise), but parameter error rose from 0.076 to 0.108. Untried alone did not guarantee a gain."
+    }
+   ],
+   "removed": "m084",
+   "why": "The final slot went to an untried species (R raise), but parameter error rose from 0.076 to 0.108. Untried alone did not guarantee a gain."
+  },
+  {
+   "id": 7,
+   "text": "Sampling spacing is a design variable: the same knockdown with early-dense sampling gave a far larger parameter-error drop than with even spacing. When re-buying a species, try a different spacing as well as a different direction.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Spacing was changed along with intervention type in every run, so its separate effect could not be isolated from this run."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Early spacing was used for every intervention after the baseline, so no even-versus-early comparison was made in this run."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Parameter error can rise for several purchases in a row before a single run sharply lowers it. Do not abandon a species after one or two non-improving refits, but do stop if the same intervention shows no gain on two tries.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Parameter error did not rise over several purchases here. It plateaued near 0.007 to 0.009 after the second purchase, so this lesson did not apply."
+    },
+    {
+     "after": "m084",
+     "vote": 0,
+     "why": "Error did not rise over several purchases in a row here; it rose only once, at the final purchase."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Watch fit diagnostics for blow-up: very large max_relative_change values (several units or more) signal unstable or unidentified parameters. Prioritise the intervention that pins them, and confirm against the truth-proxy that the change actually lowers error.",
+   "score": 3,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "A max_relative_change of 6.62 after the first raise flagged unstable parameters. The y0 knockdown that followed brought it down to 0.86, and the next purchases brought it to about 0.005, which matched the drop in parameter error."
+    },
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Large max_relative_change values (456, 93) flagged poorly pinned parameters early; later interventions brought these values down below 1."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "After the first two or three informative purchases, parameter error can plateau at a low level. Once it stops improving, further interventions on the same species or direction add little, so use the remaining budget to test a species or direction not yet tried.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Error flattened from about 0.087 to 0.076 after the x1 raise, and further purchases did not reduce it. The final purchase then made it worse."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Cover each measured-or-hidden driver species in both directions (raise and 0.1x knockdown) early in the budget. One knockdown of an upstream species can outperform several raises, so test the knockdowns early rather than leaving them for later.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Knockdowns of the upstream and hidden species (R, Rin, x2, x3) were bought early, and the first few produced the largest error drops."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Do not assume the last purchase will help. Compare the parameter error after each refit and be prepared to accept a purchase that makes no gain, since the final refit can slightly worsen the estimate.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "The final refit worsened parameter error (0.076 to 0.108). The best-error fit should be kept, not the last one."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Early in the budget, buy 0.1x knockdowns of upstream or hidden driver species first (typically 2-3 of them). In this run, parameter error dropped from 0.77 to about 0.15 within the first four purchases.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 14,
+   "text": "Track the best parameter error seen across refits and report that fit, not the last one. Stop buying when the predicted gain is marginal, because the final purchase can make the estimate worse.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 15,
+   "text": "Compare budget use against measured points: with a fixed per-experiment overhead, a larger final experiment costs more but adds little, so plan the number of experiments and points up front to use the budget efficiently.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Eight of nine purchases were interventions and only one baseline was bought. Parameter error fell from 0.77 to 0.08 over those purchases."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "The run tracked parameter error after each refit, and that metric is what showed the final purchase was worse even though max_relative_change looked fine."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "A-optimal ranking selected the x1 knockdown and Rin knockdown, both of which gave large early drops. The ranking was re-checked after each fit."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "No species and direction was bought twice; each intervention was a new species or direction, which avoided wasted repeats."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "The 0.1x knockdown of x1 produced the biggest single drop (0.77 to 0.40), larger than the raises that followed."
+   },
+   {
+    "id": 6,
+    "vote": -1,
+    "why": "The final slot went to an untried species (R raise), but parameter error rose from 0.076 to 0.108. Untried alone did not guarantee a gain.",
+    "new_text": "On the final slot, prefer an intervention with a clear predicted gain over one that is merely untried; the last purchase can worsen the fit."
+   },
+   {
+    "id": 7,
+    "vote": 0,
+    "why": "Early spacing was used for every intervention after the baseline, so no even-versus-early comparison was made in this run."
+   },
+   {
+    "id": 8,
+    "vote": 0,
+    "why": "Error did not rise over several purchases in a row here; it rose only once, at the final purchase."
+   },
+   {
+    "id": 9,
+    "vote": 1,
+    "why": "Large max_relative_change values (456, 93) flagged poorly pinned parameters early; later interventions brought these values down below 1."
+   },
+   {
+    "id": 10,
+    "vote": 1,
+    "why": "Error flattened from about 0.087 to 0.076 after the x1 raise, and further purchases did not reduce it. The final purchase then made it worse."
+   },
+   {
+    "id": 11,
+    "vote": 1,
+    "why": "Knockdowns of the upstream and hidden species (R, Rin, x2, x3) were bought early, and the first few produced the largest error drops."
+   },
+   {
+    "id": 12,
+    "vote": 1,
+    "why": "The final refit worsened parameter error (0.076 to 0.108). The best-error fit should be kept, not the last one."
+   }
+  ],
+  "new_lessons": [
+   "Early in the budget, buy 0.1x knockdowns of upstream or hidden driver species first (typically 2-3 of them). In this run, parameter error dropped from 0.77 to about 0.15 within the first four purchases.",
+   "Track the best parameter error seen across refits and report that fit, not the last one. Stop buying when the predicted gain is marginal, because the final purchase can make the estimate worse.",
+   "Compare budget use against measured points: with a fixed per-experiment overhead, a larger final experiment costs more but adds little, so plan the number of experiments and points up front to use the budget efficiently."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.00189,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2449,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5319,
+    "usd": 0.00189
+   }
+  }
+ }
+}

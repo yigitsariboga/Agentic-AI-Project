@@ -1,0 +1,444 @@
+{
+ "plan": "1. Cost is 5 + 1 per measured point, and only Z is measurable, so a 10-point run costs 15 and an 8-point run costs 13. Confirm this from the first run's charge.\n2. Run 1 (baseline, Z 0.15, Y 1.6): 10 points, even spacing to t=5, cost 15. This anchors the fit on the unperturbed dynamics.\n3. Refit after Run 1 and check parameter change and held-out prediction error, not just max_relative_change.\n4. Run 2 (Y knocked down to 0.1x, about 0.16): 10 points, early spacing, cost 15. Y is hidden and likely feeds the binding or complex-forming step (Ka, kf, Kr), so this isolates those parameters.\n5. Run 3 (Z knocked down to 0.1x, about 0.015): 10 points, early spacing, cost 15. Z feeds the Vm2/K2 consumption and the v0/v1 production terms, which a raise alone may not separate.\n6. Run 4 (Y raised about 10x, to about 16 \u2014 a single raise since Y starts above zero): 10 points, early spacing, cost 15. Together with Run 2 this separates Y's production from its self-loss.\n7. Refit after Runs 2\u20134 and list which of v0, v1, Vm2, K2, Vm3, Kr, Ka, kf, k remain uncertain.\n8. Run 5 (Z raised about 10x, to about 1.5): 8 points, early spacing, cost 13. This is for Z's self-loss and the Vm3/Kr saturation terms. Running total so far: 73.\n9. Refit and check prediction error on the held-out interventions. If both parameter and prediction error are already low, stop early.\n10. Reserve 17 for a final run (12 points, even or early spacing as appropriate) aimed at the single parameter still most uncertain after the last refit. Name that parameter and choose the intervention that isolates it.\n11. Budget split: 4 \u00d7 15 + 13 + 17 = 90. Use at most 20 points per run.\n12. Do not spend the reserve on repeat coverage of species already tested. Keep only the baseline anchor and one intervention per species, then target what the refit still leaves uncertain.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor run to confirm the cost rule and pin the unperturbed dynamics of Z.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 45.32,
+    "chi2_per_point": 11.2,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.283
+     ],
+     [
+      0.294
+     ],
+     [
+      1.15
+     ],
+     [
+      0.251
+     ],
+     [
+      0.217
+     ],
+     [
+      0.28
+     ],
+     [
+      0.412
+     ],
+     [
+      0.204
+     ],
+     [
+      0.24
+     ],
+     [
+      0.303
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline cost confirmed at 15 for 10 points. Y is hidden and likely feeds the binding/complex step (Ka, kf, Kr); knocking it down to 0.1x isolates those parameters.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 37.17,
+    "chi2_per_point": 2.133,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.153
+     ],
+     [
+      0.167
+     ],
+     [
+      0.145
+     ],
+     [
+      0.137
+     ],
+     [
+      0.169
+     ],
+     [
+      0.178
+     ],
+     [
+      0.166
+     ],
+     [
+      0.162
+     ],
+     [
+      0.167
+     ],
+     [
+      0.164
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z feeds the production (v0, v1) and consumption (Vm2, K2) terms; knocking Z to 0.1x separates these from the baseline dynamics, which the baseline alone cannot.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 182.8,
+    "chi2_per_point": 0.7722,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0135
+     ],
+     [
+      0.0142
+     ],
+     [
+      0.0147
+     ],
+     [
+      0.0144
+     ],
+     [
+      0.0169
+     ],
+     [
+      0.0129
+     ],
+     [
+      0.0132
+     ],
+     [
+      0.013
+     ],
+     [
+      0.0152
+     ],
+     [
+      0.0153
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Y has not been raised yet; raising Y (starts above zero) separates Y-driven production/binding (Ka, kf, Kr) from its self-loss, and complements the Y knockdown already run.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 67.96,
+    "chi2_per_point": 0.6,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.202
+     ],
+     [
+      0.27
+     ],
+     [
+      0.283
+     ],
+     [
+      4.98
+     ],
+     [
+      4.03
+     ],
+     [
+      1.37
+     ],
+     [
+      0.201
+     ],
+     [
+      0.235
+     ],
+     [
+      1.4
+     ],
+     [
+      0.269
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z has not been raised yet; a 10x raise probes Z self-loss (Vm2/K2) and the Vm3/Kr saturation terms. Cost 15 leaves exactly 15 for one final targeted run.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 17.4,
+    "chi2_per_point": 0.5432,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.88
+     ],
+     [
+      1.98
+     ],
+     [
+      1.99
+     ],
+     [
+      1.64
+     ],
+     [
+      1.06
+     ],
+     [
+      0.237
+     ],
+     [
+      0.191
+     ],
+     [
+      0.254
+     ],
+     [
+      0.291
+     ],
+     [
+      0.24
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Final run (15 left). Y raised 10x instead of 5x gives a stronger Y-driven signal to pin Ka, kf and Kr, which remain the least constrained after the 5x raise and the Y knockdown.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 6.966,
+    "chi2_per_point": 0.5831,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.238
+     ],
+     [
+      0.302
+     ],
+     [
+      1.46
+     ],
+     [
+      12.1
+     ],
+     [
+      8.61
+     ],
+     [
+      2.4
+     ],
+     [
+      0.286
+     ],
+     [
+      0.235
+     ],
+     [
+      0.382
+     ],
+     [
+      0.253
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.00597,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1493,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1840,
+    "usd": 0.000977
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2764,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 28870,
+    "usd": 0.004993
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1493,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1840,
+    "usd": 0.0009769,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

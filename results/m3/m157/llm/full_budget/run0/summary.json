@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 8,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.6019827515944028,
+    0.11081870762030886,
+    0.6244765586593175,
+    1.0658241065401866,
+    0.00013442839985860125,
+    0.2853985038556453
+  ],
+  "estimate": [
+    0.866171210651987,
+    1.1331718498552827,
+    0.8082391261061707,
+    0.8012558848433075,
+    0.00012017528267313018,
+    1.6555418382708202
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.38451595372295255,
+  "param_error_final": 0.020999483097361587,
+  "param_error_all_initial": 0.38451595372295255,
+  "param_error_all_final": 0.020999483097361587,
+  "heldout_error_initial": 0.9483191218721234,
+  "heldout_error_final": 0.01633089958756913,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.011802324999999999,
+  "llm_usage": {
+    "total_usd": 0.011802,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1444,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1743,
+        "usd": 0.00094
+      },
+      "executor": {
+        "calls": 19,
+        "input_tokens": 54,
+        "output_tokens": 6107,
+        "cache_read_input_tokens": 64815,
+        "cache_creation_input_tokens": 57240,
+        "usd": 0.010862
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Do not rely on a single unperturbed baseline run. A baseline fit alone can be unstable (parameters shifted by several-fold between fits), so the next experiment should be an intervention that changes the system.\n- (score 5) Vary starting amounts and knock species down, using both high (about 5-10x) and low (about 0.1-0.2x) levels, with time spacing matched to the fast transient. Judge each new run by the refit change in parameter error. Diminishing returns may only appear after many runs, so check the refit before stopping.\n- (score 4) Optimal-design scores are only rough guides to realized gains. Run the cheapest informative intervention, refit, and check whether parameter error actually fell before committing more budget. Some runs will make error worse, so refit before deciding.\n- (score 3) Measured species alone may not reveal hidden-species couplings. Interventions that change a hidden species' starting amount (or knock it down) were needed to constrain its parameters, so include at least one such intervention early.\n- (score 2) Spend the budget early and keep a reserve only if the fit is still unstable. Late runs on hidden species, once the error is already low, rarely justify their cost.\n- (score 2) Raising a hidden species' starting amount (about 10x) was the single most useful intervention in this run, cutting error by more than half. When a hidden species has an unidentified production or consumption term, raise it early rather than knocking down measured species.\n- (score 1) Shorter runs (about 8 points on the measured species, cost about 21) gave gains comparable to 12-point runs. When budget is tight, prefer more runs with fewer points over fewer full-length runs, provided the points still cover the fast transient.\n- (score 1) Knockdowns are not automatically helpful. A knockdown of an input-side measured species made the fit worse before a later refit recovered it. Judge each intervention by the refit parameter error, and do not assume a knockdown will help.\n- (score 1) Once error has been flat for two or three consecutive runs, stop buying runs. Knockdowns and low-level starts that only probe already-constrained parameters added cost without reducing error, so bank the remaining budget.\n- (score 1) Hidden species with unexplained production or consumption terms are the best first targets: a high start (about 10x) of the one with the largest unexplained dynamics gave the biggest single error drop.\n- (score 1) Low-level starts (about 0.1x) of hidden species were useful after high-level starts, because they probe Michaelis-type constants that high starts saturate. Use them once the high-start runs have been refit.\n- (score 1) If error is still falling when the budget is nearly spent, use the remaining budget on one more hidden-species intervention rather than banking it. Reserve budget only when the fit is unstable.",
+  "plan": "**Experiment plan (budget 150; 8 time points \u00d7 2 measured species = 21 per run, so about 7 runs)**\n\n1. **Run 1 (baseline, early spacing, 8 pts, cost 21):** Default amounts (x=0, y=0.8, y0=0.1), dense early samples to capture the fast transient. This gives the first fit and the starting error estimate.\n2. **Run 2 (y0 high, 10\u00d7, y0=1.0, early spacing, cost 21):** y0 is hidden and has the most likely unexplained production/consumption term, so a high start should constrain alpha_0 and the y0-driven terms. Refit and record the change in error.\n3. **Run 3 (x high, 10\u00d7, x\u22489.8, even spacing, cost 21):** Probes beta_x and the x-to-y coupling, which the baseline cannot separate. Refit and compare the error drop with Run 2.\n4. **Run 4 (y0 low, 0.1\u00d7, y0=0.01, cost 21), only if error is still falling:** Low-level starts probe the Michaelis-type constants (k, alpha_k) that high starts saturate.\n5. **Run 5 (y high or y knockdown to 0.1, cost 21), only if alpha_y or beta_y still have large error:** Judge it by refit error. Knockdowns can worsen the fit at first, so refit before deciding.\n6. **Between runs:** Refit all parameters on all data and compare per-parameter error against the previous fit. Parameters that shift by several-fold indicate the fit is still unstable.\n7. **Stopping rule:** If error is flat for two consecutive runs, stop and bank the rest. Otherwise, use the remaining budget (about 45 after Run 5, enough for two more 8-point runs) on the hidden-species intervention with the largest remaining error, such as another y0 start at a different level.\n8. **Reserve:** Keep at least one run's cost (21) in reserve until the final fit is stable.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.866171210651987,
+      "ci95_low": 0.5465170869381718,
+      "ci95_high": 1.3727888552681353,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1331718498552827,
+      "ci95_low": 0.7149831012243975,
+      "ci95_high": 1.7959563507242045,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.8082391261061707,
+      "ci95_low": 0.5099644127129415,
+      "ci95_high": 1.2809726888463893,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.8012558848433075,
+      "ci95_low": 0.5055582853498608,
+      "ci95_high": 1.269904997307564,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00012017528267313018,
+      "ci95_low": 3.0186666194946415e-05,
+      "ci95_high": 0.00030186666194946397,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.6555418382708202,
+      "ci95_low": 1.0445762819512143,
+      "ci95_high": 2.6238569893099806,
+      "identifiable": true
+    }
+  }
+}

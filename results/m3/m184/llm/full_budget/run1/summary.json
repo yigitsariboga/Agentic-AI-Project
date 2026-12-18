@@ -1,0 +1,188 @@
+{
+  "model": "m184",
+  "agent": "llm",
+  "stopping": "full_budget",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "vin",
+    "kout",
+    "vM3",
+    "k_CaA",
+    "k_CaI",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "true_params": [
+    0.05,
+    0.5,
+    40.0,
+    0.15,
+    0.15,
+    0.1,
+    15.0,
+    0.1,
+    0.5,
+    0.05,
+    0.3,
+    0.08
+  ],
+  "initial_guess": [
+    0.02450796649569258,
+    1.9599684947480855,
+    5.611723237488343,
+    0.046896342646946164,
+    0.08768822635199017,
+    0.07337655630122057,
+    18.20845933393727,
+    0.031801282929719864,
+    0.2373515108817609,
+    0.03966312974506669,
+    0.03686328925588498,
+    0.3717348234575978
+  ],
+  "estimate": [
+    0.04990703183682222,
+    0.5131883253728224,
+    194.2766054532617,
+    0.8924113216308595,
+    0.1674059233449546,
+    0.09054992708375932,
+    1819.8226970681378,
+    0.6845397290715535,
+    1.4646211492491261,
+    0.026561147286173578,
+    0.2251080273097567,
+    0.08358927066544726
+  ],
+  "scored_params": [
+    "vin",
+    "kout",
+    "kip3",
+    "vM2",
+    "k2",
+    "kf",
+    "vp",
+    "kp",
+    "kdeg"
+  ],
+  "param_error_initial": 0.40232813841008336,
+  "param_error_final": 0.42887029899739665,
+  "param_error_all_initial": 0.434334937582368,
+  "param_error_all_final": 0.44736221500509865,
+  "heldout_error_initial": 0.6495838177330538,
+  "heldout_error_final": 0.09734126630262845,
+  "not_identifiable_fim": [
+    "k_CaA",
+    "vM2",
+    "k2"
+  ],
+  "n_identifiable_learned": 9,
+  "n_params": 12,
+  "llm_cost_usd": 0.0081278,
+  "llm_usage": {
+    "total_usd": 0.008128,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1313,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 943,
+        "usd": 0.000775
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 4185,
+        "cache_read_input_tokens": 23200,
+        "cache_creation_input_tokens": 40201,
+        "usd": 0.007353
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Plan: 6 experiments, 10 time points each, X and Y measured (cost 6 \u00d7 25 = 150)**\n\n1. **Exp 1, baseline (reference amounts):** Measure X and Y at 10 points with \"early\" spacing (about 0.5 to 460, dense early) to capture fast transients. Cost 25. This fixes the overall timescale and the fitted values for the easiest parameters.\n2. **Exp 2, Z knockdown (Z \u00d7 0.1, X and Y at reference):** Z is hidden, so this reveals how it feeds back on X and Y. It should constrain the Z-linked rates (kout, kdeg, kf, vp, kp). Use \"even\" spacing. Cost 25.\n3. **Exp 3, raise X (X \u00d7 10):** Pushes the X-driven branch (vin, vM2, k2, kip3) into a regime the baseline does not excite. Use \"early\" spacing to catch the fast initial response. Cost 25.\n4. **Exp 4, knock down Y (Y \u00d7 0.1):** Isolates Y-dependent terms (k_CaA, k_CaI, vM3). Use \"early\" spacing. Cost 25.\n5. **Exp 5, raise Z (Z \u00d7 10, hidden-species intervention):** Tests Z-driven terms that a plain run cannot separate. Use \"even\" spacing. Cost 25.\n6. **Exp 6, targeted refinement:** After fitting Exps 1 to 5, check which parameters still have the widest confidence intervals. Repeat the intervention (knockdown or raised start) that is most sensitive to them. Use the remaining 25 for this.\n\n**Checks:** After each fit, compare residuals to the 10% noise level. If a fit is still poor, spend the refinement slot on the species that best separates the remaining ambiguity, not on another baseline.",
+  "profile_likelihood": {
+    "vin": {
+      "estimate": 0.04990703183682222,
+      "ci95_low": 0.031489208278649816,
+      "ci95_high": 0.0790973150141196,
+      "identifiable": true
+    },
+    "kout": {
+      "estimate": 0.5131883253728224,
+      "ci95_low": 0.32379994299547343,
+      "ci95_high": 0.8133486833339053,
+      "identifiable": true
+    },
+    "vM3": {
+      "estimate": 194.2766054532617,
+      "ci95_low": 122.58025107141626,
+      "ci95_high": 488.00076919778803,
+      "identifiable": true
+    },
+    "k_CaA": {
+      "estimate": 0.8924113216308595,
+      "ci95_low": 0.35527534622436846,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "k_CaI": {
+      "estimate": 0.1674059233449546,
+      "ci95_low": 0.06664549847675552,
+      "ci95_high": 0.2653205082870856,
+      "identifiable": true
+    },
+    "kip3": {
+      "estimate": 0.09054992708375932,
+      "ci95_low": 0.05713314153564392,
+      "ci95_high": 0.14351196301290037,
+      "identifiable": true
+    },
+    "vM2": {
+      "estimate": 1819.8226970681378,
+      "ci95_low": 181.98226970681375,
+      "ci95_high": 7244.844648388303,
+      "identifiable": true
+    },
+    "k2": {
+      "estimate": 0.6845397290715535,
+      "ci95_low": 0.43191536964617827,
+      "ci95_high": 1.0849223565746802,
+      "identifiable": true
+    },
+    "kf": {
+      "estimate": 1.4646211492491261,
+      "ci95_low": 0.9241134709997574,
+      "ci95_high": 3.678961992100848,
+      "identifiable": true
+    },
+    "vp": {
+      "estimate": 0.026561147286173578,
+      "ci95_low": 0.016758950958031368,
+      "ci95_high": 0.042096581517813474,
+      "identifiable": true
+    },
+    "kp": {
+      "estimate": 0.2251080273097567,
+      "ci95_low": 0.1420335631325389,
+      "ci95_high": 0.35677218005158384,
+      "identifiable": true
+    },
+    "kdeg": {
+      "estimate": 0.08358927066544726,
+      "ci95_low": 0.05274126424610673,
+      "ci95_high": 0.13248006604045678,
+      "identifiable": true
+    }
+  }
+}

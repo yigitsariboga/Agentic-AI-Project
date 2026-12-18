@@ -1,0 +1,169 @@
+{
+  "model": "m036",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 1,
+  "stop_reason": "budget",
+  "n_experiments": 7,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TC_Keq",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "true_params": [
+    1.0,
+    0.1,
+    200.0,
+    0.5,
+    0.1,
+    0.1,
+    10.0,
+    0.03,
+    0.05,
+    200.0
+  ],
+  "initial_guess": [
+    0.4901593299138516,
+    0.3919936989496171,
+    28.058616187441714,
+    0.1563211421564872,
+    0.058458817567993454,
+    0.07337655630122057,
+    12.138972889291512,
+    0.009540384878915958,
+    0.02373515108817609,
+    158.65251898026673
+  ],
+  "estimate": [
+    0.9455866093670364,
+    0.10502698414596404,
+    101.80274894125922,
+    0.5122315743982814,
+    0.10207563168785756,
+    0.10338201810797387,
+    53.515235476226664,
+    0.0005763297331841516,
+    0.06257396406005804,
+    5015.238095523497
+  ],
+  "scored_params": [
+    "TC_Vm",
+    "TC_Pcrit",
+    "TL_V",
+    "mRNAD_D",
+    "ProteinD_D",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_J",
+    "DBT_Keq"
+  ],
+  "param_error_initial": 0.3090427859029696,
+  "param_error_final": 0.44678621090946813,
+  "param_error_all_initial": 0.36343488203798213,
+  "param_error_all_final": 0.43143463885999156,
+  "heldout_error_initial": 1.3312364006882027,
+  "heldout_error_final": 0.1468520948620909,
+  "not_identifiable_fim": [
+    "TC_Keq",
+    "DBT_k1",
+    "DBT_k2",
+    "DBT_Keq"
+  ],
+  "n_identifiable_learned": 6,
+  "n_params": 10,
+  "llm_cost_usd": 0.007054825000000001,
+  "llm_usage": {
+    "total_usd": 0.007055,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1623,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1931,
+        "usd": 0.001053
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 28,
+        "output_tokens": 3084,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 35654,
+        "usd": 0.006002
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Do not treat a small max_relative_change between fits as proof of convergence. Refit after every run and track parameter error or prediction error on held-out interventions, not only the fit change.\n- (score 3) Spread the budget over about 5-6 distinct interventions (baseline, each species raised, each species knocked down) with 6-8 points each. Keep a final run of about 9 points for whichever intervention is most promising, rather than always capping at 8.\n- (score 3) Raise each species not yet raised at least once, and knock down each species that feeds a production or binding step to about 0.1x. Knockdowns of upstream feeders often isolate parameters that raises cannot.\n- (score 3) Knockdowns (to about 0.1x) of species that feed a binding or complex-forming step are high-value and often reveal parameters that raises cannot. Include at least one knockdown per such species in the plan.\n- (score 2) A baseline run with no intervention is a useful anchor but alone may not pin down every parameter, so pair it early with an intervention run. Its effect on fit error varies by model; judge it by the refit, not in advance.\n- (score 2) Plan the budget so the final two or three runs are chosen after a refit, each aimed at a specific parameter still flagged as uncertain. Do not fill the remaining budget with coverage runs for species that have already been tested.\n- (score 2) Use early spacing for raises and knockdowns that change fast dynamics, and even spacing for baseline and slow-decay checks. Early spacing gave informative fits for the perturbed runs here.\n- (score 1) Keep a reserve of about 20-25 for a final run aimed at the parameter that is still poorly constrained after the last refit. Name that parameter explicitly, then choose the intervention that isolates it.\n- (score 1) Cost per run is 5 plus (number of measured species) per point (here 3 species: 10 points = 35, 8 points = 29). Confirm from the first run's cost before planning the exact point count for the remaining budget.\n- (score 1) Stop once refit parameter error and held-out prediction error on new interventions are both low, even if budget remains. Spending the rest adds little when predictions already match, and this run finished at 84 of 150 with error 0.012.\n- (score 1) When a species appears in both a production term and a decay or self-loss term, a knockdown and a raise of that species together separate the two effects better than a single run.\n- (score 1) Starting amounts matter: if a species starts at zero, raising it does nothing, so use a knockdown of its upstream feeder or raise a species that starts above zero instead.\n- (score 1) Parameter error often drops most on the first perturbation of each new species and then plateaus; when about 3 parameters remain uncertain near the end, choose the last run to target one of them by name.\n- (score 1) Using nearly all the budget was fine here (parameter error 0.08, prediction error 0.013), but reserve roughly 20-25 for a post-refit targeted run so that the final choice can respond to what the last fit still leaves uncertain.",
+  "plan": "1. **Baseline (M, P at 1.0), 8 points, even spacing, t 0\u201360.** Cost 21 (5 + 2\u00d78). Anchors the slow dynamics and gives the first fit. Confirm the cost from this run before planning the rest.\n2. **Raise P to 10\u00d7 (8 points, early spacing).** Cost 21. P is in the binding step (DBT) and in its own decay, so this separates DBT_k1, DBT_J and DBT_Keq from ProteinD_D.\n3. **Knock down M to 0.1\u00d7 (8 points, early spacing).** Cost 21. M feeds translation, so this isolates TL_V and gives a clean view of ProteinD_D without P feedback.\n4. **Knock down P to 0.1\u00d7 (8 points, early spacing).** Cost 21. P is a feeder of the binding step, so this is high-value for DBT_k2 and DBT_Keq, which a raise cannot reveal.\n5. **Raise M to 10\u00d7 (8 points, early spacing).** Cost 21. Starts above zero, so it is informative. Probes TC_Vm, TC_Pcrit and TC_Keq through the repression loop, and mRNAD_D through M decay.\n6. **Refit all 10 parameters and check max_relative_change.** Do not treat a small change as convergence. Also check error on a held-out intervention (for example, a 0.1\u00d7 knockdown of M combined with a raised P, if affordable) to confirm prediction accuracy.\n7. **Spending so far: 105. Remaining: 45.** Hold back about 20\u201325 for a post-refit targeted run.\n8. **Targeted run A (the most uncertain parameter group, named after the refit), 10 points, early or even spacing as the dynamics dictate.** Cost 25. Running total 130.\n9. **Final targeted run B, 7 points, aimed at the one parameter still poorly constrained after run A.** Cost 19. Total 149 of 150.\n10. **Stop early if refit parameter error and held-out prediction error are both low.** Otherwise, spend the remaining budget on the parameter still flagged as uncertain. Avoid coverage runs for species already tested.",
+  "profile_likelihood": {
+    "TC_Vm": {
+      "estimate": 0.9455866093670364,
+      "ci95_low": 0.596624816022255,
+      "ci95_high": 1.4986537800682023,
+      "identifiable": true
+    },
+    "TC_Pcrit": {
+      "estimate": 0.10502698414596404,
+      "ci95_low": 0.06626754701550083,
+      "ci95_high": 0.1664565521976597,
+      "identifiable": true
+    },
+    "TC_Keq": {
+      "estimate": 101.80274894125922,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "TL_V": {
+      "estimate": 0.5122315743982814,
+      "ci95_low": 0.32319627394124817,
+      "ci95_high": 0.8118323352274746,
+      "identifiable": true
+    },
+    "mRNAD_D": {
+      "estimate": 0.10207563168785756,
+      "ci95_low": 0.06440536950590887,
+      "ci95_high": 0.16177897377825337,
+      "identifiable": true
+    },
+    "ProteinD_D": {
+      "estimate": 0.10338201810797387,
+      "ci95_low": 0.06522964361241046,
+      "ci95_high": 0.16384945672221937,
+      "identifiable": true
+    },
+    "DBT_k1": {
+      "estimate": 53.515235476226664,
+      "ci95_low": 33.76583086531221,
+      "ci95_high": 535.1523547622666,
+      "identifiable": true
+    },
+    "DBT_k2": {
+      "estimate": 0.0005763297331841516,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "DBT_J": {
+      "estimate": 0.06257396406005804,
+      "ci95_low": 0.03948150219693328,
+      "ci95_high": 0.09917304966409235,
+      "identifiable": true
+    },
+    "DBT_Keq": {
+      "estimate": 5015.238095523497,
+      "ci95_low": null,
+      "ci95_high": 7948.616716166828,
+      "identifiable": false
+    }
+  }
+}

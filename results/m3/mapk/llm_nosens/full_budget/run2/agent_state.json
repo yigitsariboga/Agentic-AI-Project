@@ -1,0 +1,577 @@
+{
+ "plan": "**Experiment plan (budget 210; each run = 10 time points \u00d7 3 measured species = 35, so six runs use all 210)**\n\n1. **Run 1, baseline:** reference amounts, early spacing over 0\u20134000 to catch the fast initial transient, measuring MKKK_P, MKK_PP, and MAPK_PP. This anchors the fit and sets the per-run error record.\n2. **Run 2, raise MKKK 10x (to 900):** drives the J0 step (J0_V1, J0_Ki, J0_K1) into saturation. Use even spacing.\n3. **Run 3, raise MKK_PP 10x (to 100):** a measured-species raise that excites the J8/J9 pathway (J8_V9, J8_KK9, J9_V10, J9_KK10). Use even spacing.\n4. **Run 4, knock down MAPK_PP 0.1x:** a measured-species knockdown that tests the low-level regime of the final phosphatase step (J9_KK10, which starts at 101, is the least constrained). Use early spacing to catch the fast drop.\n5. **Run 5, raise MAPK 10x (to 2800):** a hidden-species raise that probes the MAPK-level kinetics (J4, J5 KK and V terms). Use even spacing.\n6. **Run 6, nonlinearity check:** an intermediate level such as MKKK knockdown 0.1x or MKK raise 3x, chosen to cover the least-explored parameters (J1, J2, J3 kinetics). Buy only if the error is still falling.\n\nAfter each run, record the per-parameter error and the max relative change. Re-run the fit and check whether later runs recover the error if a run temporarily worsens it. Spend the full budget unless error has clearly plateaued across several runs.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline at reference amounts to anchor the fit and capture the fast initial transient across all three measurable species.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 98.91,
+    "chi2_per_point": 0.2593,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.9,
+      7.91,
+      11.0
+     ],
+     [
+      18.1,
+      7.81,
+      10.3
+     ],
+     [
+      30.2,
+      7.46,
+      9.21
+     ],
+     [
+      45.2,
+      11.6,
+      7.68
+     ],
+     [
+      75.9,
+      37.2,
+      13.5
+     ],
+     [
+      79.3,
+      148.0,
+      142.0
+     ],
+     [
+      49.1,
+      274.0,
+      298.0
+     ],
+     [
+      3.88,
+      79.9,
+      302.0
+     ],
+     [
+      45.4,
+      74.7,
+      147.0
+     ],
+     [
+      6.44,
+      0.756,
+      146.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising MKKK 10x drives the J0 step (V1, Ki, K1) into a new regime and tests the upstream kinetics, which the baseline alone does not constrain.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 92.94,
+    "chi2_per_point": 0.6751,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      70.6,
+      299.0,
+      291.0
+     ],
+     [
+      20.5,
+      256.0,
+      307.0
+     ],
+     [
+      3.15,
+      36.8,
+      241.0
+     ],
+     [
+      9.2,
+      0.841,
+      136.0
+     ],
+     [
+      57.0,
+      77.7,
+      101.0
+     ],
+     [
+      12.6,
+      78.4,
+      285.0
+     ],
+     [
+      5.65,
+      0.982,
+      174.0
+     ],
+     [
+      36.4,
+      16.5,
+      40.4
+     ],
+     [
+      27.8,
+      152.0,
+      265.0
+     ],
+     [
+      4.49,
+      3.42,
+      220.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK_PP",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising the measured MKK_PP 10x probes the J8/J9 pathway (V9, KK9, V10, KK10), which the first two runs leave poorly constrained.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 11.23,
+    "chi2_per_point": 0.8601,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      4.99,
+      7.11,
+      216.0
+     ],
+     [
+      14.4,
+      2.03,
+      69.0
+     ],
+     [
+      41.0,
+      106.0,
+      289.0
+     ],
+     [
+      3.65,
+      19.8,
+      290.0
+     ],
+     [
+      10.4,
+      0.7,
+      139.0
+     ],
+     [
+      52.4,
+      81.2,
+      101.0
+     ],
+     [
+      8.24,
+      52.5,
+      331.0
+     ],
+     [
+      6.09,
+      0.676,
+      171.0
+     ],
+     [
+      53.4,
+      25.1,
+      42.7
+     ],
+     [
+      15.3,
+      110.0,
+      311.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "MAPK_PP"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "A measured-species knockdown (MAPK_PP 0.1x) tests the low-level regime of the final phosphatase step (J9_KK10), which is poorly constrained; measured-species interventions gave the largest gains so far.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 1.117,
+    "chi2_per_point": 0.8198,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.62,
+     18.6,
+     40.0,
+     86.2,
+     186.0,
+     400.0,
+     862.0,
+     1860.0,
+     4000.0
+    ],
+    "values": [
+     [
+      17.8,
+      11.5,
+      0.903
+     ],
+     [
+      27.6,
+      8.66,
+      1.04
+     ],
+     [
+      47.9,
+      10.3,
+      0.959
+     ],
+     [
+      88.8,
+      22.1,
+      0.96
+     ],
+     [
+      90.7,
+      78.2,
+      0.811
+     ],
+     [
+      112.0,
+      169.0,
+      0.856
+     ],
+     [
+      96.1,
+      278.0,
+      1.02
+     ],
+     [
+      94.8,
+      296.0,
+      0.974
+     ],
+     [
+      102.0,
+      254.0,
+      1.09
+     ],
+     [
+      106.0,
+      303.0,
+      0.824
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising hidden MAPK 10x probes the J4/J5 kinetics (V5, KK5, V6, KK6), which are still poorly constrained after the measured-species runs.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 0.3778,
+    "chi2_per_point": 0.7336,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      41.7,
+      299.0,
+      1080.0
+     ],
+     [
+      0.357,
+      79.1,
+      2250.0
+     ],
+     [
+      0.307,
+      0.00143,
+      2650.0
+     ],
+     [
+      0.254,
+      0.00107,
+      2260.0
+     ],
+     [
+      0.279,
+      0.00158,
+      2070.0
+     ],
+     [
+      0.353,
+      0.00189,
+      2350.0
+     ],
+     [
+      0.385,
+      0.00224,
+      1790.0
+     ],
+     [
+      0.4,
+      0.0026,
+      1630.0
+     ],
+     [
+      0.457,
+      0.00387,
+      1620.0
+     ],
+     [
+      0.559,
+      0.00451,
+      1350.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "The remaining budget (35) buys exactly one 10-point run. Raising hidden MKK 10x excites the J1-J3 MKK-activation steps (V2, KK2, k3, KK3, k4, KK4), which are the least constrained parameters so far.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 13.89,
+    "chi2_per_point": 0.7423,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     400.0,
+     800.0,
+     1200.0,
+     1600.0,
+     2000.0,
+     2400.0,
+     2800.0,
+     3200.0,
+     3600.0,
+     4000.0
+    ],
+    "values": [
+     [
+      46.8,
+      260.0,
+      278.0
+     ],
+     [
+      4.47,
+      240.0,
+      328.0
+     ],
+     [
+      3.07,
+      8.73,
+      256.0
+     ],
+     [
+      9.81,
+      1.44,
+      99.0
+     ],
+     [
+      54.2,
+      75.9,
+      132.0
+     ],
+     [
+      6.3,
+      52.1,
+      288.0
+     ],
+     [
+      6.91,
+      0.729,
+      126.0
+     ],
+     [
+      43.6,
+      40.9,
+      52.0
+     ],
+     [
+      13.5,
+      86.4,
+      323.0
+     ],
+     [
+      5.77,
+      1.25,
+      208.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006578,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1681,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2392,
+    "usd": 0.00114
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2535,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 33346,
+    "usd": 0.005438
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1681,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2392,
+    "usd": 0.0011399,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Do not rely on a single unperturbed baseline run. A baseline fit alone can be unstable (parameters shifted by several-fold between fits), so the next experiment should be an intervention that changes the system.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The run skipped baseline-only fitting and went straight to interventions, and the parameter error fell from 0.44 to 0.06 with no sign of the unstable-baseline problem."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The agent ran a baseline, then switched to interventions. Parameter error after the baseline fit was 0.232, and later intervention runs drove it down to 0.091. The advice to move past a single baseline held up."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Do not assume a source-species knockdown is the best test. Choose interventions by the realized drop in parameter error after refitting, not by a predicted design score. A knockdown can temporarily make the fit worse.",
+   "score": 0,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "The G knockdown was the first experiment and raised parameter error from 0.44 to 0.54. The largest realized drop came from raising R 10x (0.54 to 0.20), and Gd knockdown also helped more. Knockdown of a source species was not reliably the best first test."
+    }
+   ],
+   "removed": "m072",
+   "why": "The G knockdown was the first experiment and raised parameter error from 0.44 to 0.54. The largest realized drop came from raising R 10x (0.54 to 0.20), and Gd knockdown also helped more. Knockdown of a source species was not reliably the best first test."
+  },
+  {
+   "id": 3,
+   "text": "After the basic structure is identified, vary starting amounts and knock species down, using both high (about 5-10x) and low (about 0.1-0.2x) levels, with time spacing matched to the fast transient. Expect diminishing returns after about three to four interventions, and judge each new run by the refit change in parameter error.",
+   "score": 3,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Raising Ga 10x and later a low-start run each gave refinements, and the run reached about 0.06 error. The diminishing-returns warning matched: the last run (Gbg knockdown) changed error only slightly, and the low-G run actually raised it."
+    },
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "Varying starting amounts (high Z, low Y) and knocking down X each lowered parameter error in this run. Gains flattened in the last two runs (0.130 to 0.093 to 0.091), which fits the diminishing-returns warning."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Do not assume a 10x raise of the abundant species will help. In one run it increased parameter error until later refits corrected it. Choose the intervention by its measured refit effect, and treat the direction of the change as something to test.",
+   "score": 0,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": -1,
+     "why": "Raising the abundant Y 10x made parameter error worse (0.232 to 0.343) on this model, so the claim that raising the abundant species gives the largest gain did not hold. Knockdowns and low-amount starts helped more."
+    }
+   ],
+   "removed": "m184",
+   "why": "Raising the abundant Y 10x made parameter error worse (0.232 to 0.343) on this model, so the claim that raising the abundant species gives the largest gain did not hold. Knockdowns and low-amount starts helped more."
+  },
+  {
+   "id": 5,
+   "text": "Optimal-design scores are only rough guides to realized gains. Run the cheapest informative intervention, refit, and check whether parameter error actually fell before committing more budget. Some runs will make error worse, so refit before deciding.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The agent chose interventions from sensitivity scores, refit after each, and checked whether parameter error fell. Some runs (the Y raise) were not improvements, so checking the refit mattered. Predicted scores were only partly reliable."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Spend the budget early and keep a reserve only if the fit is still unstable. Late runs on hidden species, once the error is already low, rarely justify their cost.",
+   "score": 2,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m184",
+     "vote": 1,
+     "why": "The final hidden-species knockdown added only about 0.002 to the error reduction (0.093 to 0.091), while the earlier runs gave much larger gains. Late small-gain runs gave little value here."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Knocking down an upstream or input species (to about 0.1x) produced one of the largest parameter-error drops in this run (0.218 to 0.130). Knockdowns of input-side species are a strong candidate when raises stall.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 8,
+   "text": "Shorter runs (about 8 points on the measured species, cost about 21) gave gains comparable to 12-point runs. When budget is tight, prefer more runs with fewer points over fewer full-length runs, provided the points still cover the fast transient.",
+   "score": 1,
+   "added": "m184"
+  },
+  {
+   "id": 9,
+   "text": "Measured species alone may not reveal hidden-species couplings. Interventions that change a hidden species' starting amount (or knock it down) were needed to constrain its parameters, so include at least one such intervention early.",
+   "score": 1,
+   "added": "m184"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The agent ran a baseline, then switched to interventions. Parameter error after the baseline fit was 0.232, and later intervention runs drove it down to 0.091. The advice to move past a single baseline held up."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Varying starting amounts (high Z, low Y) and knocking down X each lowered parameter error in this run. Gains flattened in the last two runs (0.130 to 0.093 to 0.091), which fits the diminishing-returns warning.",
+    "new_text": "After the basic structure is identified, vary starting amounts and knock species down, using both high (about 5-10x) and low (about 0.1-0.2x) levels, with time spacing matched to the fast transient. Expect diminishing returns after about three to four interventions, and judge each new run by the refit change in parameter error."
+   },
+   {
+    "id": 4,
+    "vote": -1,
+    "why": "Raising the abundant Y 10x made parameter error worse (0.232 to 0.343) on this model, so the claim that raising the abundant species gives the largest gain did not hold. Knockdowns and low-amount starts helped more.",
+    "new_text": "Do not assume a 10x raise of the abundant species will help. In one run it increased parameter error until later refits corrected it. Choose the intervention by its measured refit effect, and treat the direction of the change as something to test."
+   },
+   {
+    "id": 5,
+    "vote": 1,
+    "why": "The agent chose interventions from sensitivity scores, refit after each, and checked whether parameter error fell. Some runs (the Y raise) were not improvements, so checking the refit mattered. Predicted scores were only partly reliable.",
+    "new_text": "Optimal-design scores are only rough guides to realized gains. Run the cheapest informative intervention, refit, and check whether parameter error actually fell before committing more budget. Some runs will make error worse, so refit before deciding."
+   },
+   {
+    "id": 6,
+    "vote": 1,
+    "why": "The final hidden-species knockdown added only about 0.002 to the error reduction (0.093 to 0.091), while the earlier runs gave much larger gains. Late small-gain runs gave little value here.",
+    "new_text": "Spend the budget early and keep a reserve only if the fit is still unstable. Late runs on hidden species, once the error is already low, rarely justify their cost."
+   }
+  ],
+  "new_lessons": [
+   "Knocking down an upstream or input species (to about 0.1x) produced one of the largest parameter-error drops in this run (0.218 to 0.130). Knockdowns of input-side species are a strong candidate when raises stall.",
+   "Shorter runs (about 8 points on the measured species, cost about 21) gave gains comparable to 12-point runs. When budget is tight, prefer more runs with fewer points over fewer full-length runs, provided the points still cover the fast transient.",
+   "Measured species alone may not reveal hidden-species couplings. Interventions that change a hidden species' starting amount (or knock it down) were needed to constrain its parameters, so include at least one such intervention early."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001428,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1906,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3799,
+    "usd": 0.001428
+   }
+  }
+ }
+}

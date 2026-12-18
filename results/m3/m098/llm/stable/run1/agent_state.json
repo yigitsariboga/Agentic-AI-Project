@@ -1,0 +1,440 @@
+{
+ "plan": "**Experiment plan (budget 90; cost per run = 5 + number of Z points, since only Z is measurable)**\n\n1. **Run 1 (baseline):** Measure Z only, default starts (Z=0.15, Y=1.6), 12 points, \"early\" spacing so more than half fall in the fast-transient window. Cost 17, leaving 73.\n2. **Refit** all 9 parameters and record the values and their change from the initial guesses.\n3. **Run 2 (hidden-species raise):** Raise Y to 10x its default (16.0), measure Z with 10 early-weighted points. Cost 15, leaving 58. Y is the intervenable species with no measurement, so this run tests couplings the baseline cannot see.\n4. **Refit and compare** against Run 1. Check the residuals and whether chi2 per point jumps above about 3, which would signal mismatch rather than precision.\n5. **Run 3 (second raise, different species):** Raise Z to 10x (1.5), 10 early-weighted points. Cost 15, leaving 43. Use this only if Run 2 left Vm2/K2 or the Vm3/Kr/Ka group poorly determined. Judge it by realized error change, not predicted covariance gain.\n6. **Knockdown (Y to 0.1x) only if** a raise leaves a parameter group still unresolved. Knockdowns were less reliable in past runs, so treat this as optional.\n7. **Stopping rule:** If the last realized change in parameters is near zero or negative, stop buying new candidates and keep the budget unspent.\n8. **Reserve:** Hold back at least about 18 (roughly 20%) for one final run aimed at the worst-determined parameter group, with sampling windows matched to its sensitivity (fast window for k/kf, later window for slow terms).\n9. **Do not spend the reserve on confirmation refits.** Refit two or three more times only if parameters are still moving.\n10. **Point cap:** Keep every run at 10\u201312 points (cost 15\u201317) so that at least three to four runs fit within the 90 budget.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Baseline run measuring Z densely with early-weighted sampling to capture the fast transient, as the starting point for fitting all parameters.",
+   "cost": 17.0,
+   "remaining_budget": 73.0,
+   "fit": {
+    "max_relative_change": 11.73,
+    "chi2_per_point": 0.5268,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.00937,
+     0.0176,
+     0.0329,
+     0.0616,
+     0.116,
+     0.216,
+     0.406,
+     0.76,
+     1.42,
+     2.67,
+     5.0
+    ],
+    "values": [
+     [
+      0.175
+     ],
+     [
+      0.165
+     ],
+     [
+      0.16
+     ],
+     [
+      0.22
+     ],
+     [
+      0.184
+     ],
+     [
+      0.221
+     ],
+     [
+      0.242
+     ],
+     [
+      0.236
+     ],
+     [
+      0.268
+     ],
+     [
+      0.44
+     ],
+     [
+      0.267
+     ],
+     [
+      0.351
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising hidden Y 10x has the largest predicted A-optimal gain among candidates (score 2.4e4 vs 3.6e4 for Z raise, and Y raise better on k, Vm2, K2 groups); cost 15.",
+   "cost": 15.0,
+   "remaining_budget": 58.0,
+   "fit": {
+    "max_relative_change": 15.72,
+    "chi2_per_point": 0.4043,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.231
+     ],
+     [
+      0.352
+     ],
+     [
+      1.3
+     ],
+     [
+      9.12
+     ],
+     [
+      8.19
+     ],
+     [
+      2.77
+     ],
+     [
+      0.239
+     ],
+     [
+      0.234
+     ],
+     [
+      0.421
+     ],
+     [
+      0.222
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "v0 is the worst-determined parameter (relative uncertainty 4.5), and the Z raise gives the largest predicted A-optimal gain (21.1 to 13.4), ahead of the Y raise-0.1 and baseline options. Cost 15.",
+   "cost": 15.0,
+   "remaining_budget": 43.0,
+   "fit": {
+    "max_relative_change": 3.496,
+    "chi2_per_point": 0.641,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.72
+     ],
+     [
+      1.95
+     ],
+     [
+      1.95
+     ],
+     [
+      1.57
+     ],
+     [
+      1.2
+     ],
+     [
+      0.244
+     ],
+     [
+      0.191
+     ],
+     [
+      0.219
+     ],
+     [
+      0.266
+     ],
+     [
+      0.243
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks lowering hidden Y to 0.1x as the largest A-optimal reduction (18200 to 10200), the best remaining candidate; v0 and v1 are the worst-determined parameters.",
+   "cost": 15.0,
+   "remaining_budget": 28.0,
+   "fit": {
+    "max_relative_change": 0.2074,
+    "chi2_per_point": 0.6886,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.161
+     ],
+     [
+      0.176
+     ],
+     [
+      0.132
+     ],
+     [
+      0.164
+     ],
+     [
+      0.161
+     ],
+     [
+      0.162
+     ],
+     [
+      0.179
+     ],
+     [
+      0.215
+     ],
+     [
+      0.332
+     ],
+     [
+      0.251
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 8,
+    "spacing": "even"
+   },
+   "reason": "Remaining candidates are weak; v0 and v1 are the worst-determined parameters, and a baseline run with even spacing gives the best predicted A-optimal gain among affordable options (1390 to 1210) while keeping 15 budget for one final run.",
+   "cost": 13.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 0.0398,
+    "chi2_per_point": 0.8276,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.625,
+     1.25,
+     1.88,
+     2.5,
+     3.12,
+     3.75,
+     4.38,
+     5.0
+    ],
+    "values": [
+     [
+      0.264
+     ],
+     [
+      0.318
+     ],
+     [
+      0.215
+     ],
+     [
+      0.253
+     ],
+     [
+      0.3
+     ],
+     [
+      0.209
+     ],
+     [
+      0.211
+     ],
+     [
+      0.284
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 9,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity predicts evenly spaced Y-raise samples are the only option that resolves v0 and v1 (A-score 832 to ~1.6), which the early-spaced runs did not; cost 14 leaves 1.",
+   "cost": 14.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 0.03449,
+    "chi2_per_point": 0.8474,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.556,
+     1.11,
+     1.67,
+     2.22,
+     2.78,
+     3.33,
+     3.89,
+     4.44,
+     5.0
+    ],
+    "values": [
+     [
+      0.221
+     ],
+     [
+      0.224
+     ],
+     [
+      0.287
+     ],
+     [
+      0.391
+     ],
+     [
+      0.233
+     ],
+     [
+      0.234
+     ],
+     [
+      0.35
+     ],
+     [
+      0.895
+     ],
+     [
+      0.206
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.009707,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1200,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2073,
+    "usd": 0.00086
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 40,
+    "output_tokens": 5183,
+    "cache_read_input_tokens": 49384,
+    "cache_creation_input_tokens": 46067,
+    "usd": 0.008848
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1200,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2073,
+    "usd": 0.0008595,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

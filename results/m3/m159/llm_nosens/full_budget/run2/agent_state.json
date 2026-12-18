@@ -1,0 +1,511 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, two-species run costs 25, so about six runs)**\n\n1. **Exp 1, baseline:** reference amounts (x=0.919, y=0.807, y0=1.3), \"early\" spacing, 10 points over 0\u201355, measure x and y (cost 25). Dense early samples capture fast transients, and the decay tail gives beta_x and beta_y.\n2. **Exp 2, raise y0:** set y0 to about 10x reference (\u224813), even spacing, measure x and y (cost 25). This isolates the y0 source terms (alpha_0, alpha_y), which a plain run barely excites.\n3. **Exp 3, knock down y:** set y to 0.1x (knockdown_level), even spacing, measure x and y (cost 25). With y nearly absent, x's production via alpha_xy is suppressed, so x decays mainly by beta_x, which separates beta_x from alpha_xy.\n4. **Exp 4, raise x:** set x to about 10x reference, early spacing, measure x and y (cost 25). This gives a clean read on x's decay rate and any x feedback into y.\n5. **After each fit, check parameter uncertainty.** Prefer the experiment that most reduces the largest uncertainty. Parameters still poorly constrained after Exp 4 get priority.\n6. **Exp 5 (cost 25):** if alpha_0 or alpha_y remains weak, repeat a y0 intervention at a different level (e.g. 0.1x y0, to test the y0-driven production at low drive), with even spacing.\n7. **Exp 6 (cost 25):** a final validation or gap-filling run, chosen from the residual pattern. Use a mid-range intervention (e.g. y0 at 3x) to check for nonlinearity the earlier runs might have missed.\n8. **Time spacing:** use \"early\" when the response is fast (first ~10 time units), \"even\" for slow, late-stage behavior. Keep 10 points per run to stay within budget; use 8 points if a run must be cheaper.\n9. **Budget total:** 6 \u00d7 25 = 150. If the fit stabilizes early, stop and save budget rather than spending it on redundant runs.\n10. **Measurement choice:** always measure x and y, since both are measurable and cheap per value. y0 is not measured, so y0 interventions are inferred only through x and y responses.\n11. **Avoid default zero starts for the main fit:** starting at all zeros gives little signal for the production terms, so use reference or intervened amounts.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at reference amounts to see the natural dynamics of x and y.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 6.404,
+    "chi2_per_point": 0.4739,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0167,
+      2.82e-07
+     ],
+     [
+      0.0406,
+      3.34e-06
+     ],
+     [
+      0.0681,
+      3.69e-05
+     ],
+     [
+      0.182,
+      0.00028
+     ],
+     [
+      0.396,
+      0.00295
+     ],
+     [
+      0.662,
+      0.0313
+     ],
+     [
+      0.679,
+      0.191
+     ],
+     [
+      0.132,
+      0.662
+     ],
+     [
+      0.123,
+      0.695
+     ],
+     [
+      0.158,
+      0.624
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising y0 about 10x excites the y0-driven production terms (alpha_0, alpha_y), which the baseline run barely constrains.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.2875,
+    "chi2_per_point": 0.5257,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0218,
+      4.29
+     ],
+     [
+      0.019,
+      5.06
+     ],
+     [
+      0.0248,
+      4.29
+     ],
+     [
+      0.0261,
+      4.13
+     ],
+     [
+      0.0332,
+      2.47
+     ],
+     [
+      0.0479,
+      1.87
+     ],
+     [
+      0.0795,
+      1.23
+     ],
+     [
+      0.095,
+      0.948
+     ],
+     [
+      0.118,
+      0.664
+     ],
+     [
+      0.165,
+      0.59
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "With y held low, x production via alpha_xy is suppressed, so x decay is set mainly by beta_x; this separates beta_x from alpha_xy.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.05743,
+    "chi2_per_point": 0.9192,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.703,
+      0.0689
+     ],
+     [
+      0.981,
+      0.0828
+     ],
+     [
+      1.03,
+      0.0752
+     ],
+     [
+      1.12,
+      0.0807
+     ],
+     [
+      1.37,
+      0.0653
+     ],
+     [
+      1.14,
+      0.0834
+     ],
+     [
+      1.44,
+      0.0633
+     ],
+     [
+      1.43,
+      0.0804
+     ],
+     [
+      1.28,
+      0.0763
+     ],
+     [
+      1.15,
+      0.0694
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising x about 10x gives a clean read on x's decay rate (beta_x) and on x-driven production of y (alpha_xy), which are still uncertain after the knockdown run.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.0423,
+    "chi2_per_point": 0.8353,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      9.39,
+      0.000678
+     ],
+     [
+      8.32,
+      0.00274
+     ],
+     [
+      8.75,
+      0.0123
+     ],
+     [
+      10.1,
+      0.0537
+     ],
+     [
+      6.76,
+      0.272
+     ],
+     [
+      0.89,
+      0.789
+     ],
+     [
+      0.0498,
+      1.89
+     ],
+     [
+      0.033,
+      2.61
+     ],
+     [
+      0.0536,
+      1.22
+     ],
+     [
+      0.156,
+      0.555
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 0.1
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Low-drive y0 run tests the y0-driven production terms (alpha_0, alpha_y) at a different level than the 10x run, which the current fit has only constrained at one level.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.02439,
+    "chi2_per_point": 0.8568,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.593,
+      0.282
+     ],
+     [
+      0.147,
+      0.701
+     ],
+     [
+      0.123,
+      0.634
+     ],
+     [
+      0.148,
+      0.707
+     ],
+     [
+      0.131,
+      0.662
+     ],
+     [
+      0.127,
+      0.616
+     ],
+     [
+      0.138,
+      0.71
+     ],
+     [
+      0.141,
+      0.656
+     ],
+     [
+      0.173,
+      0.697
+     ],
+     [
+      0.163,
+      0.651
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 3
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (25) buys one final run. A mid-level y0 intervention (3x) tests the y0-driven production terms at an intermediate drive and checks for nonlinearity, while early spacing captures the fast initial transient that drives beta_y and alpha_y.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1163,
+    "chi2_per_point": 0.8472,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0162,
+      0.018
+     ],
+     [
+      0.0329,
+      0.0391
+     ],
+     [
+      0.0797,
+      0.106
+     ],
+     [
+      0.145,
+      0.179
+     ],
+     [
+      0.203,
+      0.425
+     ],
+     [
+      0.151,
+      0.758
+     ],
+     [
+      0.0809,
+      1.17
+     ],
+     [
+      0.0582,
+      1.47
+     ],
+     [
+      0.102,
+      0.991
+     ],
+     [
+      0.174,
+      0.616
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005139,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1750,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.000978
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2469,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 23396,
+    "usd": 0.004161
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1750,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.000978,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

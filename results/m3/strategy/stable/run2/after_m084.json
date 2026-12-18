@@ -1,0 +1,99 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Raise or knock down starting amounts (about 10x up, or near zero for knockdown) of the species that drive the unidentified parameters. Plain default-start runs often leave rate constants flat and unidentifiable, while these interventions moved parameter error the most.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Raising starting amounts of the upstream and driving species (x1, R, x2, x3) cut mean parameter error from about 0.61 to 0.17 over the first few runs. Default-start data alone left the error high."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Refit after every experiment and pick the next intervention from the parameter with the largest remaining relative uncertainty or the largest predicted drop in a sensitivity-based score. Stop early only when refits no longer move the estimates and the score is low; otherwise spend the budget.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Refitting after every run and choosing the next intervention from the largest remaining uncertainty or sensitivity score drove steady error reduction. The run used the full budget (209 of 210), so the early-stop advice did not apply here."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Use about 8 points per run and cost-efficient settings: early-weighted spacing for fast transients, even spacing for slow trends. Measure only the species that the target parameter affects when possible, because each measured value adds cost.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m084",
+     "vote": 1,
+     "why": "Eight points per run with early spacing for intervention transients kept each run near cost 29 and gave informative fits. The one 10-point run was affordable but offered little extra."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Knocking a species down to near zero gave a smaller error gain than raising it 10x in this run, so prefer raising starting amounts first and use knockdowns mainly to isolate a step that a raise cannot separate.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 5,
+   "text": "Before running, compute cost per run (points x measured species) and divide the budget to get the number of runs; plan a sequence only loosely and let the refit ranking choose each intervention.",
+   "score": 1,
+   "added": "m084"
+  },
+  {
+   "id": 6,
+   "text": "Measuring all observable species in every run cost no extra per species beyond the per-point cost here, and it let each refit constrain several downstream steps at once.",
+   "score": 1,
+   "added": "m084"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "Raising starting amounts of the upstream and driving species (x1, R, x2, x3) cut mean parameter error from about 0.61 to 0.17 over the first few runs. Default-start data alone left the error high."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Refitting after every run and choosing the next intervention from the largest remaining uncertainty or sensitivity score drove steady error reduction. The run used the full budget (209 of 210), so the early-stop advice did not apply here.",
+    "new_text": "Refit after every experiment and pick the next intervention from the parameter with the largest remaining relative uncertainty or the largest predicted drop in a sensitivity-based score. Stop early only when refits no longer move the estimates and the score is low; otherwise spend the budget."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "Eight points per run with early spacing for intervention transients kept each run near cost 29 and gave informative fits. The one 10-point run was affordable but offered little extra."
+   }
+  ],
+  "new_lessons": [
+   "Knocking a species down to near zero gave a smaller error gain than raising it 10x in this run, so prefer raising starting amounts first and use knockdowns mainly to isolate a step that a raise cannot separate.",
+   "Before running, compute cost per run (points x measured species) and divide the budget to get the number of runs; plan a sequence only loosely and let the refit ranking choose each intervention.",
+   "Measuring all observable species in every run cost no extra per species beyond the per-point cost here, and it let each refit constrain several downstream steps at once."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001094,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1156,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4124,
+    "usd": 0.001094
+   }
+  }
+ }
+}

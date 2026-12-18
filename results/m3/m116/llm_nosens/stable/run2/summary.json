@@ -1,0 +1,245 @@
+{
+  "model": "m116",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 5,
+  "budget_used": 149.0,
+  "budget": 150.0,
+  "param_ids": [
+    "parameter_0",
+    "parameter_1",
+    "parameter_2",
+    "parameter_3",
+    "parameter_4",
+    "parameter_5",
+    "parameter_6",
+    "parameter_8",
+    "parameter_9",
+    "parameter_10",
+    "parameter_11",
+    "parameter_13",
+    "parameter_15",
+    "parameter_16",
+    "parameter_17",
+    "parameter_18",
+    "parameter_19"
+  ],
+  "true_params": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "initial_guess": [
+    1.3810403279843209,
+    19.167120496798784,
+    3.3533146597649806,
+    1.9378633621701917,
+    5.628541232468072,
+    5.126744274878701,
+    0.16407264234682503,
+    0.43299024908387873,
+    0.19697116406313714,
+    9.99290834156057,
+    0.4866850382069992,
+    1.3759630952237738,
+    0.17897913695986273,
+    8.245161690138497,
+    0.8115574004753003,
+    0.9620080870726506,
+    0.4472841307380543
+  ],
+  "estimate": [
+    0.9244654979967657,
+    6.10099174208603,
+    11.034065386677444,
+    4.0813684830738195,
+    7.896541799912509,
+    10.389429854224566,
+    2.2056407448696485,
+    26.744589938973014,
+    12.225205558746365,
+    1.252743842964703,
+    1.133885717423746,
+    1.1881444163404098,
+    1.736766740577744,
+    2.959041671966359,
+    1.3632301015815755,
+    1.0094865385659835,
+    1.0254040405987124
+  ],
+  "scored_params": [
+    "parameter_0",
+    "parameter_1",
+    "parameter_2",
+    "parameter_3",
+    "parameter_4",
+    "parameter_5",
+    "parameter_9",
+    "parameter_10",
+    "parameter_11",
+    "parameter_13",
+    "parameter_17",
+    "parameter_18",
+    "parameter_19"
+  ],
+  "param_error_initial": 0.42176016412358597,
+  "param_error_final": 0.25107038967979994,
+  "param_error_all_initial": 0.48792733013038886,
+  "param_error_all_final": 0.3379751976621079,
+  "heldout_error_initial": 1.286664506582367,
+  "heldout_error_final": 0.06942639966183191,
+  "not_identifiable_fim": [
+    "parameter_0",
+    "parameter_3",
+    "parameter_6",
+    "parameter_8",
+    "parameter_15",
+    "parameter_16"
+  ],
+  "n_identifiable_learned": 11,
+  "n_params": 17,
+  "llm_cost_usd": 0.0051626499999999995,
+  "llm_usage": {
+    "total_usd": 0.005163,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1291,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2216,
+        "usd": 0.000923
+      },
+      "executor": {
+        "calls": 5,
+        "input_tokens": 20,
+        "output_tokens": 1918,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 26230,
+        "usd": 0.00424
+      }
+    }
+  },
+  "strategy_used": "- (score 4) Start with one baseline run (no intervention, all measurable species, evenly spaced over the full time range), then refit. A baseline refit can look worse than the starting guess, so judge it by error rather than chi2 and treat it only as a reference for later interventions.\n- (score 4) Use early spacing for intervention runs to catch fast transients. Keep buying runs while the max relative change in parameters is still above about 0.1 or chi2 per point is well away from 1.\n- (score 4) Measuring all measurable species in every run costs little extra (1 per value) and each run then constrains several parameter groups at once. Prefer full measurement over narrow measurement when the budget is limited.\n- (score 3) Use initial-amount raises (about 10x or 5x) on species that drive decay terms; they gave the largest gains among interventions. Knockdowns of a species whose input is weak or already constrained can give no gain, so check the baseline fit before spending on one.\n- (score 3) Track the drop in parameter error per run. Once a run gives only a small gain (about 0.01 or less in this run's terms), further runs of the same kind are low value. Spend the remaining budget on a species or group that is still poorly constrained rather than repeating a run type.\n- (score 2) Do not trust a 'max relative change' that is very large (above 1) as a stopping signal; it can reflect poorly identified parameters rather than real progress. Use the drop in parameter error per run instead.\n- (score 2) A perturbation can make parameter error worse even when chi2 per point stays near 1 (here error rose from 0.352 to 0.717 after a hidden-species raise). After each run, compare parameter error or refit from several starting points, and do not assume a new run type will help.\n- (score 2) Raising a hidden species is risky when its effects are unknown; prefer raising measured species that feed the poorly constrained terms, and try a hidden-species intervention only if the earlier runs leave a clearly identified gap.\n- (score 1) If a production input is zero by default, you cannot raise it by a multiplier. Instead, raise or knock down the species that input feeds, or set the input to a fixed nonzero value, and use the response to constrain its term.\n- (score 1) Check chi2 per point after each run. Values rising well above 1 (e.g. 2 to 4) after an intervention signal model misfit or unstable fitting, so refit or re-examine the data before buying more runs of the same type.\n- (score 1) Raise the measured species that forms or feeds the complex the loosely constrained parameters act on (early-spaced, 5-10x). It usually gives the largest error drop in one run.\n- (score 1) Do not spend a tail run on an unperturbed sample once the baseline exists; it adds little. Spend the last budget on one intervention aimed at the weakest parameter group.\n- (score 1) A hidden-species knockdown can raise parameter error even with chi2 per point near 1. After any intervention, refit from several starts and compare error before keeping it.",
+  "plan": "**Experiment plan (budget 150; cost = 5 + 2 measured species \u00d7 points)**\n\n1. **Run 1, baseline:** no intervention, measure species_2 and species_5, 12 evenly spaced points over 0\u201320 (cost 29). This is the reference fit.\n2. **Refit from several starting points** and record the parameter error. Judge by error, not chi2 alone.\n3. **Run 2, early-spaced raise of species_5 (about 10x):** 12 points, dense in 0\u20135 to catch fast transients (cost 29). species_5 is measured and likely feeds the complex the loosely constrained parameters act on.\n4. **Refit and compare error drop.** If the gain is above about 0.01, keep going with the same logic on the next weakest group.\n5. **Run 3, early-spaced raise of species_2 (about 5\u201310x):** 12 points (cost 29). Use it if parameter_0/1/2/3 group (the species_2 side) is still poorly constrained after Run 2.\n6. **Run 4, raise of a hidden driver of decay terms (species_0 or species_1, 5\u201310x):** only if a clear gap remains in the decay-related parameters after Runs 1\u20133. Hidden-species interventions are risky, so refit from several starts and confirm error falls before keeping it.\n7. **Run 5, final intervention on the weakest group:** choose the run type that gave the largest error drop so far, applied to the least-identified parameters. Avoid unperturbed repeat runs.\n8. **Budget split:** 5 runs at 12 points each = 145 total, leaving 5 as a margin. Alternatively, use 6 runs at 10 points each (150) if more interventions look more useful than resolution.\n9. **Stopping rule:** stop when the error drop per run falls below about 0.01, or when chi2 per point stays near 1 with no further gain. Ignore max relative change if it is above 1, since that can reflect poorly identified parameters.\n10. **Watch for regression:** if a run raises chi2 per point well above 1 (2\u20134) or increases parameter error, refit and re-examine before buying more runs of that type.",
+  "profile_likelihood": {
+    "parameter_0": {
+      "estimate": 0.9244654979967657,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_1": {
+      "estimate": 6.10099174208603,
+      "ci95_low": 1.5324998375697894,
+      "ci95_high": 24.288485600121216,
+      "identifiable": true
+    },
+    "parameter_2": {
+      "estimate": 11.034065386677444,
+      "ci95_low": 6.962024595198816,
+      "ci95_high": 17.487815116515883,
+      "identifiable": true
+    },
+    "parameter_3": {
+      "estimate": 4.0813684830738195,
+      "ci95_low": 0.40813684830738184,
+      "ci95_high": 40.8136848307382,
+      "identifiable": true
+    },
+    "parameter_4": {
+      "estimate": 7.896541799912509,
+      "ci95_low": 3.1436699131205885,
+      "ci95_high": 19.83521620304847,
+      "identifiable": true
+    },
+    "parameter_5": {
+      "estimate": 10.389429854224566,
+      "ci95_low": 6.555287071484773,
+      "ci95_high": 16.46613664951277,
+      "identifiable": true
+    },
+    "parameter_6": {
+      "estimate": 2.2056407448696485,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_8": {
+      "estimate": 26.744589938973014,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_9": {
+      "estimate": 12.225205558746365,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_10": {
+      "estimate": 1.252743842964703,
+      "ci95_low": 0.4987263067509926,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_11": {
+      "estimate": 1.133885717423746,
+      "ci95_low": 0.4514080346945898,
+      "ci95_high": 2.848192148479214,
+      "identifiable": true
+    },
+    "parameter_13": {
+      "estimate": 1.1881444163404098,
+      "ci95_low": 0.47300881179821697,
+      "ci95_high": 1.8830819971185984,
+      "identifiable": true
+    },
+    "parameter_15": {
+      "estimate": 1.736766740577744,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_16": {
+      "estimate": 2.959041671966359,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_17": {
+      "estimate": 1.3632301015815755,
+      "ci95_low": 0.5427116785539976,
+      "ci95_high": 5.427116785539977,
+      "identifiable": true
+    },
+    "parameter_18": {
+      "estimate": 1.0094865385659835,
+      "ci95_low": 0.6369429456620951,
+      "ci95_high": 1.5999283428543605,
+      "identifiable": true
+    },
+    "parameter_19": {
+      "estimate": 1.0254040405987124,
+      "ci95_low": 0.40822070127687676,
+      "ci95_high": 2.5756984963950043,
+      "identifiable": true
+    }
+  }
+}

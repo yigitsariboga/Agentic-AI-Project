@@ -1,0 +1,509 @@
+{
+ "plan": "1. **Run 1 (baseline, cost 25):** Measure both M and P with 10 points, early-dense spacing, over t = 0 to 60, starting from the reference amounts (M = 1, P = 1). Early spacing captures the fast transients that set the TC and TL rates.\n2. **Refit after Run 1.** Check the per-parameter uncertainty, and identify the least-identified parameter group (likely the DBT block, since its J and Keq terms are weakly constrained, and the mRNA/protein degradation terms).\n3. **Run 2 (cost 25):** Raise the species most tied to the least-identified group by 10x, using the same 10-point early spacing and measuring both M and P. Choose between raising M and raising P based on the refit, not on network position, since a raise of the upstream species raised error in an earlier run.\n4. **Run 3 (cost 25):** Knock down the other species to 0.1x. This is a different intervention type on a different species, so it probes a separate parameter subspace.\n5. **Refit after Runs 2\u20133.** Compare mean error and the least-certain parameters. If a run gained less than about 0.01 in mean error, move to a different species or factor rather than repeating the same type.\n6. **Runs 4\u20135 (cost 25 each):** Each run targets whichever parameter is still least certain after the latest refit, using a knockdown or raise on a species not yet perturbed in that direction (for example, a 0.1x knockdown of M if only raises have been done on it). Re-fit after each run.\n7. **Run 6 (cost 25, last run):** Reserve for a refit-driven choice. Do not spend it on a plain baseline with different spacing, since baselines add little after the early runs. Use it on the intervention the refit predicts will most shrink the remaining weak parameters.\n8. **Budget split:** 6 runs \u00d7 25 = 150, using the full budget with 10 time points and both species per run. If the fit stops moving early, shorten later runs to about 8 points (cost 21) and keep the saved budget for one more distinct intervention.\n9. **Stopping rule:** Stop only when the least-identified parameters have stopped moving across two refits, and at least one knockdown of each observed species has been tried.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run with early-dense spacing to capture fast transients and anchor all parameters before perturbing species.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 21.23,
+    "chi2_per_point": 0.6437,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.01,
+      0.845
+     ],
+     [
+      1.13,
+      0.996
+     ],
+     [
+      0.875,
+      1.09
+     ],
+     [
+      1.07,
+      0.811
+     ],
+     [
+      1.05,
+      0.797
+     ],
+     [
+      0.836,
+      0.633
+     ],
+     [
+      2.23,
+      0.0724
+     ],
+     [
+      1.44,
+      2.96
+     ],
+     [
+      0.603,
+      0.284
+     ],
+     [
+      1.77,
+      2.91
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "P"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows a P 0.1x knockdown gives the largest predicted reduction in the weakly identified parameter score (~5e6 to 4e4), better than the M knockdown or raises.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 212.0,
+    "chi2_per_point": 0.698,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.998,
+      0.104
+     ],
+     [
+      1.07,
+      0.106
+     ],
+     [
+      1.33,
+      0.103
+     ],
+     [
+      1.3,
+      0.128
+     ],
+     [
+      1.61,
+      0.104
+     ],
+     [
+      2.44,
+      0.111
+     ],
+     [
+      4.48,
+      0.103
+     ],
+     [
+      5.78,
+      0.108
+     ],
+     [
+      7.07,
+      0.0963
+     ],
+     [
+      9.0,
+      0.098
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows an M 0.1x knockdown cuts the weak-parameter score from about 133000 to about 151, the largest gain among candidates, and M has not been perturbed yet.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 22.74,
+    "chi2_per_point": 0.7966,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.0798,
+      0.826
+     ],
+     [
+      0.0897,
+      0.953
+     ],
+     [
+      0.0903,
+      0.788
+     ],
+     [
+      0.0971,
+      0.66
+     ],
+     [
+      0.118,
+      0.148
+     ],
+     [
+      0.0985,
+      0.000285
+     ],
+     [
+      0.124,
+      0.000216
+     ],
+     [
+      0.123,
+      0.000274
+     ],
+     [
+      0.11,
+      0.00026
+     ],
+     [
+      0.099,
+      0.000237
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Predicted to give the largest drop in the weak-parameter score (930 to 600) among candidates; P has not been raised yet.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 768.7,
+    "chi2_per_point": 0.8496,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      1.01,
+      12.2
+     ],
+     [
+      0.891,
+      10.6
+     ],
+     [
+      0.921,
+      10.2
+     ],
+     [
+      1.05,
+      9.59
+     ],
+     [
+      0.843,
+      10.6
+     ],
+     [
+      0.791,
+      7.83
+     ],
+     [
+      0.507,
+      6.62
+     ],
+     [
+      0.235,
+      3.08
+     ],
+     [
+      1.23,
+      2.68
+     ],
+     [
+      0.68,
+      2.3
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "M"
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows an M 0.1x knockdown gives the largest drop in the a-optimal score (81100 to 15800) among candidates; the even spacing samples later times the early run missed, which helps the DBT parameters.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.8893,
+    "chi2_per_point": 0.7447,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     6.0,
+     12.0,
+     18.0,
+     24.0,
+     30.0,
+     36.0,
+     42.0,
+     48.0,
+     54.0,
+     60.0
+    ],
+    "values": [
+     [
+      0.0971,
+      0.000317
+     ],
+     [
+      0.0949,
+      0.000306
+     ],
+     [
+      0.1,
+      0.000227
+     ],
+     [
+      0.121,
+      0.000255
+     ],
+     [
+      0.1,
+      0.000255
+     ],
+     [
+      0.0907,
+      0.000255
+     ],
+     [
+      0.0934,
+      0.000311
+     ],
+     [
+      0.0921,
+      0.000296
+     ],
+     [
+      0.112,
+      0.000317
+     ],
+     [
+      0.105,
+      0.000296
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "P",
+     "factor": 10
+    },
+    "measure": [
+     "M",
+     "P"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity predicts a 10x P raise gives the largest drop in the a-optimal score (269000 to 177000) of the remaining options, and it uses the last 25 budget units.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 78.74,
+    "chi2_per_point": 0.7523,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.06,
+     0.129,
+     0.278,
+     0.6,
+     1.29,
+     2.78,
+     6.0,
+     12.9,
+     27.8,
+     60.0
+    ],
+    "values": [
+     [
+      0.978,
+      8.41
+     ],
+     [
+      0.919,
+      8.51
+     ],
+     [
+      1.04,
+      10.8
+     ],
+     [
+      0.933,
+      8.48
+     ],
+     [
+      0.83,
+      9.41
+     ],
+     [
+      0.805,
+      7.87
+     ],
+     [
+      0.602,
+      5.61
+     ],
+     [
+      0.279,
+      2.58
+     ],
+     [
+      1.63,
+      3.11
+     ],
+     [
+      0.769,
+      2.51
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.009072,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1123,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2088,
+    "usd": 0.000823
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 4180,
+    "cache_read_input_tokens": 29527,
+    "cache_creation_input_tokens": 46880,
+    "usd": 0.008249
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1123,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2088,
+    "usd": 0.0008229,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

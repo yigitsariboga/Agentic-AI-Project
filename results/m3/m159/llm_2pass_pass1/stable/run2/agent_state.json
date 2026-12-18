@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so about 6 runs)**\n\n1. **Baseline (reference start x=0.919, y=0.807, y0=1.3):** measure x and y at 10 even times over 0\u201355 (cost 25). This gives the reference trajectory and the overall time scales.\n2. **Early-dense run (same start):** use \"early\" spacing with 10 points on x and y to resolve the fast transient, which is most sensitive to the large alpha_xy (initial guess 6.13).\n3. **Knock down y0 (set to 0.1 \u00d7 reference, x and y at reference):** isolates alpha_0, since y0's contribution is nearly invisible in the baseline.\n4. **Knock down x (set to 0.1 \u00d7 reference):** isolates beta_x and the x\u2192y coupling alpha_xy, separating them from the y-self terms.\n5. **Knock down y (set to 0.1 \u00d7 reference):** isolates beta_y and alpha_y, which govern y's own decay and production.\n6. **Final run, chosen after fitting:** start from a factor-10 perturbation of whichever parameter still has the widest fit uncertainty (likely alpha_y or beta_x), or repeat the baseline with late-weighted spacing to pin down slow dynamics.\n\n**Rationale:** Runs 3\u20135 break the degeneracy between the coupled terms that a single plain trajectory cannot separate. Re-fit after each run and adjust run 6 based on which parameter's confidence interval remains widest.\n\n**Budget split:** 6 \u00d7 25 = 150, with 10 points per run on x and y. If fitting shows a parameter is already well determined, shorten a run to 8 points (21 each) to keep a reserve.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference trajectory at default start to see overall time scales before interventions.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 4.553,
+    "chi2_per_point": 0.644,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.739,
+      0.188
+     ],
+     [
+      0.172,
+      0.658
+     ],
+     [
+      0.105,
+      0.897
+     ],
+     [
+      0.13,
+      0.684
+     ],
+     [
+      0.142,
+      0.688
+     ],
+     [
+      0.126,
+      0.724
+     ],
+     [
+      0.137,
+      0.546
+     ],
+     [
+      0.144,
+      0.585
+     ],
+     [
+      0.154,
+      0.558
+     ],
+     [
+      0.158,
+      0.624
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 0.1
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity analysis shows y0 starting-amount reduction is the only candidate that makes alpha_0, alpha_y, and beta_y identifiable (score drops from 3.4e7 to 0.03).",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.3162,
+    "chi2_per_point": 0.6926,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0158,
+      0.000735
+     ],
+     [
+      0.0346,
+      0.00161
+     ],
+     [
+      0.0847,
+      0.00336
+     ],
+     [
+      0.148,
+      0.00904
+     ],
+     [
+      0.294,
+      0.0175
+     ],
+     [
+      0.588,
+      0.06
+     ],
+     [
+      0.628,
+      0.253
+     ],
+     [
+      0.131,
+      0.723
+     ],
+     [
+      0.112,
+      0.707
+     ],
+     [
+      0.165,
+      0.594
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Knocking x down to 0.1 gives the largest predicted reduction in uncertainty (a-optimal score 0.029 to 0.021) and separates the x-driven terms.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.08097,
+    "chi2_per_point": 0.9211,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0733,
+      4.73e-06
+     ],
+     [
+      0.0824,
+      2.63e-05
+     ],
+     [
+      0.083,
+      0.00011
+     ],
+     [
+      0.0892,
+      0.000536
+     ],
+     [
+      0.108,
+      0.00193
+     ],
+     [
+      0.0905,
+      0.0105
+     ],
+     [
+      0.113,
+      0.0305
+     ],
+     [
+      0.113,
+      0.121
+     ],
+     [
+      0.101,
+      0.251
+     ],
+     [
+      0.091,
+      0.308
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising y tenfold gives the largest predicted reduction in the A-optimal uncertainty score (0.021 to 0.008), mainly tightening beta_y and alpha_y.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.112,
+    "chi2_per_point": 0.862,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.00901,
+      9.83
+     ],
+     [
+      0.0101,
+      8.54
+     ],
+     [
+      0.0112,
+      8.19
+     ],
+     [
+      0.0136,
+      7.64
+     ],
+     [
+      0.0125,
+      8.32
+     ],
+     [
+      0.0156,
+      6.0
+     ],
+     [
+      0.0183,
+      4.98
+     ],
+     [
+      0.0301,
+      2.83
+     ],
+     [
+      0.0986,
+      0.653
+     ],
+     [
+      0.151,
+      0.575
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows holding y0 low gives the largest drop in the A-optimal score (0.0105 to 0.0059), mainly tightening alpha_0, which is the least certain parameter.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.07798,
+    "chi2_per_point": 0.9019,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      1.15,
+      0.0632
+     ],
+     [
+      1.16,
+      0.096
+     ],
+     [
+      1.0,
+      0.0865
+     ],
+     [
+      1.04,
+      0.107
+     ],
+     [
+      0.795,
+      0.112
+     ],
+     [
+      0.69,
+      0.116
+     ],
+     [
+      0.695,
+      0.143
+     ],
+     [
+      0.677,
+      0.137
+     ],
+     [
+      0.815,
+      0.148
+     ],
+     [
+      0.766,
+      0.139
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising x tenfold gives the largest reduction in the A-optimal score (0.0059 to 0.0041), tightening beta_x, alpha_xy and alpha_0 with the final 25 budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.01622,
+    "chi2_per_point": 0.7403,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      9.05,
+      0.000468
+     ],
+     [
+      8.58,
+      0.0022
+     ],
+     [
+      9.86,
+      0.013
+     ],
+     [
+      8.98,
+      0.0475
+     ],
+     [
+      6.66,
+      0.241
+     ],
+     [
+      0.906,
+      0.793
+     ],
+     [
+      0.0591,
+      1.6
+     ],
+     [
+      0.0391,
+      2.19
+     ],
+     [
+      0.0714,
+      1.41
+     ],
+     [
+      0.177,
+      0.606
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.007304,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1433,
+    "cache_read_input_tokens": 821,
+    "cache_creation_input_tokens": 0,
+    "usd": 0.000725
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 3927,
+    "cache_read_input_tokens": 25527,
+    "cache_creation_input_tokens": 34851,
+    "usd": 0.006579
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1433,
+    "cache_read_input_tokens": 821,
+    "cache_creation_input_tokens": 0,
+    "usd": 0.0007251,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,121 @@
+{
+  "model": "m157",
+  "agent": "llm_nosens",
+  "stopping": "stable",
+  "run": 0,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "true_params": [
+    0.9,
+    1.1,
+    0.8,
+    0.8,
+    0.0001,
+    1.7
+  ],
+  "initial_guess": [
+    0.6019827515944028,
+    0.11081870762030886,
+    0.6244765586593175,
+    1.0658241065401866,
+    0.00013442839985860125,
+    0.2853985038556453
+  ],
+  "estimate": [
+    0.8704871678987831,
+    1.1173906184743465,
+    0.8073493362906429,
+    0.7959826248999501,
+    0.00013547040410995934,
+    1.6641672824925813
+  ],
+  "scored_params": [
+    "beta_x",
+    "beta_y",
+    "alpha_y",
+    "alpha_0",
+    "k",
+    "alpha_k"
+  ],
+  "param_error_initial": 0.38451595372295255,
+  "param_error_final": 0.028091124078492097,
+  "param_error_all_initial": 0.38451595372295255,
+  "param_error_all_final": 0.028091124078492097,
+  "heldout_error_initial": 0.9483191218721234,
+  "heldout_error_final": 0.02503903484194545,
+  "not_identifiable_fim": [],
+  "n_identifiable_learned": 6,
+  "n_params": 6,
+  "llm_cost_usd": 0.00623222,
+  "llm_usage": {
+    "total_usd": 0.006232,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1463,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1939,
+        "usd": 0.000974
+      },
+      "executor": {
+        "calls": 7,
+        "input_tokens": 26,
+        "output_tokens": 2967,
+        "cache_read_input_tokens": 5247,
+        "cache_creation_input_tokens": 29755,
+        "usd": 0.005258
+      }
+    }
+  },
+  "strategy_used": "- (score 5) Start with one unperturbed reference run measuring the observable species over the full time horizon (about 10 evenly spaced points). It shows the overall dynamics, but it usually leaves some parameters weakly constrained, so plan perturbations next.\n- (score 4) Follow the reference run with interventions that change the system: raise a starting amount (about 5x) to excite fast transients, or knock a species down (to about 0.1x) to isolate its own decay and production terms. Vary one species per run, and include hidden species as intervention targets even though they cannot be measured. Each such run should reduce the parameter error sharply, as the reference run alone did not.\n- (score 4) Do not treat a small max-relative-change as a stop signal unless it has actually dropped below a few percent across consecutive refits. If it stays large (hundreds or more) after several runs, some parameters are still unidentifiable, so plan the next run around the parameter with the largest uncertainty rather than assuming convergence.\n- (score 3) Knocking down a hidden or downstream species can increase error. Raising a hidden species' starting amount (about 10x) was more informative than knocking it down, so prefer raises for hidden targets.\n- (score 3) Re-check the ranking of remaining interventions after every refit. The most useful run was not always the one planned in advance (a Y raise beat the planned X raise), so choose each next run from the current uncertainty.\n- (score 2) Rank candidate interventions by the parameter error they actually reduce after each refit, not by a fixed rule about which species is the driver. Hidden-species raises can be the most informative, so test them early rather than deferring them.\n- (score 2) Do not assume the fit has converged just because the budget is nearly spent. If the max relative change is still above about 0.5 after the planned runs, keep using the remaining budget on the parameter with the largest uncertainty.\n- (score 2) Max relative change is not monotone across refits (it jumped to 182 then fell to 0.04 and rose to 0.21). Judge convergence by the parameter error trend and by stability across at least two consecutive refits, not by one value.\n- (score 1) Use about 10 points per run (cost ~25 of a 150 budget), giving 5 to 6 experiments. Use early-dense spacing for perturbation runs and even spacing for source or initial-amount runs. Do not assume a reserve is left; plan the total number of runs against the budget from the start.\n- (score 1) Expect a raise of a starting amount to sometimes increase parameter error (here a 5x Z raise did, 0.274 to 0.309). If a run makes the fit worse, do not assume that species is informative; check the next candidate and consider a milder factor (2 to 3x) before repeating a large raise.\n- (score 1) Hidden upstream species raises (about 5x to 10x) were the most informative runs. A raise of a measured product (x3p) gave only a small gain, so test hidden upstream raises before measured-product raises.\n- (score 1) Do not trust max relative change to judge progress. Watch the parameter error trend across refits; a large max change can coexist with a rapidly falling error, and the final run may give the biggest drop.\n- (score 1) Plan a fixed total run count from the budget at the start, then spend the last slot on the hidden species or parameter with the largest remaining uncertainty; the final run is often the most valuable.",
+  "plan": "**Experiment plan (budget 150; each 10-point run costs 25, so 6 runs fit exactly)**\n\n1. **Run 1, reference:** default amounts (x=0, y=0.8, y0=0.1), measure x and y at 10 evenly spaced points over t=0\u201317.5. This gives the overall dynamics and the first refit.\n2. **Run 2, hidden upstream raise:** raise y0 about 10x (to ~1.0), measure x and y with early-dense spacing. y0 is hidden and likely drives the alpha_0 and alpha_y production terms, so the raise should excite those fast transients.\n3. **Run 3, measured-state raise:** set x to about 0.977 (x starts at 0 by default, so this is the reference-scale starting amount), measure with even spacing. This isolates beta_x decay and any x-dependent feedback into k and alpha_k.\n4. **Run 4, knock down y:** set y to 0.1x (0.08), early-dense spacing. This isolates beta_y and the y production terms with less cross-talk from y decay.\n5. **Run 5, raise y:** raise y to about 5x (4.0) if the refits still leave k or alpha_k poorly constrained. This tests the nonlinear term directly. If Run 3 or 4 already reduced those errors, use a milder 2\u20133x raise instead.\n6. **Run 6, final slot:** after refitting, pick the parameter with the largest remaining uncertainty (likely k/alpha_k or alpha_0). Choose between a y0 knockdown (0.1x) and a repeat y0 raise at 2\u20133x, and use it to fix that parameter.\n\n**Rules across runs:**\n- Vary one species per run, and rank candidates by the error actually reduced after each refit.\n- Judge convergence by the parameter error trend across at least two consecutive refits, not by a single max-relative-change value.\n- Spend the full budget; do not hold back a reserve.",
+  "profile_likelihood": {
+    "beta_x": {
+      "estimate": 0.8704871678987831,
+      "ci95_low": 0.5492402718615003,
+      "ci95_high": 1.3796291865275356,
+      "identifiable": true
+    },
+    "beta_y": {
+      "estimate": 1.1173906184743465,
+      "ci95_low": 0.7050258173796544,
+      "ci95_high": 1.7709447845399051,
+      "identifiable": true
+    },
+    "alpha_y": {
+      "estimate": 0.8073493362906429,
+      "ci95_low": 0.5094029932937905,
+      "ci95_high": 1.279562467025038,
+      "identifiable": true
+    },
+    "alpha_0": {
+      "estimate": 0.7959826248999501,
+      "ci95_low": 0.5022310832592463,
+      "ci95_high": 1.261547443521259,
+      "identifiable": true
+    },
+    "k": {
+      "estimate": 0.00013547040410995934,
+      "ci95_low": 1.3547040410995943e-05,
+      "ci95_high": 0.0003402862699549264,
+      "identifiable": true
+    },
+    "alpha_k": {
+      "estimate": 1.6641672824925813,
+      "ci95_low": 1.0500185693323385,
+      "ci95_high": 2.637527397139003,
+      "identifiable": true
+    }
+  }
+}

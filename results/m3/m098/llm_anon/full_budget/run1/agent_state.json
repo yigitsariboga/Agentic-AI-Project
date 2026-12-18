@@ -1,0 +1,445 @@
+{
+ "plan": "**Experiment plan (budget 90; each experiment with 10 sp1 points costs 15, so about six experiments total)**\n\n1. **Baseline (reference amounts, sp1 and sp2 at 0.15 and 1.6), 10 even time points over t=0\u20135, cost 15.** This is the single anchor run, measuring sp1 only.\n2. **Immediately after the baseline, refit, then re-rank parameter sensitivity and identifiability.** Do not run more plain baselines.\n3. **Knock down sp2 to 0.1\u00d7 (about 0.16), early spacing, 10 points, cost 15.** sp2 is intervenable but not measurable, so its effect shows up only through sp1. Early points catch the fast transient.\n4. **Raise sp1 10\u00d7 (1.5), early spacing, 10 points, cost 15.** This is an upstream raise, which the notes flag as informative even when sp1 is not the most abundant species.\n5. **Next, take the top-ranked still-uncertain parameter after refit 4.** Choose between a sp2 raise (about 5\u201310\u00d7, to probe sp2-driven terms) and a sp1 knockdown to 0.1\u00d7 (early spacing). Vary intervention type and target; avoid repeating the same raise.\n6. **Final purchase, roughly 15 cost, on the next top-ranked parameter** (a different species or type than run 5).\n7. **Stop early** if the last two refits move every parameter by less than about 0.1 in log10 and the ranking points at only one hard-to-identify parameter. In that case, spend the leftover budget on that parameter's best intervention.\n8. **Judge each run by the refit error after it, not by its predicted score.** Expect some runs to worsen the fit temporarily; keep buying informative perturbations while refits still move parameters substantially.\n9. **Spacing rule:** even spacing for the baseline; early spacing for every perturbation so fast transients are resolved.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline anchor run at reference conditions, as planned, to fit the system before perturbations.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 45.32,
+    "chi2_per_point": 11.2,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.283
+     ],
+     [
+      0.294
+     ],
+     [
+      1.15
+     ],
+     [
+      0.251
+     ],
+     [
+      0.217
+     ],
+     [
+      0.28
+     ],
+     [
+      0.412
+     ],
+     [
+      0.204
+     ],
+     [
+      0.24
+     ],
+     [
+      0.303
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp1",
+     "factor": 10
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows the 10x sp1 raise with early sampling gives the largest predicted reduction in uncertainty for the remaining parameters.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 118.7,
+    "chi2_per_point": 2.657,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.91
+     ],
+     [
+      2.23
+     ],
+     [
+      1.84
+     ],
+     [
+      1.39
+     ],
+     [
+      1.1
+     ],
+     [
+      0.307
+     ],
+     [
+      0.219
+     ],
+     [
+      0.249
+     ],
+     [
+      0.267
+     ],
+     [
+      0.237
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "sp2"
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Planned run 3: knock sp2 down to 0.1x with early sampling to probe the sp2-driven terms, which are not yet constrained by the baseline and sp1-raise data.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 415.3,
+    "chi2_per_point": 2.149,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.137
+     ],
+     [
+      0.146
+     ],
+     [
+      0.154
+     ],
+     [
+      0.154
+     ],
+     [
+      0.185
+     ],
+     [
+      0.142
+     ],
+     [
+      0.144
+     ],
+     [
+      0.142
+     ],
+     [
+      0.167
+     ],
+     [
+      0.168
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 10
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity predicts a 10x sp2 raise cuts the largest uncertainties (par1, par2, par5, par6) far more than any sp1 knockdown; sp2 raise has not been tried yet.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 4.69,
+    "chi2_per_point": 1.608,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.243
+     ],
+     [
+      0.371
+     ],
+     [
+      1.18
+     ],
+     [
+      10.9
+     ],
+     [
+      7.66
+     ],
+     [
+      2.37
+     ],
+     [
+      0.224
+     ],
+     [
+      0.231
+     ],
+     [
+      0.438
+     ],
+     [
+      0.264
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 10
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows even spacing of a 10x sp2 raise cuts par1 and par2 uncertainty far more than early spacing or other interventions, and par1/par2 are the still-unidentified parameters.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 10.2,
+    "chi2_per_point": 0.5695,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.234
+     ],
+     [
+      0.225
+     ],
+     [
+      0.265
+     ],
+     [
+      0.308
+     ],
+     [
+      0.491
+     ],
+     [
+      0.191
+     ],
+     [
+      0.229
+     ],
+     [
+      0.301
+     ],
+     [
+      1.19
+     ],
+     [
+      0.225
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "sp2",
+     "factor": 5
+    },
+    "measure": [
+     "sp1"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks a 5x sp2 raise with early sampling as the best remaining purchase (a-optimal score drops 81.5 to 64.4), and par1 is the only unidentified parameter. This uses the last affordable experiment (cost 15 of remaining 15).",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.01661,
+    "chi2_per_point": 0.6626,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.198
+     ],
+     [
+      0.22
+     ],
+     [
+      0.349
+     ],
+     [
+      5.55
+     ],
+     [
+      4.53
+     ],
+     [
+      1.39
+     ],
+     [
+      0.257
+     ],
+     [
+      0.24
+     ],
+     [
+      1.22
+     ],
+     [
+      0.258
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008107,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1161,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1885,
+    "usd": 0.000817
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 3924,
+    "cache_read_input_tokens": 36316,
+    "cache_creation_input_tokens": 39694,
+    "usd": 0.007291
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1161,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1885,
+    "usd": 0.0008165,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

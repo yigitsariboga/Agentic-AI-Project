@@ -1,0 +1,553 @@
+{
+ "plan": "**Budget arithmetic:** 3 measured species (x1p, x2p, x3p), so each experiment costs 5 + 3n. With 210 total, 5 experiments at 12 points each (41 each) use 205, but I'll use four 12-point runs and one 13-point run (44) for 208 total, leaving 2 unspent. Interventions can touch any of the 8 species, so the budget is spent entirely on the measured trio.\n\n1. **Exp 1, baseline (41):** Plain run, default initial amounts, 12 evenly spaced points on [0, 40], measuring x1p, x2p, x3p. This gives the overall dynamics and the first fit.\n2. **Refit and rank (no cost):** Score every candidate (raise \u00d710 or knock down \u00d70.1 for each of the 8 species) by predicted reduction in parameter uncertainty. Also track chi2 per point and mean log-error. Don't judge progress by one fit's max parameter change.\n3. **Exp 2, top-ranked intervention (41):** Likely a hidden species (R or Rin). If Rin is chosen, set it to its reference value of 0.499 rather than leaving it at 0, since a knockdown of 0 is a no-op. Use early spacing to catch fast transients, 12 points.\n4. **Exp 3, second intervention (41):** Switch to a different target, such as knocking down or raising a measured species (x1p, x2p, or x3p's upstream x1/x2/x3), chosen by the refit ranking. Diversify rather than repeating the same hidden-species perturbation.\n5. **Exp 4, third intervention (41):** Continue by ranking. Use even spacing if the response is slow, early spacing if it is fast. Refit after each run.\n6. **Exp 5, final slot (44):** Spend on the top-ranked candidate after the last refit, with 13 evenly spaced points. Keep this for the best remaining target, not a plain run.\n7. **Checks after each refit:** Monitor the change in mean log-error and predicted-prediction error across experiments, plus chi2 per point. A jump in chi2 (around 8 is seen in past runs) means a strong new signal, so expect several refits before parameters settle.\n8. **Stopping rule:** Use the full budget. If parameter changes haven't settled by the last slot, keep using interventions rather than plain runs.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Baseline run to get overall dynamics and the first fit; the sensitivity check shows all parameters are unidentified without data.",
+   "cost": 41.0,
+   "remaining_budget": 169.0,
+   "fit": {
+    "max_relative_change": 99.0,
+    "chi2_per_point": 0.3663,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     3.33,
+     6.67,
+     10.0,
+     13.3,
+     16.7,
+     20.0,
+     23.3,
+     26.7,
+     30.0,
+     33.3,
+     36.7,
+     40.0
+    ],
+    "values": [
+     [
+      0.0682,
+      0.187,
+      0.32
+     ],
+     [
+      0.035,
+      0.175,
+      0.463
+     ],
+     [
+      0.0126,
+      0.108,
+      0.503
+     ],
+     [
+      0.00723,
+      0.065,
+      0.383
+     ],
+     [
+      0.00427,
+      0.0275,
+      0.285
+     ],
+     [
+      0.00279,
+      0.0171,
+      0.179
+     ],
+     [
+      0.00261,
+      0.012,
+      0.118
+     ],
+     [
+      0.00254,
+      0.0101,
+      0.0529
+     ],
+     [
+      0.00263,
+      0.0092,
+      0.0417
+     ],
+     [
+      0.00241,
+      0.00901,
+      0.0367
+     ],
+     [
+      0.00259,
+      0.00929,
+      0.0313
+     ],
+     [
+      0.00263,
+      0.00812,
+      0.0282
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranking: raising R 10x gives the lowest predicted uncertainty score (1240) among candidates, and R drives v1 and v2 which are poorly determined.",
+   "cost": 41.0,
+   "remaining_budget": 128.0,
+   "fit": {
+    "max_relative_change": 2350.0,
+    "chi2_per_point": 0.5515,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.075,
+     0.14,
+     0.263,
+     0.493,
+     0.924,
+     1.73,
+     3.24,
+     6.08,
+     11.4,
+     21.3,
+     40.0
+    ],
+    "values": [
+     [
+      0.164,
+      0.0036,
+      3.71e-05
+     ],
+     [
+      0.327,
+      0.0119,
+      0.000299
+     ],
+     [
+      0.556,
+      0.0366,
+      0.00152
+     ],
+     [
+      0.997,
+      0.104,
+      0.0106
+     ],
+     [
+      1.08,
+      0.298,
+      0.0509
+     ],
+     [
+      0.992,
+      0.653,
+      0.243
+     ],
+     [
+      0.81,
+      0.963,
+      0.701
+     ],
+     [
+      0.863,
+      1.01,
+      1.03
+     ],
+     [
+      0.85,
+      0.982,
+      1.02
+     ],
+     [
+      0.271,
+      0.951,
+      1.06
+     ],
+     [
+      0.0217,
+      0.352,
+      0.866
+     ],
+     [
+      0.00328,
+      0.0119,
+      0.142
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x2",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 12,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranking: raising hidden x2 10x gives the largest predicted uncertainty drop (score 19.4 -> 5.35) and targets v5/v6 parameters poorly determined so far.",
+   "cost": 41.0,
+   "remaining_budget": 87.0,
+   "fit": {
+    "max_relative_change": 2.936,
+    "chi2_per_point": 0.6925,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     3.33,
+     6.67,
+     10.0,
+     13.3,
+     16.7,
+     20.0,
+     23.3,
+     26.7,
+     30.0,
+     33.3,
+     36.7,
+     40.0
+    ],
+    "values": [
+     [
+      0.0713,
+      0.225,
+      0.33
+     ],
+     [
+      0.0348,
+      0.182,
+      0.652
+     ],
+     [
+      0.0132,
+      0.118,
+      0.58
+     ],
+     [
+      0.00552,
+      0.0512,
+      0.593
+     ],
+     [
+      0.00428,
+      0.0352,
+      0.336
+     ],
+     [
+      0.00283,
+      0.0184,
+      0.187
+     ],
+     [
+      0.00223,
+      0.0132,
+      0.122
+     ],
+     [
+      0.00268,
+      0.0093,
+      0.0791
+     ],
+     [
+      0.00314,
+      0.00873,
+      0.0403
+     ],
+     [
+      0.00262,
+      0.00998,
+      0.0363
+     ],
+     [
+      0.00258,
+      0.00789,
+      0.0289
+     ],
+     [
+      0.00256,
+      0.0105,
+      0.0275
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 12,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks raising hidden x3 10x best (score 1.81 after vs 3.39 now), and it targets v7/v8 which are still poorly determined.",
+   "cost": 41.0,
+   "remaining_budget": 46.0,
+   "fit": {
+    "max_relative_change": 1.305,
+    "chi2_per_point": 0.7171,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.075,
+     0.14,
+     0.263,
+     0.493,
+     0.924,
+     1.73,
+     3.24,
+     6.08,
+     11.4,
+     21.3,
+     40.0
+    ],
+    "values": [
+     [
+      0.0171,
+      0.000338,
+      4.57e-06
+     ],
+     [
+      0.0333,
+      0.00109,
+      2.73e-05
+     ],
+     [
+      0.0517,
+      0.00371,
+      0.000177
+     ],
+     [
+      0.0794,
+      0.0118,
+      0.000913
+     ],
+     [
+      0.137,
+      0.0304,
+      0.00534
+     ],
+     [
+      0.132,
+      0.0796,
+      0.0254
+     ],
+     [
+      0.115,
+      0.145,
+      0.142
+     ],
+     [
+      0.0673,
+      0.202,
+      0.261
+     ],
+     [
+      0.0332,
+      0.195,
+      0.62
+     ],
+     [
+      0.00813,
+      0.0629,
+      0.599
+     ],
+     [
+      0.00282,
+      0.0126,
+      0.19
+     ],
+     [
+      0.003,
+      0.00841,
+      0.0292
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x1"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity ranks knocking down measured-upstream x1 best (predicted score 1.91 -> 1.16, roughly tied with raising x1), and it is a different target from the prior R and x2/x3 raises.",
+   "cost": 44.0,
+   "remaining_budget": 2.0,
+   "fit": {
+    "max_relative_change": 0.7598,
+    "chi2_per_point": 0.7718,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0711,
+     0.126,
+     0.225,
+     0.4,
+     0.711,
+     1.26,
+     2.25,
+     4.0,
+     7.11,
+     12.6,
+     22.5,
+     40.0
+    ],
+    "values": [
+     [
+      0.00912,
+      0.000156,
+      2.01e-06
+     ],
+     [
+      0.0179,
+      0.000531,
+      1.14e-05
+     ],
+     [
+      0.0235,
+      0.00171,
+      5.23e-05
+     ],
+     [
+      0.0446,
+      0.00496,
+      0.00033
+     ],
+     [
+      0.0601,
+      0.0141,
+      0.00178
+     ],
+     [
+      0.0778,
+      0.0282,
+      0.00858
+     ],
+     [
+      0.0668,
+      0.0613,
+      0.0314
+     ],
+     [
+      0.0461,
+      0.105,
+      0.0894
+     ],
+     [
+      0.0382,
+      0.0954,
+      0.173
+     ],
+     [
+      0.0108,
+      0.0901,
+      0.231
+     ],
+     [
+      0.00344,
+      0.0346,
+      0.184
+     ],
+     [
+      0.00172,
+      0.00805,
+      0.0342
+     ],
+     [
+      0.0014,
+      0.00457,
+      0.0143
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.012093,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1481,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2254,
+    "usd": 0.001023
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 30,
+    "output_tokens": 4136,
+    "cache_read_input_tokens": 30318,
+    "cache_creation_input_tokens": 69571,
+    "usd": 0.011071
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1481,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2254,
+    "usd": 0.0010226,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

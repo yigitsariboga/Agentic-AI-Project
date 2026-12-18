@@ -1,0 +1,253 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with a strong intervention (a large, about 10x, raise of a measured species) rather than a plain unperturbed run. Unperturbed runs rarely move parameters that the default trajectory does not excite.",
+   "score": 4,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "The run opened with a 10x raise of a measured species (Y) and the overall error fell from 0.344 to 0.151. The baseline-vs-intervention comparison was not tested here, so the wording stays general."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The first run was a 10x raise of a measured-pathway species, and the strong perturbations (R, Gbg, G, Ga, RL raises) carried the run. The first fit got worse before it got better, though, so the advice holds only in part."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The 10x raise of measured x was the first run and cut parameter error from 0.499 to 0.16, the largest single drop in the run."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Spend budget on distinct interventions, each targeting a different species (raise or knock down measured species, and raise or knock down hidden ones). Hidden-species interventions are the only way to constrain their feedback parameters. Avoid repeating the same perturbation.",
+   "score": 4,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 1,
+     "why": "Distinct interventions on different species, including hidden ones (Rho raised and knocked down), were used and the error kept dropping. No repeated perturbations were bought."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Each run targeted a different species, including the hidden Gbg and Gd. Parameter error fell over the sequence, and no perturbation was repeated."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Distinct interventions paid off. The hidden-species raise (y0) was the second run and dropped error from 0.16 to 0.017, the biggest gain after the first run."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Choose each next run from the refit: check per-step error and the widest-uncertainty parameters first. When the error stops moving after a run (changes under about 0.01), further runs of the same type add little; switch species or stop buying.",
+   "score": 3,
+   "added": "m184",
+   "history": [
+    {
+     "after": "m043",
+     "vote": 0,
+     "why": "The full budget was spent and the last run still helped (0.151). But the two knockdown runs (Z and Y at 0.1x) left the error flat at 0.162, so 'keep buying' was not the real lesson. The useful part is to choose each next run from the refit uncertainty."
+    },
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The agent refit after each run and used the widest-uncertainty parameter to guide the next choice, which led to a final error of 0.127 from a start of 0.412."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "The agent refit after each run and chose the next intervention from the refit. The lesson should also say when to stop, since error went flat after run 2."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Prefer large raises of species first. Use knockdowns only for species whose parameters are still uncertain, since knockdowns of fitted species gave little gain.",
+   "score": 3,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "Raises gave the clearest drops (RL raise 0.156 to 0.127, Ga raise 0.206 to 0.156). No knockdowns were run, so the knockdown half is untested."
+    },
+    {
+     "after": "m159",
+     "vote": 1,
+     "why": "Knockdowns of already-fitted species gave almost no gain (0.016 to 0.015, then back up to 0.02 and 0.016), while the raises gave the big drops. The specific numbers came from another run, so the lesson is kept general."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Do not commit to a fixed multi-run plan up front. The plan was written for all six runs before any data, which limits adaptivity. Buy one or two runs, refit, and then pick the next intervention by which parameter is still widest.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The agent wrote a six-run plan up front, but it did refit after every run and changed the plan when needed. The run does not clearly show whether the fixed plan helped or hurt."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The agent wrote a full six-run plan up front, but it was followed closely and the outcome was good, so this neither clearly helped nor hurt."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Before buying, check that a planned intervention actually targets a parameter that is still uncertain. Keep at least one run in reserve for the last poorly constrained parameter, rather than spreading budget evenly over every species.",
+   "score": 1,
+   "added": "m043",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "The full budget was spent with no reserve kept, so the reserve advice was never tested. Two parameters remained uncertain at the end, which is consistent with both views."
+    },
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The budget was fully spent and no reserve run was needed, so the reserve advice was not tested."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Early fits on few runs can get worse, not better (error rose from 0.412 to 0.517 after the first run). Do not judge a run by the first refit alone; compare error after several runs.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Error fell at every refit here (no early rise). Chi2 rose after run 1, but the parameter error metric did not get worse."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Watch the fit diagnostics for blow-ups: a max relative parameter change in the thousands (e.g. 2500x or 2700x) signals a poorly identified parameter being pushed around. Respond with a targeted run on that parameter's species, not by trusting the jump.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "The max relative change was 6.62 after run 1, not a thousands-scale blow-up. The agent did respond with a targeted run on the hidden species, but the blow-up case did not arise."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Use each run to predict the next one: the prediction error on new experiments fell from 0.474 to 0.01, so a run whose predictions already match the data adds little, and a run that misses them is the most informative choice for what to buy next.",
+   "score": 1,
+   "added": "m072",
+   "history": [
+    {
+     "after": "m159",
+     "vote": 0,
+     "why": "Prediction error fell from 0.648 to 0.009 by the end, consistent with the lesson, but the run did not test choosing runs by predictive misses."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Raise each hidden species once (within the budget) as an early run: a hidden-species raise can expose feedback parameters that measured-species interventions cannot reach, and it gave the largest drop after the first raise.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 11,
+   "text": "Measure every observable species at every run, with dense early times, so each intervention is informative about all coupled parameters.",
+   "score": 1,
+   "added": "m159"
+  },
+  {
+   "id": 12,
+   "text": "Budget tip: if the first two or three runs cover all species and the error is near its floor, reserve the remaining budget rather than spending it on repeat knockdowns; a run that adds little can be skipped.",
+   "score": 1,
+   "added": "m159"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The 10x raise of measured x was the first run and cut parameter error from 0.499 to 0.16, the largest single drop in the run."
+   },
+   {
+    "id": 2,
+    "vote": 1,
+    "why": "Distinct interventions paid off. The hidden-species raise (y0) was the second run and dropped error from 0.16 to 0.017, the biggest gain after the first run."
+   },
+   {
+    "id": 3,
+    "vote": 1,
+    "why": "The agent refit after each run and chose the next intervention from the refit. The lesson should also say when to stop, since error went flat after run 2.",
+    "new_text": "Choose each next run from the refit: check per-step error and the widest-uncertainty parameters first. When the error stops moving after a run (changes under about 0.01), further runs of the same type add little; switch species or stop buying."
+   },
+   {
+    "id": 4,
+    "vote": 1,
+    "why": "Knockdowns of already-fitted species gave almost no gain (0.016 to 0.015, then back up to 0.02 and 0.016), while the raises gave the big drops. The specific numbers came from another run, so the lesson is kept general.",
+    "new_text": "Prefer large raises of species first. Use knockdowns only for species whose parameters are still uncertain, since knockdowns of fitted species gave little gain."
+   },
+   {
+    "id": 5,
+    "vote": 0,
+    "why": "The agent wrote a full six-run plan up front, but it was followed closely and the outcome was good, so this neither clearly helped nor hurt."
+   },
+   {
+    "id": 6,
+    "vote": 0,
+    "why": "The budget was fully spent and no reserve run was needed, so the reserve advice was not tested."
+   },
+   {
+    "id": 7,
+    "vote": 0,
+    "why": "Error fell at every refit here (no early rise). Chi2 rose after run 1, but the parameter error metric did not get worse."
+   },
+   {
+    "id": 8,
+    "vote": 0,
+    "why": "The max relative change was 6.62 after run 1, not a thousands-scale blow-up. The agent did respond with a targeted run on the hidden species, but the blow-up case did not arise."
+   },
+   {
+    "id": 9,
+    "vote": 0,
+    "why": "Prediction error fell from 0.648 to 0.009 by the end, consistent with the lesson, but the run did not test choosing runs by predictive misses."
+   }
+  ],
+  "new_lessons": [
+   "Raise each hidden species once (within the budget) as an early run: a hidden-species raise can expose feedback parameters that measured-species interventions cannot reach, and it gave the largest drop after the first raise.",
+   "Measure every observable species at every run, with dense early times, so each intervention is informative about all coupled parameters.",
+   "Budget tip: if the first two or three runs cover all species and the error is near its floor, reserve the remaining budget rather than spending it on repeat knockdowns; a run that adds little can be skipped."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.00157,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 2064,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4301,
+    "usd": 0.00157
+   }
+  }
+ }
+}

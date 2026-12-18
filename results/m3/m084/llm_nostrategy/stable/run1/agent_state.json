@@ -1,0 +1,576 @@
+{
+ "plan": "**Experiment plan (budget 210; each run costs 5 + 3 per time point with 3 measured species)**\n\n1. **Baseline run, default amounts, \"early\" spacing, 10 points (cost 35).** Captures the fast initial x1p/x2p/x3p rise, which constrains the early-phase rate constants.\n2. **Baseline run, default amounts, \"even\" spacing, 10 points (cost 35).** Covers the full 0\u201340 window, including the slow Rin/R-driven behavior that the reference amounts reflect.\n3. **Raise R to about 5 (10x), 10 points, even (cost 35).** Tests saturation of the R-dependent step (v1 Vm1/Km1), which a plain run cannot separate.\n4. **Knock down x1 to 0.1, 10 points, early (cost 35).** Changes the x1 pool so that v3 (k3/Km3) and the x1-dependent terms become identifiable.\n5. **Raise x3 to about 10 (10x), 10 points, early (cost 35).** Probes v8 (Vm8/Km8) and the x3 processing step at a level where it is clearly saturated or non-saturated.\n6. **Knock down x2 to 0.1 or raise x2 to about 10 (whichever the post-fit uncertainty points to), 7 points, even (cost 26).** Pins down the v4/v5 and v6/v7 parameters that remain poorly determined.\n7. **Reserve (about 9 left).** Not enough for another run of 10 points, so use it only if a short run is needed, or leave it unspent.\n8. **After each run, refit and check parameter sensitivity.** Pick the next intervention on the parameter with the widest uncertainty (relative error), not in fixed order.\n9. **Spacing rule:** use \"early\" when the question is about fast kinetics or Km values near zero, and \"even\" when slow accumulation or Rin-driven behavior matters.\n10. **Intervention rule:** when raising a starting amount, go up to about 10x (within the 10x range), and when knocking down, use 0.1 to make a species' contribution clearly visible.\n11. **Stay within 20 points per experiment and keep all runs at 10 points or fewer to stay in budget.**\n12. **Expected total spend:** 5 \u00d7 35 + 26 = 201, leaving about 9 unspent as a safety margin.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to capture the fast initial rise of x1p, x2p, x3p and constrain early-phase rate constants.",
+   "cost": 35.0,
+   "remaining_budget": 175.0,
+   "fit": {
+    "max_relative_change": 66.65,
+    "chi2_per_point": 0.3589,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0192,
+      0.000316,
+      3.5e-06
+     ],
+     [
+      0.0405,
+      0.00123,
+      3.65e-05
+     ],
+     [
+      0.07,
+      0.00575,
+      0.000343
+     ],
+     [
+      0.124,
+      0.0241,
+      0.00377
+     ],
+     [
+      0.132,
+      0.0722,
+      0.0245
+     ],
+     [
+      0.116,
+      0.17,
+      0.105
+     ],
+     [
+      0.0628,
+      0.181,
+      0.33
+     ],
+     [
+      0.0163,
+      0.14,
+      0.631
+     ],
+     [
+      0.00326,
+      0.0227,
+      0.248
+     ],
+     [
+      0.0024,
+      0.00893,
+      0.0213
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising R 10x has the largest predicted effect on the poorly determined v1 and v2 parameters, and simulation shows the x1p/x2p/x3p responses are informative.",
+   "cost": 35.0,
+   "remaining_budget": 140.0,
+   "fit": {
+    "max_relative_change": 31.78,
+    "chi2_per_point": 0.4895,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.991,
+      1.07,
+      0.907
+     ],
+     [
+      0.509,
+      0.996,
+      1.06
+     ],
+     [
+      0.259,
+      0.899,
+      0.996
+     ],
+     [
+      0.0932,
+      0.874,
+      0.817
+     ],
+     [
+      0.0298,
+      0.451,
+      0.911
+     ],
+     [
+      0.0129,
+      0.257,
+      0.987
+     ],
+     [
+      0.00612,
+      0.0957,
+      0.753
+     ],
+     [
+      0.00335,
+      0.0424,
+      0.446
+     ],
+     [
+      0.00351,
+      0.02,
+      0.231
+     ],
+     [
+      0.00273,
+      0.0117,
+      0.128
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x1",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity analysis shows raising x1 10x gives by far the largest reduction in the a-optimal uncertainty score (206 to ~9), pinning down v1/v3/v4 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 105.0,
+   "fit": {
+    "max_relative_change": 0.7906,
+    "chi2_per_point": 0.5346,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0171,
+      0.000331,
+      4.17e-06
+     ],
+     [
+      0.0375,
+      0.00177,
+      3.56e-05
+     ],
+     [
+      0.0666,
+      0.0058,
+      0.000392
+     ],
+     [
+      0.13,
+      0.0269,
+      0.00347
+     ],
+     [
+      0.14,
+      0.0837,
+      0.0234
+     ],
+     [
+      0.13,
+      0.145,
+      0.114
+     ],
+     [
+      0.0603,
+      0.247,
+      0.406
+     ],
+     [
+      0.0214,
+      0.127,
+      0.775
+     ],
+     [
+      0.00343,
+      0.0243,
+      0.266
+     ],
+     [
+      0.00265,
+      0.00907,
+      0.0242
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "x2"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows x2 knockdown gives the largest drop in the a-optimal score (12.6 to 2.4), mainly constraining v5_Km5, v6 and v7 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 70.0,
+   "fit": {
+    "max_relative_change": 9.673,
+    "chi2_per_point": 0.6529,
+    "starts_agreeing": "7/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.0622,
+      0.124,
+      0.153
+     ],
+     [
+      0.0205,
+      0.073,
+      0.261
+     ],
+     [
+      0.00755,
+      0.0374,
+      0.241
+     ],
+     [
+      0.00496,
+      0.0157,
+      0.156
+     ],
+     [
+      0.00281,
+      0.00927,
+      0.0713
+     ],
+     [
+      0.00269,
+      0.00467,
+      0.0401
+     ],
+     [
+      0.00221,
+      0.00559,
+      0.0213
+     ],
+     [
+      0.00246,
+      0.00479,
+      0.0159
+     ],
+     [
+      0.00265,
+      0.00376,
+      0.0155
+     ],
+     [
+      0.0028,
+      0.00498,
+      0.0127
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x3",
+     "factor": 10
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows raising x3 10x gives the largest reduction in the a-optimal score (2.23 to 1.28), mainly constraining v8 and v1/v4 parameters.",
+   "cost": 35.0,
+   "remaining_budget": 35.0,
+   "fit": {
+    "max_relative_change": 0.4074,
+    "chi2_per_point": 0.6799,
+    "starts_agreeing": "5/10"
+   },
+   "data": {
+    "times": [
+     0.04,
+     0.0862,
+     0.186,
+     0.4,
+     0.862,
+     1.86,
+     4.0,
+     8.62,
+     18.6,
+     40.0
+    ],
+    "values": [
+     [
+      0.0172,
+      0.000309,
+      4.24e-06
+     ],
+     [
+      0.0358,
+      0.00142,
+      3.46e-05
+     ],
+     [
+      0.0611,
+      0.00617,
+      0.000426
+     ],
+     [
+      0.117,
+      0.0214,
+      0.00294
+     ],
+     [
+      0.141,
+      0.0704,
+      0.0225
+     ],
+     [
+      0.0888,
+      0.159,
+      0.125
+     ],
+     [
+      0.0595,
+      0.165,
+      0.417
+     ],
+     [
+      0.0211,
+      0.108,
+      0.675
+     ],
+     [
+      0.00318,
+      0.0211,
+      0.31
+     ],
+     [
+      0.00223,
+      0.00719,
+      0.0292
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "R"
+    },
+    "measure": [
+     "x1p",
+     "x2p",
+     "x3p"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows R knockdown gives the largest drop in the a-optimal score (1.32 to 0.96), mainly constraining v1 (Vm1/Km1) and v4 parameters that are still most uncertain; it uses the exact remaining budget of 35.",
+   "cost": 35.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1483,
+    "chi2_per_point": 0.7235,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     8.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0,
+     28.0,
+     32.0,
+     36.0,
+     40.0
+    ],
+    "values": [
+     [
+      0.113,
+      0.151,
+      0.181
+     ],
+     [
+      0.168,
+      0.402,
+      0.68
+     ],
+     [
+      0.198,
+      0.524,
+      0.886
+     ],
+     [
+      0.193,
+      0.617,
+      1.04
+     ],
+     [
+      0.155,
+      0.698,
+      0.893
+     ],
+     [
+      0.161,
+      0.58,
+      0.877
+     ],
+     [
+      0.162,
+      0.701,
+      0.952
+     ],
+     [
+      0.18,
+      0.77,
+      1.22
+     ],
+     [
+      0.193,
+      0.792,
+      1.01
+     ],
+     [
+      0.178,
+      0.87,
+      0.875
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.011851,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1881,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1315,
+    "usd": 0.001105
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4274,
+    "cache_read_input_tokens": 31324,
+    "cache_creation_input_tokens": 66334,
+    "usd": 0.010746
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1881,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1315,
+    "usd": 0.0011053,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

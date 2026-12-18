@@ -1,0 +1,247 @@
+{
+  "model": "m116",
+  "agent": "llm_nostrategy",
+  "stopping": "stable",
+  "run": 2,
+  "stop_reason": "budget",
+  "n_experiments": 6,
+  "budget_used": 150.0,
+  "budget": 150.0,
+  "param_ids": [
+    "parameter_0",
+    "parameter_1",
+    "parameter_2",
+    "parameter_3",
+    "parameter_4",
+    "parameter_5",
+    "parameter_6",
+    "parameter_8",
+    "parameter_9",
+    "parameter_10",
+    "parameter_11",
+    "parameter_13",
+    "parameter_15",
+    "parameter_16",
+    "parameter_17",
+    "parameter_18",
+    "parameter_19"
+  ],
+  "true_params": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "initial_guess": [
+    1.3810403279843209,
+    19.167120496798784,
+    3.3533146597649806,
+    1.9378633621701917,
+    5.628541232468072,
+    5.126744274878701,
+    0.16407264234682503,
+    0.43299024908387873,
+    0.19697116406313714,
+    9.99290834156057,
+    0.4866850382069992,
+    1.3759630952237738,
+    0.17897913695986273,
+    8.245161690138497,
+    0.8115574004753003,
+    0.9620080870726506,
+    0.4472841307380543
+  ],
+  "estimate": [
+    24.968619524346604,
+    3.1993680728424168,
+    10.951945694916736,
+    2.381485818623349,
+    27.190271792053856,
+    10.032559948706304,
+    0.42255650503736947,
+    0.9058496108789337,
+    2.489548533849119,
+    0.9734946841123588,
+    0.8683068839995834,
+    1.1200161586574753,
+    1.050356821830421,
+    164.71641397199255,
+    0.37948365964682834,
+    1.0297730472937987,
+    1.3410370213525709
+  ],
+  "scored_params": [
+    "parameter_0",
+    "parameter_1",
+    "parameter_2",
+    "parameter_3",
+    "parameter_4",
+    "parameter_5",
+    "parameter_9",
+    "parameter_10",
+    "parameter_11",
+    "parameter_13",
+    "parameter_17",
+    "parameter_18",
+    "parameter_19"
+  ],
+  "param_error_initial": 0.42176016412358597,
+  "param_error_final": 0.236163552636057,
+  "param_error_all_initial": 0.48792733013038886,
+  "param_error_all_final": 0.33677994291076413,
+  "heldout_error_initial": 1.286664506582367,
+  "heldout_error_final": 0.01610048920718425,
+  "not_identifiable_fim": [
+    "parameter_0",
+    "parameter_3",
+    "parameter_4",
+    "parameter_6",
+    "parameter_8",
+    "parameter_15",
+    "parameter_16",
+    "parameter_17"
+  ],
+  "n_identifiable_learned": 9,
+  "n_params": 17,
+  "llm_cost_usd": 0.010330045000000001,
+  "llm_usage": {
+    "total_usd": 0.01033,
+    "by_role": {
+      "planner": {
+        "calls": 1,
+        "input_tokens": 4,
+        "output_tokens": 1084,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1234,
+        "usd": 0.000697
+      },
+      "executor": {
+        "calls": 11,
+        "input_tokens": 34,
+        "output_tokens": 3997,
+        "cache_read_input_tokens": 24812,
+        "cache_creation_input_tokens": 59067,
+        "usd": 0.009633
+      }
+    }
+  },
+  "strategy_used": "",
+  "plan": "**Experiment plan (budget 150; each run costs 5 + 1 per measured value)**\n\n1. **Baseline run (25):** default initial amounts, measure species_2 and species_5, 10 points, \"early\" spacing (dense over 0\u20135, sparse to t=20). This captures fast transients and gives the reference for all later fits.\n2. **Refit after the baseline.** Check which parameters are still poorly determined (wide confidence intervals or strong correlations) before choosing the next experiments.\n3. **Knockdowns of intermediates (about 25 each, two at a time as budget allows):** set species_0, species_1, species_3, and species_4 to 0.1\u00d7 one at a time. Each knockdown shifts flux through the reactions that species participates in, exposing parameters a plain run cannot separate. Use 10 points, \"early\" spacing, measuring species_2 and species_5.\n4. **Elevated-start run (25):** raise the species that most affects the measured outputs (likely species_0 or species_1, to about 5\u201310\u00d7) to probe saturation and feedback terms.\n5. **Refit after each run.** Drop any planned experiment whose parameters are already well identified, and reallocate the money to the least-constrained parameters.\n6. **Reserve (about 25):** use it for one final experiment that targets whatever remains uncertain, such as a knockdown of species_5 or species_2 (intervention only, measured on the other measurable species), or a second time-course at a different initial condition.\n7. **Spending split:** about 40% on the baseline and early-dynamics runs, about 40% on knockdowns, and about 20% on the reserve. Keep the 10-point, 2-species format so each run costs 25 and the full budget yields about 6 experiments.",
+  "profile_likelihood": {
+    "parameter_0": {
+      "estimate": 24.968619524346604,
+      "ci95_low": 9.940186471464433,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_1": {
+      "estimate": 3.1993680728424168,
+      "ci95_low": 1.2736913710384898,
+      "ci95_high": 12.736913710384899,
+      "identifiable": true
+    },
+    "parameter_2": {
+      "estimate": 10.951945694916736,
+      "ci95_low": 6.910210572555948,
+      "ci95_high": 17.357664176077332,
+      "identifiable": true
+    },
+    "parameter_3": {
+      "estimate": 2.381485818623349,
+      "ci95_low": 0.5982021914632476,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_4": {
+      "estimate": 27.190271792053856,
+      "ci95_low": 6.829887478351775,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_5": {
+      "estimate": 10.032559948706304,
+      "ci95_low": 6.3301173835740725,
+      "ci95_high": 15.900535965662637,
+      "identifiable": true
+    },
+    "parameter_6": {
+      "estimate": 0.42255650503736947,
+      "ci95_low": 0.26661513031121004,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_8": {
+      "estimate": 0.9058496108789337,
+      "ci95_low": 0.5715524649785884,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_9": {
+      "estimate": 2.489548533849119,
+      "ci95_low": 0.99110712276628,
+      "ci95_high": 6.2534631827601705,
+      "identifiable": true
+    },
+    "parameter_10": {
+      "estimate": 0.9734946841123588,
+      "ci95_low": 0.6142336207531185,
+      "ci95_high": 1.5428850977467596,
+      "identifiable": true
+    },
+    "parameter_11": {
+      "estimate": 0.8683068839995834,
+      "ci95_low": 0.5478646057222484,
+      "ci95_high": 2.1810882803049165,
+      "identifiable": true
+    },
+    "parameter_13": {
+      "estimate": 1.1200161586574753,
+      "ci95_low": 0.44588646389732434,
+      "ci95_high": 1.7751059853026792,
+      "identifiable": true
+    },
+    "parameter_15": {
+      "estimate": 1.050356821830421,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_16": {
+      "estimate": 164.71641397199255,
+      "ci95_low": null,
+      "ci95_high": null,
+      "identifiable": false
+    },
+    "parameter_17": {
+      "estimate": 0.37948365964682834,
+      "ci95_low": null,
+      "ci95_high": 1.5107516601328521,
+      "identifiable": false
+    },
+    "parameter_18": {
+      "estimate": 1.0297730472937987,
+      "ci95_low": 0.6497428673377716,
+      "ci95_high": 1.632080292435878,
+      "identifiable": true
+    },
+    "parameter_19": {
+      "estimate": 1.3410370213525709,
+      "ci95_low": 0.5338764541781619,
+      "ci95_high": 2.1254004459800186,
+      "identifiable": true
+    }
+  }
+}

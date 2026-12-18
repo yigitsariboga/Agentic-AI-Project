@@ -1,0 +1,444 @@
+{
+ "plan": "1. **Budget:** 90 total. Each run costs 5 plus 1 per Z reading, so six runs of 10 Z points each (6 \u00d7 15 = 90) use it exactly. Only Z is measurable, so every run measures Z only.\n2. **Spacing:** Use \"early\" spacing on all runs, with dense points in roughly 0\u20131 and sparser points out to t = 5, to catch fast transients.\n3. **Run 1 (hidden-species raise):** Raise Y 10x (Y0 = 16). This is the strongest first move, since Y is hidden and its feedback parameters (Vm3, Kr, Ka, kf, k) are not reachable from a plain run.\n4. **Run 2 (measured-species raise):** Raise Z 10x (Z0 = 1.5). This probes the saturating Z-dependent term (Vm2, K2) and the Z-driven loop.\n5. **Refit after runs 1\u20132:** Check per-parameter uncertainty, error, and the max relative parameter change. Do not trust the first refit alone, since early fits can get worse.\n6. **Run 3 (knockdown of the hidden species):** Knock Y to 0.1x (Y0 = 0.16). Use this if the widest parameter is in the Y-fed or saturating reactions (v1, kf, Ka), since knockdowns can move a parameter off saturation.\n7. **Run 4 (knockdown of the measured species):** Knock Z to 0.1x (Z0 = 0.015). This isolates the production term v0 and the baseline behaviour near zero Z.\n8. **Refit after run 4:** Compare error against the post-run-2 value. Keep buying while error drops by more than about 0.05 per run.\n9. **Runs 5\u20136 (targeted reserve):** Pick by widest uncertainty after the latest refit. Typically this is a moderate (about 3\u20135x) raise or a knockdown of whichever species feeds that parameter. Keep run 6 for the last poorly constrained parameter.\n10. **Blow-up rule:** If max relative change exceeds about 100x (e.g. 2500x), respond with a targeted run on that parameter's species rather than accepting the jump.\n11. **Stop rule:** Stop buying early only if several consecutive refits change error by less than about 0.01 and the held-out prediction matches the data. Otherwise spend the full 90.\n12. **Avoid repeats:** Do not repeat the same perturbation (same species, same direction) twice.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Strong 10x raise of hidden Y exposes the feedback parameters (Vm3, Kr, Ka, kf, k) that a plain run does not excite. Following the plan's first move.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 37.25,
+    "chi2_per_point": 0.1954,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.253
+     ],
+     [
+      0.32
+     ],
+     [
+      1.26
+     ],
+     [
+      12.1
+     ],
+     [
+      6.85
+     ],
+     [
+      2.46
+     ],
+     [
+      0.239
+     ],
+     [
+      0.222
+     ],
+     [
+      0.402
+     ],
+     [
+      0.239
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Second strong raise, this time of measured Z (10x), to probe the Z-driven saturating term (Vm2, K2) that the Y raise did not isolate.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 13.76,
+    "chi2_per_point": 0.2931,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.91
+     ],
+     [
+      2.23
+     ],
+     [
+      1.84
+     ],
+     [
+      1.39
+     ],
+     [
+      1.1
+     ],
+     [
+      0.307
+     ],
+     [
+      0.219
+     ],
+     [
+      0.249
+     ],
+     [
+      0.267
+     ],
+     [
+      0.237
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Y is hidden and feeds several uncertain parameters (v1, Vm3, Kr, Ka, kf, k); a 0.1x knockdown moves the system off the default trajectory and tests those feedback terms. Following the plan's run 3.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.09282,
+    "chi2_per_point": 0.4724,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.137
+     ],
+     [
+      0.146
+     ],
+     [
+      0.154
+     ],
+     [
+      0.154
+     ],
+     [
+      0.185
+     ],
+     [
+      0.142
+     ],
+     [
+      0.144
+     ],
+     [
+      0.142
+     ],
+     [
+      0.167
+     ],
+     [
+      0.168
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z knockdown to 0.1x isolates the production term v0 and the Z-consuming terms near zero Z, which the Y-based runs did not probe. Budget allows three more 10-point runs.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 0.0,
+    "chi2_per_point": 0.4275,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0159
+     ],
+     [
+      0.0172
+     ],
+     [
+      0.0125
+     ],
+     [
+      0.0152
+     ],
+     [
+      0.0144
+     ],
+     [
+      0.0139
+     ],
+     [
+      0.0142
+     ],
+     [
+      0.0146
+     ],
+     [
+      0.0158
+     ],
+     [
+      0.0177
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "All four raise/knockdown directions for Y and Z are now done. The unperturbed default trajectory is the one case not yet measured, and it tests the refit's Vm2 jump (9 to 272) against the normal operating regime.",
+   "cost": 15.0,
+   "remaining_budget": 15.0,
+   "fit": {
+    "max_relative_change": 0.08038,
+    "chi2_per_point": 0.4367,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.157
+     ],
+     [
+      0.163
+     ],
+     [
+      0.185
+     ],
+     [
+      0.208
+     ],
+     [
+      0.226
+     ],
+     [
+      0.202
+     ],
+     [
+      0.227
+     ],
+     [
+      0.306
+     ],
+     [
+      0.267
+     ],
+     [
+      0.285
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 3
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (15) buys one 10-point run. The fitted Vm2 and K2 jumped a lot, and a moderate 3x Z raise sits in the intermediate range between the baseline and the 10x raise, so it constrains the saturating Z term at an informative level.",
+   "cost": 15.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.1049,
+    "chi2_per_point": 0.4808,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.47
+     ],
+     [
+      0.429
+     ],
+     [
+      0.491
+     ],
+     [
+      0.609
+     ],
+     [
+      1.04
+     ],
+     [
+      0.26
+     ],
+     [
+      0.263
+     ],
+     [
+      0.251
+     ],
+     [
+      0.231
+     ],
+     [
+      0.27
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006181,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1771,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1894,
+    "usd": 0.001123
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 2643,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 29876,
+    "usd": 0.005058
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1771,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1894,
+    "usd": 0.0011226,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

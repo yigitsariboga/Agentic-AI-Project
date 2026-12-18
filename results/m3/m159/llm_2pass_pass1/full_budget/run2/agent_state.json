@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each run = 10 time points \u00d7 2 measured species = 25 cost, so six runs fit exactly)**\n\n1. **Baseline:** Start at reference amounts (x=0.919, y=0.807, y0=1.3). Use even spacing over 0\u201355 and measure x and y. This anchors the overall dynamics and gives a fit to refine the rest.\n2. **Knock down y0 to 0.1:** Keep x and y at reference, use early spacing, and measure x and y. This isolates the y0 contribution, which mainly drives alpha_0 and any y production from y0.\n3. **Knock down y to 0.1:** Use early spacing so the fast initial changes are captured. The y decay (beta_y) and the x production driven by y (alpha_xy) should show up clearly in the early x trace.\n4. **Knock down x to 0.1:** Measure x and y to get beta_x (x decay) and the x-to-y coupling, which is less visible in the baseline because x is mixed with other terms.\n5. **Raise y toward 10\u00d7 (about 8):** Test the nonlinear y self-term (alpha_y) and the y-dependent loss, which are weakly constrained at low y. Use even spacing.\n6. **Reserve run, chosen after refitting:** Spend the last 25 on whichever parameter still has the widest confidence interval. Likely options are a raised-x run or a y0-raised run. Use even spacing, or early spacing if the remaining uncertainty is in fast dynamics.\n\n**Rules:** Refit after every run. If an experiment fails to change the fit much, drop the next planned run in favor of the most uncertain parameter. Keep the 10-point, 2-species format so each run costs exactly 25. Don't spend on extra points unless a run needs more resolution.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at reference amounts to anchor the overall dynamics before interventions.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 4.553,
+    "chi2_per_point": 0.644,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.739,
+      0.188
+     ],
+     [
+      0.172,
+      0.658
+     ],
+     [
+      0.105,
+      0.897
+     ],
+     [
+      0.13,
+      0.684
+     ],
+     [
+      0.142,
+      0.688
+     ],
+     [
+      0.126,
+      0.724
+     ],
+     [
+      0.137,
+      0.546
+     ],
+     [
+      0.144,
+      0.585
+     ],
+     [
+      0.154,
+      0.558
+     ],
+     [
+      0.158,
+      0.624
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y0"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Follow the plan: isolate the y0 contribution (alpha_0 and y0-driven production) by holding y0 low while x and y start at reference.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.3083,
+    "chi2_per_point": 0.6826,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0158,
+      0.000737
+     ],
+     [
+      0.0346,
+      0.00161
+     ],
+     [
+      0.0847,
+      0.00336
+     ],
+     [
+      0.148,
+      0.00886
+     ],
+     [
+      0.294,
+      0.0151
+     ],
+     [
+      0.612,
+      0.0324
+     ],
+     [
+      1.22,
+      0.0567
+     ],
+     [
+      1.08,
+      0.0976
+     ],
+     [
+      0.717,
+      0.115
+     ],
+     [
+      0.775,
+      0.127
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "y"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Planned run: holding y low isolates y-driven x production (alpha_xy) and y decay (beta_y); sensitivity shows it reduces the uncertainty most among candidates.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.03242,
+    "chi2_per_point": 1.025,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0131,
+      0.0689
+     ],
+     [
+      0.0314,
+      0.0828
+     ],
+     [
+      0.0669,
+      0.0752
+     ],
+     [
+      0.149,
+      0.0807
+     ],
+     [
+      0.361,
+      0.0653
+     ],
+     [
+      0.552,
+      0.0834
+     ],
+     [
+      1.09,
+      0.0633
+     ],
+     [
+      1.36,
+      0.0804
+     ],
+     [
+      1.28,
+      0.0763
+     ],
+     [
+      1.15,
+      0.0694
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Current uncertainties are already small, but raising y 10x most reduces the alpha_y and alpha_0 uncertainty (a-optimal score drops about 2x).",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.02223,
+    "chi2_per_point": 1.012,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0204,
+      5.71
+     ],
+     [
+      0.0309,
+      2.9
+     ],
+     [
+      0.0545,
+      1.67
+     ],
+     [
+      0.103,
+      0.988
+     ],
+     [
+      0.129,
+      0.786
+     ],
+     [
+      0.175,
+      0.529
+     ],
+     [
+      0.162,
+      0.566
+     ],
+     [
+      0.138,
+      0.629
+     ],
+     [
+      0.133,
+      0.5
+     ],
+     [
+      0.151,
+      0.575
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "alpha_0 has the largest remaining relative uncertainty (~3.4%), and y0 has the strongest influence on it; raising y0 10x gives the largest a-optimal improvement among candidates.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.01769,
+    "chi2_per_point": 1.018,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     0.055,
+     0.118,
+     0.255,
+     0.55,
+     1.18,
+     2.55,
+     5.5,
+     11.8,
+     25.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0159,
+      0.0817
+     ],
+     [
+      0.0331,
+      0.168
+     ],
+     [
+      0.0704,
+      0.266
+     ],
+     [
+      0.136,
+      0.624
+     ],
+     [
+      0.0858,
+      1.27
+     ],
+     [
+      0.0344,
+      2.38
+     ],
+     [
+      0.0213,
+      4.67
+     ],
+     [
+      0.0182,
+      5.09
+     ],
+     [
+      0.0392,
+      3.06
+     ],
+     [
+      0.163,
+      0.646
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 10
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows raising x 10x gives the largest a-optimal improvement among remaining options (score 0.00456 -> 0.00372), and it is the best use of the last 25 budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.02862,
+    "chi2_per_point": 0.9566,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     5.5,
+     11.0,
+     16.5,
+     22.0,
+     27.5,
+     33.0,
+     38.5,
+     44.0,
+     49.5,
+     55.0
+    ],
+    "values": [
+     [
+      0.0533,
+      1.5
+     ],
+     [
+      0.0379,
+      1.98
+     ],
+     [
+      0.0475,
+      2.31
+     ],
+     [
+      0.0545,
+      1.49
+     ],
+     [
+      0.0678,
+      1.33
+     ],
+     [
+      0.1,
+      0.945
+     ],
+     [
+      0.131,
+      0.697
+     ],
+     [
+      0.137,
+      0.618
+     ],
+     [
+      0.172,
+      0.591
+     ],
+     [
+      0.177,
+      0.606
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006486,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1561,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.000884
+   },
+   "executor": {
+    "calls": 11,
+    "input_tokens": 34,
+    "output_tokens": 2951,
+    "cache_read_input_tokens": 21583,
+    "cache_creation_input_tokens": 31265,
+    "usd": 0.005603
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1561,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 821,
+    "usd": 0.0008835,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

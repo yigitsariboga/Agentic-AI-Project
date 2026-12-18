@@ -1,0 +1,416 @@
+{
+ "plan": "**Experiment plan (budget 90; each run costs 5 + 1 per measured value, so 10 Z points = 15)**\n\n1. **Baseline (Exp 1):** Default amounts (Z=0.15, Y=1.6), measure Z at 10 evenly spaced times up to t=5 (cost 15). This anchors the overall dynamics and gives a reference for every later fit.\n2. **Z knockdown (Exp 2):** Set Z to 0.1\u00d7 (0.015), measure Z, 10 points, \"early\" spacing (cost 15). Low Z weakens Z-dependent terms, so this helps separate the saturating removal term (Vm2, K2) from the Z-driven terms and the linear rate k.\n3. **Y elevated (Exp 3):** Set Y to 10\u00d7 (16), measure Z, \"early\" spacing (cost 15). Changing Y exposes the Y-dependent production and regulatory terms (v1, Ka, Kr, Vm3), which a plain run barely excites.\n4. **Y depleted (Exp 4):** Set Y to 0.1\u00d7 (0.16), measure Z, \"early\" spacing (cost 15). This contrasts with Exp 3, checking whether Y-dependence is linear or saturating and helping separate Ka from Kr.\n5. **Z elevated (Exp 5):** Set Z to about 10\u00d7 (1.5), measure Z, even spacing (cost 15). This probes Z saturation (K2, Vm2) and any Z-driven feedback at higher levels than Exp 1.\n6. **Reserve (15):** After refitting, spend the last 15 on whichever parameter is still poorly determined (check the fit's sensitivity or confidence intervals), typically a repeat of the most informative perturbation with a shifted time grid.\n\nSpacing: use \"early\" for perturbed runs (fast transients), \"even\" for the baseline and the high-Z run. Keep 10 points per run to stay within the cost limit, and refit after each experiment before choosing the next.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline run at default amounts to anchor the dynamics and fit all parameters against a reference trajectory.",
+   "cost": 15.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 45.32,
+    "chi2_per_point": 11.2,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.283
+     ],
+     [
+      0.294
+     ],
+     [
+      1.15
+     ],
+     [
+      0.251
+     ],
+     [
+      0.217
+     ],
+     [
+      0.28
+     ],
+     [
+      0.412
+     ],
+     [
+      0.204
+     ],
+     [
+      0.24
+     ],
+     [
+      0.303
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Y 10x exposes the Y-dependent production and regulation terms (v1, Ka, Kr, Vm3) that the baseline run barely excites.",
+   "cost": 15.0,
+   "remaining_budget": 60.0,
+   "fit": {
+    "max_relative_change": 47.55,
+    "chi2_per_point": 0.3326,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.231
+     ],
+     [
+      0.352
+     ],
+     [
+      1.3
+     ],
+     [
+      9.12
+     ],
+     [
+      8.19
+     ],
+     [
+      2.77
+     ],
+     [
+      0.239
+     ],
+     [
+      0.234
+     ],
+     [
+      0.421
+     ],
+     [
+      0.222
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity analysis shows a 10x Z start gives the largest reduction in the uncertainty score among candidates, especially for v0, v1, and Vm2/K2.",
+   "cost": 15.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 0.08207,
+    "chi2_per_point": 1.383,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      1.72
+     ],
+     [
+      1.95
+     ],
+     [
+      1.95
+     ],
+     [
+      1.57
+     ],
+     [
+      1.2
+     ],
+     [
+      0.244
+     ],
+     [
+      0.191
+     ],
+     [
+      0.219
+     ],
+     [
+      0.266
+     ],
+     [
+      0.243
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 0.1
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows v0 and v1 are unidentified; a low-Y run with even spacing is predicted to reduce their uncertainty far more than other options.",
+   "cost": 15.0,
+   "remaining_budget": 30.0,
+   "fit": {
+    "max_relative_change": 4.071,
+    "chi2_per_point": 0.587,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.2
+     ],
+     [
+      0.248
+     ],
+     [
+      0.207
+     ],
+     [
+      0.286
+     ],
+     [
+      0.335
+     ],
+     [
+      0.197
+     ],
+     [
+      0.229
+     ],
+     [
+      0.269
+     ],
+     [
+      0.349
+     ],
+     [
+      0.251
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity shows a 20-point default-condition run gives the largest drop in the uncertainty score (51 to 35), mainly for the poorly identified v0 and v1; it fits the remaining budget of 30.",
+   "cost": 25.0,
+   "remaining_budget": 5.0,
+   "fit": {
+    "max_relative_change": 0.06805,
+    "chi2_per_point": 0.5913,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0
+    ],
+    "values": [
+     [
+      0.239
+     ],
+     [
+      0.249
+     ],
+     [
+      0.276
+     ],
+     [
+      0.297
+     ],
+     [
+      0.326
+     ],
+     [
+      1.07
+     ],
+     [
+      0.187
+     ],
+     [
+      0.223
+     ],
+     [
+      0.262
+     ],
+     [
+      0.255
+     ],
+     [
+      0.242
+     ],
+     [
+      0.256
+     ],
+     [
+      0.332
+     ],
+     [
+      0.396
+     ],
+     [
+      0.236
+     ],
+     [
+      0.185
+     ],
+     [
+      0.249
+     ],
+     [
+      0.263
+     ],
+     [
+      0.268
+     ],
+     [
+      0.233
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005999,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1342,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 838,
+    "usd": 0.000776
+   },
+   "executor": {
+    "calls": 10,
+    "input_tokens": 30,
+    "output_tokens": 3132,
+    "cache_read_input_tokens": 24458,
+    "cache_creation_input_tokens": 27277,
+    "usd": 0.005223
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1342,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 838,
+    "usd": 0.0007761,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

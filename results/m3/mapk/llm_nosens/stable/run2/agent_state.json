@@ -1,0 +1,536 @@
+{
+ "plan": "1. **Baseline (cost 65):** no intervention, all three measurable species (MKKK_P, MKK_PP, MAPK_PP), 20 evenly spaced points over 0\u20134000. This gives the reference fit for the whole model.\n2. **Baseline refit:** fit from several starting points and record parameter error. Judge by error rather than chi2, since the baseline can look worse than the initial guess.\n3. **Run 2, MKKK raised 10x (cost 50):** set MKKK to 900 and use early spacing, 15 points over the run, measuring all three species. MKKK drives the J0 step (V1, Ki, K1), which the baseline is likely to constrain weakly, so this run targets that group.\n4. **Refit and check:** compare error against the baseline and check chi2 per point. If chi2 rises well above 1 (2\u20134), re-examine the data before buying more.\n5. **Run 3, weakest group (cost 50):** choose the perturbation from the refit. Default is MAPK raised 5x with early spacing, which probes the MAPK-side terms (J5, J6, J8, J9). Use the same full measurement of all three species.\n6. **Run 4, final intervention (cost 41):** spend the remaining ~4 budget units on one more early-spaced perturbation (12 points) aimed at the parameter group that is still poorly constrained, for example an MKK or MKK_P raise if the J1\u2013J3 terms remain loose.\n7. **Budget check:** 65 + 50 + 50 + 41 = 206 of 210. No unperturbed tail run; every run after the baseline is an intervention.\n8. **Stopping rule:** after each run, track the drop in parameter error. If a run lowers error by about 0.01 or less, switch to a different species or group rather than repeating the same run type.\n9. **Hidden species:** do not knock down or raise hidden species (MKKK, MKK, MAPK, MKK_P, MAPK_P) unless the measured-species runs leave a clearly identified gap.\n10. **Knockdowns:** skip them unless the baseline fit shows that a species' input is weak and unconstrained, since they may give no gain.\n11. **Final fit:** refit all parameters on all data, from several starts, and report the parameter error for each run.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 20,
+    "spacing": "even"
+   },
+   "reason": "Baseline run with all measurable species over the full time range gives a reference fit for all parameter groups before any intervention.",
+   "cost": 65.0,
+   "remaining_budget": 145.0,
+   "fit": {
+    "max_relative_change": 93.79,
+    "chi2_per_point": 0.6254,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     200.0,
+     400.0,
+     600.0,
+     800.0,
+     1000.0,
+     1200.0,
+     1400.0,
+     1600.0,
+     1800.0,
+     2000.0,
+     2200.0,
+     2400.0,
+     2600.0,
+     2800.0,
+     3000.0,
+     3200.0,
+     3400.0,
+     3600.0,
+     3800.0,
+     4000.0
+    ],
+    "values": [
+     [
+      81.6,
+      138.0,
+      220.0
+     ],
+     [
+      48.5,
+      236.0,
+      335.0
+     ],
+     [
+      22.9,
+      202.0,
+      334.0
+     ],
+     [
+      5.03,
+      126.0,
+      320.0
+     ],
+     [
+      2.86,
+      26.0,
+      270.0
+     ],
+     [
+      3.8,
+      0.946,
+      195.0
+     ],
+     [
+      7.78,
+      0.752,
+      122.0
+     ],
+     [
+      23.7,
+      4.58,
+      48.4
+     ],
+     [
+      48.6,
+      54.4,
+      83.0
+     ],
+     [
+      26.6,
+      118.0,
+      353.0
+     ],
+     [
+      11.1,
+      67.3,
+      256.0
+     ],
+     [
+      3.79,
+      3.79,
+      276.0
+     ],
+     [
+      4.86,
+      0.536,
+      156.0
+     ],
+     [
+      14.0,
+      1.99,
+      79.0
+     ],
+     [
+      47.8,
+      22.1,
+      37.9
+     ],
+     [
+      40.9,
+      104.0,
+      209.0
+     ],
+     [
+      19.7,
+      102.0,
+      285.0
+     ],
+     [
+      5.69,
+      26.4,
+      243.0
+     ],
+     [
+      4.24,
+      1.17,
+      203.0
+     ],
+     [
+      7.95,
+      0.704,
+      114.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKKK",
+     "factor": 10
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "Baseline fit is loose on the J0 step (V1, Ki, K1); raising MKKK 10x drives MKKK_P flux and tests that group, with all measurable species recorded.",
+   "cost": 50.0,
+   "remaining_budget": 95.0,
+   "fit": {
+    "max_relative_change": 1313.0,
+    "chi2_per_point": 0.8581,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     6.55,
+     10.7,
+     17.6,
+     28.8,
+     47.2,
+     77.2,
+     126.0,
+     207.0,
+     339.0,
+     556.0,
+     910.0,
+     1490.0,
+     2440.0,
+     4000.0
+    ],
+    "values": [
+     [
+      13.5,
+      9.65,
+      9.35
+     ],
+     [
+      17.7,
+      9.97,
+      9.62
+     ],
+     [
+      19.1,
+      11.1,
+      7.54
+     ],
+     [
+      29.8,
+      7.61,
+      9.26
+     ],
+     [
+      42.1,
+      10.8,
+      6.84
+     ],
+     [
+      67.2,
+      15.5,
+      7.19
+     ],
+     [
+      97.7,
+      41.7,
+      12.4
+     ],
+     [
+      104.0,
+      109.0,
+      56.6
+     ],
+     [
+      111.0,
+      276.0,
+      257.0
+     ],
+     [
+      91.2,
+      301.0,
+      264.0
+     ],
+     [
+      56.1,
+      273.0,
+      393.0
+     ],
+     [
+      10.4,
+      216.0,
+      358.0
+     ],
+     [
+      6.51,
+      0.536,
+      221.0
+     ],
+     [
+      10.9,
+      74.2,
+      294.0
+     ],
+     [
+      4.61,
+      3.05,
+      294.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MAPK",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 15,
+    "spacing": "early"
+   },
+   "reason": "The MKKK raise gave only a modest chi2 change; the MAPK-side terms (J5, J6, J8, J9) are still loosely constrained, so a 5x MAPK raise with early sampling probes them with all measurable species.",
+   "cost": 50.0,
+   "remaining_budget": 45.0,
+   "fit": {
+    "max_relative_change": 33.96,
+    "chi2_per_point": 0.9686,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     6.55,
+     10.7,
+     17.6,
+     28.8,
+     47.2,
+     77.2,
+     126.0,
+     207.0,
+     339.0,
+     556.0,
+     910.0,
+     1490.0,
+     2440.0,
+     4000.0
+    ],
+    "values": [
+     [
+      10.9,
+      7.95,
+      8.61
+     ],
+     [
+      16.5,
+      8.11,
+      8.71
+     ],
+     [
+      19.4,
+      8.63,
+      10.5
+     ],
+     [
+      21.4,
+      8.45,
+      8.61
+     ],
+     [
+      46.0,
+      7.72,
+      9.29
+     ],
+     [
+      54.5,
+      17.2,
+      6.83
+     ],
+     [
+      76.6,
+      30.2,
+      13.0
+     ],
+     [
+      94.5,
+      94.2,
+      49.4
+     ],
+     [
+      88.2,
+      140.0,
+      230.0
+     ],
+     [
+      50.4,
+      282.0,
+      843.0
+     ],
+     [
+      15.0,
+      178.0,
+      1350.0
+     ],
+     [
+      0.547,
+      21.2,
+      1410.0
+     ],
+     [
+      0.582,
+      0.00614,
+      1370.0
+     ],
+     [
+      1.36,
+      0.0157,
+      646.0
+     ],
+     [
+      53.5,
+      63.5,
+      105.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "MKK",
+     "factor": 5
+    },
+    "measure": [
+     "MKKK_P",
+     "MKK_PP",
+     "MAPK_PP"
+    ],
+    "n_points": 13,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (45) allows one final run; the J1-J3 terms (MKK-side) are the least constrained after the MKKK and MAPK raises, so raise MKK 5x with early sampling of all measurable species.",
+   "cost": 44.0,
+   "remaining_budget": 1.0,
+   "fit": {
+    "max_relative_change": 1.383,
+    "chi2_per_point": 0.9269,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     4.0,
+     7.11,
+     12.6,
+     22.5,
+     40.0,
+     71.1,
+     126.0,
+     225.0,
+     400.0,
+     711.0,
+     1260.0,
+     2250.0,
+     4000.0
+    ],
+    "values": [
+     [
+      14.0,
+      11.4,
+      8.67
+     ],
+     [
+      17.8,
+      8.45,
+      9.67
+     ],
+     [
+      24.2,
+      8.57,
+      8.41
+     ],
+     [
+      36.1,
+      9.35,
+      7.62
+     ],
+     [
+      44.1,
+      13.8,
+      5.8
+     ],
+     [
+      83.7,
+      25.5,
+      8.54
+     ],
+     [
+      85.3,
+      82.8,
+      46.7
+     ],
+     [
+      73.0,
+      195.0,
+      266.0
+     ],
+     [
+      49.3,
+      266.0,
+      327.0
+     ],
+     [
+      10.5,
+      283.0,
+      246.0
+     ],
+     [
+      4.17,
+      2.69,
+      231.0
+     ],
+     [
+      18.0,
+      94.7,
+      269.0
+     ],
+     [
+      4.63,
+      0.928,
+      188.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.004746,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1597,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2493,
+    "usd": 0.001111
+   },
+   "executor": {
+    "calls": 4,
+    "input_tokens": 16,
+    "output_tokens": 1586,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 22730,
+    "usd": 0.003636
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1597,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2493,
+    "usd": 0.0011105,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

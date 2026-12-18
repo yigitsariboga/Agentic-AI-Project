@@ -1,0 +1,510 @@
+{
+ "plan": "**Experiment plan (budget 150; each run costs 5 + 2 per 10-point run on x and y = 25, so 6 full runs fit exactly)**\n\n1. **Baseline (default amounts, t_end 17.5, 10 points, early spacing, measure x and y).** Cost 25. Gives the first fit and the scale of each observable. Note that x starts at 0, so this run shows only x production, not decay.\n2. **Raise x to the reference level 0.977 (even spacing, 10 points).** Cost 25. x starts at zero by default, so a factor raise would stay at zero. Using the nonzero reference isolates x's consumption rate (beta_x) from the production terms.\n3. **Knock y down to 0.3x (even spacing, 10 points).** Cost 25. Separates the y decay/feeding terms (beta_y, alpha_y) from the x-driven terms, since the y rate changes while x stays unperturbed.\n4. **Knock y0 down to 0.1x or 0.3x (even spacing, 10 points).** Cost 25. y0 is hidden and appears to feed y through alpha_0, so this run tests that source term; it is only useful if the fit shows alpha_0 is poorly constrained.\n5. **Moderate raise of y to about 3x (2.4) (even spacing, 10 points).** Cost 25. Probes the nonlinear rate involving k and alpha_k. Prefer 3x over 10x, since extreme raises destabilised earlier fits.\n6. **Reserve run, chosen by re-ranking.** Cost up to 25. Before buying, compute the A-optimal score from the current fit and target the least-identified parameter, using whichever species or knockdown (0.3x, not 0.1x unless needed) appears in its rate.\n7. **After every run:** refit all six parameters and record each relative uncertainty. Judge progress by whether the worst parameter's uncertainty drops, not by chi2 (which stays near 0.6\u20130.8 regardless).\n8. **Stopping rule:** stop when every parameter's relative uncertainty is a few percent and the top A-optimal score is no longer clearly ahead of the rest. Leftover budget is acceptable; do not buy runs only to spend it.\n9. **Caution on instability:** if a refit shows max relative change above about 100, treat it as unstable and confirm with a follow-up run before trusting the large moves.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Baseline run at default amounts to get the first fit and the scale of x and y.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 7.824,
+    "chi2_per_point": 0.6593,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000196,
+      0.753
+     ],
+     [
+      0.00025,
+      0.949
+     ],
+     [
+      0.000237,
+      0.666
+     ],
+     [
+      0.000302,
+      0.711
+     ],
+     [
+      0.00056,
+      0.715
+     ],
+     [
+      0.0229,
+      0.392
+     ],
+     [
+      0.358,
+      0.224
+     ],
+     [
+      0.933,
+      0.516
+     ],
+     [
+      0.131,
+      0.354
+     ],
+     [
+      0.837,
+      0.541
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 0.3
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks y0 down to 0.3x as giving the lowest A-optimal score (0.0335), improving beta_y, alpha_0 and alpha_y together.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 0.2332,
+    "chi2_per_point": 0.6297,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.343,
+      0.266
+     ],
+     [
+      0.942,
+      0.508
+     ],
+     [
+      0.362,
+      1.06
+     ],
+     [
+      0.000858,
+      0.559
+     ],
+     [
+      0.369,
+      0.3
+     ],
+     [
+      0.748,
+      0.554
+     ],
+     [
+      0.336,
+      0.798
+     ],
+     [
+      0.00279,
+      0.532
+     ],
+     [
+      0.487,
+      0.313
+     ],
+     [
+      0.711,
+      0.574
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y",
+     "factor": 3
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Sensitivity ranks a 3x raise of y as giving the lowest A-optimal score after (0.0248 vs 0.0446 now), mainly reducing the uncertainty of k, the least-identified parameter.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 0.07052,
+    "chi2_per_point": 0.8244,
+    "starts_agreeing": "8/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.000543,
+      0.649
+     ],
+     [
+      0.586,
+      0.283
+     ],
+     [
+      0.93,
+      0.677
+     ],
+     [
+      0.148,
+      0.874
+     ],
+     [
+      0.0067,
+      0.449
+     ],
+     [
+      0.409,
+      0.337
+     ],
+     [
+      0.947,
+      0.607
+     ],
+     [
+      0.143,
+      0.766
+     ],
+     [
+      0.0211,
+      0.409
+     ],
+     [
+      0.486,
+      0.292
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "x",
+     "factor": 0.977
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising x to its reference level 0.977 (nonzero start) gives the lowest predicted A-optimal score after (0.0148 vs 0.0236 now), improving beta_x, beta_y, alpha_0 and alpha_k; k remains the weakest parameter at about 14% relative uncertainty.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.1303,
+    "chi2_per_point": 0.7872,
+    "starts_agreeing": "4/10"
+   },
+   "data": {
+    "times": [
+     1.75,
+     3.5,
+     5.25,
+     7.0,
+     8.75,
+     10.5,
+     12.2,
+     14.0,
+     15.8,
+     17.5
+    ],
+    "values": [
+     [
+      0.576,
+      0.705
+     ],
+     [
+      0.12,
+      0.683
+     ],
+     [
+      0.185,
+      0.363
+     ],
+     [
+      0.704,
+      0.411
+     ],
+     [
+      0.609,
+      0.662
+     ],
+     [
+      0.000401,
+      0.581
+     ],
+     [
+      0.256,
+      0.29
+     ],
+     [
+      0.771,
+      0.431
+     ],
+     [
+      0.525,
+      0.734
+     ],
+     [
+      0.000552,
+      0.644
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "y0",
+     "factor": 3
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Re-ranking gives the lowest A-optimal score after (0.0107 vs 0.0132 now) and the largest gain on k, the weakest parameter (about 11% uncertainty). y0 starts at a nonzero default (0.1), so the 3x raise is safe, and it costs 25 of the remaining 50.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.01982,
+    "chi2_per_point": 0.6977,
+    "starts_agreeing": "6/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.00019,
+      0.701
+     ],
+     [
+      0.000193,
+      0.848
+     ],
+     [
+      0.000216,
+      0.739
+     ],
+     [
+      0.00022,
+      0.76
+     ],
+     [
+      0.000332,
+      0.662
+     ],
+     [
+      0.00438,
+      0.508
+     ],
+     [
+      0.193,
+      0.337
+     ],
+     [
+      0.963,
+      0.495
+     ],
+     [
+      0.0669,
+      0.454
+     ],
+     [
+      0.877,
+      0.506
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "x",
+     "y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Remaining budget (25) buys one more run; sensitivity shows the no-intervention run gives the largest A-optimal improvement, mainly on the weakest parameter k (about 10% relative uncertainty).",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.01439,
+    "chi2_per_point": 0.7286,
+    "starts_agreeing": "9/10"
+   },
+   "data": {
+    "times": [
+     0.0175,
+     0.0377,
+     0.0812,
+     0.175,
+     0.377,
+     0.812,
+     1.75,
+     3.77,
+     8.12,
+     17.5
+    ],
+    "values": [
+     [
+      0.000188,
+      0.764
+     ],
+     [
+      0.000198,
+      0.953
+     ],
+     [
+      0.000211,
+      0.802
+     ],
+     [
+      0.000312,
+      0.865
+     ],
+     [
+      0.000614,
+      0.628
+     ],
+     [
+      0.0232,
+      0.559
+     ],
+     [
+      0.322,
+      0.253
+     ],
+     [
+      0.943,
+      0.519
+     ],
+     [
+      0.135,
+      0.402
+     ],
+     [
+      0.958,
+      0.559
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": null,
+ "usage": {
+  "total_usd": 0.011033,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1577,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2057,
+    "usd": 0.001046
+   },
+   "executor": {
+    "calls": 14,
+    "input_tokens": 44,
+    "output_tokens": 6567,
+    "cache_read_input_tokens": 52487,
+    "cache_creation_input_tokens": 49392,
+    "usd": 0.009987
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1577,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 2057,
+    "usd": 0.001046,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

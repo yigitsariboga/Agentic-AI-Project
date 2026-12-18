@@ -1,0 +1,514 @@
+{
+ "plan": "**Budget:** 150 total. Measure RL and Ga (2 species), 10 time points each, so each run costs 5 + 20 = 25. That gives 6 runs at most, so plan for 5 and keep 25 in reserve.\n\n1. **Run 1: R raised 10x (to 100000), even spacing to t=1300.** R drives binding (reaction_0) into RL, which is the most sensitive readout, so this tests reaction_0_k1 and k2 together.\n2. **Refit, then check widest-uncertainty parameter.** If k2 (unbinding) is still wide, run 2 is RL raised 10x with early spacing to catch fast dissociation.\n3. **Run 2: Gbg raised 10x, early spacing (dense at start, sparse later).** Gbg is hidden, so this is the only way to constrain its feedback into G and Ga (reaction_2/3). Early spacing catches fast changes in Ga.\n4. **Run 3: G raised 10x, early spacing, measure Ga.** This targets the G-to-Ga activation step (reaction_1_v / reaction_2_k1), which the default run barely excites.\n5. **Run 4: Ga knocked down to 0.1x, even spacing.** Ga is measured, so this shows the deactivation/decay rate (reaction_5_k1, reaction_6_k1) directly.\n6. **Run 5 (or reserve): Gd raised 10x or RL knocked down 0.1x,** chosen by which parameter (likely reaction_4_k1, Gd-related) is still widest after the refit.\n7. Refit after every run. Do not spread budget evenly. If a run leaves the error flat, switch species or intervention type.\n8. Avoid repeating a perturbation. Use knockdowns only for species whose parameters are still uncertain.\n9. Keep the final 25 budget units for whichever parameter is still poorly constrained after run 5.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "R",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising R 10x drives binding into RL, the most sensitive readout, to test reaction_0 k1 and k2 together, as the strongest first perturbation.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 84.86,
+    "chi2_per_point": 0.7358,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      65600.0,
+      8340.0
+     ],
+     [
+      32300.0,
+      8660.0
+     ],
+     [
+      18800.0,
+      6440.0
+     ],
+     [
+      13600.0,
+      5180.0
+     ],
+     [
+      8160.0,
+      4670.0
+     ],
+     [
+      5470.0,
+      4130.0
+     ],
+     [
+      3570.0,
+      2510.0
+     ],
+     [
+      2890.0,
+      2130.0
+     ],
+     [
+      2220.0,
+      1480.0
+     ],
+     [
+      1660.0,
+      1130.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gbg",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Gbg is hidden and only raising it can constrain its feedback into G and Ga (reaction_2/3); early spacing catches fast Ga changes. The R-raise run alone cannot constrain these.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 11.36,
+    "chi2_per_point": 0.7251,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9230.0,
+      822.0
+     ],
+     [
+      9070.0,
+      1530.0
+     ],
+     [
+      10000.0,
+      3490.0
+     ],
+     [
+      9580.0,
+      4250.0
+     ],
+     [
+      9160.0,
+      4510.0
+     ],
+     [
+      9460.0,
+      3580.0
+     ],
+     [
+      5870.0,
+      3540.0
+     ],
+     [
+      3740.0,
+      2870.0
+     ],
+     [
+      1980.0,
+      1570.0
+     ],
+     [
+      1110.0,
+      830.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "G",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "G raised 10x targets the G-to-Ga activation step (reaction_1_v / reaction_2_k1), which the two runs so far barely excite.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 2499.0,
+    "chi2_per_point": 0.7012,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      8280.0,
+      5230.0
+     ],
+     [
+      9630.0,
+      12600.0
+     ],
+     [
+      11000.0,
+      20300.0
+     ],
+     [
+      8350.0,
+      27300.0
+     ],
+     [
+      9140.0,
+      33800.0
+     ],
+     [
+      8300.0,
+      32400.0
+     ],
+     [
+      6030.0,
+      28400.0
+     ],
+     [
+      3860.0,
+      22100.0
+     ],
+     [
+      1600.0,
+      10000.0
+     ],
+     [
+      971.0,
+      7070.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Gd",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Gd is hidden and the only parameter tied to it (reaction_4_k1) is still poorly constrained; raising Gd 10x is a distinct perturbation from the R, Gbg and G runs already done.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 2696.0,
+    "chi2_per_point": 0.7676,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     130.0,
+     260.0,
+     390.0,
+     520.0,
+     650.0,
+     780.0,
+     910.0,
+     1040.0,
+     1170.0,
+     1300.0
+    ],
+    "values": [
+     [
+      6710.0,
+      6810.0
+     ],
+     [
+      3500.0,
+      3960.0
+     ],
+     [
+      2790.0,
+      2500.0
+     ],
+     [
+      2010.0,
+      1920.0
+     ],
+     [
+      1770.0,
+      1820.0
+     ],
+     [
+      1200.0,
+      1440.0
+     ],
+     [
+      1140.0,
+      1100.0
+     ],
+     [
+      1090.0,
+      1040.0
+     ],
+     [
+      816.0,
+      1000.0
+     ],
+     [
+      895.0,
+      1080.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Ga",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Ga has not been raised yet; raising it 10x tests the Ga deactivation/decay parameters (reaction_5, reaction_6) that the earlier runs barely excite.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 29.58,
+    "chi2_per_point": 0.8008,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      9070.0,
+      38800.0
+     ],
+     [
+      9810.0,
+      35400.0
+     ],
+     [
+      9670.0,
+      23000.0
+     ],
+     [
+      8370.0,
+      17500.0
+     ],
+     [
+      9960.0,
+      10200.0
+     ],
+     [
+      7220.0,
+      6710.0
+     ],
+     [
+      6640.0,
+      5770.0
+     ],
+     [
+      3730.0,
+      3130.0
+     ],
+     [
+      1940.0,
+      1780.0
+     ],
+     [
+      1060.0,
+      787.0
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "RL",
+     "factor": 10
+    },
+    "measure": [
+     "RL",
+     "Ga"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising RL 10x (RL starts at 9840, so this is ~98k) isolates the dissociation rate reaction_0_k2, which moved most between fits and is still the least constrained binding parameter; early spacing captures the fast decay.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 28.62,
+    "chi2_per_point": 0.8138,
+    "starts_agreeing": "10/10"
+   },
+   "data": {
+    "times": [
+     1.3,
+     2.8,
+     6.03,
+     13.0,
+     28.0,
+     60.3,
+     130.0,
+     280.0,
+     603.0,
+     1300.0
+    ],
+    "values": [
+     [
+      110000.0,
+      6550.0
+     ],
+     [
+      110000.0,
+      9830.0
+     ],
+     [
+      114000.0,
+      8510.0
+     ],
+     [
+      124000.0,
+      8940.0
+     ],
+     [
+      89100.0,
+      10200.0
+     ],
+     [
+      83600.0,
+      9470.0
+     ],
+     [
+      58100.0,
+      8750.0
+     ],
+     [
+      33100.0,
+      7090.0
+     ],
+     [
+      8710.0,
+      4470.0
+     ],
+     [
+      1490.0,
+      1250.0
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.006212,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1684,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1618,
+    "usd": 0.001045
+   },
+   "executor": {
+    "calls": 7,
+    "input_tokens": 26,
+    "output_tokens": 3126,
+    "cache_read_input_tokens": 5049,
+    "cache_creation_input_tokens": 28407,
+    "usd": 0.005167
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1684,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1618,
+    "usd": 0.0010447,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

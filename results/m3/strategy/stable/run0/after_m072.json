@@ -1,0 +1,100 @@
+{
+ "lessons": [
+  {
+   "id": 1,
+   "text": "Start with one reference run (no intervention) using dense early time points; it usually recovers most rates. Mean parameter error dropped from about 0.31 to 0.09 after this single run in the last calibration.",
+   "score": 2,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 1,
+     "why": "The dense early reference run cut parameter error from 0.439 to 0.264, as the lesson predicted, though it did not recover everything alone."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Intervene on hidden or unmeasured source species (e.g. a starting amount that drives production) with a knockdown or large boost. These runs isolate the parameters that a plain trajectory cannot separate, and the fitted error kept falling after each one.",
+   "score": 1,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": 0,
+     "why": "Interventions helped overall (0.264 to 0.117), but the source knockdown raised error to 0.514 and the claim that error fell after each one was false. Reworded to say refit before judging."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Stop once refits show the largest relative parameter change is small and the parameter error is low, rather than spending the full budget. Unused budget is fine if the fit is stable; keep the remaining budget for a clearly weak parameter only.",
+   "score": 0,
+   "added": "m159",
+   "history": [
+    {
+     "after": "m072",
+     "vote": -1,
+     "why": "The stop rule never triggered: max relative change stayed large (0.489 at the end) and 3 parameters were still uncertain, so the full budget was used. The lesson's condition was not met, so it misled the framing; reworded to be conditional."
+    }
+   ],
+   "removed": "m072",
+   "why": "The stop rule never triggered: max relative change stayed large (0.489 at the end) and 3 parameters were still uncertain, so the full budget was used. The lesson's condition was not met, so it misled the framing; reworded to be conditional."
+  },
+  {
+   "id": 4,
+   "text": "When a species feeds the measured complex, a large boost (around 10x) of its starting amount was the most informative single intervention. Prefer boosts over knockdowns when the measured signal is small, because a knockdown can push the signal toward the noise floor.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 5,
+   "text": "An intervention can temporarily worsen the fit (a source knockdown raised parameter error), so refit after every run and judge the experiment by the change in parameter error, not by the design score predicted before running it.",
+   "score": 1,
+   "added": "m072"
+  },
+  {
+   "id": 6,
+   "text": "Keep the stop rule conditional: stop early only when the largest relative change falls to a few percent across the last refit. If it is still tens of percent or more, spend the next run on the parameter that stays weakest, such as the one with the largest uncertainty.",
+   "score": 1,
+   "added": "m072"
+  }
+ ],
+ "reflector_answer": {
+  "votes": [
+   {
+    "id": 1,
+    "vote": 1,
+    "why": "The dense early reference run cut parameter error from 0.439 to 0.264, as the lesson predicted, though it did not recover everything alone."
+   },
+   {
+    "id": 2,
+    "vote": 0,
+    "why": "Interventions helped overall (0.264 to 0.117), but the source knockdown raised error to 0.514 and the claim that error fell after each one was false. Reworded to say refit before judging."
+   },
+   {
+    "id": 3,
+    "vote": -1,
+    "why": "The stop rule never triggered: max relative change stayed large (0.489 at the end) and 3 parameters were still uncertain, so the full budget was used. The lesson's condition was not met, so it misled the framing; reworded to be conditional."
+   }
+  ],
+  "new_lessons": [
+   "When a species feeds the measured complex, a large boost (around 10x) of its starting amount was the most informative single intervention. Prefer boosts over knockdowns when the measured signal is small, because a knockdown can push the signal toward the noise floor.",
+   "An intervention can temporarily worsen the fit (a source knockdown raised parameter error), so refit after every run and judge the experiment by the change in parameter error, not by the design score predicted before running it.",
+   "Keep the stop rule conditional: stop early only when the largest relative change falls to a few percent across the last refit. If it is still tens of percent or more, spend the next run on the parameter that stays weakest, such as the one with the largest uncertainty."
+  ]
+ },
+ "usage": {
+  "total_usd": 0.001176,
+  "by_role": {
+   "reflector": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1573,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3114,
+    "usd": 0.001176
+   }
+  }
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "plan": "**Plan: 6 experiments \u00d7 25 budget units = 150** (each uses 10 time points \u00d7 2 measured species (X, Y) + 5 fixed cost)\n\n1. **Baseline (default amounts, even spacing, t 0\u2013460):** Measure X and Y at 10 points. This gives the overall trajectory and a first fit that shows which parameters are sensitive.\n2. **Early-spaced baseline (default amounts, \"early\" spacing):** Same cost, but dense at the start. This catches fast transients that the even grid misses, mainly the fast rates (kf, kp, k2, vin).\n3. **Z knockdown (Z set to 0.1\u00d7 reference, even spacing):** Z is hidden, so intervening on it is the only way to isolate its coupling to X and Y. This should pin down the Z-dependent terms (kf, vp, kp, kdeg).\n4. **Y elevated start (Y \u00d710 or \u00d75, even spacing):** Pushes the Y-driven fluxes (vM2, k2, kip3, k_CaI) into a regime the baseline never reaches, so they are identifiable separately from the other terms.\n5. **X knockdown (X set to 0.1\u00d7 reference, early or even spacing):** Isolates the input/output terms (vin, kout, vM3, k_CaA), since X's own production and loss become visible when X starts low.\n6. **Final discriminating run:** Use whichever starting condition (e.g., X or Z raised \u00d75\u201310) has the largest predicted parameter sensitivity after refitting. Keep it as the last purchase so it targets the parameters still uncertain. Reserve no leftover budget; 6 \u00d7 25 = 150 exactly.\n\n**Rules:** Refit after each experiment and check which parameter estimates are still moving. Prefer interventions over repeated baselines, because repeated baselines add little new identifiability. Keep all runs to 10 points per measured species unless a run is clearly under-sampling a transient.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline trajectory at default amounts to get a first fit and see which parameters respond.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 15.35,
+    "chi2_per_point": 0.5421,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0275,
+      0.996
+     ],
+     [
+      0.0288,
+      3.02
+     ],
+     [
+      0.0377,
+      3.95
+     ],
+     [
+      0.288,
+      0.757
+     ],
+     [
+      0.0239,
+      1.1
+     ],
+     [
+      0.0326,
+      3.33
+     ],
+     [
+      0.0434,
+      4.09
+     ],
+     [
+      0.308,
+      0.852
+     ],
+     [
+      0.028,
+      1.03
+     ],
+     [
+      0.0346,
+      2.45
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Sensitivity shows an early-dense baseline most reduces uncertainty among the candidates tested (score 30.6 vs 248 for Z knockdown and 549 for Y x5), so it's the cheapest informative next step.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 8.833,
+    "chi2_per_point": 0.6495,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.301,
+      1.36
+     ],
+     [
+      0.278,
+      1.02
+     ],
+     [
+      0.307,
+      1.18
+     ],
+     [
+      0.274,
+      0.87
+     ],
+     [
+      0.202,
+      0.596
+     ],
+     [
+      0.127,
+      0.361
+     ],
+     [
+      0.0232,
+      0.967
+     ],
+     [
+      0.0321,
+      3.13
+     ],
+     [
+      0.0777,
+      0.539
+     ],
+     [
+      0.0343,
+      2.58
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "X"
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Among candidates, X knockdown with early spacing gives the lowest predicted a-optimal score (1160 vs 4810 now), and Z knockdown is close behind, so I'm taking the best-scoring one.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 12.72,
+    "chi2_per_point": 0.6191,
+    "starts_agreeing": "2/10"
+   },
+   "data": {
+    "times": [
+     0.46,
+     0.991,
+     2.14,
+     4.6,
+     9.91,
+     21.4,
+     46.0,
+     99.1,
+     214.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.00901,
+      1.03
+     ],
+     [
+      0.0098,
+      0.74
+     ],
+     [
+      0.0113,
+      0.372
+     ],
+     [
+      0.00878,
+      0.215
+     ],
+     [
+      0.0101,
+      0.253
+     ],
+     [
+      0.0103,
+      0.306
+     ],
+     [
+      0.00951,
+      0.323
+     ],
+     [
+      0.0098,
+      0.347
+     ],
+     [
+      0.00885,
+      0.295
+     ],
+     [
+      0.00925,
+      0.341
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Z",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising hidden Z x10 gives the lowest predicted a-optimal score (2.28 vs 5.58 now), constraining the Z-coupled terms vp, kp, kdeg and k_CaA.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 1.348,
+    "chi2_per_point": 0.7111,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0548,
+      0.666
+     ],
+     [
+      0.0245,
+      2.29
+     ],
+     [
+      0.0388,
+      3.48
+     ],
+     [
+      0.571,
+      2.43
+     ],
+     [
+      0.0527,
+      0.709
+     ],
+     [
+      0.0252,
+      2.56
+     ],
+     [
+      0.0372,
+      3.65
+     ],
+     [
+      0.563,
+      2.36
+     ],
+     [
+      0.0352,
+      0.626
+     ],
+     [
+      0.0253,
+      2.6
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Y x5 gives the lowest predicted a-optimal score (376 vs 585 now) and is the best candidate for separating the Y-driven terms (vM2, k_CaA, k_CaI) that remain unidentifiable.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 0.8912,
+    "chi2_per_point": 0.7308,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.0924,
+      0.378
+     ],
+     [
+      0.0263,
+      1.81
+     ],
+     [
+      0.0368,
+      2.82
+     ],
+     [
+      0.052,
+      4.64
+     ],
+     [
+      0.104,
+      0.402
+     ],
+     [
+      0.0238,
+      1.62
+     ],
+     [
+      0.039,
+      3.29
+     ],
+     [
+      0.0573,
+      3.94
+     ],
+     [
+      0.0992,
+      0.428
+     ],
+     [
+      0.0269,
+      1.52
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "X",
+     "factor": 10
+    },
+    "measure": [
+     "X",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Raising X x10 gives the lowest predicted a-optimal score (95.5 vs 623 now), mainly constraining the poorly identified k_CaA, k_CaI and vM3. This uses the final 25-unit budget.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 0.05854,
+    "chi2_per_point": 0.7374,
+    "starts_agreeing": "3/10"
+   },
+   "data": {
+    "times": [
+     46.0,
+     92.0,
+     138.0,
+     184.0,
+     230.0,
+     276.0,
+     322.0,
+     368.0,
+     414.0,
+     460.0
+    ],
+    "values": [
+     [
+      0.035,
+      0.685
+     ],
+     [
+      0.0314,
+      2.74
+     ],
+     [
+      0.0449,
+      3.66
+     ],
+     [
+      0.57,
+      1.62
+     ],
+     [
+      0.0296,
+      0.855
+     ],
+     [
+      0.03,
+      2.62
+     ],
+     [
+      0.0376,
+      4.0
+     ],
+     [
+      0.418,
+      1.42
+     ],
+     [
+      0.0252,
+      0.701
+     ],
+     [
+      0.0285,
+      2.39
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.008271,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1269,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.000753
+   },
+   "executor": {
+    "calls": 12,
+    "input_tokens": 36,
+    "output_tokens": 4066,
+    "cache_read_input_tokens": 27095,
+    "cache_creation_input_tokens": 41686,
+    "usd": 0.007518
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1269,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 943,
+    "usd": 0.0007528,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}

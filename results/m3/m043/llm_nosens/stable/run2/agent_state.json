@@ -1,0 +1,508 @@
+{
+ "plan": "**Experiment plan (budget 150; each 10-point, 2-species run costs 25, so about six runs fit)**\n\n1. **Baseline (25):** No intervention, Z and Y measured, 10 evenly spaced points over t = 0 to 5. This is the reference for all later runs.\n2. **Refit after the baseline.** Check which parameter groups still have large relative uncertainty before buying more.\n3. **Y raise, 10x to 3.6 (25):** Early spacing to catch the fast transient. This mainly constrains the Y decay and the v3 (Vm3, Ky) and v5 terms.\n4. **Y knockdown, 0.1x to 0.036 (25):** Early spacing. Removes Y's input so its production term shows as a clear change from baseline. Refit after runs 3 and 4 together.\n5. **Z set to a fixed nonzero value, 0.438 (25):** Z defaults to 0, so a 10x raise is impossible. Use the reference value instead, with early spacing, to constrain the Z-dependent terms (v2 and the vin inputs).\n6. **Rho set to a fixed nonzero value, 0.891 (25):** Rho also defaults to 0. Use early spacing to constrain the v4 and v7 terms.\n7. **Final run (25) on the weakest group** identified by the refit after run 6, for example a Z or Y knockdown. Use it only if the budget allows, since it is the last 25 units.\n\n**Notes:**\n- Measure both Z and Y in every run, since the extra cost per value is only 1.\n- Stop buying runs once the max relative parameter change between refits is below about 0.1 and chi2 per point is near 1. If a run gives a gain of 0.01 or less, switch to a different group rather than repeating its type.\n- a (\u22485520) and v6_Kd (\u224850000) are likely weakly identifiable at these scales; check whether their fitted values move at all before spending budget on them.",
+ "history": [
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Baseline reference run with both measurable species over the full time range.",
+   "cost": 25.0,
+   "remaining_budget": 125.0,
+   "fit": {
+    "max_relative_change": 14.66,
+    "chi2_per_point": 0.4741,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.096,
+      0.776
+     ],
+     [
+      0.3,
+      0.587
+     ],
+     [
+      0.212,
+      0.451
+     ],
+     [
+      0.236,
+      0.266
+     ],
+     [
+      0.105,
+      0.854
+     ],
+     [
+      0.242,
+      0.625
+     ],
+     [
+      0.221,
+      0.349
+     ],
+     [
+      0.205,
+      0.291
+     ],
+     [
+      0.0933,
+      0.835
+     ],
+     [
+      0.274,
+      0.599
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 10
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Raising Y 10x with early sampling should expose Y's decay and its v3/v5 terms, which the baseline does not constrain well.",
+   "cost": 25.0,
+   "remaining_budget": 100.0,
+   "fit": {
+    "max_relative_change": 45.46,
+    "chi2_per_point": 2.189,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0253,
+      3.71
+     ],
+     [
+      0.05,
+      3.76
+     ],
+     [
+      0.0949,
+      3.65
+     ],
+     [
+      0.113,
+      4.51
+     ],
+     [
+      0.288,
+      3.46
+     ],
+     [
+      0.268,
+      3.54
+     ],
+     [
+      0.313,
+      3.01
+     ],
+     [
+      0.265,
+      2.55
+     ],
+     [
+      0.241,
+      1.29
+     ],
+     [
+      0.217,
+      0.281
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Y"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Y knockdown removes Y's input, so its production term (vin, v3, v5 coupling) shows as a clear change from baseline. Early sampling catches fast transients.",
+   "cost": 25.0,
+   "remaining_budget": 75.0,
+   "fit": {
+    "max_relative_change": 2.846e-05,
+    "chi2_per_point": 1.872,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.00784,
+      0.0308
+     ],
+     [
+      0.0178,
+      0.0369
+     ],
+     [
+      0.0321,
+      0.0335
+     ],
+     [
+      0.0483,
+      0.036
+     ],
+     [
+      0.064,
+      0.0291
+     ],
+     [
+      0.0538,
+      0.0372
+     ],
+     [
+      0.0675,
+      0.0283
+     ],
+     [
+      0.0673,
+      0.0359
+     ],
+     [
+      0.0601,
+      0.034
+     ],
+     [
+      0.0541,
+      0.031
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "knockdown",
+     "species": "Z"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z defaults to 0, so it cannot be raised by a multiplier; a Z knockdown probes the Z-dependent terms (v2, vin_v1, v3 feedback) that the Y runs leave unconstrained. Both species measured for the same 25-unit cost.",
+   "cost": 25.0,
+   "remaining_budget": 50.0,
+   "fit": {
+    "max_relative_change": 0.1121,
+    "chi2_per_point": 1.872,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.0447,
+      0.445
+     ],
+     [
+      0.0396,
+      0.393
+     ],
+     [
+      0.0415,
+      0.391
+     ],
+     [
+      0.0486,
+      0.393
+     ],
+     [
+      0.042,
+      0.497
+     ],
+     [
+      0.0457,
+      0.477
+     ],
+     [
+      0.0402,
+      0.655
+     ],
+     [
+      0.0355,
+      0.879
+     ],
+     [
+      0.0361,
+      0.787
+     ],
+     [
+      0.0426,
+      0.925
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "none"
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "early"
+   },
+   "reason": "Z and Rho cannot be set to nonzero values with multipliers (both default to 0), so the remaining budget goes to unperturbed runs. An early-spaced baseline captures the fast transient that the even baseline missed, and it adds the fit data for the early-time terms.",
+   "cost": 25.0,
+   "remaining_budget": 25.0,
+   "fit": {
+    "max_relative_change": 3.407,
+    "chi2_per_point": 1.733,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.005,
+     0.0108,
+     0.0232,
+     0.05,
+     0.108,
+     0.232,
+     0.5,
+     1.08,
+     2.32,
+     5.0
+    ],
+    "values": [
+     [
+      0.011,
+      0.413
+     ],
+     [
+      0.0217,
+      0.396
+     ],
+     [
+      0.0405,
+      0.298
+     ],
+     [
+      0.0682,
+      0.356
+     ],
+     [
+      0.0637,
+      0.424
+     ],
+     [
+      0.0639,
+      0.571
+     ],
+     [
+      0.0887,
+      1.03
+     ],
+     [
+      0.215,
+      0.622
+     ],
+     [
+      0.0846,
+      0.825
+     ],
+     [
+      0.283,
+      0.623
+     ]
+    ]
+   }
+  },
+  {
+   "experiment": {
+    "intervention": {
+     "type": "initial",
+     "species": "Y",
+     "factor": 5
+    },
+    "measure": [
+     "Z",
+     "Y"
+    ],
+    "n_points": 10,
+    "spacing": "even"
+   },
+   "reason": "Remaining 25 units buy one 10-point run. A moderate Y raise (5x) with even spacing covers the mid-to-late time range that the early-spaced runs missed, and it adds a different Y-decay perturbation to the fit.",
+   "cost": 25.0,
+   "remaining_budget": 0.0,
+   "fit": {
+    "max_relative_change": 2.658,
+    "chi2_per_point": 3.799,
+    "starts_agreeing": "1/10"
+   },
+   "data": {
+    "times": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0,
+     3.5,
+     4.0,
+     4.5,
+     5.0
+    ],
+    "values": [
+     [
+      0.272,
+      1.21
+     ],
+     [
+      0.249,
+      0.934
+     ],
+     [
+      0.276,
+      0.858
+     ],
+     [
+      0.244,
+      0.467
+     ],
+     [
+      0.213,
+      0.377
+     ],
+     [
+      0.222,
+      0.29
+     ],
+     [
+      0.221,
+      0.256
+     ],
+     [
+      0.193,
+      0.264
+     ],
+     [
+      0.219,
+      0.274
+     ],
+     [
+      0.0789,
+      0.645
+     ]
+    ]
+   }
+  }
+ ],
+ "finished": "budget",
+ "usage": {
+  "total_usd": 0.005848,
+  "by_role": {
+   "planner": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 1347,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1578,
+    "usd": 0.000871
+   },
+   "executor": {
+    "calls": 6,
+    "input_tokens": 24,
+    "output_tokens": 3132,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 27269,
+    "usd": 0.004977
+   }
+  }
+ },
+ "plan_log": {
+  "calls": [
+   {
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 1347,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1578,
+    "usd": 0.0008712,
+    "stop_reason": "end_turn"
+   }
+  ]
+ }
+}
