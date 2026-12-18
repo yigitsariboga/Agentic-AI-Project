@@ -32,6 +32,19 @@ if ($RemoveAutoResume) {
 }
 if (-not (Test-Path $py)) { throw "Python of the project not found: $py" }
 
+# `ant auth login` run inside the Claude app stores the sign-in in the app's
+# private copy of %APPDATA% (Packages\Claude_...\LocalCache\Roaming\Anthropic).
+# Windows started outside Claude (Startup folder, scheduled task) do not see it
+# there, and llm_* agents then fail with "Could not resolve authentication method".
+# Point the SDK at that folder when the normal one holds no sign-in.
+if (-not $env:ANTHROPIC_CONFIG_DIR -and -not $env:ANTHROPIC_API_KEY -and
+    -not (Test-Path (Join-Path $env:APPDATA "Anthropic\credentials\default.json"))) {
+    $pkgCfg = Get-ChildItem (Join-Path $env:LOCALAPPDATA "Packages") -Directory -Filter "Claude_*" -ErrorAction SilentlyContinue |
+              ForEach-Object { Join-Path $_.FullName "LocalCache\Roaming\Anthropic" } |
+              Where-Object { Test-Path (Join-Path $_ "credentials\default.json") } | Select-Object -First 1
+    if ($pkgCfg) { $env:ANTHROPIC_CONFIG_DIR = $pkgCfg; Write-Host "Using Claude sign-in from $pkgCfg" }
+}
+
 if ($AutoResume) {
     Set-Content -Path $startup -Encoding ASCII -Value `
         "powershell -ExecutionPolicy Bypass -File `"$PSCommandPath`""
