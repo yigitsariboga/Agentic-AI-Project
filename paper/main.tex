@@ -1,0 +1,755 @@
+\documentclass[conference]{IEEEtran}
+% Ask, Fit, Reflect -- DSAI 582 course paper. Build: latexmk -pdf main.tex
+% Red text marked [RESULT ...] / [TODO ...] = placeholders to fill after the experiments.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.geometric,chains,decorations.pathreplacing}
+\usepackage{balance}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+
+% ---- shared diagram styles -------------------------------------------------
+\tikzset{
+  llm/.style={draw=orange!60!black, rounded corners=2pt, fill=orange!18,
+              align=center, inner sep=3pt, font=\sffamily\scriptsize},
+  mem/.style={draw=blue!55!black, rounded corners=2pt, fill=blue!12,
+              align=center, inner sep=3pt, font=\sffamily\scriptsize},
+  code/.style={draw=black!55, rounded corners=2pt, fill=black!7,
+               align=center, inner sep=3pt, font=\sffamily\scriptsize},
+  lab/.style={draw=black!55, rounded corners=2pt, fill=green!10,
+              align=center, inner sep=3pt, font=\sffamily\scriptsize},
+  arr/.style={-{Stealth[length=4pt]}, semithick},
+  lbl/.style={font=\sffamily\tiny, inner sep=1.5pt},
+}
+\usepackage{url}
+\usepackage{cite}
+
+\newcommand{\PH}[1]{\textcolor{red}{[#1]}}          % placeholder
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\logten}{\log_{10}}
+
+\begin{document}
+
+\title{Ask, Fit, Reflect: A Self-Improving LLM Agent\\for Calibrating Biological ODE Models}
+
+\author{\IEEEauthorblockN{Yi\u{g}it Berk Sar\i bo\u{g}a}
+\IEEEauthorblockA{DSAI 582 Agentic AI, Bo\u{g}azi\c{c}i University, Istanbul, T\"urkiye}}
+
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Estimating the parameters of a mechanistic model of a cell requires experiments,
+and experiments cost money. We study whether a large language model (LLM) agent
+can decide \emph{which} experiments to buy when calibrating ordinary differential
+equation (ODE) models of biological systems, and whether it can improve its own
+experimental strategy from one model to the next without retraining. The agent
+works in a simulated laboratory built from curated BioModels models: it pays for
+noisy, sparse measurements of a subset of species, while a numerical fitter
+updates its parameter estimate after every purchase. The agent has three LLM
+roles: a planner, a ReAct-style executor that can query free sensitivity and
+simulation tools, and a reflector that keeps a scored list of verbal lessons,
+updated on five training models and frozen on five unseen test models. We compare
+the agent (Claude Haiku~5.5) with random design, a fixed round-robin design and a
+classical A-optimal design based on the Fisher information matrix, together with
+two ablations and a stronger LLM, over 561 runs. On unseen models the agent lowers the
+mean parameter error from 0.44 (initial guess) to 0.23, below random (0.36) and a fixed
+round-robin design (0.36), while classical A-optimal design reaches 0.19 and gets there
+on a smaller share of the budget. The learned lessons gave no detectable benefit on
+unseen models, and hiding the model's species and parameter names changed nothing;
+removing the sensitivity tool was the largest ablation effect. A ten times larger LLM
+halved the error on the development model at about 28 times the cost. The whole study
+cost \$4.89 of LLM usage.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, optimal experimental design, parameter estimation, systems biology,
+self-improvement, verbal reinforcement learning
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+
+Many processes inside a cell, such as gene regulation, calcium signalling and
+kinase cascades, are described by ODE models. The structure of such a model (which
+species react with which) usually comes from the literature, but its parameters
+(rate constants, binding constants, maximal velocities) are rarely known and must
+be estimated from data. Because wet-lab experiments are slow and expensive, the
+choice of \emph{which} experiment to run next matters as much as the fitting
+itself; this is the subject of optimal experimental design (OED)~\cite{kreutz2009}.
+The DREAM6 challenge made the problem concrete: teams received a budget of
+``credits'' to buy simulated experiments from hidden gene-network models and had to
+recover their parameters~\cite{meyer2014}. The best teams relied on profile
+likelihood and iterative design~\cite{steiert2012}, methods that need considerable
+statistical expertise.
+
+LLM agents are a natural candidate for this kind of sequential, tool-driven
+reasoning: they can read a model, call numerical tools, explain their choices in
+words and, as recent work shows, improve across tasks by writing down what they
+learned~\cite{shinn2023,zhao2024,zhang2026}. Existing biology agents, however,
+either fit data that is already given~\cite{gemot2026,bhatnagar2025} or target
+the \emph{structure} of a model rather than its parameters~\cite{duan2025,kabra2026,murphy2026},
+and they rarely carry knowledge from one task to the next.
+
+This paper asks three questions:
+\begin{enumerate}
+\item[\textbf{Q1}] Under a fixed experiment budget, does an LLM agent that designs
+experiments reach better parameter estimates than random or fixed designs, and how
+does it compare with classical A-optimal design?
+\item[\textbf{Q2}] Do verbal lessons learned on training models transfer to models the
+agent has never seen?
+\item[\textbf{Q3}] What do the agent's tools, its stopping behaviour and the size of the
+LLM contribute, and what does it cost?
+\end{enumerate}
+
+Our contributions are: (i) a budgeted, noisy virtual laboratory over eleven curated
+BioModels models with hidden species, interventions and an identifiability-aware
+score; (ii) \emph{Ask, Fit, Reflect}, a three-role agent (planner, executor,
+reflector) whose self-improvement is a scored list of lessons in the style of
+ExpeL~\cite{zhao2024}, i.e.\ a form of verbal reinforcement learning~\cite{shinn2023};
+(iii) a comparison with three non-LLM baselines, two ablations and a stronger model,
+under identical fitting and stopping rules. All code, configurations and logs are
+public.\footnote{\url{https://github.com/yigitsariboga/Agentic-AI-Project}}
+
+% =====================================================================
+\section{Related Work}
+
+\textbf{Experimental design for ODE models.} Classical OED chooses the experiment
+that maximises a scalar function of the Fisher information matrix (FIM), e.g.\ its
+determinant (D-optimal) or the trace of its inverse (A-optimal)~\cite{kreutz2009}.
+Profile likelihood detects parameters that the data cannot
+determine~\cite{raue2009}, and the DREAM6 winners combined both in an iterative
+loop~\cite{steiert2012,meyer2014}.
+
+\textbf{LLM agents for modelling and discovery.} GEMOT builds mechanistic models
+from fixed PEtab datasets and names experiment design as missing~\cite{gemot2026};
+other workflows automate calibration on given data~\cite{bhatnagar2025}.
+BioDiscoveryAgent chooses genetic perturbations round by round~\cite{roohani2025},
+and BoxingGym benchmarks experimental design in ten simulated domains without
+resource constraints~\cite{gandhi2025}. SciGym uses BioModels as a noise-free,
+cost-free ``dry lab'' for recovering missing reactions~\cite{duan2025}.
+LLM-AutoSciLab adds a budget~\cite{kabra2026}, and the Model Discovery Agent
+pairs an LLM with Bayesian design~\cite{murphy2026}. Identifiability-aware agents use
+sensitivities or the FIM to decide what to measure and when to
+stop~\cite{shetty2026,shah2026}. These systems focus on model structure, and their
+memory lasts for one task.
+
+\textbf{Self-improving agents.} Reflexion stores verbal feedback after a failure and
+calls this \emph{verbal reinforcement learning}~\cite{shinn2023}; ExpeL extracts
+insights from training tasks, lets them be up- and down-voted, and reuses them on
+new tasks~\cite{zhao2024}; ACE keeps an evolving ``playbook'' in the
+context~\cite{zhang2026}; HExA shows that a skill bank learned on easy tasks helps
+on harder ones, in 2D physics puzzles~\cite{chandra2026}. Our agent brings this
+line of work to budgeted parameter estimation, with an explicit train/test split of
+models.
+
+% =====================================================================
+\section{Problem Setup: the Virtual Laboratory}
+\label{sec:setup}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/experiment_anatomy.png}
+\caption{What the agent can and cannot see, on the development model (MAPK cascade).
+(a) The hidden system runs eight species, but only three phosphorylated forms are
+measurable (coloured); the rest (dotted) are invisible to every agent.
+(b) One bought experiment: the chosen species at ten time points with 10\% proportional
+noise, costing $5 + 3 \times 10 = 35$ of a budget of 210.
+(c) The same observable under an intervention (the initial amount of MKKK multiplied by
+0.3) with time points dense at the start: a different intervention makes a different set
+of parameters identifiable, which is exactly what the agent has to choose.}
+\label{fig:anatomy}
+\end{figure*}
+
+\textbf{Task.} A model is an ODE system $\dot{x} = f(x,\theta)$ with species
+$x \in \mathbb{R}^{n_x}$ and positive parameters $\theta \in \mathbb{R}^{n_\theta}$,
+loaded from SBML with libRoadRunner~\cite{somogyi2015} (local parameters are
+flattened with Antimony~\cite{smith2009}). The true values $\theta^\star$ are those
+published in BioModels~\cite{malik2020} and stay hidden. The agent receives the same
+equations, but its starting guess is
+\begin{equation}
+\theta^{(0)}_i = \theta^\star_i \cdot 10^{u_i}, \qquad u_i \sim \mathcal{U}(-1,1),
+\end{equation}
+i.e.\ every parameter is up to ten times too large or too small. Hill coefficients
+and a few constants that only switch a process on or off are fixed at their true
+values and not estimated (Table~\ref{tab:models}).
+
+\textbf{Experiments.} An experiment $e$ consists of (a)~an intervention: none,
+multiplying the starting amount of one species by a factor in $[0.1, 10]$, or a
+knock-down that holds one species at 10\% of its reference amount; (b)~the species
+to measure; (c)~the number of time points (2 to 20) over $[0, t_{\text{end}}]$;
+and (d)~their spacing, either \emph{even} or \emph{early} (geometric from
+$t_{\text{end}}/1000$, dense at the start). Fig.~\ref{fig:anatomy} illustrates all
+four choices on the development model. For species that start at zero, the
+reference amount is their peak in the unperturbed run. Some bookkeeping species
+cannot be changed.
+
+\textbf{Hidden species.} As in a real laboratory, only species that are commonly
+measured (e.g.\ phosphorylated kinases, cytosolic calcium) are observable; between
+one and three species per model (Table~\ref{tab:models}). Interventions may still
+target hidden species.
+
+\textbf{Noise and cost.} Measurements carry proportional (log-normal) noise,
+$y = x(t)\cdot\exp(\sigma\varepsilon)$, $\varepsilon\sim\mathcal{N}(0,1)$,
+$\sigma = 0.1$. An experiment costs $c(e) = 5 + n_{\text{species}}\cdot n_{\text{points}}$.
+The budget of a model is the cost of six experiments that measure all $n_v$ visible
+species at ten points, $B = 6\,(5 + 10\,n_v)$, i.e.\ 90 to 210 units.
+
+\textbf{Fitting.} After every purchase the same fitter refits all parameters to all
+data: SciPy \code{least\_squares}~\cite{virtanen2020} on $\log\theta$ with
+residuals
+\begin{equation}
+r_{jk} = \frac{\log\!\big(\hat{x}_{jk}(\theta) + \epsilon_j\big) - \log\!\big(y_{jk} + \epsilon_j\big)}{\sigma},
+\end{equation}
+where $\epsilon_j$ is $10^{-3}$ of the largest observed value of species $j$.
+The search box is $[\theta^{(0)}/100,\, 100\,\theta^{(0)}]$, with ten starts (one
+from the current estimate, nine random). Fitting is \emph{not} the agent's job: every
+agent, LLM or not, uses this fitter, so differences come only from the choice of
+experiments.
+
+\textbf{Stopping.} Two rules are compared. \emph{Stable} (main rule): stop when no
+parameter changes by more than 10\% in two consecutive experiments. \emph{Full
+budget}: always spend the whole budget. An LLM agent may also stop early by calling
+\code{finish}.
+
+\textbf{Identifiability and scoring.} Some parameters cannot be learned from any
+allowed experiment, either because they never affect a visible species or because
+they only appear in combination (e.g.\ two constant influxes whose sum is all
+the data can reveal). Before the experiments, we computed for each model the set
+$\mathcal{I}$ of parameters that an ideal design (all candidate interventions,
+20 points, both spacings) makes identifiable according to the FIM; it is the same
+for every agent (Table~\ref{tab:models}). The \emph{parameter error} is
+\begin{equation}
+E_\theta = \frac{1}{|\mathcal{I}|} \sum_{i\in\mathcal{I}} \left|\logten \frac{\hat\theta_i}{\theta^\star_i}\right|,
+\end{equation}
+so $E_\theta = 1$ means ``off by a factor of ten on average'' and the expected start
+is $E_\theta \approx 0.5$. The \emph{prediction error} $E_{\text{pred}}$ is the
+RMSE of $\logten$ predictions against the noise-free truth on five fixed held-out
+experiments (random interventions, all visible species, 20 points) that no agent
+ever runs. It rewards models that behave correctly even when individual parameters
+are not pinned down. We also report the budget used, the number of identifiable
+parameters each run's own data supports, and, for LLM agents, the dollar cost.
+After each run a profile likelihood check~\cite{raue2009} is stored for analysis.
+
+% =====================================================================
+\section{The Ask, Fit, Reflect Agent}
+\label{sec:agent}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize, node distance=6mm and 9mm]
+
+% ---------------- left: one calibration step ------------------------------
+\node[mem] (less) {\textbf{Lessons}\\[-1pt]\tiny scored list, best first};
+\node[llm, below=7mm of less] (plan) {\textbf{Planner}\\[-1pt]\tiny once per model};
+\node[llm, below=7mm of plan] (exec) {\textbf{Executor}\\[-1pt]\tiny ReAct, $\le 6$ tool calls};
+\node[code, left=10mm of exec, align=center] (tools)
+      {\textbf{Free tools}\\[-1pt]\tiny \code{sensitivity}\\[-2pt]\tiny \code{simulate}};
+\node[code, below=7mm of exec] (runner) {\textbf{Runner}\\[-1pt]\tiny buy $\rightarrow$ refit $\rightarrow$ stop?};
+\node[lab, left=10mm of runner] (vlab) {\textbf{Virtual lab}\\[-1pt]\tiny hidden $\theta^\star$, noise, cost};
+\node[code, below=7mm of runner] (est) {\textbf{Estimate} $\hat\theta$\\[-1pt]\tiny multi-start least squares};
+
+\draw[arr] (less) -- (plan);
+\draw[arr] (plan) -- node[lbl,right]{plan} (exec);
+\draw[arr, dashed] (less.west) -- ++(-6mm,0) |- node[lbl,pos=0.75,above]{lessons} (exec.west);
+\draw[arr] ([yshift=1.2mm]exec.west) -- node[lbl,above]{query} ([yshift=1.2mm]tools.east);
+\draw[arr] ([yshift=-1.2mm]tools.east) -- node[lbl,below]{free answer} ([yshift=-1.2mm]exec.west);
+\draw[arr] (exec) -- node[lbl,right]{experiment $e$ + reason} (runner);
+\draw[arr] ([yshift=1.2mm]runner.west) -- node[lbl,above]{$e$} ([yshift=1.2mm]vlab.east);
+\draw[arr] ([yshift=-1.2mm]vlab.east) -- node[lbl,below]{noisy data, cost} ([yshift=-1.2mm]runner.west);
+\draw[arr] (runner) -- (est);
+\draw[arr] (est.east) -- ++(7mm,0) |- node[lbl,pos=0.25,right,align=left]{next step\\(budget left)} (exec.east);
+
+\begin{scope}[on background layer]
+\node[draw=black!25, dashed, rounded corners, fit=(less)(tools)(vlab)(est),
+      inner sep=4pt, label={[font=\sffamily\scriptsize\bfseries]above:(a) one calibration step}] (box1) {};
+\end{scope}
+
+% ---------------- right: the curriculum -----------------------------------
+\node[code, right=18mm of box1.east, anchor=west, minimum height=6mm] (m1) {train 1};
+\node[code, right=7mm of m1, minimum height=6mm] (m2) {train 2};
+\node[right=5mm of m2, font=\sffamily\scriptsize] (dots) {$\cdots$};
+\node[code, right=5mm of dots, minimum height=6mm] (m5) {train 5};
+\node[code, fill=blue!6, right=9mm of m5, minimum height=6mm] (test) {5 test models\\[-2pt]\tiny + dev model};
+
+\node[llm, below=6mm of m1] (r1) {reflect};
+\node[llm, below=6mm of m2] (r2) {reflect};
+\node[llm, below=6mm of m5] (r5) {reflect};
+\node[mem, below=6mm of test, fill=blue!12] (frozen) {lessons frozen\\[-2pt]\tiny no more reflection};
+
+\foreach \a/\b in {m1/m2, m2/dots, dots/m5, m5/test} \draw[arr] (\a) -- (\b);
+\foreach \m/\r in {m1/r1, m2/r2, m5/r5} {\draw[arr] (\m) -- (\r);}
+\draw[arr] (r1.east) -- ++(3mm,0) |- (m2.south west);
+\draw[arr] (r5.east) -- ++(3mm,0) |- (frozen.west);
+
+\node[mem, below=7mm of r2, minimum width=46mm] (lesson)
+     {\textbf{update\_lessons}: vote $+1$ / $0$ / $-1$ on \emph{every} lesson,\\[-2pt]
+      reword or merge, add $\le 3$ new; score $0 \Rightarrow$ removed};
+\draw[arr, dashed] (r1) -- (lesson);
+\draw[arr, dashed] (r2) -- (lesson);
+\draw[arr, dashed] (r5) -- (lesson);
+
+\begin{scope}[on background layer]
+\node[draw=black!25, dashed, rounded corners, fit=(m1)(test)(lesson)(frozen),
+      inner sep=4pt, label={[font=\sffamily\scriptsize\bfseries]above:(b) one run: learn on five models, then freeze}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{The agent. Orange: LLM roles; blue: learned memory; grey: code; green: the
+hidden lab. (a) Within a model, the executor may call the free tools as often as it
+likes and then names one experiment; the runner buys it, refits all parameters with the
+same fitter every agent uses, and applies the stopping rule, so agents differ only in
+\emph{which} experiments they choose. (b) Across models, the reflector rewrites a scored
+lesson list after each training model; the list is frozen on the test models.}
+\label{fig:arch}
+\end{figure*}
+
+The agent separates \emph{deciding} from \emph{computing}: the LLM decides what to
+measure and why, and numerical code computes simulations, fits and
+uncertainties, since LLMs are unreliable at guessing parameter values. All three
+roles use the same small model, Claude Haiku~5.5, through the Anthropic API.
+Fig.~\ref{fig:arch} shows the loop.
+
+\subsection{Planner}
+At the start of each model, the planner reads the task description (species,
+visible and intervenable species, parameter names and starting guess, reference
+amounts, $t_{\text{end}}$, budget and cost rule) and the current lessons, and writes
+a plan of at most twelve lines: which experiments to buy first, which species and
+spacing to use, and how to split the budget. It calls no tools.
+
+\subsection{Executor}
+Before each experiment, the executor receives the lessons, the task, the plan,
+every previous experiment with its stated reason, cost and fit quality (the raw data
+only of the latest one), and the current estimate. It then works in a ReAct
+loop~\cite{yao2023} with at most six tool calls:
+\begin{itemize}
+\item \code{sensitivity} (free): the FIM-based relative uncertainty of every
+parameter given the data so far, with values above 100\% flagged as ``not
+identifiable yet''; a table of which parameter influences which species; and, for a
+proposed \code{candidate} experiment, the uncertainties and the A-optimal score
+after adding it.
+\item \code{simulate} (free): the predicted outcome of an experiment under the
+current estimate.
+\item \code{choose\_experiment}: the decision, with a one- or two-sentence reason.
+The input is validated and errors (unknown species, over budget) are returned to
+the model.
+\item \code{finish}: stop buying for this model.
+\end{itemize}
+The runner then buys the experiment, refits and applies the stopping rule, exactly as
+for the baselines.
+
+\subsection{Reflector and scored lessons}
+After each \emph{training} model, the reflector sees the plan, every experiment with
+its reason and cost, the stop reason, the budget used, the number of parameters
+still uncertain and, because training models play the role of practice exams with
+an answer key, the true $E_\theta$ and $E_{\text{pred}}$ before and after, and
+$E_\theta$ after every step. It must call \code{update\_lessons} once, voting on
+\emph{every} current lesson ($+1$ helped, $-1$ misled, $0$ did not apply), optionally
+rewording or merging lessons and adding at most three new ones. Lessons must be
+general design advice, not facts about the current model. Each lesson $\ell$
+carries a score $s_\ell$, initialised to 1 and updated as $s_\ell \leftarrow s_\ell +
+v_\ell$; a lesson whose score reaches zero is removed (kept in the log, never shown
+again). At most fifteen lessons are active, which with five training models and
+three new lessons each means that only votes remove lessons. The planner and
+executor read the active lessons sorted by score. This mechanism follows
+ExpeL~\cite{zhao2024}; we call it \emph{verbal reinforcement learning} in the sense of
+Reflexion~\cite{shinn2023}: the reward ($E_\theta$) shapes a textual policy, and no
+model weights change.
+
+\subsection{Curriculum}
+Each run starts with no lessons and visits the five training models in its own
+seeded random order, reflecting after each. The final lessons are then frozen and
+used on the five test models and on the development model.
+
+\subsection{Implementation details}
+The executor sees a prompt of about 3.5k tokens per step; the fixed start of every
+conversation is cached. A safety limit stops a run at \$0.50 of LLM cost
+(\$2 for the Sonnet comparison). The tool list stays constant within a conversation;
+after the tool-call limit, only \code{choose\_experiment} and \code{finish} are
+accepted. Everything the agent sees and says is logged, and an interactive viewer
+shows each run step by step.
+
+% =====================================================================
+\section{Baselines and Ablations}
+\label{sec:baselines}
+
+All baselines use the same lab, budget, fitter and stopping rules; they differ only in
+how the next experiment is chosen (Fig.~\ref{fig:conditions}).
+
+\textbf{Random design.} Intervention type, species, factor (log-uniform),
+measured subset, number of points (2--20) and spacing are drawn at random among
+affordable experiments.
+
+\textbf{Round-robin.} A fixed scientist's routine: one unperturbed experiment, then
+the starting amount of each intervenable species $\times5$ in turn, always measuring
+all visible species at ten evenly spaced points.
+
+\textbf{A-optimal design.} The classical method~\cite{kreutz2009}. With log-sensitivities
+$S_e = \partial \log y / \partial \log\theta$ evaluated at the current estimate, the
+FIM of past experiments is $F = \sum_e S_e^\top S_e/\sigma^2$. Because the starting
+guess is uniform in $\log_{10}$ over $[-1,1]$, we add a prior precision
+$I/s_0^2$ with $s_0 = \ln 10/\sqrt{3}$, which keeps directions that no experiment can
+see from dominating the score. The criterion is the total posterior variance
+$J(F) = \operatorname{tr}\big[(F + I/s_0^2)^{-1}\big]$, and the next experiment is
+\begin{equation}
+e^\ast = \arg\max_{e \in \mathcal{C},\ c(e) \le B_{\text{left}}} \frac{J(F) - J(F + S_e^\top S_e/\sigma^2)}{c(e)},
+\end{equation}
+i.e.\ the largest uncertainty reduction per unit cost. The candidate set
+$\mathcal{C}$ contains every intervention (none; each species $\times0.2$, $\times5$,
+knocked down) $\times$ both spacings $\times$ $\{5,10,20\}$ points $\times$ measuring
+all visible species or one alone. Like the LLM agent, it does not know $\theta^\star$:
+its FIM is evaluated at the current, possibly wrong, estimate.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize, x=7.3mm, y=4.6mm]
+\def\yes#1#2{\fill[blue!55!black] (#1,#2) circle (1.05mm);}
+\def\no#1#2{\draw[black!35] (#1,#2) circle (1.05mm);}
+\def\part#1#2{\fill[orange!75!black] (#1,#2) circle (1.05mm);}
+% column headers
+\foreach \x/\t in {1/{LLM}, 2/{lessons}, 3/{\code{sensitivity}}, 4/{real names}, 5/{FIM rule}}
+  \node[rotate=38, anchor=west, font=\sffamily\tiny] at (\x,0.55) {\t};
+% rows
+\foreach \y/\t in {0/{LLM agent (full)}, -1/{LLM, no lessons}, -2/{LLM, no sensitivity},
+                   -3/{LLM, names hidden}, -4/{LLM, two passes}, -5/{LLM, Sonnet},
+                   -6/{A-optimal}, -7/{random}, -8/{round-robin}}
+  \node[anchor=east, font=\sffamily\tiny] at (0.45,\y) {\t};
+% LLM column
+\foreach \y in {0,-1,-2,-3,-4,-5} {\yes{1}{\y}}
+\foreach \y in {-6,-7,-8} {\no{1}{\y}}
+% lessons
+\yes{2}{0}\no{2}{-1}\yes{2}{-2}\yes{2}{-3}\part{2}{-4}\yes{2}{-5}
+\foreach \y in {-6,-7,-8} {\no{2}{\y}}
+% sensitivity tool
+\yes{3}{0}\yes{3}{-1}\no{3}{-2}\yes{3}{-3}\yes{3}{-4}\yes{3}{-5}
+\yes{3}{-6}\no{3}{-7}\no{3}{-8}
+% real names
+\foreach \y in {0,-1,-2,-4,-5,-6,-7,-8} {\yes{4}{\y}}
+\no{4}{-3}
+% FIM decision rule
+\foreach \y in {0,-1,-2,-3,-4,-5,-7,-8} {\no{5}{\y}}
+\yes{5}{-6}
+\draw[black!20] (0.6,0.4) rectangle (5.4,-8.5);
+\node[anchor=west, font=\sffamily\tiny] at (0.6,-9.4)
+  {\tikz\fill[blue!55!black] (0,0) circle (0.9mm); yes \quad
+   \tikz\draw[black!35] (0,0) circle (0.9mm); no \quad
+   \tikz\fill[orange!75!black] (0,0) circle (0.9mm); two training passes};
+\end{tikzpicture}
+\caption{The nine conditions. Every condition uses the same lab, budget, fitter and
+stopping rules and differs only in how the next experiment is chosen. ``FIM rule'' marks
+the classical A-optimal criterion; ``lessons'' marks agents that read the reflector's
+scored list.}
+\label{fig:conditions}
+\end{figure}
+
+\textbf{Ablations.} \emph{No lessons}: the agent never reflects and always starts
+with an empty list, which isolates the effect of self-improvement (Q2). \emph{No
+sensitivity}: the executor loses the \code{sensitivity} tool and keeps only
+\code{simulate}, which tests whether the LLM exploits identifiability information
+or merely guesses. Both ablations are run under both stopping rules.
+
+\textbf{Stronger model.} To ask whether a larger LLM designs better experiments, we
+run Claude Sonnet~5.5 as planner and executor on the development model, with the
+lessons that the Haiku agent learned in the same run (no reflection), under the
+stable rule.
+
+% =====================================================================
+\section{Models and Experimental Protocol}
+\label{sec:models}
+
+\begin{table*}[t]
+\centering
+\caption{Models. All are curated BioModels entries without rules, events or delays.
+$n_\theta$: estimated parameters; $|\mathcal{I}|$: parameters an ideal design can identify (scored);
+visible: measurable species; $B$: budget.}
+\label{tab:models}
+\small
+\begin{tabular}{@{}llllrrrlr@{}}
+\toprule
+Set & ID & Model (process) & Dynamics & $n_x$ & $n_\theta$ & $|\mathcal{I}|$ & Visible species & $B$ \\
+\midrule
+Dev.  & 010 & Kholodenko 2000~\cite{kholodenko2000}, MAPK cascade & oscillating & 8 & 21 & 21 & MKKK\_P, MKK\_PP, MAPK\_PP & 210 \\
+\midrule
+\multirow{5}{*}{Train}
+ & 043 & Borghans 1997~\cite{borghans1997}, calcium & oscillating & 5 & 11 & 9 & Z, Y & 150 \\
+ & 184 & Lavrentovich 2008~\cite{lavrentovich2008}, astrocyte calcium & oscillating & 3 & 12 & 9 & X, Y & 150 \\
+ & 084 & Hornberg 2005~\cite{hornberg2005}, ERK cascade & settling & 8 & 16 & 16 & x1p, x2p, x3p & 210 \\
+ & 072 & Yi 2003~\cite{yi2003}, G-protein cycle & settling & 7 & 8 & 6 & RL, Ga & 150 \\
+ & 159 & Geva-Zatorsky 2006~\cite{geva2006}, p53 model 1 & damped & 3 & 5 & 5 & x, y & 150 \\
+\midrule
+\multirow{5}{*}{Test}
+ & 039 & Marhl 2000~\cite{marhl2000}, calcium + mitochondria & oscillating & 5 & 11 & 11 & Ca\_cyt, CaER, CaM & 210 \\
+ & 098 & Goldbeter 1990~\cite{goldbeter1990}, calcium spiking & oscillating & 2 & 9 & 7 & Z & 90 \\
+ & 116 & McClean 2007~\cite{mcclean2007}, MAPK crosstalk & relaxing & 6 & 17 & 13 & X3p, Y3p & 150 \\
+ & 157 & Geva-Zatorsky 2006~\cite{geva2006}, p53 model 4 & oscillating & 3 & 6 & 6 & x, y & 150 \\
+ & 036 & Tyson 1999~\cite{tyson1999}, circadian clock & oscillating & 2 & 10 & 9 & M, P & 150 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Model selection.} We screened BioModels entries for small models (at most
+about twelve reactions) with no assignment rules, events or delays, simulated each,
+and checked identifiability with the FIM under the hidden-species rule. Models in
+which almost no parameter was identifiable were replaced. The final set
+(Table~\ref{tab:models}) contains ten evaluation models of four kinds: calcium
+oscillators, kinase cascades, a G-protein cycle, p53 feedback loops and a circadian
+clock. The MAPK cascade of Kholodenko~\cite{kholodenko2000} served as the
+\emph{development model}: all settings were tuned on it, so it is reported
+separately and not counted as a test model.
+
+\textbf{Train/test split.} The ten evaluation models are split five/five, balanced
+by type (each split has calcium oscillators, a signalling cascade and a p53 model).
+The circadian clock appears only in the test set, as a type the agent never saw
+during training.
+
+\textbf{Experiment length.} $t_{\text{end}}$ covers about 2.5 oscillation periods
+for oscillators and 1.5 times the settling time for settling models (e.g.\ 40 for
+084, 1300\,s for 072, 4000\,s for MAPK).
+
+\textbf{Protocol.} Agents: the LLM agent, three LLM variants (no lessons, no
+sensitivity tool, hidden names) and a two-pass training variant, A-optimal, random and
+round-robin, each under both stopping rules, plus the Sonnet run on MAPK: 561 runs in
+total. Every
+configuration is repeated three times with different seeds (which change the
+starting guess, the noise and the order of training models); within a run, all agents
+face the same starting guess and held-out experiments. With few models, we report
+means with the spread across runs and per-model effect sizes rather than
+significance tests.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+All numbers below come from 561 runs (11 models $\times$ 8 agents $\times$ 2 stopping
+rules $\times$ 3 repeats, plus the Sonnet comparison). For each repeat we average over
+the models of a split and report the mean and sample standard deviation over the three
+repeats. Paired comparisons use the Wilcoxon signed-rank test over the 15 model
+$\times$ repeat pairs of a split; they are \emph{not} corrected for multiple comparisons,
+and repeats of the same model are not independent, so p-values are descriptive only.
+
+\begin{table}[t]
+\centering
+\caption{Test models, full budget. Mean $\pm$ SD over 3 repeats; lower is better.
+``reached 0.1'' counts the 15 model $\times$ repeat runs whose parameter error ever
+reached 0.1.}
+\label{tab:main}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Agent & $E_\theta$ & $E_{\text{pred}}$ & hit 0.1 & \$/run \\
+\midrule
+Start (initial guess) & 0.439 & 0.826 & -- & -- \\
+\midrule
+A-optimal           & \textbf{0.185} $\pm$ 0.110 & 0.098 $\pm$ 0.043 & 8/15 & 0 \\
+LLM, no lessons     & 0.194 $\pm$ 0.034 & 0.091 $\pm$ 0.023 & 6/15 & 0.009 \\
+LLM, two passes     & 0.223 $\pm$ 0.092 & 0.115 $\pm$ 0.014 & 6/15 & 0.011 \\
+LLM (full)          & 0.232 $\pm$ 0.064 & 0.142 $\pm$ 0.037 & 7/15 & 0.011 \\
+LLM, names hidden   & 0.267 $\pm$ 0.117 & 0.093 $\pm$ 0.061 & 6/15 & 0.010 \\
+LLM, no sensitivity & 0.304 $\pm$ 0.057 & 0.142 $\pm$ 0.011 & 5/15 & 0.006 \\
+Random              & 0.358 $\pm$ 0.109 & \textbf{0.086} $\pm$ 0.009 & 4/15 & 0 \\
+Round-robin         & 0.361 $\pm$ 0.066 & 0.163 $\pm$ 0.021 & 3/15 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/test_by_agent.png}
+\caption{Test models, full budget: parameter error (left) and held-out prediction
+error (right), mean $\pm$ SD over three repeats.}
+\label{fig:bars}
+\end{figure}
+
+\subsection{Designing experiments helps; the LLM is not the best designer (Q1)}
+Table~\ref{tab:main} and Fig.~\ref{fig:bars} give the main comparison. All agents
+improve on the starting guess ($E_\theta = 0.439$). The LLM agent reaches
+$E_\theta = 0.232$ on the test models, below random (0.358, $p = 0.041$) and
+round-robin (0.361, $p = 0.048$); under the stable rule the same ordering holds
+(0.214 vs.\ 0.378, $p = 0.073$; vs.\ 0.362, $p = 0.012$). On the training models the
+gap to round-robin is larger and clearer (0.095 vs.\ 0.281, $p = 0.002$).
+
+Classical A-optimal design is at least as good as the LLM agent everywhere
+($E_\theta = 0.185$ on test, 0.067 on training); the paired difference is not
+significant ($p = 0.28$ full budget, $p = 0.21$ stable), but the point estimate
+favours the classical method in every split; it and the no-lessons ablation were the
+only agents that reached $E_\theta \le 0.3$ in all 15 test runs. Fig.~\ref{fig:curve} shows why: A-optimal
+drives the error down earlier, after spending about 20--40\% of the budget, while the
+LLM agent needs most of the budget to arrive at a similar place. A-optimal pays for
+this with compute, not money: it scores a few hundred candidate designs per step,
+whereas the agent needs a handful of LLM calls.
+
+Held-out prediction error tells a different story: random design is as good as any
+agent (0.086 vs.\ 0.142 for the LLM agent) and no comparison is significant. Random
+designs spread measurements over many different interventions, which is enough to
+predict \emph{behaviour}, while identifying individual parameters needs the targeted,
+repeated interventions that the designing agents choose. A method should therefore be
+judged on the metric that matches its purpose.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/error_vs_budget.png}
+\caption{Parameter error against the share of the budget spent (mean over the models
+of a split, band = SD over three repeats). After a run stops, its last estimate is
+carried forward. The early bump is the first fit moving away from the starting guess
+before enough data is available.}
+\label{fig:curve}
+\end{figure}
+
+\subsection{The lessons did not transfer (Q2)}
+This is a null result. On the test models the full agent (0.232) is not better than
+the ablation that never writes or reads lessons (0.194); the paired difference is not
+significant ($p = 0.72$ full budget, $p = 0.49$ stable) and its sign even flips
+between the two stopping rules (full budget favours the ablation, stable favours the
+full agent, 0.214 vs.\ 0.240). Letting the agent see the training models \emph{twice}
+(\emph{two passes}, 0.223) did not help either ($p = 0.76 / 0.30$). The reflector
+produced readable, plausible advice, and all of its votes and rewritings are logged,
+but with five training models, three repeats and ten evaluation models we cannot
+detect any benefit from it; with this sample size, ``no detected difference'' is not
+evidence that the effect is zero.
+
+We see three likely reasons. First, the lessons are general design heuristics, while
+the useful decisions are model-specific (which species carries information about which
+parameter), and that information is already in the \code{sensitivity} tool. Second,
+the planner and executor already receive a detailed task description, so generic advice
+adds little. Third, the reward signal is weak: one scalar error per model, five times
+per run.
+
+\subsection{Tools, stopping, names and model size (Q3)}
+\textbf{The sensitivity tool matters most.} Removing it is the largest single effect
+we measured: $E_\theta$ rises from 0.232 to 0.304 on the test models, and the number
+of runs reaching 0.1 falls from 7/15 to 5/15. The difference is not significant on its
+own ($p = 0.39$), but it is the only ablation that moves every split in the same
+direction, and it also makes the agent cheaper (\$0.006 vs.\ \$0.011 per run), i.e.\
+the agent does use the identifiability information it is given.
+
+\textbf{Stopping early is nearly free.} The stable rule used 95\% of the budget on
+test models (82\% for A-optimal) and gave essentially the same errors as spending
+everything (LLM agent 0.214 vs.\ 0.232). Measured as budget to a target error, the
+agents differ more than the end points suggest: to reach $E_\theta = 0.3$ on test
+models, the LLM agent needed a median of 67\% of the budget and A-optimal 37\%, and
+round-robin reached it in only 8 of 15 runs.
+
+\textbf{Hidden names change nothing.} With species and parameters renamed
+\code{sp1}, \code{par1}, \dots, the agent reaches 0.267 instead of 0.232
+($p = 0.49$ full budget, $p = 0.72$ stable). We take this as evidence that the agent's
+performance does not come from recognising well-known published models.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/diagnostics.png}
+\caption{(a) Every run, fit quality against accuracy. Runs to the right of the dashed
+line fit the bought data worse than the noise allows; all of them are on oscillating
+models, where a small change of a rate shifts the phase of later peaks.
+(b) Accuracy against money on the development model under the stable rule: the larger
+LLM buys better experiments, at about 28 times the price, and the classical rule needs
+no LLM at all.}
+\label{fig:diag}
+\end{figure}
+
+\textbf{A larger LLM designs better experiments, expensively.} On the development
+model (MAPK), Claude Sonnet~5.5 as planner and executor reached
+$E_\theta = 0.051 \pm 0.013$ against $0.092 \pm 0.025$ for Haiku~5.5, using the same
+lessons and the same tools, at \$0.41 instead of \$0.015 per run, about 28 times the
+cost. A-optimal reached 0.033 on the same model at no monetary cost.
+
+\textbf{Cost.} The whole study cost \$4.89 of LLM usage, about \$0.01 per Haiku model
+run (\$0.21 of it for the reflector). Monetary cost is therefore not what limits this
+kind of agent; the experiment budget is.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/per_model.png}
+\caption{Parameter error per model, full budget, mean over three repeats with the
+standard deviation as a whisker; the dotted line is the error of the starting guess.
+Model-to-model differences are far larger than the differences between agents: every
+agent solves the p53 models, and none solves the crosstalk model 116 or the calcium
+spiking model 098 well except A-optimal.}
+\label{fig:permodel}
+\end{figure*}
+
+\textbf{Per-model variation.} Means hide large differences between models
+(Fig.~\ref{fig:permodel}). On the two
+p53 models and the circadian clock every agent ends below 0.2, while on the crosstalk
+model 116 and the calcium spiking model 098 the LLM agent stays at 0.35 and 0.28 and
+A-optimal at 0.12 and 0.08. The hardest cases for the agent are the models with the
+fewest visible species (one or two), where a wrong first guess about what to measure
+costs most of the budget.
+
+% =====================================================================
+\section{Discussion and Limitations}
+
+\textbf{A null result, not a refutation.} Our central hypothesis, that verbal lessons
+transfer between calibration tasks, was not supported. We report it because the
+alternative, quietly dropping the component, would misrepresent the study; but ten
+models and three repeats give little power, and a design with more training tasks, a
+denser reward or model-specific memory might still show an effect.
+
+\textbf{Fitting oscillators.} In oscillating models a small change of a rate
+shifts the phase of all later peaks, so the region around $\theta^\star$ where a
+local optimiser converges is very narrow. In the final study, 96 of 561 runs
+ended with $\chi^2$ per point above 2 (Fig.~\ref{fig:diag}a), while the median run is
+at 0.81, i.e.\ as good as the noise allows. Every one of those 96 runs is on an
+oscillating model, and more than half on the two calcium models 043 and 039; they are
+spread over all agents, with the fewest for the plain LLM agent (6) and the most for
+A-optimal and round-robin (14 each), whose larger datasets are also the hardest to
+fit. In a preliminary run the
+stuck estimates fitted the data much worse than the true parameters
+(e.g.\ $\chi^2 = 427$ vs.\ 51 in model 098): on 098 a start at $1.02\,\theta^\star$
+converged and a start at $1.1\,\theta^\star$ did not.
+More function evaluations, more random starts, differential evolution, staged
+time windows and shorter experiments did not fix this, so we kept the fitter and
+report the effect. In these cases the prediction error stayed usable (median 0.154 against 0.037 over all
+runs),
+which is why both metrics are reported. On three other runs the estimate fitted the
+data \emph{better} than the truth, i.e.\ the data were insufficient, a design problem
+that a better agent should avoid.
+
+\textbf{Identifiability.} Even with ideal experiments, 1 to 4 parameters of six of
+the models cannot be identified from the visible species; scoring only
+$\mathcal{I}$ makes the comparison fair but hides that part of the problem, which the
+prediction error partly covers.
+
+\textbf{Small sample.} Ten models and three runs give limited statistical power;
+results are reported as effect sizes and per-model tables.
+
+\textbf{Memorisation.} The models keep their original species and parameter names, and
+some are well known, so the LLM might recall published values. We tested this directly
+with the \emph{names hidden} condition and found no difference, and the agent never
+proposes parameter values itself (the fitter does). The test covers recognition of the
+\emph{names}; an LLM could in principle still recognise a model from the structure of
+its task description.
+
+\textbf{Simulated lab.} Real experiments have systematic errors, delays and
+failed runs; our lab has only proportional noise and a linear cost.
+
+\textbf{LLM variability.} Outputs vary between runs even with fixed seeds; repeated
+runs and full logs mitigate this.
+
+% =====================================================================
+\section{Conclusion}
+
+We presented \emph{Ask, Fit, Reflect}, an LLM agent that buys experiments to
+calibrate biological ODE models under a budget and improves its strategy across
+models through scored verbal lessons. Choosing experiments with an LLM is clearly
+better than choosing them at random or by a fixed routine, and the agent uses the
+identifiability information it is given: removing the sensitivity tool was the largest
+ablation effect we measured. But a classical A-optimal rule, which costs nothing but
+compute, was at least as accurate and reached a given error earlier, and the
+self-improvement component, the part this project set out to test, produced no
+measurable transfer to unseen models. The value of the LLM here is therefore its
+flexibility and its readable justifications rather than better designs per unit of
+budget. Future work should give the memory something model-specific to carry, provide a
+denser learning signal than one score per model, use more training tasks, and test the
+same loop on real experimental data.
+
+% =====================================================================
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
