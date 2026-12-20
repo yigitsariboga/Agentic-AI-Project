@@ -29,6 +29,14 @@ touches the saved results. To see the agent's reasons, plan and lessons step by
 step, open the viewer (see "Watching the agent") and pick the folder `m3_demo`.
 Delete `results/m3_demo` to start the demo fresh.
 
+## Viva demo: double-click files (Windows)
+
+The folder [`demo/`](demo/VIVA_DEMO.md) has four files to double-click, with
+English-only output: `1_free_demo.cmd` (the free demo above), `2_live_llm.cmd`
+(the LLM demo above; needs the Claude sign-in), `3_tables.cmd` (rebuild all
+tables and figures) and `4_viewer.cmd` (the viewer, opened in English).
+What to click and what to say: [`demo/VIVA_DEMO.md`](demo/VIVA_DEMO.md).
+
 ## Results in one table
 
 Test models (never seen while learning), full budget, mean ± SD over 3 repeats;

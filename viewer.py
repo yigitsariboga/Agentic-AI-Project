@@ -4,13 +4,15 @@
 
 It only READS the files under results/ and never touches a running experiment,
 so it can be opened while one runs. It reloads every 15 minutes; "Yenile"
-(Refresh) reloads now. Turkish or English, chosen in the sidebar.
+(Refresh) reloads now. Turkish or English, chosen in the sidebar
+(English when it opens: set AFR_VIEWER_LANG=en, as demo\4_viewer.cmd does).
 Tabs (Yigit's choice): Genel / Tek deneme / Dersler (Overview / Single run / Lessons).
 """
 
 from __future__ import annotations
 
 import json
+import os
 from datetime import timedelta
 from pathlib import Path
 
@@ -22,7 +24,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 REFRESH_EVERY = timedelta(minutes=15)       # Yigit: every 15 minutes
-DEFAULT_LANG = "tr"                         # language when the page opens
+# language when the page opens: Turkish, or English with AFR_VIEWER_LANG=en
+# (demo\4_viewer.cmd sets it for the English viva demo)
+DEFAULT_LANG = "en" if os.environ.get("AFR_VIEWER_LANG", "").lower().startswith("en") else "tr"
 LANG = DEFAULT_LANG                         # set from the sidebar on every run
 REPEAT: int | None = None                   # Yigit: narrow the page to one repeat (None = all)
 
@@ -213,10 +217,11 @@ def short_reason(text: str | None, n: int = 90) -> str:
 
 
 # ===================================================================== page
-st.set_page_config(page_title="Ajan izleme / Agent viewer", page_icon="🔬", layout="wide")
+st.set_page_config(page_title="Agent viewer" if DEFAULT_LANG == "en" else "Ajan izleme / Agent viewer", page_icon="🔬", layout="wide")
 
 with st.sidebar:
-    LANG = "en" if st.radio("Dil / Language", ["Türkçe", "English"], horizontal=True,
+    LANG = "en" if st.radio("Language / Dil" if DEFAULT_LANG == "en" else "Dil / Language",
+                            ["Türkçe", "English"], horizontal=True,
                             index=0 if DEFAULT_LANG == "tr" else 1,
                             key="lang") == "English" else "tr"
     st.header(L("🔬 Ajan izleme", "🔬 Agent viewer"))
