@@ -1,5 +1,7 @@
 # Ask, Fit, Reflect
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yigitsariboga/Agentic-AI-Project/blob/main/demo/viva_demo.ipynb) **One-click demo in the browser:** click the badge, then **Runtime > Run all** (about 2 minutes, free, no key, nothing to install).
+
 A self-improving LLM agent for calibrating biological ODE models
 (DSAI 582 Agentic AI, Boğaziçi University).
 
@@ -28,6 +30,19 @@ Each prints the experiments it bought and the parameter error before and after
 touches the saved results. To see the agent's reasons, plan and lessons step by
 step, open the viewer (see "Watching the agent") and pick the folder `m3_demo`.
 Delete `results/m3_demo` to start the demo fresh.
+
+## One-click demo in the browser (Google Colab)
+
+Click the **Open in Colab** badge at the top, then **Runtime > Run all**. The
+notebook [`demo/viva_demo.ipynb`](demo/viva_demo.ipynb) downloads the code,
+installs the packages, runs the free A-optimal demo live on m159, replays a
+saved LLM run on the MAPK model (plan, each experiment with the agent's reason,
+error curve), lists the lessons the reflector learned, and rebuilds all tables
+and figures from the 561 saved runs. A live LLM run is in the last cell, off by
+default (it needs an Anthropic API key). The notebook is saved with its
+outputs, so GitHub also shows the results without running anything.
+Another browser option: Actions tab > **Run viva demo** > Run workflow (free;
+the log shows the demo and the table summary).
 
 ## Viva demo: double-click files (Windows)
 

@@ -1,5 +1,10 @@
 # Viva demo (about 5 minutes)
 
+**Browser only (no setup):** open the repository page on GitHub, click the
+**Open in Colab** badge at the top of the README, then **Runtime > Run all**
+([`viva_demo.ipynb`](viva_demo.ipynb), about 2 minutes, free). The sections
+below are the same demo with double-click files on Windows.
+
 Everything is double-click: open the code folder in File Explorer, open the
 `demo` folder, double-click a file. Each one opens a black window, prints only
 English, and waits for a key press at the end. The files find the code folder

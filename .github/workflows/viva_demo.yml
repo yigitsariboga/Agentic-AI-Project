@@ -1,0 +1,29 @@
+name: Run viva demo
+
+# Start by hand: Actions tab > "Run viva demo" > Run workflow.
+# Free: no LLM calls, no keys. Shows the A-optimal demo and rebuilds all tables.
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install "libroadrunner>=2.7" "antimony>=2.13" numpy scipy pyyaml "anthropic>=2.0" matplotlib
+      - name: "Free demo: A-optimal design on model m159"
+        run: python run.py --config configs/m3.yaml --models m159 --agents a_optimal --runs 1 --stopping stable --tag demo
+      - name: Rebuild all tables and figures from the 561 saved runs
+        run: |
+          python scripts/make_tables.py results/m3 --config configs/m3.yaml --out results/m3_ci
+          cat results/m3_ci/llm_cost.txt
+          python -c "import csv; [print(r['split'], r['stopping'], r['agent'], round(float(r['param_error_mean']),3)) for r in csv.DictReader(open('results/m3_ci/summary_by_agent.csv'))]"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tables-and-figures
+          path: results/m3_ci/
